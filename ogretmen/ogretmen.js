@@ -111,12 +111,21 @@
     document.getElementById('son-btn').onclick = sonEtkinlikler;
   }
 
+  // Çalışma kâğıdı: puan ilk denemeye göre; ayrıca kaç soruyu bitirdiği ve kaç hatalı deneme yaptığı
+  function kagitAyrinti(k) {
+    if (k.etkinlik !== 'kagit') return '';
+    var a = k.ayrinti || {}, tam = a.tamamlanan != null ? a.tamamlanan : k.dogru, hata = a.hatali != null ? a.hatali : k.yanlis;
+    return '<div class="sol" style="font-size:12px;margin-top:2px">' + (tam >= k.toplam ? 'hepsi tamamlandı' : tam + '/' + k.toplam + ' tamamlandı') +
+      (hata ? ' · <span style="color:#b91c1c">' + hata + ' hatalı deneme</span>' : ' · hatasız') + '</div>';
+  }
+
   function satirlar(kayitlar, adli) {
     return '<div class="og-kutu eh-cam"><table class="og-tablo"><thead><tr><th>Zaman</th>' + (adli ? '<th>Öğrenci</th>' : '') + '<th>Tema</th><th>Etkinlik</th><th>Bölüm</th><th>Sonuç</th>' + (adli ? '' : '<th>Yanlış kelimeler</th>') + '</tr></thead><tbody>' +
       kayitlar.map(function (k) {
         var p = k.toplam ? Math.round(100 * k.dogru / k.toplam) : 0;
         return '<tr><td class="sol">' + tarih(k.zaman) + '</td>' + (adli ? '<td>' + esc(k.ad || k.no) + '</td>' : '') + '<td>' + esc(temaAdi(k.tema)) + '</td><td>' + esc(ETK[k.etkinlik] || k.etkinlik) + '</td>' +
-          '<td>' + esc(ogeAdi(k)) + '</td><td><b>' + k.dogru + '/' + k.toplam + '</b> <span class="cl-rozet ' + (p >= 80 ? 'iyi' : p >= 50 ? 'orta' : '') + '">%' + p + '</span></td>' +
+          '<td>' + esc(ogeAdi(k)) + '</td><td>' + (k.etkinlik === 'kagit' ? '<span class="sol" style="font-size:12px">ilk denemede </span>' : '') +
+          '<b>' + k.dogru + '/' + k.toplam + '</b> <span class="cl-rozet ' + (p >= 80 ? 'iyi' : p >= 50 ? 'orta' : '') + '">%' + p + '</span>' + kagitAyrinti(k) + '</td>' +
           (adli ? '' : '<td class="og-kelimeler">' + esc(k.ayrinti && k.ayrinti.yanlis ? k.ayrinti.yanlis.join(', ') : '') + '</td>') + '</tr>';
       }).join('') + '</tbody></table></div>';
   }

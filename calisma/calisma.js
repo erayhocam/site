@@ -403,25 +403,37 @@
 
   function kagitEtkilesim(paper, W, kod, id) {
     var QSEL = '.ops, .optg, .tfg, .drop, .tfb, .ordi';
-    var got, yanlisSay, kaydedildi, bas = Date.now(), cevapAcik = false, sel = null, drag = null, hedef = null;
+    var got, ilk, yanlisSay, kaydedildi, bas = Date.now(), cevapAcik = false, sel = null, drag = null, hedef = null;
     var skor = document.getElementById('ks-skor');
     var olcek = oku('eh-cl-ks-olcek', null);   // null = ekrana sığdır
-    function kur() { paper.innerHTML = W.html; got = new Set(); yanlisSay = 0; kaydedildi = false; secimBirak(); sigdir(); guncelle(); }
+    // Puan: her sorunun İLK denemesi esas (ilk: soru sırası → ilk deneme doğru mu). Deneyerek bulunan soru "tamamlandı" sayılır, puana girmez.
+    function kur() { paper.innerHTML = W.html; got = new Set(); ilk = new Map(); yanlisSay = 0; kaydedildi = ''; bas = Date.now(); secimBirak(); sigdir(); guncelle(); }
     function hepsi() { return Array.prototype.slice.call(paper.querySelectorAll(QSEL)).filter(function (e) { return !e.closest('.key'); }); }
-    function guncelle() { var n = hepsi().length; skor.textContent = n ? got.size + ' / ' + n + ' doğru' : ''; if (n && got.size >= n && !kaydedildi) bitir(true); }
+    function ilkDogru() { var s = 0; ilk.forEach(function (v) { if (v) s++; }); return s; }
+    function ozet(n) {
+      var d = ilkDogru(), p = yuzde(d, n);
+      return got.size >= n ? 'Bitti! İlk denemede ' + d + ' / ' + n + ' (%' + p + ')' + (got.size - d > 0 ? ' · ' + (got.size - d) + ' soruyu deneyerek buldun' : ' · hepsi ilk seferde 🎉')
+        : got.size + ' / ' + n + ' tamamlandı · ilk denemede ' + d + ' doğru';
+    }
+    function guncelle() {
+      var n = hepsi().length; skor.textContent = n ? ozet(n) : '';
+      if (n && got.size >= n && kaydedildi !== 'tam') bitir(true);
+    }
     function isaretle(ok, el) {
       bip(ok);
-      if (!ok) { yanlisSay++; return; }
       var all = hepsi(), i = all.indexOf(el.closest(QSEL) || el);
+      if (i >= 0 && !ilk.has(i)) ilk.set(i, ok);
+      if (!ok) { yanlisSay++; guncelle(); return; }
       if (i >= 0) got.add(i);
       guncelle();
     }
     function bitir(oto) {
       var n = hepsi().length; if (!n) return;
-      if (kaydedildi && !oto) { skor.textContent = got.size + ' / ' + n + ' doğru · kaydedildi ✓'; return; }
-      kaydedildi = true;
-      kaydet(kod, 'kagit', id, got.size, yanlisSay, n, (Date.now() - bas) / 1000, null).then(function (ok) {
-        skor.textContent = got.size + ' / ' + n + ' doğru · ' + (oturum && oturum.tur === 'ogrenci' ? (ok ? 'kaydedildi ✓' : 'kaydedilemedi') : 'bu cihaza kaydedildi');
+      var tam = got.size >= n;
+      if (!oto && kaydedildi) { skor.textContent = ozet(n) + ' · kaydedildi ✓'; return; }
+      kaydedildi = tam ? 'tam' : 'kismi';
+      kaydet(kod, 'kagit', id, ilkDogru(), yanlisSay, n, (Date.now() - bas) / 1000, { tamamlanan: got.size, hatali: yanlisSay }).then(function (ok) {
+        skor.textContent = ozet(n) + ' · ' + (oturum && oturum.tur === 'ogrenci' ? (ok ? 'kaydedildi ✓' : 'kaydedilemedi') : 'bu cihaza kaydedildi');
       });
     }
     function secimBirak() { if (sel) sel.classList.remove('sel'); sel = null; paper.classList.remove('secimli'); }
