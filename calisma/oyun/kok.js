@@ -105,7 +105,20 @@
     Array.prototype.forEach.call(document.querySelectorAll('button'), function (b) {
       if (b.children.length) return;
       var t = b.textContent;
-      if (/Kura Ekranı|Ana Ekran/.test(t)) b.textContent = t.replace(/Kura Ekranı|Ana Ekrana? ?(Dön)?/, 'Oyunlar');
+      if (/Kura Ekranına Git/.test(t)) b.textContent = 'Oyunlara dön';
+      else if (/Kura Ekranı|Ana Ekran/.test(t)) b.textContent = t.replace(/Kura Ekranı|Ana Ekrana? ?(Dön)?/, 'Oyunlar');
+    });
+    // tek oyuncu kartları: kura / tahta / başarı tablosu anlatımı yerine kısa açıklama
+    var ACIKLAMA = { piece: 'Cümledeki eksik parçayı bul ve yerine yerleştir. 10 soru.',
+                     detective: 'Cümledeki dil bilgisi hatasını bul, doğrusunu seç. 10 vaka.',
+                     penalty: 'Doğru cevabın yazdığı köşeye şut çek! 5 atış.' };
+    Array.prototype.filter.call(document.querySelectorAll('.game-card[onclick*="ModeSelection"]'), function (c) {
+      return /ModeSelection\(.solo.\)/.test(c.getAttribute('onclick') || '');
+    }).forEach(function (c) {
+      var m = /start(\w+)ModeSelection/.exec(c.getAttribute('onclick') || ''), k = m ? m[1].toLowerCase() : '';
+      c.innerHTML = '<div style="font-size:2.2em">🎯</div><h3 style="margin:6px 0">Tek Oyuncu</h3>' +
+        '<p style="margin:0 0 12px;color:#555">' + (ACIKLAMA[k] || 'Tek başına oyna.') + '</p>' +
+        '<button class="btn-success" style="width:100%;margin:0">▶ Başla</button>';
     });
     document.title = 'Oyunlar · Eray Hocam';
     if (!window.THEME_GAMES) { document.body.innerHTML = '<p style="padding:40px;text-align:center">Bu temanın oyunları bulunamadı.</p>'; return; }

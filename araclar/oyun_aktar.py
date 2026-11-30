@@ -74,7 +74,7 @@ def main():
         h, n = re.subn(desen, "", h)
         assert n == 1, desen
     h, n = re.subn(r'<script src="on\.js[^"]*"></script>', '<script src="on.js?v=1"></script>', h); assert n == 1
-    h, n = re.subn(r'(<script src="son\.js[^"]*"></script>)', r'\1\n<script src="kok.js?v=1"></script>', h); assert n == 1
+    h, n = re.subn(r'(<script src="son\.js[^"]*"></script>)', r'\1\n<script src="kok.js?v=2"></script>', h); assert n == 1
     h = degistir(h, "</head>", '<link rel="stylesheet" href="kok.css?v=1">\n</head>', 1)
     # ALF → maskot
     h = re.sub(r"alf_gifs/alf_([a-z]+)\.jpg", r"maskot/\1.svg", h)
