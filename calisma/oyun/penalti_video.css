@@ -1,0 +1,79 @@
+/* Eray Hocam · Games — Penaltı: gerçek video sahnesi (penalti_video.js açar; klipler _oyunlar/penalti/ içinde)
+   Klipler yoksa bu stiller hiç devreye girmez (.pv sınıfı eklenmez), eski fotoğraflı saha kalır.
+   Düzen (üstten alta): ince üst şerit · video (üstünde hiçbir şey durmaz) · soru şeridi (cümle + 4 seçenek; sonuçta cümlenin yerine doğru cevap + Sonraki Şut).
+   --pvw = videonun genişliği; bütün ölçüler ona göre (ekrana tam sığsın: üst şerit ~70px + soru şeridi ~%14 genişlik). */
+
+.penalty-container.pv {
+  --pvw: min(100vw - 48px, (100vh - 118px) * 1.42);
+  max-width: none; gap: 8px; margin-top: var(--pv-yukari, 0px);
+}
+.penalty-container.pv .penalty-hud { width: var(--pvw); max-width: calc(100vw - 420px); flex-wrap: nowrap; padding: 5px 14px; min-height: 0; gap: 8px; }
+.penalty-container.pv .penalty-hud * { white-space: nowrap; }
+.penalty-container.pv #penalty-cat-badge { display: none; }
+.penalty-container.pv #penalty-student-initial, .penalty-container.pv #penalty-student-img { width: 44px !important; height: 44px !important; line-height: 44px !important; font-size: 1.3em !important; }
+.penalty-container.pv .penalty-hud .btn-warning { display: none !important; }   /* eski ses stüdyosu: kliplerin kendi sesi var */
+.penalty-container.pv .penalty-question-card { display: none; }
+
+.penalty-stadium.pv {
+  width: var(--pvw); max-width: none; aspect-ratio: 16 / 9; height: auto;
+  background: #05080a url(penalti/zemin.jpg?v=20261111b) center / cover no-repeat;
+  border: 0; border-radius: 16px 16px 0 0; display: block;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .5);
+}
+.penalty-stadium.pv .penalty-keeper, .penalty-stadium.pv .penalty-ball { display: none; }
+
+/* klipler üst üste durur; yalnızca oynayan görünür (kısa geçişle) */
+.pv-sahne { position: absolute; inset: 0; }
+.pv-sahne video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .28s linear; }
+.pv-sahne video.on { opacity: 1; }
+
+/* soru şeridi: videonun ALTINDA, yayın alt bandı gibi */
+.pv-soru { width: var(--pvw); margin-top: -8px; box-sizing: border-box; padding: calc(var(--pvw) * .009) calc(var(--pvw) * .012) calc(var(--pvw) * .011);
+  display: flex; flex-direction: column; gap: calc(var(--pvw) * .008);
+  background: linear-gradient(180deg, #0b1630, #060b18); border-radius: 0 0 16px 16px; border-top: 3px solid #ffb300;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .5); }
+.pv-cumle { text-align: center; min-height: calc(var(--pvw) * .046); display: flex; flex-direction: column; justify-content: center; }
+.pv-cumle .penalty-sentence-text { margin: 0; color: #fff; font-size: calc(var(--pvw) * .027); font-weight: 900; line-height: 1.2; }
+.pv-cumle #penalty-turkish-clue { color: #ffe082 !important; font-size: calc(var(--pvw) * .014) !important; min-height: 0 !important; }
+
+.penalty-container.pv .penalty-goal {
+  position: static; width: auto; max-width: none; height: auto; border: 0; border-radius: 0; background: none; box-shadow: none;
+  display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto; gap: calc(var(--pvw) * .01); padding: 0; counter-reset: pv;
+}
+.penalty-container.pv .penalty-target {
+  counter-increment: pv; max-width: none; max-height: none; min-height: calc(var(--pvw) * .056);
+  padding: calc(var(--pvw) * .005) calc(var(--pvw) * .01) calc(var(--pvw) * .005) calc(var(--pvw) * .048);
+  justify-self: stretch !important; align-self: stretch !important;
+  background: #fff; border: calc(var(--pvw) * .003) solid #fff; border-radius: calc(var(--pvw) * .012);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .4); transition: transform .15s, opacity .3s, background .2s, border-color .2s;
+}
+.penalty-container.pv .penalty-target::before { content: counter(pv, upper-alpha); position: absolute; left: calc(var(--pvw) * .009); top: 50%; translate: 0 -50%;
+  width: calc(var(--pvw) * .032); height: calc(var(--pvw) * .032); border-radius: 50%; display: grid; place-items: center;
+  background: #0d2a6b; color: #fff; font-weight: 900; font-size: calc(var(--pvw) * .018); }
+.penalty-container.pv .target-corner-badge { display: none; }
+.penalty-container.pv .target-option-text { font-size: calc(var(--pvw) * .021); color: #0d1b3e; }
+.penalty-container.pv .target-option-text[data-boy="s"] { font-size: calc(var(--pvw) * .0165); }
+.penalty-container.pv .target-option-text[data-boy="xs"] { font-size: calc(var(--pvw) * .014); }
+.penalty-container.pv .penalty-target:hover:not(.locked) { transform: translateY(-3px); background: #fff8e1; border-color: #ffb300; }
+/* seçim kilitlendi: doğru / yanlış belli olmaz, yalnızca "seçildi" */
+.penalty-container.pv .penalty-target.locked { opacity: .4; }
+.penalty-container.pv .penalty-target.pv-secili { opacity: 1; background: #ffd54f; border-color: #ff8f00; }
+.penalty-container.pv .penalty-target.pv-secili::before { background: #e65100; }
+.penalty-container.pv .penalty-target.target-hit, .penalty-container.pv .penalty-target.target-wrong { opacity: 1; }
+.penalty-container.pv .penalty-target.target-hit .target-option-text, .penalty-container.pv .penalty-target.target-wrong .target-option-text { color: #fff; }
+
+/* sonuç: cümlenin yerine doğru cevap + Sonraki Şut çubuğu gelir (aynı yükseklikte, ekran kaymaz) */
+.pv-soru #penalty-teacher-panel { width: auto !important; max-width: none !important; min-height: calc(var(--pvw) * .046); box-sizing: border-box;
+  padding: calc(var(--pvw) * .004) calc(var(--pvw) * .012) !important; font-size: max(13px, calc(var(--pvw) * .0145)); border-radius: calc(var(--pvw) * .01) !important; }
+.pv-soru #penalty-teacher-panel button { margin: 0 !important; padding: calc(var(--pvw) * .005) calc(var(--pvw) * .014) !important; font-size: 1em !important; white-space: nowrap; }
+.penalty-container.pv.pv-sonuc .pv-cumle { display: none; }
+
+/* GOAL / KURTARDI yazısı: videonun üst kısmında, kısa süre */
+.penalty-stadium.pv .penalty-banner-overlay { top: 6%; font-size: calc(var(--pvw) * .04); padding: calc(var(--pvw) * .008) calc(var(--pvw) * .03); border-radius: calc(var(--pvw) * .015); transform: translate(-50%, 0) scale(0); }
+.penalty-stadium.pv .penalty-banner-overlay.show-goal, .penalty-stadium.pv .penalty-banner-overlay.show-save { transform: translate(-50%, 0) scale(1); }
+
+/* ses düğmesi */
+.pv-dugme { position: absolute; top: 2.2%; z-index: 30; margin: 0; width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .35); background: rgba(8, 14, 28, .6); color: #fff; font-size: 19px; cursor: pointer; padding: 0; }
+.pv-dugme:hover { background: rgba(8, 14, 28, .9); }
+#pv-ses { right: 1.4%; }

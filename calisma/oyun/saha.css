@@ -1,10 +1,10 @@
-/* Eray Hocam · Games — Penaltı Ligi: yeşil saha zemini
+/* Eray Hocam · Games — Penaltı Ligi: gerçek stadyum fotoğrafı (stadyum.jpg ← _araclar/stadyum_hazirla.py; fotoğraftaki kaleci silindi)
    Kura Oyunu'nun stillerinin üstüne yazar (_araclar/oyun_kur.py bağlar). Konumlar fotoğrafa göre yüzde:
    kale ağzı x %21.5–78.5, y %31.5–68.5 · kale çizgisi y %69 · fotoğraftaki top (şutun çıktığı yer) x %22.5, y %87 */
 
 .penalty-stadium {
   width: 100%; max-width: 950px; height: auto; aspect-ratio: 1600 / 893;
-  background: #0b1a10 linear-gradient(180deg, #14532d 0%, #166534 45%, #15803d 100%) center / cover no-repeat;
+  background: #0b1a10 url(stadyum.jpg) center / cover no-repeat;
   border: 0; border-radius: 18px;
   box-shadow: 0 14px 36px rgba(0,0,0,.4);
 }

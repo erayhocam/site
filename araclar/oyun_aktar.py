@@ -1,10 +1,11 @@
 """İnteraktif Ders Kitapları oyunları (_oyunlar) → erayhocam.com/calisma/oyun/ (tek oyunculu).
 
 Kaynağa dokunmaz (yalnız okur). Yapılanlar:
-- oyun.html kopyalanır; öğretmen profili, öğrenci listeleri, Tell Me ve penaltı videoları çıkarılır; kok.js (tek oyuncu
-  başlatıcısı) ve kok.css (takım/sınıf bölümlerini gizler) eklenir.
-- ALF görselleri ve sözleri, gerçek kaleci fotoğrafları, stadyum fotoğrafı alınmaz (telif / kişilik hakkı); yerlerine
-  maskot/ altındaki emoji görselleri gelir.
+- oyun.html kopyalanır; öğretmen profili, öğrenci listeleri ve Tell Me çıkarılır; kok.js (tek oyuncu başlatıcısı) ve
+  kok.css (takım/sınıf bölümlerini gizler) eklenir.
+- Penaltı video sahnesi, klipleri (Google Flow ile üretildi, öğretmene ait) ve stadyum zemini AYNEN alınır.
+- ALF görselleri ve sözleri ile gerçek kaleci fotoğrafları alınmaz (telif / kişilik hakkı); yerlerine maskot/ altındaki
+  emoji görselleri gelir (video sahnesinde kaleci fotoğrafı zaten görünmez).
 - "E-Ray" → "Eray Hocam"; okul adı geçerse betik durur.
 - Her temanın oyun verisi (oyunlar.js → window.THEME_GAMES) calisma/veri/<s>-<t>/oyunlar.js olarak yazılır.
 Kullanım:  python -I araclar/oyun_aktar.py
@@ -66,15 +67,15 @@ def main():
         yaz(os.path.join(HEDEF, "maskot", f"kaleci{i}.svg"), emoji_svg(e, r))
 
     h = oku(os.path.join(OYN, "oyun.html"))
-    # dış betikler: profil / öğrenci listeleri / temalar / Tell Me / penaltı videoları çıkar
+    # dış betikler: profil / öğrenci listeleri / temalar / Tell Me çıkar (penaltı video sahnesi kalır)
     for desen in (r'<script src="\.\./_motor/profil\.js"></script>\n', r'<script src="\.\./Listeler/profiller\.js"></script>\n',
                   r'<script src="\.\./temalar\.js"></script>\n', r'<script src="tellme\.js[^"]*"></script>\n',
-                  r'<script src="tellme_ui\.js[^"]*"></script>\n', r'<script src="penalti_video\.js[^"]*"></script>\n',
-                  r'<link rel="stylesheet" href="penalti_video\.css[^"]*">\n'):
+                  r'<script src="tellme_ui\.js[^"]*"></script>\n'):
         h, n = re.subn(desen, "", h)
         assert n == 1, desen
     h, n = re.subn(r'<script src="on\.js[^"]*"></script>', '<script src="on.js?v=1"></script>', h); assert n == 1
-    h, n = re.subn(r'(<script src="son\.js[^"]*"></script>)', r'\1\n<script src="kok.js?v=2"></script>', h); assert n == 1
+    # kok.js penaltı video betiğinden SONRA: onun sarmaladığı fonksiyonları en son kok.js sarmalar
+    h, n = re.subn(r'(<script src="penalti_video\.js[^"]*"></script>)', r'\1\n<script src="kok.js?v=3"></script>', h); assert n == 1
     h = degistir(h, "</head>", '<link rel="stylesheet" href="kok.css?v=1">\n</head>', 1)
     # ALF → maskot
     h = re.sub(r"alf_gifs/alf_([a-z]+)\.jpg", r"maskot/\1.svg", h)
@@ -107,10 +108,12 @@ def main():
     assert not YASAK.search(son)
     yaz(os.path.join(HEDEF, "son.js"), son)
     saha = eray(oku(os.path.join(OYN, "saha.css")))
-    saha = saha.replace("url(stadyum.jpg)", "linear-gradient(180deg, #14532d 0%, #166534 45%, #15803d 100%)")
-    saha = saha.replace("gerçek stadyum fotoğrafı (stadyum.jpg ← _araclar/stadyum_hazirla.py; fotoğraftaki kaleci silindi)", "yeşil saha zemini")
-    assert "url(stadyum" not in saha
     yaz(os.path.join(HEDEF, "saha.css"), saha)
+    # Penaltı: video sahnesi, klipler (Google Flow ile üretildi, öğretmene ait) ve stadyum zemini (öğretmenin verdiği fotoğraftan)
+    for f in ("penalti_video.js", "penalti_video.css"):
+        yaz(os.path.join(HEDEF, f), eray(oku(os.path.join(OYN, f))))
+    shutil.copytree(os.path.join(OYN, "penalti"), os.path.join(HEDEF, "penalti"))
+    shutil.copy2(os.path.join(OYN, "stadyum.jpg"), os.path.join(HEDEF, "stadyum.jpg"))
     for f in ("skins.css", "skins.js"):
         yaz(os.path.join(HEDEF, f), eray(oku(os.path.join(KAYNAK, "_motor", f))))
     # sitenin kendi ekleri (elle yazılır, araclar/oyun_ek/ altında durur): on.js, kok.js, kok.css
