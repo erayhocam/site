@@ -85,7 +85,8 @@
 
   function liste() {
     var siniflar = Array.from(new Set(OGRENCI.map(function (o) { return o.sinif; }).filter(Boolean))).sort();
-    var l = OGRENCI.filter(function (o) { return sinifFiltre === 'hepsi' || o.sinif === sinifFiltre; });
+    if (OGRENCI.some(function (o) { return !o.sinif; })) siniflar.push('diger');
+    var l = OGRENCI.filter(function (o) { return sinifFiltre === 'hepsi' || (sinifFiltre === 'diger' ? !o.sinif : o.sinif === sinifFiltre); });
     l.sort(function (a, b) {
       if (siralama === 'ad') return String(a.ad).localeCompare(String(b.ad), 'tr');
       if (siralama === 'kayit') return (b.kayit || 0) - (a.kayit || 0);
@@ -97,11 +98,11 @@
     $app.innerHTML = '<div class="cl-baslik"><h1>Ders Çalışma takibi</h1><p>Öğrencilerin kelime etkinlikleri ve çalışma kâğıtları. Bir öğrenciye dokun, ayrıntısını gör.</p></div>' +
       '<div class="og-ozet"><div class="eh-cam"><b>' + calisan + '</b><span>çalışmış öğrenci</span></div><div class="eh-cam"><b>' + hafta + '</b><span>bu hafta çalışan</span></div>' +
       '<div class="eh-cam"><b>' + toplam + '</b><span>toplam etkinlik</span></div><div class="eh-cam"><b>' + l.length + '</b><span>öğrenci</span></div></div>' +
-      '<div class="og-filtre">' + ['hepsi'].concat(siniflar).map(function (s) { return '<button data-s="' + esc(s) + '" class="' + (s === sinifFiltre ? 'on' : '') + '">' + (s === 'hepsi' ? 'Bütün sınıflar' : esc(s)) + '</button>'; }).join('') +
+      '<div class="og-filtre">' + ['hepsi'].concat(siniflar).map(function (s) { return '<button data-s="' + esc(s) + '" class="' + (s === sinifFiltre ? 'on' : '') + '">' + (s === 'hepsi' ? 'Bütün sınıflar' : s === 'diger' ? 'Sınıfı belirsiz' : esc(s)) + '</button>'; }).join('') +
       '<button id="son-btn">🕒 Son etkinlikler</button></div>' +
       '<div class="og-kutu eh-cam"><table class="og-tablo"><thead><tr><th data-o="ad">Öğrenci</th><th>Sınıf</th><th data-o="son">Son çalışma</th><th>Bu hafta</th><th data-o="kayit">Toplam</th><th data-o="ort">Ort. başarı</th><th>Tema</th></tr></thead><tbody>' +
       l.map(function (o) {
-        return '<tr class="tik" data-no="' + esc(o.no) + '"><td><b>' + esc(o.ad) + '</b> <span class="sol">' + esc(o.no) + '</span></td><td>' + esc(o.sinif) + '</td><td>' + tarih(o.son) + '</td>' +
+        return '<tr class="tik" data-no="' + esc(o.no) + '"><td><b>' + esc(o.ad) + '</b> <span class="sol">' + esc(o.no) + '</span></td><td>' + (esc(o.sinif) || '<span class="sol">—</span>') + '</td><td>' + tarih(o.son) + '</td>' +
           '<td>' + (o.hafta || '') + '</td><td>' + (o.kayit || '') + '</td><td>' + (o.ort != null ? '%' + o.ort : '') + '</td><td>' + (o.tema_sayisi || '') + '</td></tr>';
       }).join('') + '</tbody></table></div>';
     $app.querySelectorAll('.og-filtre button[data-s]').forEach(function (b) { b.onclick = function () { sinifFiltre = b.dataset.s; liste(); }; });
