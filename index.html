@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eray Hocam — İngilizce</title>
+<meta name="description" content="Eray Hocam'ın İngilizce dersi sayfası: veli portalı, sınava hazırlık soruları ve ödev gönderme.">
+<meta name="theme-color" content="#f4f7fa">
+<link rel="icon" href="/ortak/logo/favicon.ico" sizes="any">
+<link rel="icon" href="/ortak/logo/es-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/ortak/logo/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/ortak/tema.css?v=2">
+<style>
+  .sayfa { max-width: 1080px; margin: 0 auto; padding: 0 20px 20px; }
+
+  .giris { text-align: center; padding: 64px 10px 40px; }
+  .giris-logo { width: 92px; height: 92px; display: block; margin: 0 auto 18px;
+                filter: drop-shadow(0 10px 18px rgba(20, 38, 74, .18)); }
+  .rozet { display: inline-block; font-size: 13px; font-weight: 700; color: var(--eh-bronz-koyu);
+           background: rgba(251, 240, 226, .85); border: 1px solid rgba(211, 154, 85, .25); padding: 6px 14px; border-radius: 999px; }
+  h1 { color: var(--eh-lacivert); font-size: clamp(30px, 5.6vw, 50px); line-height: 1.12; margin: 16px 0 14px;
+       letter-spacing: -.025em; font-weight: 800; }
+  h1 .vurgu { background: linear-gradient(90deg, var(--eh-petrol-koyu), var(--eh-bronz)); -webkit-background-clip: text;
+              background-clip: text; color: transparent; }
+  .giris p { margin: 0 auto; max-width: 34em; font-size: 17px; color: var(--eh-soluk); }
+
+  .grup-baslik { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 800; letter-spacing: .12em;
+                 text-transform: uppercase; color: var(--eh-lacivert); margin: 34px 4px 14px; }
+  .grup-baslik::after { content: ""; flex: 1; height: 1px; background: var(--eh-cizgi); }
+
+  .kartlar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .kart { position: relative; padding: 24px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 10px;
+          overflow: hidden; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+  .kart::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--renk, var(--eh-petrol)); opacity: .9; }
+  a.kart:hover, a.kart:focus-visible { transform: translateY(-4px); box-shadow: var(--eh-golge-ust); background: rgba(255,255,255,.78); outline: none; }
+  a.kart:focus-visible { box-shadow: var(--eh-golge-ust), 0 0 0 3px rgba(61, 138, 166, .45); }
+  .ikon { width: 50px; height: 50px; border-radius: 15px; display: grid; place-items: center; color: var(--renk);
+          background: var(--renk-acik); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); }
+  .ikon svg { width: 25px; height: 25px; }
+  .kart h3 { margin: 4px 0 0; font-size: 20px; color: var(--eh-lacivert); letter-spacing: -.01em; }
+  .kart p { margin: 0; font-size: 15px; color: var(--eh-soluk); flex: 1; }
+  .git { font-size: 14px; font-weight: 750; color: var(--renk); display: inline-flex; align-items: center; gap: 6px; }
+  .git span { transition: transform .2s ease; }
+  a.kart:hover .git span { transform: translateX(4px); }
+
+  .petrol { --renk: var(--eh-petrol-koyu); --renk-acik: var(--eh-petrol-acik); }
+  .bronz  { --renk: var(--eh-bronz-koyu);  --renk-acik: var(--eh-bronz-acik); }
+  .mor    { --renk: var(--eh-mor);         --renk-acik: var(--eh-mor-acik); }
+
+  .kart.buyuk { grid-column: span 2; flex-direction: row; align-items: center; gap: 22px; padding: 28px; }
+  .kart.buyuk .metin { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .kart.buyuk .ikon { width: 72px; height: 72px; border-radius: 20px; flex: none; }
+  .kart.buyuk .ikon svg { width: 34px; height: 34px; }
+  .kart.buyuk h3 { font-size: 24px; }
+
+  .yakinda { box-shadow: none; background: rgba(255,255,255,.38); border-style: dashed; border-color: rgba(28,53,99,.16); }
+  .yakinda::before { display: none; }
+  .yakinda h3 { color: var(--eh-soluk); }
+  .etiket { align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+            color: var(--eh-soluk); background: rgba(255,255,255,.8); padding: 4px 10px; border-radius: 999px; }
+
+  @media (max-width: 860px) { .kartlar { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 580px) {
+    .kartlar { grid-template-columns: 1fr; gap: 14px; }
+    .kart.buyuk { grid-column: auto; flex-direction: column; align-items: flex-start; padding: 24px; }
+    .kart.buyuk .ikon { width: 56px; height: 56px; border-radius: 16px; }
+    .giris { padding-top: 40px; }
+    .giris-logo { width: 72px; height: 72px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .kart, .git span { transition: none; } }
+</style>
+</head>
+<body class="eh-zemin">
+<div class="eh-ust-sar">
+  <header class="eh-ust eh-cam">
+    <a class="eh-marka" href="/" aria-label="Eray Hocam ana sayfa">
+      <img src="/ortak/logo/es-128.png" alt="" width="40" height="40">
+      <span><span class="eh-marka-ad">Eray Hocam</span><br><span class="eh-marka-alt">İngilizce</span></span>
+    </a>
+    <nav class="eh-menu" aria-label="Bölümler">
+      <a href="/sinav/" class="eh-gizle-dar">Sınava Hazırlık</a>
+      <a href="/veli/" class="eh-vurgu">Veli Girişi</a>
+    </nav>
+  </header>
+</div>
+
+<main class="sayfa">
+  <section class="giris">
+    <img class="giris-logo" src="/ortak/logo/es-256.png" alt="" width="92" height="92">
+    <span class="rozet">İngilizce dersi</span>
+    <h1>Derse dair her şey,<br><span class="vurgu">tek bir yerde.</span></h1>
+    <p>Veliler sınav sonuçlarını ve gelişim raporlarını görebilir; öğrenciler sınava hazırlanıp ödevlerini gönderebilir.</p>
+  </section>
+
+  <h2 class="grup-baslik">Veliler için</h2>
+  <div class="kartlar">
+    <a class="kart buyuk eh-cam petrol" href="/veli/">
+      <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
+      <div class="metin">
+        <h3>Veli Portalı</h3>
+        <p>Öğrenci numarası ve PIN kodunuzla çocuğunuzun sınav sonucunu, konu analizini ve dönem raporunu görüntüleyin.</p>
+        <span class="git">Giriş yap <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+    <div class="kart eh-cam yakinda">
+      <span class="etiket">Yakında</span>
+      <h3>Duyurular</h3>
+      <p>Sınav tarihleri ve önemli hatırlatmalar.</p>
+    </div>
+  </div>
+
+  <h2 class="grup-baslik">Öğrenciler için</h2>
+  <div class="kartlar">
+    <a class="kart eh-cam bronz" href="/sinav/">
+      <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h6"/></svg></span>
+      <h3>Sınava Hazırlık</h3>
+      <p>5–8. sınıf yazılı formatında çalışma soruları ve cevap anahtarları.</p>
+      <span class="git">Sorulara git <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="kart eh-cam mor" href="/sinav/odev/">
+      <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+      <h3>Ödev Gönder</h3>
+      <p>Ödevinin fotoğrafını çek, gönder; öğretmenin incelesin.</p>
+      <span class="git">Ödev gönder <span aria-hidden="true">→</span></span>
+    </a>
+    <div class="kart eh-cam yakinda">
+      <span class="etiket">Yakında</span>
+      <h3>Kelime Çalışmaları</h3>
+      <p>Ünitelere göre kelime kartları ve küçük testler.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="eh-alt">
+  <span>© 2026 Eray Hocam</span>
+  <span>Kişisel veriler Türkiye'deki sunucuda saklanır.</span>
+</footer>
+</body>
+</html>
