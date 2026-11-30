@@ -117,6 +117,11 @@
     }).join('') + '</nav>';
   }
   var SINIF_RENK = { 5: '#d39a55', 6: '#3d8aa6', 7: '#5a63b0', 8: '#1c3563' };
+  // kart rengi + hafif zemin (ana sayfa kartları gibi renkten beyaza geçiş; .cl-renkli)
+  function renkStil(hex, a) {
+    var h = String(hex || '#3d8aa6').replace('#', ''), n = parseInt(h, 16);
+    return '--renk:#' + h + ';--renk-zemin:rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
 
   // Girişten sonra: başka sayfadan (ör. /ingilizce/) belirli bir etkinliğe gelindiyse oraya devam et
   function girisSonrasi() { if (/^#\/(t|s)\/./.test(location.hash)) yonlendir(); else location.hash = '#/s'; }
@@ -161,7 +166,7 @@
         '<p>' + (oturum && oturum.tur === 'ogrenci' ? 'Hangi sınıfın temalarına çalışmak istersin?' : 'Hangi sınıfın temalarına çalışmak istersin?') + '</p></div>' +
         '<div class="cl-izgara">' + [5, 6, 7, 8].map(function (s) {
           var n = T.filter(function (x) { return x.sinif === s; }).length;
-          return '<a class="cl-kart cl-sinif eh-cam' + (s === benim ? ' benim' : '') + '" style="--renk:' + SINIF_RENK[s] + '" href="#/s/' + s + '">' +
+          return '<a class="cl-kart cl-sinif eh-cam cl-renkli' + (s === benim ? ' benim' : '') + '" style="' + renkStil(SINIF_RENK[s], 0.24) + '" href="#/s/' + s + '">' +
             '<span class="rakam">' + s + '</span><h3>' + s + '. Sınıf</h3><small>' + n + ' tema' + (s === benim ? ' · senin sınıfın' : '') + '</small></a>';
         }).join('') + '</div>');
     });
@@ -172,11 +177,11 @@
       var l = T.filter(function (x) { return x.sinif === s; }).sort(function (a, b) { return a.no - b.no; });
       ciz(yol([['Sınıflar', '#/s'], [s + '. Sınıf']]) +
         '<div class="cl-baslik"><h1>' + s + '. Sınıf temaları</h1><p>Çalışmak istediğin temayı seç.</p></div>' +
-        '<div class="cl-izgara iki">' + l.map(function (t) {
+        '<div class="cl-izgara cl-iki-sabit">' + l.map(function (t) {
           var bitti = t.kategoriler.filter(function (k) { return ogeEnIyi(t.kod, 'k' + k.i) != null; }).length +
                       t.kagitlar.filter(function (k) { return enIyi(t.kod, 'kagit', k.id) != null; }).length;
           var top = t.kategoriler.length + t.kagitlar.length;
-          return '<a class="cl-kart eh-cam" style="--renk:' + esc(t.color) + '" href="#/t/' + t.kod + '">' +
+          return '<a class="cl-kart eh-cam cl-renkli" style="' + renkStil(t.color, 0.2) + '" href="#/t/' + t.kod + '">' +
             '<div class="ust"><small style="font-weight:800;color:' + esc(t.color) + '">TEMA ' + t.no + '</small>' + (bitti ? '<span class="cl-rozet">' + bitti + ' / ' + top + '</span>' : '') + '</div>' +
             '<h3>' + esc(t.title) + '</h3><p>' + esc(t.titleTr) + '</p>' +
             '<p style="font-size:13px">' + t.kategoriler.length + ' kelime grubu · ' + t.kagitlar.length + ' çalışma kâğıdı · 6 oyun</p></a>';

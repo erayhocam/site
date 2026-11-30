@@ -219,3 +219,9 @@ body.cl-surukle, body.cl-surukle * { -webkit-user-select: none !important; user-
 .cl-konu-bag { display: inline-block; margin-top: 8px; font-weight: 750; font-size: 15px; color: var(--eh-petrol-koyu); text-decoration: none; }
 .cl-konu-bag:hover { text-decoration: underline; }
 .cl-baslik p a { color: var(--eh-petrol-koyu); font-weight: 700; }
+/* sınıf ve tema kartları hafif renkli (ana sayfa kartları gibi) */
+.cl-kart.cl-renkli { background: linear-gradient(135deg, var(--renk-zemin, transparent) 0%, rgba(255,255,255,.3) 65%, rgba(255,255,255,.5) 100%), var(--eh-cam); }
+.cl-kart.cl-renkli:hover, .cl-kart.cl-renkli:focus-visible { background: linear-gradient(135deg, var(--renk-zemin, transparent) 0%, rgba(255,255,255,.6) 60%, rgba(255,255,255,.8) 100%), rgba(255,255,255,.7); }
+/* tema listesi hep 2 sütun (8 / 10 tema eşit satırlar; 3+3+3+1 olmasın) */
+.cl-izgara.cl-iki-sabit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { .cl-izgara.cl-iki-sabit { grid-template-columns: 1fr; } }
