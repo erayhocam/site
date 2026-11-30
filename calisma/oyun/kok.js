@@ -141,6 +141,10 @@
       return /ModeSelection\(.solo.\)/.test(c.getAttribute('onclick') || '');
     }).forEach(function (c) {
       var m = /start(\w+)ModeSelection/.exec(c.getAttribute('onclick') || ''), k = m ? m[1].toLowerCase() : '';
+      // takım kartı gizlendiği için tek kart kalıyor: ortala
+      var ust = c.parentElement;
+      if (ust) { ust.style.display = 'flex'; ust.style.justifyContent = 'center'; ust.style.flexWrap = 'wrap'; }
+      c.style.maxWidth = '520px'; c.style.width = '100%'; c.style.margin = '0 auto'; c.style.textAlign = 'center';
       c.innerHTML = '<div style="font-size:2.2em">🎯</div><h3 style="margin:6px 0">Tek Oyuncu</h3>' +
         '<p style="margin:0 0 12px;color:#555">' + (ACIKLAMA[k] || 'Tek başına oyna.') + '</p>' +
         '<button class="btn-success" style="width:100%;margin:0">▶ Başla</button>';
