@@ -115,6 +115,8 @@
   }
   var SINIF_RENK = { 5: '#d39a55', 6: '#3d8aa6', 7: '#5a63b0', 8: '#1c3563' };
 
+  // Girişten sonra: başka sayfadan (ör. /ingilizce/) belirli bir etkinliğe gelindiyse oraya devam et
+  function girisSonrasi() { if (/^#\/(t|s)\/./.test(location.hash)) yonlendir(); else location.hash = '#/s'; }
   function girisGoster() {
     ciz('<div class="cl-baslik"><h1>İngilizce Ders Çalışma ve Oyunlar</h1><p>Sınıfını ve temanı seç; kelimeleri çalış, dil bilgisi derslerine bak, etkileşimli çalışma kâğıtlarını çöz ve oyunlarla tekrar et.</p></div>' +
       '<div class="cl-giris">' +
@@ -129,7 +131,7 @@
       '<p>Giriş yapmadan bütün kelimeleri ve çalışma kâğıtlarını kullanabilirsin. İlerlemen yalnız bu cihazda tutulur, hiçbir yere gönderilmez.</p>' +
       '<div class="cl-dugmeler"><button class="cl-dugme ikincil" id="misafir">Misafir olarak devam et →</button></div></div>' +
       '</div>');
-    document.getElementById('misafir').onclick = function () { oturum = { tur: 'misafir' }; yaz('eh-cl-oturum', oturum); ilerlemeYukle().then(function () { menuCiz(); location.hash = '#/s'; }); };
+    document.getElementById('misafir').onclick = function () { oturum = { tur: 'misafir' }; yaz('eh-cl-oturum', oturum); ilerlemeYukle().then(function () { menuCiz(); girisSonrasi(); }); };
     var f = document.getElementById('ogr-form'), hata = document.getElementById('ogr-hata');
     ['ogr-no', 'ogr-pin'].forEach(function (id) { document.getElementById(id).addEventListener('input', function (e) { e.target.value = e.target.value.replace(/\D/g, ''); hata.hidden = true; }); });
     f.onsubmit = function (e) {
@@ -140,7 +142,7 @@
       rpc('ogrenci_giris', { p_no: no, p_pin: pin }).then(function (r) {
         if (r && r.token) {
           oturum = { tur: 'ogrenci', token: r.token, ad: r.ad, sinif: r.sinif }; yaz('eh-cl-oturum', oturum);
-          return ilerlemeYukle().then(function () { menuCiz(); location.hash = '#/s'; });
+          return ilerlemeYukle().then(function () { menuCiz(); girisSonrasi(); });
         }
         hata.textContent = r && r.hata === 'kilit' ? 'Çok fazla hatalı deneme yapıldı. Biraz sonra yeniden dene.' : 'Okul numarası ya da PIN hatalı.';
         hata.hidden = false;
