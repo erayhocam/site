@@ -126,8 +126,21 @@ button.cl-kart { border: 1px solid var(--eh-cam-kenar); }
 .cl-ks-sar { margin-top: 14px; overflow-x: auto; padding-bottom: 8px; }
 .cl-ks-sar .ws { margin: 0 auto; width: 210mm; }
 .cl-ks-sar .ws .wpage { box-shadow: var(--eh-golge); border-radius: 6px; }
-.cl-ks-sar .ws .key { display: none; }
-.cl-ks-sar .ws.show .key { display: block; }
+/* cevap anahtarı sayfası yalnız "Cevapları göster" açıkken */
+.cl-ks-sar .ws .key, .cl-ks-sar .ws .wpage:has(> .key) { display: none; }
+.cl-ks-sar .ws.show .key, .cl-ks-sar .ws.show .wpage:has(> .key) { display: block; }
+/* sürüklerken metin seçilmesin; sürüklenen kelime parmağın üstünde, büyütmeden etkilenmeden */
+.cl-ks-sar .ws.live { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.cl-surukle, body.cl-surukle * { -webkit-user-select: none !important; user-select: none !important; cursor: grabbing !important; }
+.wsghost { translate: none !important; transform-origin: 50% 100%; background: var(--eh-lacivert) !important; font-family: "Segoe UI", system-ui, sans-serif !important;
+  font-size: 17px !important; padding: 6px 14px !important; border-radius: 12px !important; white-space: nowrap; }
+.cl-ks-sar .ws.live .drop.hedef { background: #e0f2fe !important; box-shadow: 0 0 0 3px var(--eh-petrol); border-radius: 6px; }
+.cl-ks-sar .ws.live .drg.sel { box-shadow: 0 0 0 3px var(--eh-bronz) !important; background: var(--eh-bronz-acik) !important; }
+.cl-ks-sar .ws.live.secimli .drop:not(.ok) { box-shadow: 0 0 0 2px rgba(61, 138, 166, .55); border-radius: 6px; }
+.cl-ks-buyut { display: inline-flex; align-items: center; gap: 4px; }
+.cl-ks-buyut button { width: 36px; height: 36px; border-radius: 50%; border: 0; font: inherit; font-size: 18px; font-weight: 800; cursor: pointer;
+  background: rgba(255,255,255,.85); color: var(--eh-lacivert); box-shadow: inset 0 0 0 1.5px rgba(28,53,99,.14); }
+.cl-ks-buyut span { min-width: 44px; text-align: center; font-size: 13px; font-weight: 800; color: var(--eh-soluk); }
 
 @media (max-width: 760px) { .cl-giris { grid-template-columns: 1fr; } }
 @media (max-width: 560px) {

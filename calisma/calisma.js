@@ -389,10 +389,11 @@
       ciz(yol([['Sınıflar', '#/s'], [t.sinif + '. Sınıf', '#/s/' + t.sinif], ['Tema ' + t.no, '#/t/' + kod + '/kagit'], [W.baslik]]) +
         '<div class="cl-ks-cubuk eh-cam"><h2>' + esc(W.baslik) + '<small>' + esc(t.title) + (W.alt ? ' · ' + esc(W.alt) : '') + '</small></h2>' +
         '<span class="cl-ks-skor" id="ks-skor"></span>' +
+        '<span class="cl-ks-buyut" aria-label="Yakınlaştır"><button id="ks-kucult" aria-label="Küçült">−</button><span id="ks-olcek"></span><button id="ks-buyut" aria-label="Büyüt">+</button></span>' +
         '<button class="cl-dugme ikincil kucuk" id="ks-cevap">💡 Cevapları göster</button>' +
         '<button class="cl-dugme ikincil kucuk" id="ks-temiz">↺ Temizle</button>' +
         '<button class="cl-dugme petrol kucuk" id="ks-bitir">Bitirdim ✓</button></div>' +
-        '<p class="cl-not" style="margin:10px 4px 0">Kelimeleri sürükleyip boşluğa bırak ya da önce kelimeye sonra boşluğa dokun. Şıklara dokun; D/Y kutularına dokundukça değişir. Cümle kurmak için kelimelere sırayla dokun.</p>' +
+        '<p class="cl-not" style="margin:10px 4px 0">Kelimeyi sürükleyip boşluğa bırak — ya da önce kelimeye, sonra boşluğa dokun (telefonda en kolayı bu). Şıklara dokun; D/Y kutularına dokundukça değişir. Cümle kurmak için kelimelere sırayla dokun. Yazı küçükse <b>+</b> ile büyüt.</p>' +
         '<div class="cl-ks-sar"><div class="ws live" id="ks"></div></div>');
       var st = document.getElementById('ks-css'); if (st) st.remove();
       st = document.createElement('style'); st.id = 'ks-css'; st.textContent = W.css; document.head.appendChild(st);
@@ -402,9 +403,10 @@
 
   function kagitEtkilesim(paper, W, kod, id) {
     var QSEL = '.ops, .optg, .tfg, .drop, .tfb, .ordi';
-    var got, yanlisSay, kaydedildi, bas = Date.now(), cevapAcik = false, sel = null, drag = null;
+    var got, yanlisSay, kaydedildi, bas = Date.now(), cevapAcik = false, sel = null, drag = null, hedef = null;
     var skor = document.getElementById('ks-skor');
-    function kur() { paper.innerHTML = W.html; got = new Set(); yanlisSay = 0; kaydedildi = false; sigdir(); guncelle(); }
+    var olcek = oku('eh-cl-ks-olcek', null);   // null = ekrana sığdır
+    function kur() { paper.innerHTML = W.html; got = new Set(); yanlisSay = 0; kaydedildi = false; secimBirak(); sigdir(); guncelle(); }
     function hepsi() { return Array.prototype.slice.call(paper.querySelectorAll(QSEL)).filter(function (e) { return !e.closest('.key'); }); }
     function guncelle() { var n = hepsi().length; skor.textContent = n ? got.size + ' / ' + n + ' doğru' : ''; if (n && got.size >= n && !kaydedildi) bitir(true); }
     function isaretle(ok, el) {
@@ -422,6 +424,14 @@
         skor.textContent = got.size + ' / ' + n + ' doğru · ' + (oturum && oturum.tur === 'ogrenci' ? (ok ? 'kaydedildi ✓' : 'kaydedilemedi') : 'bu cihaza kaydedildi');
       });
     }
+    function secimBirak() { if (sel) sel.classList.remove('sel'); sel = null; paper.classList.remove('secimli'); }
+    function sec(d) { secimBirak(); sel = d; d.classList.add('sel'); paper.classList.add('secimli'); }
+    function hedefYap(d) { if (hedef === d) return; if (hedef) hedef.classList.remove('hedef'); hedef = d; if (d) d.classList.add('hedef'); }
+    function uygunHedef(x, y, drg) {
+      var el = document.elementFromPoint(x, y), d = el && el.closest('.drop');
+      if (!d || !paper.contains(d) || d.classList.contains('ok') || d.closest('.wsec') !== drg.closest('.wsec')) return null;
+      return d;
+    }
     function koy(drg, drop) {
       if (!drg || !drop || drop.classList.contains('ok')) return;
       if (drg.closest('.wsec') !== drop.closest('.wsec')) return;
@@ -431,32 +441,41 @@
       if (ok && !drg.dataset.keep) drg.classList.add('used');
       else if (!ok) setTimeout(function () { if (drop.classList.contains('no')) { drop.classList.remove('no'); drop.querySelector('.fill').textContent = ''; } }, 900);
       isaretle(ok, drop);
-      if (sel) sel.classList.remove('sel'); sel = null;
+      secimBirak();
+    }
+    function hayalet(x, y) {
+      var vv = window.visualViewport, s = vv && vv.scale ? 1 / vv.scale : 1;   // parmakla büyütülmüşse kelime büyümesin
+      drag.ghost.style.left = x + 'px'; drag.ghost.style.top = y + 'px';
+      drag.ghost.style.transform = 'translate(-50%, calc(-100% - ' + (drag.dokunma ? 26 : 10) + 'px)) scale(' + s + ')';
     }
     paper.addEventListener('pointerdown', function (e) {
       var d = e.target.closest('.drg'); if (!d || d.classList.contains('used')) return;
-      drag = { d: d, x: e.clientX, y: e.clientY, ghost: null, id: e.pointerId };
+      if (e.pointerType === 'mouse') e.preventDefault();   // fareyle sürüklerken yazılar seçilmesin
+      drag = { d: d, x: e.clientX, y: e.clientY, ghost: null, id: e.pointerId, dokunma: e.pointerType !== 'mouse' };
     });
     document.addEventListener('pointermove', function (e) {
       if (!drag || e.pointerId !== drag.id) return;
       if (!drag.ghost && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 8) {
         drag.ghost = document.createElement('div'); drag.ghost.className = 'wsghost'; drag.ghost.textContent = drag.d.dataset.v; document.body.appendChild(drag.ghost);
+        document.body.classList.add('cl-surukle');
         try { paper.setPointerCapture(e.pointerId); } catch (x) {}
+        var w = window.getSelection && window.getSelection(); if (w && w.removeAllRanges) w.removeAllRanges();
       }
-      if (drag.ghost) { drag.ghost.style.left = e.clientX + 'px'; drag.ghost.style.top = e.clientY + 'px'; e.preventDefault(); }
+      if (drag.ghost) { hayalet(e.clientX, e.clientY); hedefYap(uygunHedef(e.clientX, e.clientY, drag.d)); e.preventDefault(); }
     }, { passive: false });
     function birak(e) {
       if (!drag || e.pointerId !== drag.id) return;
       var d = drag.d, g = drag.ghost; drag = null;
+      document.body.classList.remove('cl-surukle');
       if (g) {
         g.remove();
-        var hedef = document.elementFromPoint(e.clientX, e.clientY), drop = hedef && hedef.closest('.drop');
-        if (drop && paper.contains(drop)) koy(d, drop);
+        var drop = hedef || uygunHedef(e.clientX, e.clientY, d); hedefYap(null);
+        if (drop) koy(d, drop);
         paper.dataset.dragged = '1'; setTimeout(function () { delete paper.dataset.dragged; }, 0);
       }
     }
     document.addEventListener('pointerup', birak);
-    document.addEventListener('pointercancel', function () { if (drag && drag.ghost) drag.ghost.remove(); drag = null; });
+    document.addEventListener('pointercancel', function () { if (drag && drag.ghost) drag.ghost.remove(); drag = null; hedefYap(null); document.body.classList.remove('cl-surukle'); });
     paper.addEventListener('click', function (e) {
       if (paper.dataset.dragged) return;
       var t = e.target, op = t.closest('.op, .opt, .tfo');
@@ -467,7 +486,7 @@
         op.classList.add(ok ? 'pick-ok' : 'pick-no'); isaretle(ok, grp); return;
       }
       var d = t.closest('.drg');
-      if (d) { if (sel === d) { d.classList.remove('sel'); sel = null; } else { if (sel) sel.classList.remove('sel'); sel = d; d.classList.add('sel'); } return; }
+      if (d) { if (d.classList.contains('used')) return; if (sel === d) secimBirak(); else sec(d); return; }
       var gb = t.closest('.wsec.gaps .blank'); if (gb) { gb.classList.toggle('rev'); return; }
       var drop = t.closest('.drop'); if (drop && sel) { koy(sel, drop); return; }
       var tf = t.closest('.tfb');
@@ -491,13 +510,23 @@
         return;
       }
       var btok = t.closest('.built > span');
-      if (btok) { var li2 = btok.closest('.ordi'); if (li2.classList.contains('ok')) return; btok._chip.classList.remove('used'); btok.remove(); li2.classList.remove('no'); }
+      if (btok) { var li2 = btok.closest('.ordi'); if (li2.classList.contains('ok')) return; btok._chip.classList.remove('used'); btok.remove(); li2.classList.remove('no'); return; }
+      if (sel && !t.closest('.drop')) secimBirak();
     });
+    function sigdirOlcek() { var gen = paper.parentNode.clientWidth; return Math.max(0.35, Math.min(1, (gen - 4) / 794)); }
     function sigdir() {
-      var sar = paper.parentNode, gen = sar.clientWidth;
-      var z = Math.max(0.42, Math.min(1, (gen - 4) / 794));
+      var z = olcek ? Math.max(0.35, Math.min(1.8, olcek)) : sigdirOlcek();
       paper.style.zoom = z;
+      document.getElementById('ks-olcek').textContent = '%' + Math.round(z * 100);
+      return z;
     }
+    document.getElementById('ks-buyut').onclick = function () { var z = sigdir(); olcek = Math.min(1.8, Math.round(z * 1.2 * 100) / 100); yaz('eh-cl-ks-olcek', olcek); sigdir(); };
+    document.getElementById('ks-kucult').onclick = function () {
+      var z = sigdir(), sig = sigdirOlcek();
+      olcek = z / 1.2 <= sig * 1.02 ? null : Math.round(z / 1.2 * 100) / 100;   // sığdırma boyutuna inince yeniden "sığdır"
+      if (olcek === null) sil('eh-cl-ks-olcek'); else yaz('eh-cl-ks-olcek', olcek);
+      sigdir();
+    };
     window.addEventListener('resize', function () { if (document.body.contains(paper)) sigdir(); });
     document.getElementById('ks-cevap').onclick = function () {
       cevapAcik = !cevapAcik; paper.classList.toggle('show', cevapAcik);
