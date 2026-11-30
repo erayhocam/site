@@ -52,6 +52,10 @@ create or replace function public._istek_ip() returns text language sql stable a
     nullif(current_setting('request.headers', true), '')::json->>'x-real-ip',
     split_part(nullif(current_setting('request.headers', true), '')::json->>'x-forwarded-for', ',', 1), '')), 64);
 $$;
+-- Sınıf: son sınavın sınıfı, yoksa dönem raporundaki; "5/B" → "5B"
+create or replace function public._sinif(k jsonb) returns text language sql immutable as $$
+  select upper(replace(replace(coalesce(nullif(k->>'sinif', ''), nullif(k->'donem_raporu'->>'sinif', ''), ''), '/', ''), ' ', ''));
+$$;
 create or replace function public._ozet(p text) returns text language sql immutable as $$
   select encode(digest(coalesce(p, ''), 'sha256'), 'hex');
 $$;
@@ -87,7 +91,7 @@ begin
   v_tok := encode(gen_random_bytes(24), 'hex');
   insert into public.ogrenci_oturum (token_ozet, ogrenci_no) values (public._ozet(v_tok), v_no);
   return json_build_object('token', v_tok, 'ad', split_part(trim(coalesce(v_row."Ad Soyad", '')), ' ', 1),
-                           'sinif', coalesce(v_row."Kazanımlar"->>'sinif', ''));
+                           'sinif', public._sinif(v_row."Kazanımlar"));
 end $$;
 
 create or replace function public.ogrenci_cikis(p_token text) returns void
@@ -176,14 +180,14 @@ language plpgsql volatile security definer set search_path = public as $$
 begin
   if not public._ogretmen(p_token) then return null; end if;
   return coalesce((select json_agg(x order by x.sinif, x.ad) from (
-    select s."Öğrenci No" as no, s."Ad Soyad" as ad, coalesce(s."Kazanımlar"->>'sinif', '') as sinif,
+    select s."Öğrenci No" as no, s."Ad Soyad" as ad, public._sinif(s."Kazanımlar") as sinif,
            count(k.id) as kayit, count(k.id) filter (where k.zaman > now() - interval '7 days') as hafta,
            max(k.zaman) as son,
            round(avg(case when k.toplam > 0 then 100.0 * k.dogru / k.toplam end)) as ort,
            count(distinct k.tema) as tema_sayisi
       from public."Sonuçlar" s
       left join public.calisma_kayit k on k.ogrenci_no = ltrim(s."Öğrenci No", '0')
-     group by s."Öğrenci No", s."Ad Soyad", s."Kazanımlar"->>'sinif') x), '[]'::json);
+     group by s."Öğrenci No", s."Ad Soyad", public._sinif(s."Kazanımlar")) x), '[]'::json);
 end $$;
 
 -- Tek öğrencinin bütün kayıtları (en yeni önce, en çok 500)
