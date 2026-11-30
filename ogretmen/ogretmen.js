@@ -6,7 +6,7 @@
   var $app = document.getElementById('uygulama'), $menu = document.getElementById('menu');
   var token = null; try { token = sessionStorage.getItem('eh-og-token'); } catch (e) {}
   var TEMA = {}, OGRENCI = [], sinifFiltre = 'hepsi', siralama = 'son';
-  var ETK = { kart: 'Kelime kartları', 'en-tr': 'İngilizce → Türkçe', 'tr-en': 'Türkçe → İngilizce', dinle: 'Dinle ve seç', yaz: 'Yazarak öğren', kagit: 'Çalışma kâğıdı' };
+  var ETK = { kart: 'Kelime kartları', 'en-tr': 'İngilizce → Türkçe', 'tr-en': 'Türkçe → İngilizce', dinle: 'Dinle ve seç', yaz: 'Yazarak öğren', kagit: 'Çalışma kâğıdı', gramer: 'Dil bilgisi (hızlı kontrol)' };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function rpc(fn, g) {
@@ -24,6 +24,7 @@
   function ogeAdi(k) {
     var t = TEMA[k.tema]; if (!t) return k.oge;
     if (k.etkinlik === 'kagit') { var s = t.kagitlar.filter(function (x) { return x.id === k.oge; })[0]; return s ? s.baslik : k.oge; }
+    if (k.etkinlik === 'gramer') { var g = (t.gramer || [])[+String(k.oge).replace('g', '')]; return g ? g.tr : k.oge; }
     if (k.oge === 'hepsi') return 'Karışık tekrar';
     var c = t.kategoriler[+String(k.oge).replace('k', '')]; return c ? c.cat : k.oge;
   }

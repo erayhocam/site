@@ -62,7 +62,32 @@ def main():
         vocab = [c for c in vocab if c["words"]]
         json.dump(vocab, open(os.path.join(hdir, "kelime.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
-        kagitlar, resimler = [], set()
+        # Dil bilgisi dersleri (gramer.js → gramer.json). Theme Review videosu, kitap sayfası bağlantıları (refs) ve PDF'ler alınmaz.
+        gramer_ozet = []
+        gf = os.path.join(tdir, "gramer.js")
+        resimler = set()
+        if os.path.exists(gf):
+            G = js(gf).get("THEME_GRAMMAR")
+            if G and G.get("topics"):
+                konular = []
+                for t in G["topics"]:
+                    k = {a: t.get(a) for a in ("group", "en", "tr", "intro", "use", "form", "rules", "examples", "mistakes", "tip", "quick", "ws") if t.get(a) is not None}
+                    imgs = []
+                    for src in ([t["img"]] if isinstance(t.get("img"), str) else (t.get("img") or [])):
+                        resimler.add(src); imgs.append(f"/calisma/veri/{kod}/img/{os.path.basename(src)}")
+                    if imgs:
+                        k["img"] = imgs
+                    konular.append(k)
+                metin = json.dumps(konular, ensure_ascii=False)
+                metin = re.sub(r"Bart[ıi]n", "Ankara", metin).replace("BARTIN", "ANKARA")
+                assert not YASAK.search(metin), f"{kod} gramer: yasak ifade: {YASAK.search(metin).group(0)}"
+                konular = json.loads(metin)
+                json.dump({"groups": G.get("groups", {}), "topics": konular}, open(os.path.join(hdir, "gramer.json"), "w", encoding="utf-8"),
+                          ensure_ascii=False, separators=(",", ":"))
+                gramer_ozet = [{"i": i, "group": k.get("group", ""), "tr": k.get("tr", ""), "en": k.get("en", ""), "ws": k.get("ws"), "n": len(k.get("quick") or [])}
+                               for i, k in enumerate(konular)]
+
+        kagitlar = []
         gruplar = [("ws", "worksheet", "THEME_WORKSHEET", "Çalışma Kâğıdı"),
                    ("wb", "worksheet_wb", "THEME_WORKSHEET_WB", "Çalışma Kitabı Kâğıdı"),
                    ("gr", "gramer_ws", "THEME_GRAMMAR_WS", "Dil Bilgisi Kâğıdı")]
@@ -97,8 +122,8 @@ def main():
         liste.append({"kod": kod, "sinif": sinif, "no": T["no"], "title": T["title"], "titleTr": T.get("titleTr", ""),
                       "color": T.get("color", "#3d8aa6"), "kelime": n_kelime,
                       "kategoriler": [{"i": i, "cat": c["cat"], "tr": c["tr"], "icon": c["icon"], "n": len(c["words"])} for i, c in enumerate(vocab)],
-                      "kagitlar": kagitlar})
-        print(f"{kod:5} {T['title'][:34]:34} kelime {n_kelime:4}  kâğıt {len(kagitlar):2}  resim {len(resimler):3}")
+                      "gramer": gramer_ozet, "kagitlar": kagitlar})
+        print(f"{kod:5} {T['title'][:34]:34} kelime {n_kelime:4}  gramer {len(gramer_ozet):2}  kâğıt {len(kagitlar):2}  resim {len(resimler):3}")
     json.dump(liste, open(os.path.join(HEDEF, "temalar.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"TOPLAM: {len(liste)} tema, {toplam_kelime} kelime, {toplam_ks} kâğıt, {toplam_resim} resim")
 

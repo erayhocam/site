@@ -169,12 +169,13 @@
         '<div class="cl-baslik"><h1>' + s + '. Sınıf temaları</h1><p>Çalışmak istediğin temayı seç.</p></div>' +
         '<div class="cl-izgara iki">' + l.map(function (t) {
           var bitti = t.kategoriler.filter(function (k) { return ogeEnIyi(t.kod, 'k' + k.i) != null; }).length +
-                      t.kagitlar.filter(function (k) { return enIyi(t.kod, 'kagit', k.id) != null; }).length;
-          var top = t.kategoriler.length + t.kagitlar.length;
+                      t.kagitlar.filter(function (k) { return enIyi(t.kod, 'kagit', k.id) != null; }).length +
+                      (t.gramer || []).filter(function (g) { return enIyi(t.kod, 'gramer', 'g' + g.i) != null; }).length;
+          var top = t.kategoriler.length + t.kagitlar.length + (t.gramer || []).length;
           return '<a class="cl-kart eh-cam" style="--renk:' + esc(t.color) + '" href="#/t/' + t.kod + '">' +
             '<div class="ust"><small style="font-weight:800;color:' + esc(t.color) + '">TEMA ' + t.no + '</small>' + (bitti ? '<span class="cl-rozet">' + bitti + ' / ' + top + '</span>' : '') + '</div>' +
             '<h3>' + esc(t.title) + '</h3><p>' + esc(t.titleTr) + '</p>' +
-            '<p style="font-size:13px">' + t.kelime + ' kelime · ' + t.kagitlar.length + ' çalışma kâğıdı</p></a>';
+            '<p style="font-size:13px">' + t.kelime + ' kelime · ' + (t.gramer || []).length + ' dil bilgisi konusu · ' + t.kagitlar.length + ' kâğıt</p></a>';
         }).join('') + '</div>');
     });
   }
@@ -182,10 +183,11 @@
   function temaGoster(kod, sekme) {
     return tema(kod).then(function (t) {
       if (!t) return bulunamadi();
-      sekme = sekme === 'kagit' ? 'kagit' : 'kelime';
+      sekme = sekme === 'kagit' || sekme === 'gramer' ? sekme : 'kelime';
       var ust = yol([['Sınıflar', '#/s'], [t.sinif + '. Sınıf', '#/s/' + t.sinif], ['Tema ' + t.no]]) +
         '<div class="cl-baslik"><h1>' + esc(t.title) + '</h1><p>' + esc(t.titleTr) + ' · ' + t.sinif + '. Sınıf, Tema ' + t.no + '</p></div>' +
         '<div class="cl-sekme eh-cam"><a href="#/t/' + kod + '" class="' + (sekme === 'kelime' ? 'on' : '') + '">📚 Kelimeler</a>' +
+        ((t.gramer || []).length ? '<a href="#/t/' + kod + '/gramer" class="' + (sekme === 'gramer' ? 'on' : '') + '">📐 Dil Bilgisi</a>' : '') +
         '<a href="#/t/' + kod + '/kagit" class="' + (sekme === 'kagit' ? 'on' : '') + '">📝 Çalışma Kâğıtları</a></div>';
       if (sekme === 'kelime') {
         ciz(ust + '<div class="cl-izgara">' +
@@ -195,6 +197,17 @@
             return '<a class="cl-kart eh-cam" style="--renk:' + esc(t.color) + '" href="#/t/' + kod + '/k/' + k.i + '"><div class="ust"><span class="ikon">' + esc(k.icon || '📘') + '</span>' + rozet(ogeEnIyi(kod, 'k' + k.i)) + '</div>' +
               '<h3>' + esc(k.cat) + '</h3><p>' + esc(k.tr) + ' · ' + k.n + ' kelime</p></a>';
           }).join('') + '</div>');
+      } else if (sekme === 'gramer') {
+        return getir(kod + '/gramer.json').then(function (G) {
+          ciz(ust + Object.keys(G.groups).map(function (gk) {
+            var l = t.gramer.filter(function (g) { return g.group === gk; });
+            if (!l.length) return '';
+            return '<h2 class="cl-grup">' + esc(G.groups[gk]) + '</h2><div class="cl-izgara iki">' + l.map(function (g) {
+              return '<a class="cl-kart eh-cam" style="--renk:' + esc(t.color) + '" href="#/t/' + kod + '/g/' + g.i + '"><div class="ust"><span class="gr-no">' + (g.i + 1) + '</span>' + rozet(enIyi(kod, 'gramer', 'g' + g.i)) + '</div>' +
+                '<h3>' + esc(g.tr) + '</h3><p>' + esc(g.en) + '</p></a>';
+            }).join('') + '</div>';
+          }).join(''));
+        });
       } else {
         var gruplar = [['ws', 'Çalışma kâğıtları'], ['wb', 'Çalışma kitabı kâğıtları'], ['gr', 'Dil bilgisi kâğıtları']];
         ciz(ust + gruplar.map(function (g) {
@@ -549,6 +562,86 @@
     kur();
   }
 
+  // ---------- dil bilgisi dersi ----------
+  // İçerik: <tema>/gramer.json (İDK gramer.js; Theme Review ve kitap sayfası bağlantıları alınmadı). **kalın** → <b>.
+  function md(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+  function duz(s) { return String(s == null ? '' : s).replace(/\*\*/g, ''); }
+  function gramerGoster(kod, i) {
+    return Promise.all([tema(kod), getir(kod + '/gramer.json')]).then(function (r) {
+      var t = r[0], G = r[1], k = G && G.topics[i];
+      if (!t || !k) return bulunamadi();
+      var trAcik = oku('eh-cl-gr-tr', true), seslendir = [];
+      function ornek(en, tr) {
+        var j = seslendir.push(duz(en)) - 1;
+        return '<div class="gr-ornek"><button class="cl-ses" data-s="' + j + '" aria-label="Dinle">🔊</button><div><div class="gr-en">' + md(en) + '</div>' +
+          (tr ? '<div class="gr-tr">' + esc(tr) + '</div>' : '') + '</div></div>';
+      }
+      function kart(ikon, baslik, icerik) { return '<section class="gr-kart eh-cam"><h3><span>' + ikon + '</span>' + baslik + '</h3>' + icerik + '</section>'; }
+      var ks = k.ws ? t.kagitlar.filter(function (x) { return x.id === 'gr' + k.ws; })[0] : null;
+      var onceki = G.topics[i - 1], sonraki = G.topics[i + 1];
+      ciz(yol([['Sınıflar', '#/s'], [t.sinif + '. Sınıf', '#/s/' + t.sinif], ['Tema ' + t.no, '#/t/' + kod + '/gramer'], ['Dil Bilgisi ' + (i + 1)]]) +
+        '<article class="gr-ders' + (trAcik ? '' : ' gr-trsiz') + '" id="gr-ders">' +
+        '<div class="gr-ust eh-cam"><span class="gr-kucuk">' + (i + 1) + ' / ' + G.topics.length + ' · ' + esc(G.groups[k.group] || '') + '</span>' +
+        '<h1>' + esc(k.tr) + '</h1><p class="gr-alt">' + esc(k.en) + '</p>' +
+        (k.intro ? '<p class="gr-giris">' + md(k.intro) + '</p>' : '') +
+        (k.img || []).map(function (s) { return '<img class="gr-resim" src="' + esc(s) + '" alt="">'; }).join('') +
+        '<div class="cl-dugmeler">' + (ks ? '<a class="cl-dugme petrol kucuk" href="#/t/' + kod + '/ks/' + ks.id + '">📝 Bu konunun çalışma kâğıdı</a>' : '') +
+        '<button class="cl-dugme ikincil kucuk" id="gr-trd">' + (trAcik ? '🙈 Türkçeyi gizle' : '👁 Türkçeyi göster') + '</button></div></div>' +
+        (k.use && k.use.length ? kart('🎯', 'Ne zaman kullanırız?', k.use.map(function (u) {
+          return '<div class="gr-kullan"><div class="gr-kbas">' + md(u.tr) + '</div>' + (u.ex ? ornek(u.ex[0], u.ex[1]) : '') + '</div>';
+        }).join('')) : '') +
+        (k.form && k.form.length ? kart('🧩', 'Nasıl kurarız?', '<div class="gr-tablo">' + k.form.map(function (f) {
+          return '<div class="gr-satir"><div class="gr-sbas">' + md(f[0]) + '</div><div>' + f.slice(1).map(function (x) { return '<div>' + md(x) + '</div>'; }).join('') + '</div></div>';
+        }).join('') + '</div>') : '') +
+        (k.rules && k.rules.length ? kart('📏', 'Kurallar', '<ol class="gr-kurallar">' + k.rules.map(function (x) { return '<li>' + md(x) + '</li>'; }).join('') + '</ol>') : '') +
+        (k.examples && k.examples.length ? kart('💬', 'Örnekler', k.examples.map(function (e) { return ornek(e[0], e[1]); }).join('')) : '') +
+        (k.mistakes && k.mistakes.length ? kart('⚠️', 'Dikkat! Sık yapılan hatalar', k.mistakes.map(function (m) {
+          return '<div class="gr-hata"><span class="gr-yanlis">✗ ' + esc(m[0]) + '</span><span class="gr-dogru">✓ ' + md(m[1]) + '</span>' + (m[2] ? '<small>' + esc(m[2]) + '</small>' : '') + '</div>';
+        }).join('')) : '') +
+        (k.tip ? '<div class="gr-ipucu eh-cam">💡 ' + md(k.tip) + '</div>' : '') +
+        (k.quick && k.quick.length ? kart('✅', 'Hızlı kontrol', '<div id="gr-test">' + k.quick.map(function (q, qi) {
+          return '<div class="gr-soru" data-q="' + qi + '"><div class="gr-sor">' + md(q.q) + '</div><div class="gr-sec">' + q.ops.map(function (o, oi) {
+            return '<button class="cl-secenek" data-o="' + oi + '">' + esc(o) + '</button>';
+          }).join('') + '</div><div class="gr-neden" hidden></div></div>';
+        }).join('') + '</div><div class="cl-not" id="gr-sonuc"></div>') : '') +
+        '<div class="gr-gezin">' +
+        (onceki ? '<a class="cl-dugme ikincil" href="#/t/' + kod + '/g/' + (i - 1) + '">← ' + esc(onceki.tr) + '</a>' : '<span></span>') +
+        (sonraki ? '<a class="cl-dugme" href="#/t/' + kod + '/g/' + (i + 1) + '">' + esc(sonraki.tr) + ' →</a>' : '<a class="cl-dugme" href="#/t/' + kod + '/gramer">Konulara dön</a>') +
+        '</div></article>');
+      $app.querySelectorAll('.cl-ses[data-s]').forEach(function (b) { b.onclick = function () { soyle(seslendir[+b.dataset.s]); }; });
+      document.getElementById('gr-trd').onclick = function () {
+        trAcik = !trAcik; yaz('eh-cl-gr-tr', trAcik);
+        document.getElementById('gr-ders').classList.toggle('gr-trsiz', !trAcik);
+        this.textContent = trAcik ? '🙈 Türkçeyi gizle' : '👁 Türkçeyi göster';
+      };
+      // Hızlı kontrol: her sorunun ilk cevabı puana sayılır; hepsi cevaplanınca kaydedilir (etkinlik "gramer", öğe "g<i>")
+      var ilk = {}, hata = 0, bas = Date.now(), kaydedildi = false;
+      $app.querySelectorAll('.gr-soru').forEach(function (sd) {
+        var q = k.quick[+sd.dataset.q], neden = sd.querySelector('.gr-neden');
+        sd.querySelectorAll('.cl-secenek').forEach(function (b) {
+          b.onclick = function () {
+            var oi = +b.dataset.o, ok = oi === q.a;
+            if (!(sd.dataset.q in ilk)) ilk[sd.dataset.q] = ok;
+            sd.querySelectorAll('.cl-secenek').forEach(function (x) { x.classList.remove('dogru', 'yanlis'); });
+            b.classList.add(ok ? 'dogru' : 'yanlis'); bip(ok);
+            if (ok) { sd.querySelectorAll('.cl-secenek').forEach(function (x) { x.disabled = true; }); } else hata++;
+            neden.hidden = false; neden.className = 'gr-neden ' + (ok ? 'dogru' : 'yanlis'); neden.innerHTML = (ok ? '✓ ' : '✗ ') + md(q.why || '');
+            var cevaplanan = $app.querySelectorAll('.gr-soru .cl-secenek.dogru').length;
+            if (cevaplanan === k.quick.length && !kaydedildi) {
+              kaydedildi = true;
+              var d = Object.keys(ilk).filter(function (x) { return ilk[x]; }).length;
+              var s = document.getElementById('gr-sonuc');
+              s.textContent = 'İlk denemede ' + d + ' / ' + k.quick.length + ' doğru. ' + (oturum && oturum.tur === 'ogrenci' ? 'Kaydediliyor…' : 'Bu cihaza kaydedildi.');
+              kaydet(kod, 'gramer', 'g' + i, d, hata, k.quick.length, (Date.now() - bas) / 1000, null).then(function (okk) {
+                if (oturum && oturum.tur === 'ogrenci') s.textContent = 'İlk denemede ' + d + ' / ' + k.quick.length + ' doğru. ' + (okk ? 'Kaydedildi ✓' : 'Kaydedilemedi.');
+              });
+            }
+          };
+        });
+      });
+    });
+  }
+
   function bulunamadi() { ciz('<div class="cl-baslik"><h1>Sayfa bulunamadı</h1><p><a href="#/s">Sınıflara dön</a></p></div>'); }
 
   // ---------------- yönlendirme ----------------
@@ -562,6 +655,7 @@
     if (!h.length || h[0] === 's' && !h[1]) is = siniflarGoster();
     else if (h[0] === 's') is = temalarGoster(parseInt(h[1], 10));
     else if (h[0] === 't' && h[2] === 'ks' && h[3]) is = kagitGoster(h[1], h[3]);
+    else if (h[0] === 't' && h[2] === 'g' && h[3] != null) is = gramerGoster(h[1], +h[3]);
     else if (h[0] === 't' && h[2] === 'k' && h[3] != null && h[4]) {
       is = h[4] === 'kart' ? kartGoster(h[1], h[3]) : h[4] === 'yaz' ? yazGoster(h[1], h[3]) : testGoster(h[1], h[3], h[4]);
     }
