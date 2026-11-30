@@ -54,6 +54,7 @@
   .kart.buyuk .ikon svg { width: 34px; height: 34px; }
   .kart.buyuk h3 { font-size: 24px; }
 
+  .hazirlaniyor .etiket { color: var(--eh-petrol-koyu); background: var(--eh-petrol-acik); }
   .yakinda { box-shadow: none; background: rgba(255,255,255,.38); border-style: dashed; border-color: rgba(28,53,99,.16); }
   .yakinda::before { display: none; }
   .yakinda h3 { color: var(--eh-soluk); }
@@ -88,8 +89,8 @@
 <main class="sayfa">
   <section class="giris">
     <img class="giris-logo" src="/ortak/logo/es-256.png" alt="" width="92" height="92">
-    <span class="rozet">İngilizce dersi</span>
-    <h1>Derse dair her şey,<br><span class="vurgu">tek bir yerde.</span></h1>
+    <span class="rozet">Öğrenciler ve veliler için</span>
+    <h1>İngilizce dersine dair her şey,<br><span class="vurgu">tek bir yerde.</span></h1>
     <p>Veliler sınav sonuçlarını ve gelişim raporlarını görebilir; öğrenciler sınava hazırlanıp ödevlerini gönderebilir.</p>
   </section>
 
@@ -112,6 +113,14 @@
 
   <h2 class="grup-baslik">Öğrenciler için</h2>
   <div class="kartlar">
+    <div class="kart buyuk eh-cam petrol hazirlaniyor" aria-disabled="true">
+      <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span>
+      <div class="metin">
+        <span class="etiket">Hazırlanıyor</span>
+        <h3>İngilizce Ders Çalışma</h3>
+        <p>Sınıfını ve temanı seç; kelimeleri çalış, etkileşimli çalışma kâğıtlarını çöz. Misafir olarak ya da okul numaran ve PIN'inle girebilirsin.</p>
+      </div>
+    </div>
     <a class="kart eh-cam bronz" href="/sinav/">
       <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h6"/></svg></span>
       <h3>Sınava Hazırlık</h3>
@@ -124,11 +133,6 @@
       <p>Ödevinin fotoğrafını çek, gönder; öğretmenin incelesin.</p>
       <span class="git">Ödev gönder <span aria-hidden="true">→</span></span>
     </a>
-    <div class="kart eh-cam yakinda">
-      <span class="etiket">Yakında</span>
-      <h3>Kelime Çalışmaları</h3>
-      <p>Ünitelere göre kelime kartları ve küçük testler.</p>
-    </div>
   </div>
 </main>
 
