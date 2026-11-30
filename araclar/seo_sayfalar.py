@@ -17,7 +17,7 @@ VERI = os.path.join(KOK, "calisma", "veri")
 CIKTI = os.path.join(KOK, "ingilizce")
 EK = os.path.join(KOK, "araclar", "seo_ek")
 SITE = "https://erayhocam.com"
-SURUM = "1"  # ingilizce.css / ingilizce.js değişince artır
+SURUM = "2"  # ingilizce.css / ingilizce.js değişince artır
 BUGUN = datetime.date.today().isoformat()
 
 SABIT = [("/", "1.0"), ("/calisma/", "0.9"), ("/sinav/", "0.8"), ("/veli/", "0.7"), ("/sinav/odev/", "0.5")]
@@ -295,7 +295,7 @@ def main():
         govde = (f'<div class="ig-bas eh-cam"><h1>{s}. Sınıf İngilizce</h1>'
                  f'<p>{s}. sınıf İngilizce temalarının kelime listeleri ve dil bilgisi konu anlatımları. Bir tema seç.</p>'
                  + '<div class="cl-dugmeler">' + dugme(f"/calisma/#/s/{s}", "✏️ Bu sınıfın etkinliklerine git", "kucuk") + "</div></div>"
-                 + '<div class="cl-izgara iki">'
+                 + '<div class="cl-izgara ig-iki">'
                  + "".join(f'<a class="cl-kart eh-cam" style="--renk:{e(t["color"])}" href="{e(tyol[t["kod"]])}">'
                            f'<span class="gr-kucuk">{t["no"]}. Tema</span><h3>{e(baslik_harf(t["title"]))}</h3>'
                            f'<p>{e(t["titleTr"])} · {t["kelime"]} kelime · {len(t.get("gramer", []))} dil bilgisi konusu</p></a>' for t in ts)
@@ -310,7 +310,7 @@ def main():
     govde = ('<div class="ig-bas eh-cam"><h1>İngilizce Kelimeler ve Konu Anlatımları</h1>'
              '<p>5, 6, 7 ve 8. sınıf İngilizce temalarının kelime listeleri (Türkçe anlamları ve okunuşlarıyla) ve dil bilgisi konu anlatımları. '
              'Etkileşimli etkinlikler, çalışma kâğıtları ve oyunlar için <a href="/calisma/">İngilizce Ders Çalışma ve Oyunlar</a> bölümüne geç.</p></div>'
-             '<div class="cl-izgara iki">'
+             '<div class="cl-izgara ig-iki">'
              + "".join(f'<div class="ig-sinif eh-cam"><h2><a href="/ingilizce/{s}-sinif/" style="color:inherit;text-decoration:none">{s}. Sınıf</a></h2><ol>'
                        + "".join(f'<li><a href="{e(tyol[t["kod"]])}">{e(baslik_harf(t["title"]))}</a></li>' for t in temalar if t["sinif"] == s)
                        + "</ol></div>" for s in siniflar)
