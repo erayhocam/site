@@ -39,3 +39,9 @@
 /* sınıf ve tema listeleri hep 2 sütun (4 sınıf 2×2; 8 / 10 tema eşit satırlar) */
 .cl-izgara.ig-iki { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 640px) { .cl-izgara.ig-iki { grid-template-columns: 1fr; } }
+/* sınıf ve tema kartları hafif renkli: renginden beyaza akan geçiş (ana sayfa kartları gibi) */
+.cl-kart.ig-renkli { background: linear-gradient(135deg, var(--renk-zemin, transparent) 0%, rgba(255,255,255,.3) 65%, rgba(255,255,255,.5) 100%), var(--eh-cam); }
+.cl-kart.ig-renkli:hover, .cl-kart.ig-renkli:focus-visible { background: linear-gradient(135deg, var(--renk-zemin, transparent) 0%, rgba(255,255,255,.6) 60%, rgba(255,255,255,.8) 100%), rgba(255,255,255,.7); }
+/* 4 sınıf: geniş ekranda tek sıra, dar ekranda 2×2 */
+.cl-izgara.ig-dort { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 760px) { .cl-izgara.ig-dort { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }

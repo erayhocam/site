@@ -19,7 +19,7 @@ VERI = os.path.join(KOK, "calisma", "veri")
 CIKTI = os.path.join(KOK, "ingilizce")
 EK = os.path.join(KOK, "araclar", "seo_ek")
 SITE = "https://erayhocam.com"
-SURUM = "2"  # ingilizce.css / ingilizce.js değişince artır
+SURUM = "3"  # ingilizce.css / ingilizce.js değişince artır
 BUGUN = datetime.date.today().isoformat()
 
 SABIT = [("/", "1.0"), ("/calisma/", "0.9"), ("/sinav/", "0.8"), ("/veli/", "0.7"), ("/sinav/odev/", "0.5")]
@@ -117,6 +117,16 @@ def sayfa(yol, baslik, aciklama, kirinti, govde):
 </body>
 </html>
 """
+
+
+SINIF_RENK = {5: "#d39a55", 6: "#3d8aa6", 7: "#5a63b0", 8: "#1c3563"}  # /calisma/ ile aynı
+
+
+def renk(hex_, a=0.22):
+    """Kart için --renk ve hafif zemin (ana sayfa kartları gibi renkten beyaza geçiş)."""
+    h = hex_.lstrip("#")
+    r_, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return f"--renk:{hex_};--renk-zemin:rgba({r_},{g},{b},{a})"
 
 
 def dugme(href, metin, tur=""):
@@ -302,7 +312,7 @@ def main():
                  f'<p>{s}. sınıf İngilizce temalarının kelime listeleri ve dil bilgisi konu anlatımları. Bir tema seç.</p>'
                  + '<div class="cl-dugmeler">' + dugme(f"/calisma/#/s/{s}", "✏️ Bu sınıfın alıştırmaları", "kucuk") + "</div></div>"
                  + '<div class="cl-izgara ig-iki">'
-                 + "".join(f'<a class="cl-kart eh-cam" style="--renk:{e(t["color"])}" href="{e(tyol[t["kod"]])}">'
+                 + "".join(f'<a class="cl-kart eh-cam ig-renkli" style="{renk(t["color"], 0.2)}" href="{e(tyol[t["kod"]])}">'
                            f'<span class="gr-kucuk">{t["no"]}. Tema</span><h3>{e(baslik_harf(t["title"]))}</h3>'
                            f'<p>{e(t["titleTr"])} · {t["kelime"]} kelime · {len(t.get("gramer", []))} dil bilgisi konusu</p></a>' for t in ts)
                  + "</div>")
@@ -314,12 +324,13 @@ def main():
 
     # genel sayfa
     govde = ('<div class="ig-bas eh-cam"><h1>İngilizce Kelimeler ve Konu Anlatımları</h1>'
-             '<p>5, 6, 7 ve 8. sınıf İngilizce temalarının kelime listeleri (Türkçe anlamları ve okunuşlarıyla) ve dil bilgisi konu anlatımları. '
+             '<p>5, 6, 7 ve 8. sınıf İngilizce temalarının kelime listeleri (Türkçe anlamları ve okunuşlarıyla) ve dil bilgisi konu anlatımları. Sınıfını seç. '
              'Öğrendiklerini pekiştirmek için <a href="/calisma/">Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</a> bölümüne geç.</p></div>'
-             '<div class="cl-izgara ig-iki">'
-             + "".join(f'<div class="ig-sinif eh-cam"><h2><a href="/ingilizce/{s}-sinif/" style="color:inherit;text-decoration:none">{s}. Sınıf</a></h2><ol>'
-                       + "".join(f'<li><a href="{e(tyol[t["kod"]])}">{e(baslik_harf(t["title"]))}</a></li>' for t in temalar if t["sinif"] == s)
-                       + "</ol></div>" for s in siniflar)
+             '<div class="cl-izgara ig-dort">'
+             + "".join(f'<a class="cl-kart cl-sinif eh-cam ig-renkli" style="{renk(SINIF_RENK.get(s, "#3d8aa6"), 0.24)}" href="/ingilizce/{s}-sinif/">'
+                       f'<span class="rakam">{s}</span><h3>{s}. Sınıf</h3>'
+                       f'<small>{sum(1 for t in temalar if t["sinif"] == s)} tema · {sum(len(t.get("gramer", [])) for t in temalar if t["sinif"] == s)} dil bilgisi konusu</small></a>'
+                       for s in siniflar)
              + "</div>")
     yaz("/ingilizce/", sayfa("/ingilizce/", "5–8. Sınıf İngilizce Kelimeler ve Konu Anlatımları — Eray Hocam",
                              "5, 6, 7 ve 8. sınıf İngilizce temalarına göre kelime listeleri, dil bilgisi konu anlatımları, çalışma kâğıtları ve oyunlar.",
