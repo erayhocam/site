@@ -44,6 +44,7 @@
   .bronz  { --renk: var(--eh-bronz-koyu);  --renk-acik: var(--eh-bronz-acik);  --renk-zemin: rgba(211, 154, 85, .30); }
   .mor    { --renk: var(--eh-mor);         --renk-acik: var(--eh-mor-acik);    --renk-zemin: rgba(90, 99, 176, .24); }
   .yesil  { --renk: #2f7d57;               --renk-acik: #e1f3e9;               --renk-zemin: rgba(47, 125, 87, .24); }
+  .mercan { --renk: #b8574c;               --renk-acik: #fbe9e6;               --renk-zemin: rgba(196, 98, 84, .22); }
   /* kartlar hafif renkli: renginden beyaza akan yumuşak bir geçiş (buzlu cam korunur) */
   .kart:not(.yakinda) { background: linear-gradient(135deg, var(--renk-zemin, transparent) 0%, rgba(255,255,255,.3) 65%, rgba(255,255,255,.5) 100%), var(--eh-cam); }
   a.kart:not(.yakinda):hover, a.kart:not(.yakinda):focus-visible { background: linear-gradient(135deg, var(--renk-zemin, transparent) 0%, rgba(255,255,255,.6) 60%, rgba(255,255,255,.8) 100%), rgba(255,255,255,.7); }
@@ -133,6 +134,12 @@
       <h3>Ödev Gönder</h3>
       <p>Ödevinin fotoğrafını çek, gönder; öğretmenin incelesin.</p>
       <span class="git">Ödev gönder <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="kart eh-cam mercan" href="/ingilizce/">
+      <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
+      <h3>Konu Anlatımları ve Kelime Listeleri</h3>
+      <p>Her temanın kelimeleri Türkçe anlamları ve okunuşlarıyla; dil bilgisi konularının anlatımı ve örnek cümleler.</p>
+      <span class="git">Konulara göz at <span aria-hidden="true">→</span></span>
     </a>
     <div class="kart eh-cam yakinda">
       <span class="etiket">Yakında</span>
