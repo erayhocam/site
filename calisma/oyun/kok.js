@@ -63,6 +63,31 @@
     _show('screen-result');
   }
 
+  // Penaltı: videolar (Google Flow klipleri) yüklenene kadar "lütfen bekleyin" ekranı
+  function penaltiBekle() {
+    var st = document.querySelector('.penalty-stadium'); if (!st) return;
+    var ov = document.getElementById('kok-yuk');
+    if (!ov) {
+      ov = document.createElement('div'); ov.id = 'kok-yuk';
+      ov.innerHTML = '<div class="top">⚽</div><b>Stadyum hazırlanıyor…</b><span>Penaltı videoları yükleniyor, lütfen bekleyin.</span><i></i>';
+      st.appendChild(ov);
+    }
+    ov.style.display = 'flex';
+    var bas = Date.now();
+    (function bak() {
+      var vs = Array.prototype.slice.call(document.querySelectorAll('video'));
+      var ilk = vs.filter(function (v) { return v.dataset.ad === 'gelis' || v.dataset.ad === 'bekle'; });
+      var hazirSay = vs.filter(function (v) { return v.readyState >= 3; }).length;
+      ov.querySelector('i').style.setProperty('--y', Math.min(100, 10 + hazirSay * 8) + '%');
+      var hazir = ilk.length >= 2 && ilk.every(function (v) { return v.readyState >= 3; }) && vs.length >= 4;
+      var videosuz = !st.classList.contains('pv') && Date.now() - bas > 5000;   // klip yoksa eski saha açılır
+      if (hazir || videosuz || Date.now() - bas > 45000) { ov.style.display = 'none'; return; }
+      setTimeout(bak, 300);
+    })();
+  }
+  var _penBas = window.startPenaltyGame;
+  if (_penBas) window.startPenaltyGame = function () { var r = _penBas.apply(this, arguments); penaltiBekle(); return r; };
+
   // Penaltı: uyarı kutusu yerine sonuç ekranı
   window.finishPenaltyGame = function () {
     try { playSound('victory'); } catch (e) {}

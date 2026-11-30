@@ -116,7 +116,7 @@
   var SINIF_RENK = { 5: '#d39a55', 6: '#3d8aa6', 7: '#5a63b0', 8: '#1c3563' };
 
   function girisGoster() {
-    ciz('<div class="cl-baslik"><h1>İngilizce Ders Çalışma</h1><p>Sınıfını ve temanı seç; kelimeleri çalış, etkileşimli çalışma kâğıtlarını çöz.</p></div>' +
+    ciz('<div class="cl-baslik"><h1>İngilizce Ders Çalışma ve Oyunlar</h1><p>Sınıfını ve temanı seç; kelimeleri çalış, dil bilgisi derslerine bak, etkileşimli çalışma kâğıtlarını çöz ve oyunlarla tekrar et.</p></div>' +
       '<div class="cl-giris">' +
       '<form class="cl-panel eh-cam" id="ogr-form" novalidate><h2>Öğrenci girişi</h2>' +
       '<p>Okul numaran ve PIN kodunla gir; nereye çalıştığını ve sonuçlarını öğretmenin görebilsin.</p>' +
@@ -653,7 +653,7 @@
   // ---------- oyunlar (İDK Games; tek oyunculu, sonuç kaydedilmez) ----------
   var OYUNLAR = [
     ['box', '💥', 'Renkli Kutu Patlatma', 'İngilizce ve Türkçe kelimeleri eşleştir; 4 dakikada bütün kutuları patlat!', '#9C27B0'],
-    ['penalty', '⚽', 'Penaltı Ligi', 'Soruyu bil, golü at! Doğru cevap gol, yanlış cevapta kaleci kurtarır. 5 atış.', '#2E7D32'],
+    ['penalty', '⚽', 'Penaltı Ligi', 'Soruyu bil, golü at! Doğru cevap gol, yanlış cevapta kaleci kurtarır. 5 atış. Videolu olduğu için açılması birkaç saniye sürebilir.', '#2E7D32'],
     ['boss', '👾', 'Patron Savaşı', 'Kelimeleri bilerek canavara hasar ver; kombolarla patronu devir!', '#FF5722'],
     ['train', '🚂', 'Cümle Treni', 'Vagonları doğru sıraya dizerek cümleyi kur.', '#00ACC1'],
     ['piece', '🧩', 'Eksik Parça', 'Cümledeki eksik parçayı bul ve yerine yerleştir.', '#00897B'],
@@ -665,7 +665,7 @@
       if (!t || !o) return bulunamadi();
       var ad = oturum && oturum.tur === 'ogrenci' && oturum.ad ? oturum.ad : 'Misafir';
       ciz(yol([['Sınıflar', '#/s'], [t.sinif + '. Sınıf', '#/s/' + t.sinif], ['Tema ' + t.no, '#/t/' + kod + '/oyun'], [o[2]]]) +
-        '<div class="cl-oyun-sar eh-cam"><iframe class="cl-oyun-cerceve" title="' + esc(o[2]) + '" src="/calisma/oyun/oyun.html?v=3&t=' + encodeURIComponent(kod) +
+        '<div class="cl-oyun-sar eh-cam"><iframe class="cl-oyun-cerceve" title="' + esc(o[2]) + '" src="/calisma/oyun/oyun.html?v=4&t=' + encodeURIComponent(kod) +
         '&g=' + g + '&ad=' + encodeURIComponent(ad) + '" allow="autoplay; fullscreen" allowfullscreen></iframe></div>');
     });
   }

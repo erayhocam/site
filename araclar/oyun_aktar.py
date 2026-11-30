@@ -75,8 +75,8 @@ def main():
         assert n == 1, desen
     h, n = re.subn(r'<script src="on\.js[^"]*"></script>', '<script src="on.js?v=1"></script>', h); assert n == 1
     # kok.js penaltı video betiğinden SONRA: onun sarmaladığı fonksiyonları en son kok.js sarmalar
-    h, n = re.subn(r'(<script src="penalti_video\.js[^"]*"></script>)', r'\1\n<script src="kok.js?v=3"></script>', h); assert n == 1
-    h = degistir(h, "</head>", '<link rel="stylesheet" href="kok.css?v=1">\n</head>', 1)
+    h, n = re.subn(r'(<script src="penalti_video\.js[^"]*"></script>)', r'\1\n<script src="kok.js?v=4"></script>', h); assert n == 1
+    h = degistir(h, "</head>", '<link rel="stylesheet" href="kok.css?v=2">\n</head>', 1)
     # ALF → maskot
     h = re.sub(r"alf_gifs/alf_([a-z]+)\.jpg", r"maskot/\1.svg", h)
     h = h.replace("'alf_gifs/' + randomResultAlf", "'maskot/' + randomResultAlf.replace('alf_', '').replace('.jpg', '.svg')")

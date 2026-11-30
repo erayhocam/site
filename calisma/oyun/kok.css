@@ -5,3 +5,20 @@
 [onclick*="showScreen('screen-leaderboard')"], [onclick*="showScreen('screen-class-list')"], [onclick*="skipBossStudent"],
 [onclick*="showScreen('screen-draw')"], #eg-yok-fab, [onclick*="openLeaderboard"] { display: none !important; }
 body { overscroll-behavior: contain; }
+
+/* Kutu Patlatma: iki tablo geniş ekranda yan yana, ekrana göre büyüyüp küçülür */
+.box-game-arena { flex-wrap: nowrap !important; gap: 16px !important; }
+.box-board-wrapper { flex: 1 1 0; min-width: 0; padding: 12px !important; }
+.grid-4x4 { width: 100% !important; height: auto !important; aspect-ratio: 1 / 1; max-width: 560px; }
+@media (max-width: 700px) { .box-game-arena { flex-wrap: wrap !important; } .box-board-wrapper { flex-basis: 100%; } }
+
+/* Penaltı: videolar yüklenirken bekleme ekranı */
+.penalty-stadium { position: relative; }
+#kok-yuk { position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: rgba(8, 28, 18, .88); color: #fff; text-align: center; border-radius: inherit; padding: 20px; }
+#kok-yuk .top { font-size: 52px; animation: kok-zipla .6s ease-in-out infinite alternate; }
+#kok-yuk b { font-size: 1.35em; }
+#kok-yuk span { opacity: .85; }
+#kok-yuk i { display: block; width: 180px; height: 6px; border-radius: 99px; background: rgba(255,255,255,.2); overflow: hidden; }
+#kok-yuk i::after { content: ""; display: block; height: 100%; width: var(--y, 10%); background: #4ade80; transition: width .3s ease; }
+@keyframes kok-zipla { to { transform: translateY(-12px); } }

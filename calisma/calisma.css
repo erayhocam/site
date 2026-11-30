@@ -212,3 +212,5 @@ body.cl-surukle, body.cl-surukle * { -webkit-user-select: none !important; user-
   .cl-sekme { display: grid; grid-template-columns: 1fr 1fr; border-radius: 20px; width: 100%; box-sizing: border-box; }
   .cl-sekme a { text-align: center; border-radius: 14px; }
 }
+/* oyun ekranı: sayfa genişliğinin tamamını kullan */
+.cl-sayfa:has(.cl-oyun-sar) { max-width: 1560px; }
