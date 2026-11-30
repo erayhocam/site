@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /ogretmen/
+Disallow: /veli/rest/
+Disallow: /calisma/oyun/
+
+Sitemap: https://erayhocam.com/sitemap.xml

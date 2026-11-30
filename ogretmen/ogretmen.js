@@ -50,7 +50,7 @@
       var s = document.getElementById('gs').value, h = document.getElementById('gh'), b = document.getElementById('gb');
       if (!s) return; b.disabled = true;
       rpc('ogretmen_giris', { p_sifre: s }).then(function (r) {
-        if (r && r !== 'kilit') { token = r; try { sessionStorage.setItem('eh-og-token', r); } catch (x) {} menuCiz(); return ana(); }
+        if (r && r !== 'kilit') { token = r; try { sessionStorage.setItem('eh-og-token', r); localStorage.setItem('eh-sayma', '1'); } catch (x) {} menuCiz(); return ana(); }
         h.textContent = r === 'kilit' ? 'Çok fazla hatalı deneme. 15 dakika sonra yeniden dene.' : 'Şifre hatalı.'; h.hidden = false;
       }).catch(function () { h.textContent = 'Bağlantı kurulamadı.'; h.hidden = false; }).then(function () { b.disabled = false; });
     };
@@ -100,7 +100,7 @@
       '<div class="og-ozet"><div class="eh-cam"><b>' + calisan + '</b><span>çalışmış öğrenci</span></div><div class="eh-cam"><b>' + hafta + '</b><span>bu hafta çalışan</span></div>' +
       '<div class="eh-cam"><b>' + toplam + '</b><span>toplam etkinlik</span></div><div class="eh-cam"><b>' + l.length + '</b><span>öğrenci</span></div></div>' +
       '<div class="og-filtre">' + ['hepsi'].concat(siniflar).map(function (s) { return '<button data-s="' + esc(s) + '" class="' + (s === sinifFiltre ? 'on' : '') + '">' + (s === 'hepsi' ? 'Bütün sınıflar' : s === 'diger' ? 'Sınıfı belirsiz' : esc(s)) + '</button>'; }).join('') +
-      '<button id="son-btn">🕒 Son etkinlikler</button></div>' +
+      '<button id="son-btn">🕒 Son etkinlikler</button><button id="ziy-btn">📈 Ziyaretler</button></div>' +
       '<div class="og-kutu eh-cam"><table class="og-tablo"><thead><tr><th data-o="ad">Öğrenci</th><th>Sınıf</th><th data-o="son">Son çalışma</th><th>Bu hafta</th><th data-o="kayit">Toplam</th><th data-o="ort">Ort. başarı</th><th>Tema</th></tr></thead><tbody>' +
       l.map(function (o) {
         return '<tr class="tik" data-no="' + esc(o.no) + '"><td><b>' + esc(o.ad) + '</b> <span class="sol">' + esc(o.no) + '</span></td><td>' + (esc(o.sinif) || '<span class="sol">—</span>') + '</td><td>' + tarih(o.son) + '</td>' +
@@ -110,6 +110,7 @@
     $app.querySelectorAll('th[data-o]').forEach(function (th) { th.onclick = function () { siralama = th.dataset.o; liste(); }; });
     $app.querySelectorAll('tr.tik').forEach(function (tr) { tr.onclick = function () { ogrenci(tr.dataset.no); }; });
     document.getElementById('son-btn').onclick = sonEtkinlikler;
+    document.getElementById('ziy-btn').onclick = function () { ziyaretler(30); };
   }
 
   // Çalışma kâğıdı: puan ilk denemeye göre; ayrıca kaç soruyu bitirdiği ve kaç hatalı deneme yaptığı
@@ -150,6 +151,73 @@
       $app.innerHTML = '<nav class="cl-yol"><a href="#" id="geri">‹ Bütün öğrenciler</a></nav><div class="cl-baslik"><h1>Son etkinlikler</h1><p>Bütün öğrencilerin en yeni 300 etkinliği.</p></div>' +
         (k.length ? satirlar(k, true) : '<div class="cl-panel eh-cam" style="margin-top:16px">Henüz kayıt yok.</div>');
       document.getElementById('geri').onclick = function (e) { e.preventDefault(); liste(); };
+    });
+  }
+
+  // ---------- ziyaretler (görünmeyen sayaç) ----------
+  var SAYFA_AD = [[/^\/$/, 'Ana sayfa'], [/^\/veli\/?$/, 'Veli Portalı'], [/^\/sinav\/odev/, 'Ödev Gönder'], [/^\/sinav\/?(#\/?)?$/, 'Sınava Hazırlık · giriş'],
+    [/^\/sinav\/#\/sinav\//, 'Sınava Hazırlık · deneme'], [/^\/sinav\//, 'Sınava Hazırlık'], [/^\/calisma\/?(#\/?)?$/, 'Ders Çalışma · giriş'],
+    [/^\/calisma\/#\/s/, 'Ders Çalışma · sınıf/tema seçimi'], [/^\/calisma\/#\/t\/[^/]+\/(oyun|kagit|gramer)$/, 'Ders Çalışma · tema sekmesi'],
+    [/^\/calisma\/#\/t\/[^/]+\/ks\//, 'Çalışma kâğıdı'], [/^\/calisma\/#\/t\/[^/]+\/g\//, 'Dil bilgisi dersi'], [/^\/calisma\/#\/t\/[^/]+\/k\//, 'Kelime çalışması'],
+    [/^\/calisma\/#\/t\//, 'Ders Çalışma · tema'], [/^\/calisma/, 'Ders Çalışma']];
+  var KAYNAK_AD = { google: '🔎 Google', bing: '🔎 Bing', yandex: '🔎 Yandex', duckduckgo: '🔎 DuckDuckGo', whatsapp: '💬 WhatsApp', instagram: '📷 Instagram',
+    facebook: '👥 Facebook', youtube: '▶️ YouTube', x: '𝕏 X (Twitter)', telegram: '✈️ Telegram', eba: '🏫 EBA', dogrudan: '🔗 Doğrudan (adres yazıldı / bağlantıya tıklandı)',
+    'eski-veli-portali': '↪️ Eski veli portalı adresi', 'eski-sinav-sitesi': '↪️ Eski sınav sitesi adresi' };
+  var OYUN_AD = { box: 'Kutu Patlatma', penalty: 'Penaltı Ligi', boss: 'Patron Savaşı', train: 'Cümle Treni', piece: 'Eksik Parça', detective: 'Hata Avcısı' };
+  function sayfaAdi(yol) {
+    var m = /\/oyun\/([a-z]+)$/.exec(yol); if (m) return '🎮 ' + (OYUN_AD[m[1]] || m[1]);
+    for (var i = 0; i < SAYFA_AD.length; i++) if (SAYFA_AD[i][0].test(yol)) return SAYFA_AD[i][1];
+    return yol;
+  }
+  function cubuk(deger, enCok, renk) {
+    return '<div style="height:8px;border-radius:99px;background:rgba(28,53,99,.08);overflow:hidden;margin-top:4px"><i style="display:block;height:100%;width:' +
+      (enCok ? Math.max(2, Math.round(100 * deger / enCok)) : 0) + '%;background:' + (renk || 'var(--eh-petrol)') + '"></i></div>';
+  }
+  function satirCubuk(ad, deger, enCok, renk, ek) {
+    return '<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><span>' + esc(ad) + '</span><b>' + (ek || deger) + '</b></div>' + cubuk(deger, enCok, renk) + '</div>';
+  }
+  function ziyaretler(gun) {
+    gun = gun || 30;
+    $app.innerHTML = '<p class="cl-yukleniyor">Yükleniyor…</p>';
+    rpc('ogretmen_ziyaret', { p_token: token, p_gun: gun }).then(function (z) {
+      if (z === null) return oturumBitti();
+      var grup = {};
+      (z.sayfalar || []).forEach(function (s) { var a = sayfaAdi(s.yol); grup[a] = (grup[a] || 0) + s.goruntuleme; });
+      var sayfalar = Object.keys(grup).map(function (a) { return [a, grup[a]]; }).sort(function (a, b) { return b[1] - a[1]; });
+      var gunler = z.gunler || [], enGun = Math.max.apply(null, [1].concat(gunler.map(function (g) { return g.ziyaretci; })));
+      var kay = z.kaynaklar || [], enKay = Math.max.apply(null, [1].concat(kay.map(function (k) { return k.ziyaretci; })));
+      var cih = z.cihazlar || [], topCih = cih.reduce(function (s, c) { return s + c.ziyaretci; }, 0) || 1;
+      var saat = {}; (z.saatler || []).forEach(function (s) { saat[s.saat] = s.goruntuleme; });
+      var enSaat = Math.max.apply(null, [1].concat(Object.keys(saat).map(function (k) { return saat[k]; })));
+      var bos = '<p class="sol">Henüz veri yok.</p>';
+      var kutu = function (baslik, ic) { return '<div class="og-kutu eh-cam" style="padding:16px 18px"><h3 style="margin:0 0 6px;color:var(--eh-lacivert)">' + baslik + '</h3>' + ic + '</div>'; };
+      $app.innerHTML = '<nav class="cl-yol"><a href="#" id="geri">‹ Bütün öğrenciler</a></nav>' +
+        '<div class="cl-baslik"><h1>Ziyaretler</h1><p>Sitede görünmez; kişi tanınmaz. Öğretmen girişi yapılan bu cihaz sayılmıyor.</p></div>' +
+        '<div class="og-filtre">' + [7, 30, 90].map(function (g) { return '<button data-g="' + g + '" class="' + (g === gun ? 'on' : '') + '">Son ' + g + ' gün</button>'; }).join('') + '</div>' +
+        '<div class="og-ozet"><div class="eh-cam"><b>' + z.bugun.ziyaretci + '</b><span>bugün ziyaretçi</span></div><div class="eh-cam"><b>' + z.bugun.goruntuleme + '</b><span>bugün sayfa görüntüleme</span></div>' +
+        '<div class="eh-cam"><b>' + z.toplam.ziyaretci + '</b><span>' + gun + ' günde ziyaretçi*</span></div><div class="eh-cam"><b>' + z.toplam.goruntuleme + '</b><span>' + gun + ' günde görüntüleme</span></div></div>' +
+        '<p class="cl-not" style="margin:8px 4px 0">* Aynı cihaz her gün yeniden sayılır (kişiyi tanımamak için).</p>' +
+        kutu('Günlere göre ziyaretçi', gunler.length ? '<div style="display:flex;align-items:flex-end;gap:3px;height:140px;margin-top:10px">' + gunler.map(function (g) {
+            return '<div title="' + esc(g.gun) + ': ' + g.ziyaretci + ' ziyaretçi, ' + g.goruntuleme + ' görüntüleme" style="flex:1;min-width:4px;height:' + Math.max(3, Math.round(130 * g.ziyaretci / enGun)) +
+              'px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--eh-petrol),var(--eh-petrol-koyu))"></div>';
+          }).join('') + '</div><div class="sol" style="display:flex;justify-content:space-between;font-size:12px;margin-top:6px"><span>' + esc(gunler[0].gun) + '</span><span>' + esc(gunler[gunler.length - 1].gun) + '</span></div>' : bos) +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">' +
+        kutu('Nereden geldiler?', kay.length ? kay.map(function (k) {
+          var ad = KAYNAK_AD[k.kaynak] || (k.kaynak.indexOf('diger:') === 0 ? '🌐 ' + k.kaynak.slice(6) : k.kaynak);
+          return satirCubuk(ad, k.ziyaretci, enKay, 'var(--eh-bronz)');
+        }).join('') : bos) +
+        kutu('En çok açılan bölümler', sayfalar.length ? sayfalar.slice(0, 15).map(function (s) { return satirCubuk(s[0], s[1], sayfalar[0][1]); }).join('') : bos) +
+        kutu('Cihaz', (cih.length ? cih.map(function (c) {
+          var ad = { telefon: '📱 Telefon', tablet: '📟 Tablet', bilgisayar: '💻 Bilgisayar' }[c.cihaz] || c.cihaz || '—';
+          return satirCubuk(ad, c.ziyaretci, topCih, 'var(--eh-mor)', '%' + Math.round(100 * c.ziyaretci / topCih));
+        }).join('') : bos) +
+          '<h3 style="margin:18px 0 8px;color:var(--eh-lacivert)">Saatlere göre</h3><div style="display:flex;align-items:flex-end;gap:2px;height:70px">' +
+          Array.apply(null, Array(24)).map(function (_, s) { var v = saat[s] || 0;
+            return '<div title="' + s + ':00 — ' + v + ' görüntüleme" style="flex:1;height:' + Math.max(2, Math.round(66 * v / enSaat)) + 'px;border-radius:3px;background:' + (v ? 'var(--eh-mor)' : 'rgba(28,53,99,.08)') + '"></div>'; }).join('') +
+          '</div><div class="sol" style="display:flex;justify-content:space-between;font-size:11px;margin-top:4px"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>') +
+        '</div>';
+      document.getElementById('geri').onclick = function (e) { e.preventDefault(); liste(); };
+      $app.querySelectorAll('.og-filtre button[data-g]').forEach(function (b) { b.onclick = function () { ziyaretler(+b.dataset.g); }; });
     });
   }
 
