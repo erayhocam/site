@@ -7,7 +7,9 @@
   /ingilizce/<N>-sinif/                         sınıfın temaları
   /ingilizce/<N>-sinif/<tema>/                  tema: kelime listesi (kategori kategori), dil bilgisi konuları, kâğıtlar
   /ingilizce/<N>-sinif/<tema>/<konu>/           dil bilgisi konu anlatımı
-Etkileşimli çalışma /calisma/ uygulamasında kalır; sayfalar oraya düğmelerle bağlanır.
+Burası ÖĞRENME bölümü (konu anlatımı + kelime listesi, giriş yok). PRATİK /calisma/ ("Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar")
+uygulamasındadır; iki bölüm birbirini tekrar etmez, düğmelerle birbirine bağlanır.
+calisma/veri/ingilizce_yollar.json: uygulamanın bu sayfalara bağlanması için adresler (kod → tema, konular, gr kâğıdı → konu).
 sitemap.xml de buradan yeniden yazılır (SABIT listesi + üretilen sayfalar).
 """
 import datetime, html, json, os, re, shutil, sys
@@ -76,7 +78,7 @@ def sayfa(yol, baslik, aciklama, kirinti, govde):
 <link rel="icon" href="/ortak/logo/es-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/ortak/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="/ortak/tema.css?v=2">
-<link rel="stylesheet" href="/calisma/calisma.css?v=6">
+<link rel="stylesheet" href="/calisma/calisma.css?v=7">
 <link rel="stylesheet" href="/ingilizce/ingilizce.css?v={SURUM}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
@@ -97,8 +99,8 @@ def sayfa(yol, baslik, aciklama, kirinti, govde):
       <span><span class="eh-marka-ad">Eray Hocam</span><br><span class="eh-marka-alt">İngilizce</span></span>
     </a>
     <nav class="eh-menu" aria-label="Bölümler">
-      <a href="/ingilizce/" class="eh-gizle-dar">Konular</a>
-      <a href="/calisma/" class="eh-vurgu">Ders Çalışma</a>
+      <a href="/ingilizce/" class="eh-gizle-dar">Konu Anlatımları</a>
+      <a href="/calisma/" class="eh-vurgu">Alıştırmalar</a>
     </nav>
   </header>
 </div>
@@ -108,7 +110,7 @@ def sayfa(yol, baslik, aciklama, kirinti, govde):
 </main>
 <footer class="eh-alt">
   <span>© {datetime.date.today().year} Eray Hocam</span>
-  <span><a href="/ingilizce/">Bütün sınıflar ve temalar</a> · <a href="/calisma/">İngilizce Ders Çalışma ve Oyunlar</a></span>
+  <span><a href="/ingilizce/">Bütün sınıflar ve temalar</a> · <a href="/calisma/">Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</a></span>
 </footer>
 <script src="/ingilizce/ingilizce.js?v={SURUM}" defer></script>
 <script src="/ortak/sayac.js?v=1" defer></script>
@@ -142,8 +144,7 @@ def konu_govde(t, G, i, k, tyol, kyollar):
              + (f'<p class="gr-giris">{md(k["intro"])}</p>' if k.get("intro") else "")
              + "".join(f'<img class="gr-resim" src="{e(s)}" alt="{e(k["tr"])}" loading="lazy">' for s in k.get("img", []))
              + '<div class="cl-dugmeler">'
-             + dugme(f"/calisma/#/t/{t['kod']}/g/{i}", "✏️ Etkileşimli çalış", "kucuk")
-             + (dugme(f"/calisma/#/t/{t['kod']}/ks/{ks['id']}", "📝 Bu konunun çalışma kâğıdı", "petrol kucuk") if ks else "")
+             + (dugme(f"/calisma/#/t/{t['kod']}/ks/{ks['id']}", "📝 Bu konunun çalışma kâğıdını çöz", "petrol kucuk") if ks else "")
              + "</div></div>")
     if k.get("use"):
         p.append(kart("🎯", "Ne zaman kullanırız?", "".join(
@@ -167,8 +168,7 @@ def konu_govde(t, G, i, k, tyol, kyollar):
         p.append(kart("✅", "Hızlı kontrol", "".join(
             f'<div class="gr-soru"><div class="gr-sor">{md(q["q"])}</div><div class="gr-sec">'
             + "".join(f'<button type="button" class="cl-secenek"{" data-d" if oi == q["a"] else ""}>{e(o)}</button>' for oi, o in enumerate(q["ops"]))
-            + f'</div><div class="gr-neden" hidden><span></span>{md(q.get("why", ""))}</div></div>' for q in k["quick"])
-            + f'<p class="ig-not">Sonucunun kaydedilmesini istersen bu soruları <a href="/calisma/#/t/{t["kod"]}/g/{i}">Ders Çalışma</a> bölümünde çöz.</p>'))
+            + f'</div><div class="gr-neden" hidden><span></span>{md(q.get("why", ""))}</div></div>' for q in k["quick"])))
     onceki = (G["topics"][i - 1], kyollar[i - 1]) if i else None
     sonraki = (G["topics"][i + 1], kyollar[i + 1]) if i + 1 < len(G["topics"]) else None
     p.append('<div class="gr-gezin">'
@@ -189,12 +189,12 @@ def tema_govde(t, K, G, kyollar, onceki, sonraki):
              f'<p>{sinif}. sınıf İngilizce {no}. tema “{e(ad)}” için kelime listesi ({kelime_say} kelime ve kalıp, Türkçe anlamlarıyla), '
              f'{len(G["topics"])} dil bilgisi konusunun anlatımı, çalışma kâğıtları ve oyunlar.</p>'
              '<div class="cl-dugmeler">'
-             + dugme(f"/calisma/#/t/{kod}/kelime", "🔤 Kelimeleri çalış", "kucuk")
+             + dugme(f"/calisma/#/t/{kod}/kelime", "🔤 Kelime alıştırmaları", "kucuk")
              + dugme(f"/calisma/#/t/{kod}/kagit", "📝 Çalışma kâğıtları", "petrol kucuk")
              + dugme(f"/calisma/#/t/{kod}/oyun", "🎮 Oyunlar", "ikincil kucuk")
              + "</div></div>")
     # dil bilgisi
-    p.append('<section class="ig-bolum"><h2>📘 Dil bilgisi konuları</h2>'
+    p.append('<section class="ig-bolum" id="dil-bilgisi"><h2>📘 Dil bilgisi konuları</h2>'
              '<p>Konuya tıkla; anlatım, örnek cümleler, sık yapılan hatalar ve hızlı kontrol soruları açılır.</p>')
     grup = None
     for i, k in enumerate(G["topics"]):
@@ -213,7 +213,7 @@ def tema_govde(t, K, G, kyollar, onceki, sonraki):
              '<p>Kelimeler konularına göre gruplandı. 🔊 düğmesine basarak okunuşunu dinleyebilirsin.</p>')
     for ci, c in enumerate(K):
         p.append(f'<div class="ig-kat eh-cam"><h3>{e(c.get("icon", ""))} {e(c["cat"])} <small>{e(c["tr"])} · {len(c["words"])}</small>'
-                 f'<a href="/calisma/#/t/{kod}/k/{ci}">Kartlarla çalış →</a></h3><table class="ig-kelimeler"><tbody>'
+                 f'<a href="/calisma/#/t/{kod}/k/{ci}">Alıştırma yap →</a></h3><table class="ig-kelimeler"><tbody>'
                  + "".join(f'<tr><td><button class="ig-ses" type="button" data-soyle="{e(w[0])}" aria-label="{e(w[0])} — dinle">🔊</button>{e(w[0])}</td><td>{e(w[1])}</td></tr>'
                            for w in c["words"])
                  + "</tbody></table></div>")
@@ -255,6 +255,7 @@ def main():
     adresler = []
     siniflar = sorted({t["sinif"] for t in temalar})
     say = {"tema": 0, "konu": 0}
+    yollar = {}
 
     for t in temalar:
         kod, sinif = t["kod"], t["sinif"]
@@ -270,6 +271,11 @@ def main():
                 s, n = f"{s0}-{n}", n + 1
             kullanilan.add(s)
             kyollar.append(tyol[kod] + s + "/")
+        gr = {}
+        for k, y in zip(G["topics"], kyollar):
+            if k.get("ws"):
+                gr.setdefault(f"gr{k['ws']}", y)
+        yollar[kod] = {"tema": tyol[kod], "g": kyollar, "gr": gr}
         ayni = [x for x in temalar if x["sinif"] == sinif]
         j = ayni.index(t)
         onceki = (ayni[j - 1], tyol[ayni[j - 1]["kod"]]) if j else None
@@ -294,7 +300,7 @@ def main():
         ts = [t for t in temalar if t["sinif"] == s]
         govde = (f'<div class="ig-bas eh-cam"><h1>{s}. Sınıf İngilizce</h1>'
                  f'<p>{s}. sınıf İngilizce temalarının kelime listeleri ve dil bilgisi konu anlatımları. Bir tema seç.</p>'
-                 + '<div class="cl-dugmeler">' + dugme(f"/calisma/#/s/{s}", "✏️ Bu sınıfın etkinliklerine git", "kucuk") + "</div></div>"
+                 + '<div class="cl-dugmeler">' + dugme(f"/calisma/#/s/{s}", "✏️ Bu sınıfın alıştırmaları", "kucuk") + "</div></div>"
                  + '<div class="cl-izgara ig-iki">'
                  + "".join(f'<a class="cl-kart eh-cam" style="--renk:{e(t["color"])}" href="{e(tyol[t["kod"]])}">'
                            f'<span class="gr-kucuk">{t["no"]}. Tema</span><h3>{e(baslik_harf(t["title"]))}</h3>'
@@ -309,7 +315,7 @@ def main():
     # genel sayfa
     govde = ('<div class="ig-bas eh-cam"><h1>İngilizce Kelimeler ve Konu Anlatımları</h1>'
              '<p>5, 6, 7 ve 8. sınıf İngilizce temalarının kelime listeleri (Türkçe anlamları ve okunuşlarıyla) ve dil bilgisi konu anlatımları. '
-             'Etkileşimli etkinlikler, çalışma kâğıtları ve oyunlar için <a href="/calisma/">İngilizce Ders Çalışma ve Oyunlar</a> bölümüne geç.</p></div>'
+             'Öğrendiklerini pekiştirmek için <a href="/calisma/">Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</a> bölümüne geç.</p></div>'
              '<div class="cl-izgara ig-iki">'
              + "".join(f'<div class="ig-sinif eh-cam"><h2><a href="/ingilizce/{s}-sinif/" style="color:inherit;text-decoration:none">{s}. Sınıf</a></h2><ol>'
                        + "".join(f'<li><a href="{e(tyol[t["kod"]])}">{e(baslik_harf(t["title"]))}</a></li>' for t in temalar if t["sinif"] == s)
@@ -319,6 +325,10 @@ def main():
                              "5, 6, 7 ve 8. sınıf İngilizce temalarına göre kelime listeleri, dil bilgisi konu anlatımları, çalışma kâğıtları ve oyunlar.",
                              [("Ana sayfa", "/"), ("İngilizce", "/ingilizce/")], govde))
     adresler.insert(0, ("/ingilizce/", "0.9"))
+
+    # uygulamanın (/calisma/) bu sayfalara bağlanması için adres listesi
+    with open(os.path.join(VERI, "ingilizce_yollar.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(yollar, f, ensure_ascii=False, separators=(",", ":"))
 
     # site haritası
     satirlar = [f"  <url><loc>{SITE}{y}</loc><lastmod>{BUGUN}</lastmod><priority>{p}</priority></url>" for y, p in SABIT + adresler]

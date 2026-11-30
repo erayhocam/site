@@ -209,8 +209,13 @@ body.cl-surukle, body.cl-surukle * { -webkit-user-select: none !important; user-
 .cl-oyun-cerceve { display: block; width: 100%; height: calc(100vh - 170px); min-height: 560px; border: 0; border-radius: 16px; background: #fff; }
 @media (max-width: 560px) { .cl-oyun-sar { padding: 0; margin-left: -6px; margin-right: -6px; } .cl-oyun-cerceve { height: calc(100vh - 130px); border-radius: 12px; } }
 @media (max-width: 600px) {
-  .cl-sekme { display: grid; grid-template-columns: 1fr 1fr; border-radius: 20px; width: 100%; box-sizing: border-box; }
-  .cl-sekme a { text-align: center; border-radius: 14px; }
+  .cl-sekme { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 20px; width: 100%; box-sizing: border-box; }
+  .cl-sekme a { text-align: center; border-radius: 14px; white-space: normal; line-height: 1.25; padding: 8px 6px; font-size: 13.5px; }
 }
 /* oyun ekranı: sayfa genişliğinin tamamını kullan */
 .cl-sayfa:has(.cl-oyun-sar) { max-width: 1560px; }
+
+/* tema başlığında öğrenme bölümüne (/ingilizce/) bağlantı */
+.cl-konu-bag { display: inline-block; margin-top: 8px; font-weight: 750; font-size: 15px; color: var(--eh-petrol-koyu); text-decoration: none; }
+.cl-konu-bag:hover { text-decoration: underline; }
+.cl-baslik p a { color: var(--eh-petrol-koyu); font-weight: 700; }
