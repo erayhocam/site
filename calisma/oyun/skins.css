@@ -1,0 +1,164 @@
+/* Eray Hocam — görünüm temaları. <html data-skin="pastel"> (yalnızca temel renkler; görünüm = Glass, html[data-head="glass"])  (skins.js)
+   Her ünitenin kendi vurgu rengi (--accent) korunur; temalar zemini, yüzeyleri, köşeleri, gölgeleri ve logoyu değiştirir. */
+
+/* Classic (pastel): asıl resim logo; diğer temalar: çizim logo */
+
+/* ================= seçici penceresi ================= */
+.lookov { position: fixed; inset: 0; z-index: 96; display: grid; place-items: center; background: rgba(240, 237, 231, .85); backdrop-filter: blur(6px); }
+.lookcard { width: min(860px, 94vw); max-height: 92vh; overflow: auto; padding: 28px; border-radius: 28px; background: #fff; text-align: center; box-shadow: 0 30px 80px rgba(52, 64, 120, .28); color: #2b2d42; font-family: var(--body); }
+.lookcard h2 { font-family: var(--head); font-size: 32px; margin: 0 0 4px; }
+.lookcard > p { margin: 0 0 20px; color: #6b7089; font-weight: 700; }
+.lookclose { margin-top: 18px; padding: 10px 22px; border-radius: 14px; background: #f4f1ec; font-weight: 800; }
+
+  
+
+  
+
+  
+
+    
+
+.menu-head .mh-who { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.menu-head .mh-who .roomchip, .menu-head .mh-tools .roomchip { margin-top: 0; }
+.menu-head .tool { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.menu-head .tool em { font-style: normal; line-height: 1; }
+.menu-head .tool b, .menu-head .tool small { display: block; }
+.menu-head .mh-text { min-width: 0; }
+
+
+.lookh { font-family: var(--head); font-size: 20px; margin: 4px 0 10px; text-align: left; }
+
+.tonegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.toneopt { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px; border-radius: 18px; background: #f7f4ef; border: 3px solid transparent; font-family: var(--body); color: #2b2d42; cursor: pointer; }
+.toneopt.on { border-color: #2b2d42; } .toneopt b { font-family: var(--head); font-size: 17px; } .toneopt small { color: #6b7089; font-weight: 700; }
+.toneopt .tp { width: 100%; height: 46px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.mh-tools .tool em .ico3d { width: 1.35em; height: 1.35em; object-fit: contain; vertical-align: middle; filter: drop-shadow(0 2px 3px rgba(0,0,0,.12)); }   /* ana menü araç kartlarının 3B simgeleri */
+/* 3B simgeler: etiketler, kartlar, arama */
+.ico3d.chipi { width: 1.5em; height: 1.5em; object-fit: contain; vertical-align: middle; margin: -4px 2px 0 0; }
+.ico3d.chipi.sm { width: 1.2em; height: 1.2em; }
+.ico3d.sm { width: 1.25em; height: 1.25em; object-fit: contain; vertical-align: middle; margin-top: -3px; }
+.ico3d.big { width: 1em; height: 1em; object-fit: contain; }
+.ico3d.srchi { width: 30px; height: 30px; object-fit: contain; display: block; }
+.continue .ico .ico3d { width: 100%; height: 100%; object-fit: contain; }
+.mexam span .ico3d { width: 1.4em; height: 1.4em; object-fit: contain; vertical-align: middle; margin: -4px 4px 0 0; }
+.roomic .ico3d { width: 1em; height: 1em; object-fit: contain; }
+
+/* ================= Glass: renk tonları (ana menü + tema ekranları) ================= */
+/* ----- renk tonları ----- */
+html, html[data-gtone="aurora"] {   /* varsayılan: mor ve yeşil */
+  --g1: #a855f7; --g2: #22c55e; --g3: #14b8a6; --gbase: #3b1f6b;
+  --gtxt: #fff; --gpan: rgba(255,255,255,.14); --gpan2: rgba(255,255,255,.24); --gbrd: rgba(255,255,255,.28); --gbtn: rgba(255,255,255,.92); --gbtntx: #3b1f6b; --gshadow: rgba(20,10,60,.22); }
+html[data-gtone="frost"] {   /* buğulanmış cam: arkada soğuk renkli lekeler, önünde buğu katmanı (aşağıda) */
+  --g1: #7dd3fc; --g2: #c4b5fd; --g3: #5eead4; --gbase: #8796ab;
+  --gtxt: #1e293b; --gpan: rgba(255,255,255,.26); --gpan2: rgba(255,255,255,.46); --gbrd: rgba(255,255,255,.7); --gbtn: #1e293b; --gbtntx: #fff; --gshadow: rgba(30,41,59,.18); }
+html[data-gtone="ocean"] {   /* mavi ve turkuaz */
+  --g1: #3b82f6; --g2: #06b6d4; --g3: #2dd4bf; --gbase: #0c2d5a;
+  --gtxt: #fff; --gpan: rgba(255,255,255,.14); --gpan2: rgba(255,255,255,.24); --gbrd: rgba(255,255,255,.28); --gbtn: rgba(255,255,255,.92); --gbtntx: #0c2d5a; --gshadow: rgba(5,20,50,.25); }
+html[data-gtone="sunset"] {   /* turuncu ve pembe */
+  --g1: #fb923c; --g2: #ec4899; --g3: #f59e0b; --gbase: #5b1a3e;
+  --gtxt: #fff; --gpan: rgba(255,255,255,.15); --gpan2: rgba(255,255,255,.26); --gbrd: rgba(255,255,255,.3); --gbtn: rgba(255,255,255,.92); --gbtntx: #5b1a3e; --gshadow: rgba(60,10,30,.25); }
+
+/* ================= Glass: tema ekranları (html[data-head="glass"]) =================
+   Arka planda tonun renkleri açık bir buğu altında (yazılar koyu kalır, kitap sayfaları beyaz), üst çubuk / araç çubuğu / alt çubuk buzlu cam */
+html[data-head="glass"] body { background:
+    linear-gradient(rgba(246, 247, 252, .58), rgba(246, 247, 252, .58)),
+    radial-gradient(900px 650px at 10% 15%, var(--g1) 0%, transparent 62%),
+    radial-gradient(900px 650px at 92% 10%, var(--g2) 0%, transparent 62%),
+    radial-gradient(1000px 700px at 60% 105%, var(--g3) 0%, transparent 62%), var(--gbase); background-attachment: fixed; }
+html[data-head="glass"] .topbar { background: rgba(255, 255, 255, .42); backdrop-filter: blur(22px) saturate(1.5); border-bottom: 1px solid rgba(255, 255, 255, .65);
+  box-shadow: 0 8px 26px rgba(30, 30, 70, .12), inset 0 -1px 0 rgba(255, 255, 255, .4); }
+html[data-head="glass"] .tabs { background: rgba(255, 255, 255, .38); border: 1px solid rgba(255, 255, 255, .7); border-radius: 999px; padding: 5px; }
+html[data-head="glass"] .tab { border-radius: 999px; color: #2b2f45; }
+html[data-head="glass"] .tab:hover { background: rgba(255, 255, 255, .55); }
+html[data-head="glass"] .tab.on { background: #fff; color: var(--gbase); box-shadow: 0 4px 14px rgba(30, 30, 70, .18); }
+html[data-head="glass"][data-gtone="frost"] .tab.on { color: #1e293b; }
+html[data-head="glass"] .toolrail { background: rgba(255, 255, 255, .42); backdrop-filter: blur(22px) saturate(1.5); border: 1px solid rgba(255, 255, 255, .75); border-radius: 30px;
+  box-shadow: 0 16px 40px rgba(30, 30, 70, .2), inset 0 1px 0 rgba(255, 255, 255, .8); }
+html[data-head="glass"] .toolrail .iconbtn { border-radius: 50%; background: transparent; box-shadow: none; }
+html[data-head="glass"] .toolrail .iconbtn:hover { background: rgba(255, 255, 255, .6); }
+html[data-head="glass"] .bottombar { background: rgba(255, 255, 255, .45); backdrop-filter: blur(22px) saturate(1.5); border-top: 1px solid rgba(255, 255, 255, .7); }
+html[data-head="glass"] .pracmenu { background: rgba(255, 255, 255, .82); backdrop-filter: blur(24px) saturate(1.5); border: 1px solid rgba(255, 255, 255, .9); }
+html[data-head="glass"] .pracmenu .tab.on { background: var(--gbase); color: #fff; }
+html[data-head="glass"] .acmenu { background: rgba(255, 255, 255, .86); backdrop-filter: blur(24px) saturate(1.5); border: 1px solid rgba(255, 255, 255, .9); }
+html[data-head="glass"] .acbtn:not(.lisgo) { background: rgba(255, 255, 255, .55); border-color: rgba(255, 255, 255, .85); backdrop-filter: blur(14px) saturate(1.4); }
+html[data-head="glass"] .acbtn:not(.lisgo):hover { background: rgba(255, 255, 255, .85); }
+html[data-head="glass"] .acbtn.lisgo { background: var(--gbase); box-shadow: 0 6px 16px rgba(30, 30, 70, .22); }
+html[data-head="glass"] .iconbtn:not(.on) { background: rgba(255, 255, 255, .5); }
+html[data-head="glass"] .brand .gr, html[data-head="glass"] .brand .badge { box-shadow: 0 4px 14px rgba(30, 30, 70, .15); }
+
+/* ⚡ Hız modu (yavaş tahtalar): bulanıklık, animasyon ve geçişler kapalı; cam paneller daha opak */
+html[data-fast="1"] *, html[data-fast="1"] *::before, html[data-fast="1"] *::after {
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important; animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; }
+html[data-fast="1"][data-head="glass"] .topbar, html[data-fast="1"][data-head="glass"] .toolrail, html[data-fast="1"][data-head="glass"] .bottombar { background: rgba(255, 255, 255, .88); }
+html[data-fast="1"] .m2-glass .m2g, html[data-fast="1"] .m2-glass .m2orn { background-color: rgba(255, 255, 255, .2); }
+html[data-fast="1"][data-gtone="frost"] .m2-glass .m2g, html[data-fast="1"][data-gtone="frost"] .m2-glass .m2orn { background-color: rgba(255, 255, 255, .55); }
+html[data-fast="1"][data-gtone="frost"] .m2-glass::before { background: linear-gradient(180deg, rgba(236, 242, 248, .55), rgba(214, 224, 236, .45)); }
+
+/* ================= Glass: açılan pencereler ve ayrı sayfalar (2026-10-28) =================
+   Profil / PIN / sınıf / Listening–Speaking tema seçicisi; Multiple Choice + Written Exams (.yz), Sınav Okuma (.ok),
+   Term Grades (.nt), Ayarlar (.ay): paneller buzlu cam, seçili düğme tonun koyu rengi (--gbase), ana eylem düğmeleri de öyle */
+html[data-head="glass"] {
+  --cam: rgba(255, 255, 255, .58); --cam2: rgba(255, 255, 255, .72); --camkenar: rgba(255, 255, 255, .88);
+  --camgolge: 0 12px 34px rgba(30, 30, 70, .14), inset 0 1px 0 rgba(255, 255, 255, .7); --camblur: blur(22px) saturate(1.45);
+}
+/* — pencereler — */
+html[data-head="glass"] .roomov, html[data-head="glass"] .lookov { background: color-mix(in srgb, var(--gbase) 30%, rgba(240, 240, 250, .35)); backdrop-filter: blur(16px) saturate(1.3); }
+html[data-head="glass"] .roomcard, html[data-head="glass"] .lookcard { background: rgba(255, 255, 255, .8); border: 1px solid var(--camkenar); backdrop-filter: blur(30px) saturate(1.5);
+  box-shadow: 0 30px 80px rgba(20, 20, 60, .3), inset 0 1px 0 rgba(255, 255, 255, .9); }
+html[data-head="glass"] .roomgrid button, html[data-head="glass"] .proflist button, html[data-head="glass"] .proflist a, html[data-head="glass"] .pinpad button {
+  background: rgba(255, 255, 255, .62); border: 1px solid var(--camkenar); box-shadow: 0 4px 14px rgba(30, 30, 70, .1); }
+html[data-head="glass"] .roomgrid button:hover, html[data-head="glass"] .proflist button:hover, html[data-head="glass"] .proflist a:hover, html[data-head="glass"] .pinpad button:hover {
+  background: #fff; border-color: #fff; box-shadow: 0 8px 22px rgba(30, 30, 70, .16); }
+html[data-head="glass"] .roomgrid button.on, html[data-head="glass"] .xpick .xgrades button.on { background: var(--gbase); border-color: var(--gbase); color: #fff; }
+html[data-head="glass"] .roomgrid button.on small { color: rgba(255, 255, 255, .85); }
+html[data-head="glass"] .proflist .av { background: var(--gbase); }
+html[data-head="glass"] .proflist .profnew .av { background: #fff; color: var(--gbase); }
+html[data-head="glass"] .roomskip, html[data-head="glass"] .lookclose { background: rgba(255, 255, 255, .55); border: 1px solid var(--camkenar); border-radius: 999px; padding: 9px 20px; color: #3a3d55; }
+html[data-head="glass"] .xthemes button { background: rgba(255, 255, 255, .7); border: 1px solid var(--camkenar); border-radius: 18px;
+  box-shadow: inset 0 4px 0 var(--tc), 0 6px 18px rgba(30, 30, 70, .1); }
+html[data-head="glass"] .xthemes button:hover:not(:disabled) { background: #fff; box-shadow: inset 0 4px 0 var(--tc), 0 12px 26px rgba(30, 30, 70, .16); }
+/* — tema içi pencereler: Sınav Merkezi, isimli çıktı, dönem notları — */
+html[data-head="glass"] .grov { background: color-mix(in srgb, var(--gbase) 24%, rgba(240, 240, 250, .45)); backdrop-filter: blur(16px) saturate(1.3); }
+html[data-head="glass"] .grcard, html[data-head="glass"] .grtop { background: rgba(255, 255, 255, .8); border: 1px solid var(--camkenar); backdrop-filter: blur(28px) saturate(1.5);
+  box-shadow: 0 18px 44px rgba(20, 20, 60, .18), inset 0 1px 0 rgba(255, 255, 255, .9); }
+html[data-head="glass"] .dcls button { background: rgba(255, 255, 255, .62); border: 1px solid var(--camkenar); box-shadow: 0 3px 10px rgba(30, 30, 70, .08); }
+html[data-head="glass"] .dcls button:hover { background: #fff; }
+html[data-head="glass"] .dcls button.on { background: var(--gbase); border-color: var(--gbase); color: #fff; }
+html[data-head="glass"] .dcls button.on small { color: rgba(255, 255, 255, .85); }
+/* genel ikincil düğme (.mbtn: Vazgeç, Geri, Print …): bej yerine buzlu cam; seçili hâller kendi renginde kalır */
+html[data-head="glass"] .mbtn:not(.on) { background: rgba(255, 255, 255, .62); border: 1px solid var(--camkenar); box-shadow: 0 3px 10px rgba(30, 30, 70, .08); }
+html[data-head="glass"] .mbtn:not(.on):hover { background: #fff; }
+html[data-head="glass"] .spexam .seg { background: rgba(255, 255, 255, .45); border: 1px solid rgba(255, 255, 255, .75); }
+html[data-head="glass"] .spexam .seg button.on { background: var(--gbase); color: #fff; }
+/* — Multiple Choice / Written Exams — */
+html[data-head="glass"] .yz .side { background: rgba(255, 255, 255, .26); border-right: 1px solid rgba(255, 255, 255, .6); backdrop-filter: var(--camblur); }
+html[data-head="glass"] .yz .blk, html[data-head="glass"] .ok .card, html[data-head="glass"] .nt .ntcard, html[data-head="glass"] .ay .box {
+  background: var(--cam); border: 1px solid var(--camkenar); backdrop-filter: var(--camblur); box-shadow: var(--camgolge); }
+html[data-head="glass"] .yz .home, html[data-head="glass"] .ayhead .home, html[data-head="glass"] .yz .outs button, html[data-head="glass"] .yz .bkbar button,
+html[data-head="glass"] .yz .ycnt button, html[data-head="glass"] .ok .btn, html[data-head="glass"] .ok .okc, html[data-head="glass"] .ok .oktools button,
+html[data-head="glass"] .ok .okg button, html[data-head="glass"] .nt .ntc, html[data-head="glass"] .nt .ntbtn, html[data-head="glass"] .ay .btn, html[data-head="glass"] .ay .ccard {
+  background: var(--cam2); border: 1px solid var(--camkenar); box-shadow: 0 3px 10px rgba(30, 30, 70, .08); }
+html[data-head="glass"] .yz .home:hover, html[data-head="glass"] .ayhead .home:hover, html[data-head="glass"] .yz .outs button:hover:not(:disabled), html[data-head="glass"] .ok .btn:hover,
+html[data-head="glass"] .ok .oktools button:hover, html[data-head="glass"] .nt .ntbtn:hover, html[data-head="glass"] .ay .btn:hover { background: #fff; }
+html[data-head="glass"] .yz .seg, html[data-head="glass"] .ay .seg { background: rgba(255, 255, 255, .45); border: 1px solid rgba(255, 255, 255, .75); }
+html[data-head="glass"] .yz .seg button.on, html[data-head="glass"] .yz .bkbar button.on, html[data-head="glass"] .ok .okc.on, html[data-head="glass"] .nt .ntc.on,
+html[data-head="glass"] .ay .ccard.on { background: var(--gbase); border-color: var(--gbase); color: #fff; }
+html[data-head="glass"] .yz .go, html[data-head="glass"] .ok .btn.pri { background: var(--gbase); color: #fff; border-color: var(--gbase); box-shadow: 0 8px 20px rgba(30, 30, 70, .22); }
+html[data-head="glass"] .yz .chk:hover { background: rgba(255, 255, 255, .55); }
+html[data-head="glass"] .yz .ykrow.on { background: rgba(255, 255, 255, .7); }
+html[data-head="glass"] .yz .ytka button { background: rgba(255, 255, 255, .7); }
+/* — Sınav Okuma — */
+html[data-head="glass"] .ok .oktree { background: rgba(255, 255, 255, .3); border-right: 1px solid rgba(255, 255, 255, .6); backdrop-filter: var(--camblur); }
+html[data-head="glass"] .ok .okex:hover { background: rgba(255, 255, 255, .55); }
+html[data-head="glass"] .ok .okex.on { background: var(--gbase); color: #fff; }
+html[data-head="glass"] .ok .okdeneme { background: rgba(255, 255, 255, .35); }
+/* — Term Grades — */
+html[data-head="glass"] .nt .ntt tr.avg td { background: rgba(255, 255, 255, .55); }
+html[data-head="glass"] .nt .ntt th, html[data-head="glass"] .nt .ntt td { border-bottom-color: rgba(43, 52, 96, .1); }
+/* — Ayarlar — */
+html[data-head="glass"] .ay .note { background: rgba(255, 255, 255, .5); }
+html[data-head="glass"] .ay .row input, html[data-head="glass"] .ay .row select, html[data-head="glass"] .ay textarea { background: rgba(255, 255, 255, .85); }
+/* ⚡ hız modunda bulanıklık yok: cam paneller daha opak */
+html[data-fast="1"][data-head="glass"] .roomcard, html[data-fast="1"][data-head="glass"] .yz .blk, html[data-fast="1"][data-head="glass"] .ok .card,
+html[data-fast="1"][data-head="glass"] .nt .ntcard, html[data-fast="1"][data-head="glass"] .ay .box { background: rgba(255, 255, 255, .9); }
+html[data-fast="1"][data-head="glass"] .yz .side, html[data-fast="1"][data-head="glass"] .ok .oktree { background: rgba(255, 255, 255, .7); }

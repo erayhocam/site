@@ -203,3 +203,12 @@ body.cl-surukle, body.cl-surukle * { -webkit-user-select: none !important; user-
 .cl-sekme { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .cl-sekme a { white-space: nowrap; }
 @media (max-width: 560px) { .cl-sekme a { padding: 8px 12px; font-size: 14px; } }
+
+/* ---------- oyunlar ---------- */
+.cl-oyun-sar { margin-top: 14px; padding: 6px; border-radius: 22px; overflow: hidden; }
+.cl-oyun-cerceve { display: block; width: 100%; height: calc(100vh - 170px); min-height: 560px; border: 0; border-radius: 16px; background: #fff; }
+@media (max-width: 560px) { .cl-oyun-sar { padding: 0; margin-left: -6px; margin-right: -6px; } .cl-oyun-cerceve { height: calc(100vh - 130px); border-radius: 12px; } }
+@media (max-width: 600px) {
+  .cl-sekme { display: grid; grid-template-columns: 1fr 1fr; border-radius: 20px; width: 100%; box-sizing: border-box; }
+  .cl-sekme a { text-align: center; border-radius: 14px; }
+}

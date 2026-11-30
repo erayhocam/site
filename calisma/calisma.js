@@ -183,12 +183,13 @@
   function temaGoster(kod, sekme) {
     return tema(kod).then(function (t) {
       if (!t) return bulunamadi();
-      sekme = sekme === 'kagit' || sekme === 'gramer' ? sekme : 'kelime';
+      sekme = sekme === 'kagit' || sekme === 'gramer' || sekme === 'oyun' ? sekme : 'kelime';
       var ust = yol([['Sınıflar', '#/s'], [t.sinif + '. Sınıf', '#/s/' + t.sinif], ['Tema ' + t.no]]) +
         '<div class="cl-baslik"><h1>' + esc(t.title) + '</h1><p>' + esc(t.titleTr) + ' · ' + t.sinif + '. Sınıf, Tema ' + t.no + '</p></div>' +
         '<div class="cl-sekme eh-cam"><a href="#/t/' + kod + '" class="' + (sekme === 'kelime' ? 'on' : '') + '">📚 Kelimeler</a>' +
         ((t.gramer || []).length ? '<a href="#/t/' + kod + '/gramer" class="' + (sekme === 'gramer' ? 'on' : '') + '">📐 Dil Bilgisi</a>' : '') +
-        '<a href="#/t/' + kod + '/kagit" class="' + (sekme === 'kagit' ? 'on' : '') + '">📝 Çalışma Kâğıtları</a></div>';
+        '<a href="#/t/' + kod + '/kagit" class="' + (sekme === 'kagit' ? 'on' : '') + '">📝 Çalışma Kâğıtları</a>' +
+        '<a href="#/t/' + kod + '/oyun" class="' + (sekme === 'oyun' ? 'on' : '') + '">🎮 Oyunlar</a></div>';
       if (sekme === 'kelime') {
         ciz(ust + '<div class="cl-izgara">' +
           '<a class="cl-kart eh-cam" style="--renk:var(--eh-bronz)" href="#/t/' + kod + '/k/hepsi"><div class="ust"><span class="ikon">🎲</span>' + rozet(ogeEnIyi(kod, 'hepsi')) + '</div>' +
@@ -196,6 +197,13 @@
           t.kategoriler.map(function (k) {
             return '<a class="cl-kart eh-cam" style="--renk:' + esc(t.color) + '" href="#/t/' + kod + '/k/' + k.i + '"><div class="ust"><span class="ikon">' + esc(k.icon || '📘') + '</span>' + rozet(ogeEnIyi(kod, 'k' + k.i)) + '</div>' +
               '<h3>' + esc(k.cat) + '</h3><p>' + esc(k.tr) + ' · ' + k.n + ' kelime</p></a>';
+          }).join('') + '</div>');
+      } else if (sekme === 'oyun') {
+        ciz(ust + '<p class="cl-not" style="margin:14px 4px 0">Temanın kelimeleri ve cümleleriyle oyna. Oyun sonuçları kaydedilmez; ' +
+          (oturum && oturum.tur === 'ogrenci' ? 'oyunda adın görünür.' : 'giriş yaparsan oyunda adın görünür.') + '</p>' +
+          '<div class="cl-izgara iki">' + OYUNLAR.map(function (o) {
+            return '<a class="cl-kart eh-cam" style="--renk:' + o[4] + '" href="#/t/' + kod + '/oyun/' + o[0] + '"><div class="ust"><span class="ikon">' + o[1] + '</span></div>' +
+              '<h3>' + o[2] + '</h3><p>' + o[3] + '</p></a>';
           }).join('') + '</div>');
       } else if (sekme === 'gramer') {
         return getir(kod + '/gramer.json').then(function (G) {
@@ -642,6 +650,26 @@
     });
   }
 
+  // ---------- oyunlar (İDK Games; tek oyunculu, sonuç kaydedilmez) ----------
+  var OYUNLAR = [
+    ['box', '💥', 'Renkli Kutu Patlatma', 'İngilizce ve Türkçe kelimeleri eşleştir; 4 dakikada bütün kutuları patlat!', '#9C27B0'],
+    ['penalty', '⚽', 'Penaltı Ligi', 'Soruyu bil, golü at! Doğru cevap gol, yanlış cevapta kaleci kurtarır. 5 atış.', '#2E7D32'],
+    ['boss', '👾', 'Patron Savaşı', 'Kelimeleri bilerek canavara hasar ver; kombolarla patronu devir!', '#FF5722'],
+    ['train', '🚂', 'Cümle Treni', 'Vagonları doğru sıraya dizerek cümleyi kur.', '#00ACC1'],
+    ['piece', '🧩', 'Eksik Parça', 'Cümledeki eksik parçayı bul ve yerine yerleştir.', '#00897B'],
+    ['detective', '🕵️', 'Hata Avcısı', 'Cümledeki dil bilgisi hatasını yakala ve doğrusunu seç. 10 vaka.', '#F57F17'],
+  ];
+  function oyunGoster(kod, g) {
+    return tema(kod).then(function (t) {
+      var o = OYUNLAR.filter(function (x) { return x[0] === g; })[0];
+      if (!t || !o) return bulunamadi();
+      var ad = oturum && oturum.tur === 'ogrenci' && oturum.ad ? oturum.ad : 'Misafir';
+      ciz(yol([['Sınıflar', '#/s'], [t.sinif + '. Sınıf', '#/s/' + t.sinif], ['Tema ' + t.no, '#/t/' + kod + '/oyun'], [o[2]]]) +
+        '<div class="cl-oyun-sar eh-cam"><iframe class="cl-oyun-cerceve" title="' + esc(o[2]) + '" src="/calisma/oyun/oyun.html?v=1&t=' + encodeURIComponent(kod) +
+        '&g=' + g + '&ad=' + encodeURIComponent(ad) + '" allow="autoplay; fullscreen" allowfullscreen></iframe></div>');
+    });
+  }
+
   function bulunamadi() { ciz('<div class="cl-baslik"><h1>Sayfa bulunamadı</h1><p><a href="#/s">Sınıflara dön</a></p></div>'); }
 
   // ---------------- yönlendirme ----------------
@@ -656,6 +684,7 @@
     else if (h[0] === 's') is = temalarGoster(parseInt(h[1], 10));
     else if (h[0] === 't' && h[2] === 'ks' && h[3]) is = kagitGoster(h[1], h[3]);
     else if (h[0] === 't' && h[2] === 'g' && h[3] != null) is = gramerGoster(h[1], +h[3]);
+    else if (h[0] === 't' && h[2] === 'oyun' && h[3]) is = oyunGoster(h[1], h[3]);
     else if (h[0] === 't' && h[2] === 'k' && h[3] != null && h[4]) {
       is = h[4] === 'kart' ? kartGoster(h[1], h[3]) : h[4] === 'yaz' ? yazGoster(h[1], h[3]) : testGoster(h[1], h[3], h[4]);
     }

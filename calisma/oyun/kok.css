@@ -1,0 +1,7 @@
+/* erayhocam.com — Oyunlar: tek oyuncu için takım / sınıf / derbi / kura bölümlerini gizler */
+[onclick*="ModeSelection('team')"], [onclick*="ModeSelection('class')"], [onclick*="ModeSelection('derby')"],
+[onclick*="drawPenaltyNewStudent"], [onclick*="openPenaltySoundStudio"], [onclick*="PenaltySound"],
+#piece-team-topbar, #piece-split-board, #detective-class-topbar, #detective-team-topbar, #penalty-derby-scoreboard,
+[onclick*="showScreen('screen-leaderboard')"], [onclick*="showScreen('screen-class-list')"], [onclick*="skipBossStudent"],
+[onclick*="showScreen('screen-draw')"], #eg-yok-fab, [onclick*="openLeaderboard"] { display: none !important; }
+body { overscroll-behavior: contain; }
