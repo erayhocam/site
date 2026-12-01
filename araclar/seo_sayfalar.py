@@ -19,7 +19,9 @@ VERI = os.path.join(KOK, "calisma", "veri")
 CIKTI = os.path.join(KOK, "ingilizce")
 EK = os.path.join(KOK, "araclar", "seo_ek")
 SITE = "https://erayhocam.com"
-SURUM = "3"  # ingilizce.css / ingilizce.js değişince artır
+SURUM = "4"  # ingilizce.css / ingilizce.js değişince artır
+ARAMA_SURUM = "1"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
+ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()
 
 SABIT = [("/", "1.0"), ("/calisma/", "0.9"), ("/sinav/", "0.8"), ("/veli/", "0.7"), ("/sinav/odev/", "0.5")]
@@ -113,7 +115,7 @@ def sayfa(yol, baslik, aciklama, kirinti, govde):
   <span><a href="/ingilizce/">Bütün sınıflar ve temalar</a> · <a href="/calisma/">Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</a></span>
 </footer>
 <script src="/ingilizce/ingilizce.js?v={SURUM}" defer></script>
-<script src="/ortak/sayac.js?v=1" defer></script>
+{'<script src="/ortak/arama.js?v=' + ARAMA_SURUM + '" defer></script>' + chr(10) if 'data-arama' in govde else ''}<script src="/ortak/sayac.js?v=1" defer></script>
 </body>
 </html>
 """
@@ -222,7 +224,7 @@ def tema_govde(t, K, G, kyollar, onceki, sonraki):
     p.append(f'<section class="ig-bolum"><h2>🔤 {e(ad)} kelimeleri</h2>'
              '<p>Kelimeler konularına göre gruplandı. 🔊 düğmesine basarak okunuşunu dinleyebilirsin.</p>')
     for ci, c in enumerate(K):
-        p.append(f'<div class="ig-kat eh-cam"><h3>{e(c.get("icon", ""))} {e(c["cat"])} <small>{e(c["tr"])} · {len(c["words"])}</small>'
+        p.append(f'<div class="ig-kat eh-cam" id="kelime-{ci}"><h3>{e(c.get("icon", ""))} {e(c["cat"])} <small>{e(c["tr"])} · {len(c["words"])}</small>'
                  f'<a href="/calisma/#/t/{kod}/k/{ci}">Alıştırma yap →</a></h3><table class="ig-kelimeler"><tbody>'
                  + "".join(f'<tr><td><button class="ig-ses" type="button" data-soyle="{e(w[0])}" aria-label="{e(w[0])} — dinle">🔊</button>{e(w[0])}</td><td>{e(w[1])}</td></tr>'
                            for w in c["words"])
@@ -266,6 +268,9 @@ def main():
     siniflar = sorted({t["sinif"] for t in temalar})
     say = {"tema": 0, "konu": 0}
     yollar = {}
+    # 🔍 arama dizini (küçük olsun diye diziler): T temalar [ad, Türkçe ad, sınıf, adres] · K konular [Türkçe, İngilizce, tema sırası, adres eki]
+    #    W kelimeler [İngilizce, Türkçe, tema sırası, kategori sırası]  → /ingilizce/arama.json, /ortak/arama.js okur
+    arama = {"T": [], "K": [], "W": []}
 
     for t in temalar:
         kod, sinif = t["kod"], t["sinif"]
@@ -286,6 +291,16 @@ def main():
             if k.get("ws"):
                 gr.setdefault(f"gr{k['ws']}", y)
         yollar[kod] = {"tema": tyol[kod], "g": kyollar, "gr": gr}
+        ti = len(arama["T"])
+        arama["T"].append([ad, t["titleTr"], sinif, tyol[kod]])
+        for k, y in zip(G["topics"], kyollar):
+            arama["K"].append([duz(k["tr"]), duz(k.get("en", "")), ti, y[len(tyol[kod]):]])
+        goruldu = set()
+        for ci, c in enumerate(K):
+            for w in c["words"]:
+                if (w[0].lower(), w[1]) not in goruldu:
+                    goruldu.add((w[0].lower(), w[1]))
+                    arama["W"].append([w[0], w[1], ti, ci])
         ayni = [x for x in temalar if x["sinif"] == sinif]
         j = ayni.index(t)
         onceki = (ayni[j - 1], tyol[ayni[j - 1]["kod"]]) if j else None
@@ -309,7 +324,7 @@ def main():
     for s in siniflar:
         ts = [t for t in temalar if t["sinif"] == s]
         govde = (f'<div class="ig-bas eh-cam"><h1>{s}. Sınıf İngilizce</h1>'
-                 f'<p>{s}. sınıf İngilizce temalarının kelime listeleri ve dil bilgisi konu anlatımları. Bir tema seç.</p>'
+                 f'<p>{s}. sınıf İngilizce temalarının kelime listeleri ve dil bilgisi konu anlatımları. Bir tema seç.</p>' + ARAMA_KUTUSU
                  + '<div class="cl-dugmeler">' + dugme(f"/calisma/#/s/{s}", "✏️ Bu sınıfın alıştırmaları", "kucuk") + "</div></div>"
                  + '<div class="cl-izgara ig-iki">'
                  + "".join(f'<a class="cl-kart eh-cam ig-renkli" style="{renk(t["color"], 0.2)}" href="{e(tyol[t["kod"]])}">'
@@ -325,7 +340,7 @@ def main():
     # genel sayfa
     govde = ('<div class="ig-bas eh-cam"><h1>İngilizce Kelimeler ve Konu Anlatımları</h1>'
              '<p>5, 6, 7 ve 8. sınıf İngilizce temalarının kelime listeleri (Türkçe anlamları ve okunuşlarıyla) ve dil bilgisi konu anlatımları. Sınıfını seç. '
-             'Öğrendiklerini pekiştirmek için <a href="/calisma/">Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</a> bölümüne geç.</p></div>'
+             'Öğrendiklerini pekiştirmek için <a href="/calisma/">Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</a> bölümüne geç.</p>' + ARAMA_KUTUSU + '</div>'
              '<div class="cl-izgara ig-dort">'
              + "".join(f'<a class="cl-kart cl-sinif eh-cam ig-renkli" style="{renk(SINIF_RENK.get(s, "#3d8aa6"), 0.24)}" href="/ingilizce/{s}-sinif/">'
                        f'<span class="rakam">{s}</span><h3>{s}. Sınıf</h3>'
@@ -336,6 +351,10 @@ def main():
                              "5, 6, 7 ve 8. sınıf İngilizce temalarına göre kelime listeleri, dil bilgisi konu anlatımları, çalışma kâğıtları ve oyunlar.",
                              [("Ana sayfa", "/"), ("İngilizce", "/ingilizce/")], govde))
     adresler.insert(0, ("/ingilizce/", "0.9"))
+
+    # 🔍 arama dizini
+    with open(os.path.join(CIKTI, "arama.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(arama, f, ensure_ascii=False, separators=(",", ":"))
 
     # uygulamanın (/calisma/) bu sayfalara bağlanması için adres listesi
     with open(os.path.join(VERI, "ingilizce_yollar.json"), "w", encoding="utf-8", newline="\n") as f:

@@ -12,7 +12,8 @@
 .ig-konu strong { display: block; color: var(--eh-lacivert); font-size: 16px; }
 .ig-konu small { display: block; color: var(--eh-soluk); font-size: 13.5px; margin-top: 2px; }
 .ig-izgara { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-.ig-kat { padding: 16px 18px; margin-top: 14px; }
+.ig-kat { padding: 16px 18px; margin-top: 14px; scroll-margin-top: 96px; }
+.ig-kat:target { box-shadow: 0 0 0 3px rgba(61, 138, 166, .45), var(--eh-golge, none); }   /* aramadan gelinen kelime grubu */
 .ig-kat h3 { margin: 0 0 10px; font-size: 18px; color: var(--eh-lacivert); display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
 .ig-kat h3 small { color: var(--eh-soluk); font-weight: 600; font-size: 14px; }
 .ig-kat h3 a { margin-left: auto; font-size: 13.5px; font-weight: 750; color: var(--eh-petrol-koyu); text-decoration: none; }
