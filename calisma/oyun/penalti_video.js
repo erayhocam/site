@@ -2,8 +2,8 @@
    Klipler: _oyunlar/penalti/  (ana.jpg = bütün kliplerin başladığı kare)
      gelis.mp4            futbolcu topu diker, geri çekilir (soru başında bir kez)
      bekle.mp4            bekleyiş (döngü) — soru ekrandayken
-     gol1.mp4 … gol6      şut + GOL      (cevap doğruysa rastgele biri)
-     kurtaris1.mp4 … 6    şut + KURTARIŞ (cevap yanlışsa rastgele biri)
+     gol1.mp4 … gol5      şut + GOL      (cevap doğruysa rastgele biri; dosya eklenince say() sayısını artır)
+     kurtaris1.mp4 … 4    şut + KURTARIŞ (cevap yanlışsa rastgele biri; olmayan dosya istenirse 404 olur)
    En az bir gol ve bir kurtarış klibi varsa video sahnesi açılır; yoksa eski fotoğraflı saha aynen çalışır.
    Akış: seçenek seçilir → yalnızca "kilitlenir" (doğru/yanlış gösterilmez) → şut klibi oynar →
          sonuç klipte görülür; AN saniyesinde skor, GOAL/KURTARDI yazısı ve doğru cevap gelir.
@@ -20,7 +20,7 @@
   // ---------- klipleri yokla ----------
   const K = { gelis: [], bekle: [], gol: [], kurtaris: [] };
   const say = (ad, n) => Array.from({ length: n }, (_, i) => ad + (i + 1));
-  const ADAY = { gelis: ['gelis'], bekle: ['bekle'], gol: say('gol', 6), kurtaris: say('kurtaris', 6) };
+  const ADAY = { gelis: ['gelis'], bekle: ['bekle'], gol: say('gol', 5), kurtaris: say('kurtaris', 4) };
   // sırayla yoklanır: gol1 varsa gol2'ye bakılır; ilk eksikte durur (numaralar boşluksuz olmalı)
   function yokla(tur, n) {
     const ad = ADAY[tur][n]; if (!ad) return;

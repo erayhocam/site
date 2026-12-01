@@ -80,7 +80,7 @@ def sayfa(yol, baslik, aciklama, kirinti, govde):
 <link rel="icon" href="/ortak/logo/es-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/ortak/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="/ortak/tema.css?v=2">
-<link rel="stylesheet" href="/calisma/calisma.css?v=8">
+<link rel="stylesheet" href="/calisma/calisma.css?v=9">
 <link rel="stylesheet" href="/ingilizce/ingilizce.css?v={SURUM}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
@@ -136,7 +136,7 @@ def dugme(href, metin, tur=""):
 
 
 def ornek(en, tr):
-    return (f'<div class="gr-ornek"><button class="cl-ses" type="button" data-soyle="{e(duz(en))}" aria-label="Dinle">🔊</button>'
+    return (f'<div class="gr-ornek"><button class="cl-ses" type="button" data-soyle="{e(duz(en))}" aria-label="{e(kisalt(duz(en), 80))} — dinle">🔊</button>'
             f'<div><div class="gr-en">{md(en)}</div>' + (f'<div class="gr-tr">{e(tr)}</div>' if tr else "") + "</div></div>")
 
 

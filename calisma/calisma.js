@@ -242,8 +242,9 @@
 
   var ETKINLIKLER = [
     ['kart', '🃏', 'Kelime kartları', 'Kartı çevir, anlamını gör, dinle'],
-    ['en-tr', '🇬🇧', 'İngilizce → Türkçe', 'Kelimenin Türkçesini seç'],
-    ['tr-en', '🇹🇷', 'Türkçe → İngilizce', 'Türkçesi verilen kelimeyi bul'],
+    // bayraklar emoji değil SVG: Windows'taki Chrome/Edge bayrak emojisi yerine "GB" / "TR" harfleri gösteriyor
+    ['en-tr', '<svg class="cl-bayrak" viewBox="0 0 60 30" width="34" height="17" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2"/><path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></svg>', 'İngilizce → Türkçe', 'Kelimenin Türkçesini seç'],
+    ['tr-en', '<svg class="cl-bayrak" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#E30A17"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.25" cy="10" r="4" fill="#E30A17"/><polygon points="13.80,10.00 15.49,9.41 15.53,7.62 16.61,9.05 18.32,8.53 17.30,10.00 18.32,11.47 16.61,10.95 15.53,12.38 15.49,10.59" fill="#fff"/></svg>', 'Türkçe → İngilizce', 'Türkçesi verilen kelimeyi bul'],
     ['dinle', '🎧', 'Dinle ve seç', 'Duyduğun kelimeyi seç'],
     ['yaz', '✍️', 'Yazarak öğren', 'Türkçesini gör, İngilizcesini yaz'],
   ];
@@ -446,6 +447,14 @@
     function kur() {
       paper.innerHTML = W.html; got = new Set(); ilk = new Map(); yanlisSay = 0; kaydedildi = ''; bas = Date.now();
       oncedenGordu = oku(GORULEN, []).indexOf(anahtarK) >= 0;
+      // ✏️ ekranda cevaplanamayan bölümler (boşluk doldurma "gaps", serbest yazma): öğrenci neden yazamadığını anlasın
+      Array.prototype.forEach.call(paper.querySelectorAll('.wsec'), function (s) {
+        if (s.closest('.key') || s.querySelector(QSEL)) return;
+        if (!s.querySelector('.blank, .wline')) return;
+        var h = s.querySelector('h3'); if (!h) return;
+        h.insertAdjacentHTML('afterend', '<p class="ks-yaz-not" style="margin:2px 0 8px;font-size:13px;font-weight:700;color:#8a5a00;background:#fff6e0;border-radius:8px;padding:4px 10px;display:inline-block">' +
+          '✏️ Bu bölüm ekranda cevaplanmaz: defterine ya da PDF\'e yaz.</p>');
+      });
       secimBirak(); sigdir(); guncelle();
     }
     function hepsi() { return Array.prototype.slice.call(paper.querySelectorAll(QSEL)).filter(function (e) { return !e.closest('.key'); }); }
