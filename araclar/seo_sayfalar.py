@@ -25,6 +25,7 @@ ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi a
 BUGUN = datetime.date.today().isoformat()
 
 SABIT = [("/", "1.0"), ("/calisma/", "0.9"), ("/sinav/", "0.8"), ("/veli/", "0.7"), ("/sinav/odev/", "0.5")]
+SINAV_KOK = r"D:\Projelerim\sinav-hazirlik"   # deneme sayfaları buradan okunur (site haritası için)
 YASAK = re.compile(r"E-Ray\b|(?i:bart[ıi]n|ortaokulu)")  # okul adı vb. sızmasın (calisma_aktar.py ile aynı ilke)
 
 TR = str.maketrans("çğıöşüÇĞİÖŞÜâîû", "cgiosucgiosuaiu")
@@ -360,6 +361,12 @@ def main():
     with open(os.path.join(VERI, "ingilizce_yollar.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(yollar, f, ensure_ascii=False, separators=(",", ":"))
 
+    # 🔗 Sınava Hazırlık denemelerinin kendi sayfaları (/sinav/<kod>/; sinav-hazirlik/_araclar/sinav_sayfalari.js üretir)
+    if os.path.isdir(SINAV_KOK):
+        for d in sorted(os.listdir(SINAV_KOK)):
+            f = os.path.join(SINAV_KOK, d, "index.html")
+            if os.path.isfile(f) and open(f, encoding="utf-8").read(80).startswith("<!-- Otomatik üretildi: _araclar/sinav_sayfalari.js"):
+                adresler.append((f"/sinav/{d}/", "0.7"))
     # site haritası
     satirlar = [f"  <url><loc>{SITE}{y}</loc><lastmod>{BUGUN}</lastmod><priority>{p}</priority></url>" for y, p in SABIT + adresler]
     with open(os.path.join(KOK, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
