@@ -100,7 +100,7 @@
       '<div class="og-ozet"><div class="eh-cam"><b>' + calisan + '</b><span>çalışmış öğrenci</span></div><div class="eh-cam"><b>' + hafta + '</b><span>bu hafta çalışan</span></div>' +
       '<div class="eh-cam"><b>' + toplam + '</b><span>toplam etkinlik</span></div><div class="eh-cam"><b>' + l.length + '</b><span>öğrenci</span></div></div>' +
       '<div class="og-filtre">' + ['hepsi'].concat(siniflar).map(function (s) { return '<button data-s="' + esc(s) + '" class="' + (s === sinifFiltre ? 'on' : '') + '">' + (s === 'hepsi' ? 'Bütün sınıflar' : s === 'diger' ? 'Sınıfı belirsiz' : esc(s)) + '</button>'; }).join('') +
-      '<button id="son-btn">🕒 Son etkinlikler</button><button id="ziy-btn">📈 Ziyaretler</button></div>' +
+      '<button id="son-btn">🕒 Son etkinlikler</button><button id="ziy-btn">📈 Ziyaretler</button><button id="ana-btn">📊 Sınav analizi</button></div>' +
       '<div class="og-kutu eh-cam"><table class="og-tablo"><thead><tr><th data-o="ad">Öğrenci</th><th>Sınıf</th><th data-o="son">Son çalışma</th><th>Bu hafta</th><th data-o="kayit">Toplam</th><th data-o="ort">Ort. başarı</th><th>Tema</th></tr></thead><tbody>' +
       l.map(function (o) {
         return '<tr class="tik" data-no="' + esc(o.no) + '"><td><b>' + esc(o.ad) + '</b> <span class="sol">' + esc(o.no) + '</span></td><td>' + (esc(o.sinif) || '<span class="sol">—</span>') + '</td><td>' + tarih(o.son) + '</td>' +
@@ -111,6 +111,95 @@
     $app.querySelectorAll('tr.tik').forEach(function (tr) { tr.onclick = function () { ogrenci(tr.dataset.no); }; });
     document.getElementById('son-btn').onclick = sonEtkinlikler;
     document.getElementById('ziy-btn').onclick = function () { ziyaretler(30); };
+    document.getElementById('ana-btn').onclick = function () { analiz(); };
+  }
+
+  // ---------- 📊 sınav analizi (deneme + kazanım takip + yazılı; hesap sunucuda: ogretmen_sinav_analizi) ----------
+  var ANALIZ = null, analizSube = 'hepsi';
+  function sayi(n) { if (n == null || n === '') return '—'; var v = Math.round(Number(n) * 100) / 100; return String(v).replace('.', ','); }
+  function analiz(sube) {
+    if (sube) analizSube = sube;
+    if (!ANALIZ) {
+      $app.innerHTML = '<p class="cl-yukleniyor">Yükleniyor…</p>';
+      return rpc('ogretmen_sinav_analizi', { p_token: token }).then(function (a) {
+        if (a === null) return oturumBitti();
+        ANALIZ = a; analiz();
+      }).catch(function () { $app.innerHTML = '<p class="cl-yukleniyor">Yüklenemedi. Sayfayı yenile.</p>'; });
+    }
+    var A = ANALIZ, S = analizSube, hep = S === 'hepsi';
+    var secili = function (x) { return hep || x.sube === S; };
+    var kutu = function (baslik, alt, ic) { return '<div class="og-kutu eh-cam" style="padding:16px 18px"><h3 style="margin:0;color:var(--eh-lacivert)">' + baslik + '</h3>' +
+      (alt ? '<p class="sol" style="margin:4px 0 10px;font-size:13px">' + alt + '</p>' : '') + ic + '</div>'; };
+    var bos = '<p class="sol">Bu şube için veri yok.</p>';
+    var renk = function (y) { return y >= 85 ? '#16a34a' : y >= 70 ? '#0d9488' : y >= 50 ? '#f59e0b' : '#e11d48'; };
+
+    // 1) denemeler: şube ortalamaları (10 soru; okul ortalamasıyla)
+    var D = A.denemeler.filter(secili), denHtml = bos;
+    if (D.length) {
+      var gruplar = {}; D.forEach(function (d) { (gruplar[d.id] = gruplar[d.id] || []).push(d); });
+      denHtml = '<table class="og-tablo"><thead><tr><th>Deneme</th><th>Şube</th><th>Giren</th><th>Ort. net</th><th style="width:38%">10 net üzerinden</th><th>Okul ort.</th></tr></thead><tbody>' +
+        Object.keys(gruplar).map(function (id) {
+          return gruplar[id].map(function (d, i) {
+            var ust = d.okul_ort != null && d.ort != null ? (Number(d.ort) >= Number(d.okul_ort) ? 'color:#16a34a' : 'color:#e11d48') : '';
+            return '<tr><td>' + (i ? '' : '<b>' + esc(d.ad || id) + '</b>' + (d.tarih ? '<div class="sol" style="font-size:12px">' + esc(d.tarih) + '</div>' : '')) + '</td><td>' + esc(d.sube) + '</td>' +
+              '<td class="sol">' + d.giren + '/' + d.mevcut + '</td><td><b style="' + ust + '">' + sayi(d.ort) + '</b></td><td>' + cubuk(Math.max(0, Number(d.ort) || 0), 10, 'var(--eh-petrol)') + '</td><td class="sol">' + sayi(d.okul_ort) + '</td></tr>';
+          }).join('');
+        }).join('') + '</tbody></table>';
+    }
+
+    // 2) en çok yanlış/boş bırakılan konular (tüm şubelerde aynı konu birleştirilir)
+    var K = {}, KL;
+    A.konular.filter(function (x) { return secili(x) && !/belirtilmemi/i.test(x.konu); }).forEach(function (x) {   // "Konusu karnede belirtilmemiş soru" konu değil
+      var a = x.kaynak + '|' + x.sinav + '|' + x.konu, k = K[a] || (K[a] = { konu: x.konu, kaynak: x.kaynak, sinav: x.sinav, hatali: 0, ogrenci: 0, subeler: [] });
+      k.hatali += x.hatali; k.ogrenci += x.ogrenci; if (k.subeler.indexOf(x.sube) < 0) k.subeler.push(x.sube);
+    });
+    KL = Object.keys(K).map(function (a) { return K[a]; }).filter(function (k) { return k.ogrenci >= 3; })
+      .sort(function (a, b) { return b.hatali / b.ogrenci - a.hatali / a.ogrenci || b.hatali - a.hatali; }).slice(0, 20);
+    var konuHtml = KL.length ? KL.map(function (k) {
+      var y = Math.round(100 * k.hatali / k.ogrenci);
+      return '<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><span>' + esc(k.konu) +
+        ' <span class="sol" style="font-size:12px">· ' + (k.kaynak === 'deneme' ? '🧪 ' : '📝 ') + esc(k.sinav) + (hep ? ' · ' + esc(k.subeler.join(', ')) : '') + '</span></span>' +
+        '<b style="white-space:nowrap">%' + y + ' <span class="sol" style="font-weight:600;font-size:12px">(' + k.hatali + '/' + k.ogrenci + ')</span></b></div>' + cubuk(y, 100, renk(100 - y)) + '</div>';
+    }).join('') : bos;
+
+    // 3) yazılı kazanımları (dönem raporu): şube ortalaması, en zayıftan
+    var R = {}, RL;
+    A.rapor.filter(secili).forEach(function (x) { var a = x.kod + '|' + x.ad, r = R[a] || (R[a] = { ad: x.ad, kod: x.kod, top: 0, n: 0 }); r.top += Number(x.ort) * x.n; r.n += x.n; });
+    RL = Object.keys(R).map(function (a) { var r = R[a]; r.ort = Math.round(r.top / r.n); return r; }).sort(function (a, b) { return a.ort - b.ort; });
+    var raporHtml = RL.length ? RL.map(function (r) {
+      return '<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><span>' + esc(r.ad) + ' <span class="sol" style="font-size:12px">· ' + esc(r.kod || '') + ' · ' + r.n + ' öğrenci</span></span>' +
+        '<b>%' + r.ort + '</b></div>' + cubuk(r.ort, 100, renk(r.ort)) + '</div>';
+    }).join('') : bos;
+
+    // 4) dikkat edilmesi gereken öğrenciler
+    var DK = A.dikkat.filter(secili);
+    var dikkatHtml = DK.length ? '<table class="og-tablo"><thead><tr><th>Öğrenci</th><th>Şube</th><th>Neden</th><th>Son netler</th></tr></thead><tbody>' + DK.map(function (o, i) {
+      var n = [];
+      if (o.son_katilmadi) n.push('<span class="cl-rozet">son denemeye katılmadı</span>');
+      if (o.son_bos) n.push('<span class="cl-rozet">İngilizce bölümünü boş bıraktı</span>');
+      if (o.son_net != null && o.onceki_net != null && o.son_net - o.onceki_net <= -2) n.push('<span class="cl-rozet">neti düştü: ' + sayi(o.onceki_net) + ' → ' + sayi(o.son_net) + '</span>');
+      var netler = (o.liste || []).map(function (e) { return e.katildi ? sayi(e.net) : '<span class="sol">—</span>'; }).join(' · ');
+      return '<tr class="tik" data-i="' + i + '"><td><b>' + esc(o.ad) + '</b> <span class="sol">' + esc(o.no) + '</span></td><td>' + esc(o.sube) + '</td><td>' + n.join(' ') + '</td><td style="white-space:nowrap">' + netler + '</td></tr>' +
+        '<tr class="og-ac" data-i="' + i + '" hidden><td colspan="4" style="background:rgba(255,255,255,.55)">' + (o.liste || []).map(function (e) {
+          return '<div style="display:flex;justify-content:space-between;gap:10px;padding:3px 0"><span>' + esc(e.ad) + '</span><b>' + (e.katildi ? sayi(e.net) + ' net' : '<span class="sol">girmedi</span>') + '</b></div>';
+        }).join('') + '</td></tr>';
+    }).join('') + '</tbody></table>' : '<p class="sol">Bu şubede dikkat gerektiren bir durum yok.</p>';
+
+    var hz = A.hazirlanma ? new Date(A.hazirlanma) : null;
+    $app.innerHTML = '<nav class="cl-yol"><a href="#" id="geri">‹ Bütün öğrenciler</a></nav>' +
+      '<div class="cl-baslik"><h1>Sınav analizi</h1><p>Deneme sınavları, kazanım takip (optik) sınavları ve yazılı kazanımları. Yalnız siz görürsünüz' +
+      (hz ? ' · ' + hz.toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + ' itibarıyla' : '') + '.</p></div>' +
+      '<div class="og-filtre">' + ['hepsi'].concat(A.subeler || []).map(function (s) { return '<button data-a="' + esc(s) + '" class="' + (s === S ? 'on' : '') + '">' + (s === 'hepsi' ? 'Bütün şubeler' : esc(s)) + '</button>'; }).join('') +
+      '<button id="yenile-btn">↻ Yenile</button></div>' +
+      kutu('🧪 Denemelerde şubeler', 'İngilizce bölümü (10 soru) net ortalaması, denemeye girenlere göre. Yeşil: okul ortalamasının üstü, kırmızı: altı.', denHtml) +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px">' +
+      kutu('❗ En çok yanlış ya da boş bırakılan konular', 'O konudan soru gelen öğrencilerin yüzde kaçı en az bir soruda yanlış/boş bıraktı (en az 3 öğrenci). 🧪 deneme · 📝 kazanım takip sınavı.', konuHtml) +
+      kutu('📘 Yazılı kazanımları', 'Dönem raporundaki kazanım başarısının şube ortalaması, en zayıftan.', raporHtml) + '</div>' +
+      kutu('👀 Dikkat edilmesi gereken öğrenciler', 'Son denemeye katılmayanlar, son denemede İngilizce bölümünü boş bırakanlar ve katıldığı son iki denemede neti 2 ya da daha çok düşenler. Satıra dokununca bütün denemeleri açılır.', dikkatHtml);
+    document.getElementById('geri').onclick = function (e) { e.preventDefault(); liste(); };
+    document.getElementById('yenile-btn').onclick = function () { ANALIZ = null; analiz(); };
+    $app.querySelectorAll('.og-filtre button[data-a]').forEach(function (b) { b.onclick = function () { analiz(b.dataset.a); }; });
+    $app.querySelectorAll('tr.tik[data-i]').forEach(function (tr) { tr.onclick = function () { var x = $app.querySelector('tr.og-ac[data-i="' + tr.dataset.i + '"]'); if (x) x.hidden = !x.hidden; }; });
   }
 
   // Çalışma kâğıdı: puan ilk denemeye göre; ayrıca kaç soruyu bitirdiği ve kaç hatalı deneme yaptığı
