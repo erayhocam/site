@@ -99,7 +99,7 @@
   function menuCiz() {
     if (!oturum) { $menu.innerHTML = '<a href="/ingilizce/" class="eh-gizle-dar">Konu Anlatımları</a>'; return; }
     var ad = oturum.tur === 'ogrenci' ? '👤 ' + esc(oturum.ad || 'Öğrenci') : '👤 Misafir';
-    $menu.innerHTML = '<a href="/ingilizce/" class="eh-gizle-dar">Konu Anlatımları</a><a href="#/">' + ad + '</a><a href="#/cikis" class="eh-vurgu">' + (oturum.tur === 'ogrenci' ? 'Çıkış' : 'Giriş yap') + '</a>';
+    $menu.innerHTML = '<a href="/ingilizce/" class="eh-gizle-dar">Konu Anlatımları</a><a href="#/ilerleme">📈 İlerlemem</a><a href="#/" class="eh-gizle-dar">' + ad + '</a><a href="#/cikis" class="eh-vurgu">' + (oturum.tur === 'ogrenci' ? 'Çıkış' : 'Giriş yap') + '</a>';
   }
 
   // ---------------- veri ----------------
@@ -595,6 +595,86 @@
     });
   }
 
+  // ---------------- 📈 İlerlemem ----------------
+  // Kaynak: ilerleme (tema|etkinlik|öğe → en iyi puan, kaç kez) + öğrencide çalıştığı günler (ogrenci_gunler; misafirde yok)
+  var IL_STIL = '<style id="il-css">.il-ozet{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:16px}' +
+    '.il-ozet div{padding:14px 16px}.il-ozet b{display:block;font-size:26px;color:var(--eh-lacivert);line-height:1.15;white-space:nowrap}.il-ozet span{font-size:13px;color:var(--eh-soluk);font-weight:700}' +
+    '.il-kutu{margin-top:16px;padding:16px 18px}.il-kutu h2{margin:0 0 4px;font-size:18px;color:var(--eh-lacivert)}.il-kutu>p{margin:0 0 12px;color:var(--eh-soluk);font-size:14px}' +
+    '.il-takvim{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:420px}.il-takvim i{aspect-ratio:1;border-radius:7px;background:rgba(28,53,99,.07);display:grid;place-items:center;font-style:normal;font-size:11px;color:var(--eh-soluk)}' +
+    '.il-takvim i.g1{background:#bfe3cf;color:#14532d}.il-takvim i.g2{background:#6cc596;color:#fff}.il-takvim i.g3{background:#2f7d57;color:#fff}.il-takvim i.bugun{box-shadow:0 0 0 2px var(--eh-lacivert)}' +
+    '.il-takvim b{font-size:11px;color:var(--eh-soluk);text-align:center}' +
+    '.il-tema{display:block;padding:10px 0;border-top:1px solid var(--eh-cizgi);text-decoration:none;color:inherit}.il-tema:first-of-type{border-top:0}' +
+    '.il-tema .ust{display:flex;justify-content:space-between;gap:10px;font-size:15px}.il-tema small{color:var(--eh-soluk);font-size:13px}' +
+    '.il-cubuk{height:8px;border-radius:99px;background:rgba(28,53,99,.08);overflow:hidden;margin-top:6px}.il-cubuk i{display:block;height:100%;border-radius:99px}' +
+    '.il-tekrar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--eh-cizgi)}.il-tekrar:first-of-type{border-top:0}</style>';
+  function ilerlemeGoster(secSinif) {
+    var ogr = oturum && oturum.tur === 'ogrenci';
+    return Promise.all([temalar(), ogr ? rpc('ogrenci_gunler', { p_token: oturum.token }).catch(function () { return undefined; }) : Promise.resolve(undefined)]).then(function (r) {
+      var T = r[0], G = r[1];
+      if (G === null) { oturumKapat(true); location.hash = '#/'; return; }
+      // hangi sınıf: seçilen > öğrencinin sınıfı > en çok çalışılan sınıf
+      var calisilan = {}, toplamKez = 0;
+      Object.keys(ilerleme).forEach(function (k) { var p = k.split('|'); calisilan[p[0]] = 1; toplamKez += ilerleme[k].kez || 0; });
+      var sinifSay = {}; Object.keys(calisilan).forEach(function (kod) { var s = parseInt(kod, 10); sinifSay[s] = (sinifSay[s] || 0) + 1; });
+      var enCok = Object.keys(sinifSay).sort(function (a, b) { return sinifSay[b] - sinifSay[a]; })[0];
+      var sinif = secSinif || (ogr && parseInt(oturum.sinif, 10)) || parseInt(enCok, 10) || 5;
+      var L = T.filter(function (t) { return t.sinif === sinif; }).sort(function (a, b) { return a.no - b.no; });
+
+      // özet kutuları
+      var buHafta = '—', seri = '—', takvim = '';
+      if (G && G.gunler) {
+        var gunSay = {}; G.gunler.forEach(function (g) { gunSay[g.gun] = g.n; });
+        var bugun = new Date(G.bugun + 'T12:00:00Z'), gunStr = function (d) { return d.toISOString().slice(0, 10); };
+        var haftaGun = (bugun.getUTCDay() + 6) % 7, h = 0;   // pazartesi = 0
+        for (var i = 0; i <= haftaGun; i++) { if (gunSay[gunStr(new Date(bugun.getTime() - i * 864e5))]) h++; }
+        buHafta = h + ' gün';
+        var s = 0, bas = gunSay[gunStr(bugun)] ? 0 : 1;   // bugün çalışmadıysa seri dünden sayılır
+        while (gunSay[gunStr(new Date(bugun.getTime() - (bas + s) * 864e5))]) s++;
+        seri = s ? '🔥 ' + s + ' gün' : '0 gün';
+        // son 4 hafta + bu hafta: pazartesiden başlayan satırlar
+        var ilk = new Date(bugun.getTime() - (haftaGun + 28) * 864e5);
+        takvim = '<div class="il-takvim">' + ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'].map(function (g) { return '<b>' + g + '</b>'; }).join('');
+        for (var d = 0; d < 35; d++) {
+          var gun = new Date(ilk.getTime() + d * 864e5), k = gunStr(gun), n = gunSay[k] || 0, gelecek = gun > bugun;
+          takvim += '<i class="' + (n >= 8 ? 'g3' : n >= 3 ? 'g2' : n ? 'g1' : '') + (k === G.bugun ? ' bugun' : '') + '" title="' + gun.getUTCDate() + '.' + (gun.getUTCMonth() + 1) + ': ' + n + ' etkinlik"' +
+            (gelecek ? ' style="opacity:.25"' : '') + '>' + gun.getUTCDate() + '</i>';
+        }
+        takvim += '</div><p class="cl-not" style="margin-top:8px">Koyu yeşil: o gün çok çalıştın. Çerçeveli kutu bugün.</p>';
+      }
+      var ozet = '<div class="il-ozet">' +
+        (ogr ? '<div class="eh-cam"><b>' + buHafta + '</b><span>bu hafta çalıştın</span></div><div class="eh-cam"><b>' + seri + '</b><span>üst üste çalışma</span></div>' : '') +
+        '<div class="eh-cam"><b>' + toplamKez + '</b><span>toplam etkinlik</span></div><div class="eh-cam"><b>' + Object.keys(calisilan).length + '</b><span>çalıştığın tema</span></div></div>';
+
+      // tema tema ilerleme + tekrar edilecekler
+      var tekrar = [];
+      var temaHtml = L.map(function (t) {
+        var kb = 0, kg = 0;
+        t.kategoriler.forEach(function (k) { var p = ogeEnIyi(t.kod, 'k' + k.i); if (p != null) { kb++; if (p < 70) tekrar.push({ p: p, ad: k.cat, alt: t.title + ' · kelime grubu', yol: '#/t/' + t.kod + '/k/' + k.i }); } });
+        t.kagitlar.forEach(function (k) { var p = enIyi(t.kod, 'kagit', k.id); if (p != null) { kg++; if (p < 70) tekrar.push({ p: p, ad: k.baslik, alt: t.title + ' · çalışma kâğıdı', yol: '#/t/' + t.kod + '/ks/' + k.id }); } });
+        var top = t.kategoriler.length + t.kagitlar.length, y = top ? Math.round(100 * (kb + kg) / top) : 0;
+        return '<a class="il-tema" href="#/t/' + t.kod + '"><div class="ust"><span><b>' + t.no + '. ' + esc(t.title) + '</b> <small>' + esc(t.titleTr) + '</small></span><b>%' + y + '</b></div>' +
+          '<small>' + kb + '/' + t.kategoriler.length + ' kelime grubu · ' + kg + '/' + t.kagitlar.length + ' çalışma kâğıdı</small>' +
+          '<div class="il-cubuk"><i style="width:' + y + '%;background:' + esc(t.color) + '"></i></div></a>';
+      }).join('');
+      tekrar.sort(function (a, b) { return a.p - b.p; });
+      var tekrarHtml = tekrar.length ? tekrar.slice(0, 12).map(function (x) {
+        return '<div class="il-tekrar"><span><b>' + esc(x.ad) + '</b><br><small style="color:var(--eh-soluk)">' + esc(x.alt) + ' · en iyi %' + x.p + '</small></span>' +
+          '<a class="cl-dugme kucuk" href="' + x.yol + '">Tekrar et</a></div>';
+      }).join('') : '<p style="margin:0">' + (toplamKez ? 'Harika! Bu sınıfta %70\'in altında kalan bir çalışman yok.' : 'Henüz bu sınıfta çalışma yok. Bir tema seçip başlayabilirsin.') + '</p>';
+
+      ciz(IL_STIL + yol([['Sınıflar', '#/s'], ['İlerlemem']]) +
+        '<div class="cl-baslik"><h1>📈 İlerlemem</h1><p>' + (ogr ? esc(oturum.ad) + ', çalışmaların burada.' : 'Misafir olarak yaptığın çalışmalar (yalnız bu cihazda).') + '</p></div>' +
+        ozet +
+        (ogr ? '<section class="il-kutu eh-cam"><h2>🗓️ Son 5 hafta</h2><p>Her gün biraz çalışmak, bir günde çok çalışmaktan daha etkilidir.</p>' + (takvim || '<p>Çalıştığın günler yüklenemedi.</p>') + '</section>' : '') +
+        '<section class="il-kutu eh-cam"><h2>🔁 Tekrar etmen gerekenler</h2><p>En iyi sonucu %70\'in altında kalan kelime grupları ve çalışma kâğıtları.</p>' + tekrarHtml + '</section>' +
+        '<section class="il-kutu eh-cam"><h2>🗂️ Temalarda ilerleme</h2><p>Bir temaya dokun, kaldığın yerden devam et.</p>' +
+        '<div class="cl-sekme" style="margin:0 0 8px">' + [5, 6, 7, 8].map(function (s) { return '<a href="#/ilerleme/' + s + '" class="' + (s === sinif ? 'on' : '') + '">' + s + '. Sınıf</a>'; }).join('') + '</div>' +
+        temaHtml + '</section>' +
+        (ogr ? '<section class="il-kutu eh-cam"><h2>🔗 Diğer sonuçların</h2><p>Sınav sonuçların ve ödevlerin başka bölümlerde.</p><div class="cl-dugmeler">' +
+          '<a class="cl-dugme ikincil" href="/veli/">📊 Sınav sonuçlarım (Veli Portalı)</a><a class="cl-dugme ikincil" href="/sinav/odev/">📸 Ödevlerim</a></div></section>' : ''));
+    });
+  }
+
   function bulunamadi() { ciz('<div class="cl-baslik"><h1>Sayfa bulunamadı</h1><p><a href="#/s">Sınıflara dön</a></p></div>'); }
 
   // ---------------- yönlendirme ----------------
@@ -609,6 +689,7 @@
     var is = null;
     if (!h.length || h[0] === 's' && !h[1]) is = siniflarGoster();
     else if (h[0] === 's') is = temalarGoster(parseInt(h[1], 10));
+    else if (h[0] === 'ilerleme') is = ilerlemeGoster(parseInt(h[1], 10) || 0);
     else if (h[0] === 't' && h[2] === 'ks' && h[3]) is = kagitGoster(h[1], h[3]);
     else if (h[0] === 't' && h[2] === 'oyun' && h[3]) is = oyunGoster(h[1], h[3]);
     else if (h[0] === 't' && h[2] === 'k' && h[3] != null && h[4]) {
