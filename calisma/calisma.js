@@ -415,7 +415,7 @@
         '<button class="cl-dugme ikincil kucuk" id="ks-cevap">💡 Cevapları göster</button>' +
         '<button class="cl-dugme ikincil kucuk" id="ks-temiz">↺ Temizle</button>' +
         '<button class="cl-dugme petrol kucuk" id="ks-bitir">Bitirdim ✓</button></div>' +
-        '<p class="cl-not" style="margin:10px 4px 0">Kelimeyi sürükleyip boşluğa bırak — ya da önce kelimeye, sonra boşluğa dokun (telefonda en kolayı bu). Şıklara dokun; D/Y kutularına dokundukça değişir. Cümle kurmak için kelimelere sırayla dokun. Yazı küçükse <b>+</b> ile büyüt.</p>' +
+        '<p class="cl-not" style="margin:10px 4px 0">Kelimeyi sürükleyip boşluğa bırak — ya da önce kelimeye, sonra boşluğa dokun (telefonda en kolayı bu). Şıklara dokun; D/Y kutularına dokundukça değişir. Cümle kurmak için kelimelere sırayla dokun. Yazı küçükse <b>+</b> ile büyüt. 🔒 Cevaplar, bütün soruları cevapladıktan sonra açılır.</p>' +
         '<div class="cl-ks-sar"><div class="ws live" id="ks"></div></div>');
       var st = document.getElementById('ks-css'); if (st) st.remove();
       st = document.createElement('style'); st.id = 'ks-css'; st.textContent = W.css; document.head.appendChild(st);
@@ -429,11 +429,25 @@
 
   function kagitEtkilesim(paper, W, kod, id) {
     var QSEL = '.ops, .optg, .tfg, .drop, .tfb, .ordi';
-    var got, ilk, yanlisSay, kaydedildi, bas = Date.now(), cevapAcik = false, sel = null, drag = null, hedef = null;
-    var skor = document.getElementById('ks-skor');
+    var got, ilk, yanlisSay, kaydedildi, bas = Date.now(), cevapAcik = false, sel = null, drag = null, hedef = null, oncedenGordu = false;
+    var skor = document.getElementById('ks-skor'), cevapBtn = document.getElementById('ks-cevap');
     var olcek = oku('eh-cl-ks-olcek', null);   // null = ekrana sığdır
+    // 💡 Cevaplar ancak her soru en az bir kez cevaplanınca açılır (istatistik ilk cevaba göre; ondan sonra bakmak kaydı değiştirmez).
+    // Cevaplara bakılan kâğıt bu cihazda işaretlenir; "Temizle" ile yeniden çözülürse kayıtta cevap_goruldu: true olur (öğretmen sayfası belirtir).
+    var GORULEN = 'eh-cl-cevap-goruldu', anahtarK = kod + '|' + id;
+    function cevapDurumu() {
+      var n = hepsi().length, acik = n > 0 && ilk.size >= n;
+      cevapBtn.disabled = !acik;
+      cevapBtn.title = acik ? '' : 'Önce bütün soruları cevapla';
+      if (!acik) { cevapAcik = false; paper.classList.remove('show'); }
+      cevapBtn.textContent = !acik ? '🔒 Cevaplar (' + ilk.size + '/' + n + ')' : cevapAcik ? '🙈 Cevapları gizle' : '💡 Cevapları göster';
+    }
     // Puan: her sorunun İLK denemesi esas (ilk: soru sırası → ilk deneme doğru mu). Deneyerek bulunan soru "tamamlandı" sayılır, puana girmez.
-    function kur() { paper.innerHTML = W.html; got = new Set(); ilk = new Map(); yanlisSay = 0; kaydedildi = ''; bas = Date.now(); secimBirak(); sigdir(); guncelle(); }
+    function kur() {
+      paper.innerHTML = W.html; got = new Set(); ilk = new Map(); yanlisSay = 0; kaydedildi = ''; bas = Date.now();
+      oncedenGordu = oku(GORULEN, []).indexOf(anahtarK) >= 0;
+      secimBirak(); sigdir(); guncelle();
+    }
     function hepsi() { return Array.prototype.slice.call(paper.querySelectorAll(QSEL)).filter(function (e) { return !e.closest('.key'); }); }
     function ilkDogru() { var s = 0; ilk.forEach(function (v) { if (v) s++; }); return s; }
     function ozet(n) {
@@ -443,6 +457,7 @@
     }
     function guncelle() {
       var n = hepsi().length; skor.textContent = n ? ozet(n) : '';
+      cevapDurumu();
       if (n && got.size >= n && kaydedildi !== 'tam') bitir(true);
     }
     function isaretle(ok, el) {
@@ -458,7 +473,8 @@
       var tam = got.size >= n;
       if (!oto && kaydedildi) { skor.textContent = ozet(n) + ' · kaydedildi ✓'; return; }
       kaydedildi = tam ? 'tam' : 'kismi';
-      kaydet(kod, 'kagit', id, ilkDogru(), yanlisSay, n, (Date.now() - bas) / 1000, { tamamlanan: got.size, hatali: yanlisSay }).then(function (ok) {
+      var ayr = { tamamlanan: got.size, hatali: yanlisSay }; if (oncedenGordu) ayr.cevap_goruldu = true;
+      kaydet(kod, 'kagit', id, ilkDogru(), yanlisSay, n, (Date.now() - bas) / 1000, ayr).then(function (ok) {
         skor.textContent = ozet(n) + ' · ' + (oturum && oturum.tur === 'ogrenci' ? (ok ? 'kaydedildi ✓' : 'kaydedilemedi') : 'bu cihaza kaydedildi');
       });
     }
@@ -566,9 +582,11 @@
       sigdir();
     };
     window.addEventListener('resize', function () { if (document.body.contains(paper)) sigdir(); });
-    document.getElementById('ks-cevap').onclick = function () {
+    cevapBtn.onclick = function () {
+      var n = hepsi().length; if (!n || ilk.size < n) return;   // kilitli
       cevapAcik = !cevapAcik; paper.classList.toggle('show', cevapAcik);
-      this.textContent = cevapAcik ? '🙈 Cevapları gizle' : '💡 Cevapları göster';
+      if (cevapAcik) { var g = oku(GORULEN, []); if (g.indexOf(anahtarK) < 0) { g.push(anahtarK); yaz(GORULEN, g.slice(-500)); } }
+      cevapDurumu();
     };
     document.getElementById('ks-temiz').onclick = function () { kur(); };
     document.getElementById('ks-bitir').onclick = function () { bitir(false); };

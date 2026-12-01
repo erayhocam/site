@@ -208,7 +208,8 @@
     if (k.etkinlik !== 'kagit') return '';
     var a = k.ayrinti || {}, tam = a.tamamlanan != null ? a.tamamlanan : k.dogru, hata = a.hatali != null ? a.hatali : k.yanlis;
     return '<div class="sol" style="font-size:12px;margin-top:2px">' + (tam >= k.toplam ? 'hepsi tamamlandı' : tam + '/' + k.toplam + ' tamamlandı') +
-      (hata ? ' · <span style="color:#b91c1c">' + hata + ' hatalı deneme</span>' : ' · hatasız') + '</div>';
+      (hata ? ' · <span style="color:#b91c1c">' + hata + ' hatalı deneme</span>' : ' · hatasız') +
+      (a.cevap_goruldu ? ' · <span style="color:#b45309" title="Öğrenci bu kâğıdın cevaplarına daha önce bakmıştı; sonra temizleyip yeniden çözdü">👁 cevaplar önceden görülmüştü</span>' : '') + '</div>';
   }
 
   function satirlar(kayitlar, adli) {
