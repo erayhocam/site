@@ -169,6 +169,7 @@
           return '<a class="cl-kart cl-sinif eh-cam cl-renkli' + (s === benim ? ' benim' : '') + '" style="' + renkStil(SINIF_RENK[s], 0.24) + '" href="#/s/' + s + '">' +
             '<span class="rakam">' + s + '</span><h3>' + s + '. Sınıf</h3><small>' + n + ' tema' + (s === benim ? ' · senin sınıfın' : '') + '</small></a>';
         }).join('') + '</div>');
+      tekrarSeridi();   // 🔔 sırası gelen kelime varsa
     });
   }
 
@@ -384,8 +385,10 @@
     kaydet(kod, etk, K.oge, dogru, toplam - dogru, toplam, sure, yanlislar.length ? { yanlis: yanlislar.slice(0, 40).map(function (w) { return w[0]; }) } : null)
       .then(function (ok) { var d = document.getElementById('kayit-d'); if (d && oturum && oturum.tur === 'ogrenci') d.textContent = ok ? 'Çalışman kaydedildi ✓' : 'Kaydedilemedi (bağlantı); sonuç yalnız ekranda.'; });
     sonYanlislar = { kod: kod, ki: ki, etk: etk, liste: yanlislar.slice() };
+    if (yanlislar.length) tekrarEkle(kod, yanlislar);   // 🧠 yanlış yapılan kelimeler tekrar kutusuna: yarın sorulur
     $app.querySelector('.cl-oyun').innerHTML = '<div class="cl-sonuc"><div class="yuzde">%' + p + '</div><div class="yildiz">' + yil + '</div>' +
-      '<p>' + (etk === 'kart' ? toplam + ' karttan ' + dogru + ' tanesini biliyorsun.' : toplam + ' sorudan ' + dogru + ' doğru.') + '</p>' + durum + '</div>' +
+      '<p>' + (etk === 'kart' ? toplam + ' karttan ' + dogru + ' tanesini biliyorsun.' : toplam + ' sorudan ' + dogru + ' doğru.') + '</p>' + durum +
+      (yanlislar.length ? '<p style="font-size:14px">🧠 ' + (etk === 'kart' ? 'Tekrar çalışacağın' : 'Yanlış yaptığın') + ' kelimeler <a href="#/tekrar">tekrar kutuna</a> eklendi; yarın yeniden sorulacak.</p>' : '') + '</div>' +
       (yanlislar.length ? '<div class="cl-yanlislar"><h3>' + (etk === 'kart' ? 'Tekrar çalışacakların' : 'Yanlış yaptıkların') + '</h3><div class="cl-kelimeler eh-cam">' +
         yanlislar.map(function (w, i) { return '<div class="cl-kelime"><button class="cl-ses" data-i="' + i + '">🔊</button><span class="en">' + esc(w[0]) + '</span><span class="tr">' + esc(w[1]) + '</span></div>'; }).join('') + '</div></div>' : '') +
       '<div class="cl-dugmeler" style="justify-content:center">' +
@@ -595,6 +598,134 @@
     });
   }
 
+  // ---------------- 🧠 kelime tekrarı (aralıklı tekrar) ----------------
+  // Yanlış yapılan kelime kutu 1'e girer, ertesi gün sorulur; doğru bildikçe kutu ilerler: 2 → 3 gün, 3 → 7, 4 → 14, 5 → 30, 6 = öğrenildi.
+  // Yanlışta kutu 1'e döner. Öğrencide sunucuda (tekrar_ekle / tekrar_listesi / tekrar_sonuc; araclar/tekrar_sema.sql), misafirde bu cihazda.
+  var TK_ARALIK = { 2: 3, 3: 7, 4: 14, 5: 30, 6: 3650 }, TK_AD = { 1: '1. kutu (her gün)', 2: '2. kutu (3 günde bir)', 3: '3. kutu (haftada bir)', 4: '4. kutu (2 haftada bir)', 5: '5. kutu (ayda bir)', 6: 'Öğrenildi' };
+  var TK_STIL = '<style id="tk-css">.tk-serit{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:14px 18px;text-decoration:none;color:var(--eh-lacivert);' +
+    'border-left:5px solid #e5a43b}.tk-serit b{color:#b45309}.tk-serit span.git{font-weight:800;white-space:nowrap;color:var(--eh-petrol-koyu)}' +
+    '.tk-kutular{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.tk-kutular div{padding:10px 12px;border-radius:12px;background:rgba(28,53,99,.05)}' +
+    '.tk-kutular b{display:block;font-size:22px;color:var(--eh-lacivert)}.tk-kutular span{font-size:12px;color:var(--eh-soluk);font-weight:700}.tk-kutular .ogr{background:#e1f3e9}</style>';
+  function tkStil() { if (!document.getElementById('tk-css')) document.head.insertAdjacentHTML('beforeend', TK_STIL); }
+  function gunStr(ek) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + (ek || 0)); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function gunYaz(s) { var d = new Date(String(s).slice(0, 10) + 'T12:00:00'); return isNaN(d) ? s : d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' }); }
+  function tekrarEkle(kod, kelimeler) {
+    var L = [], g = {};
+    kelimeler.forEach(function (w) { if (w && w[0] && !g[w[0]]) { g[w[0]] = 1; L.push([w[0], w[1] || '']); } });
+    L = L.slice(0, 40);
+    if (!L.length || !oturum) return Promise.resolve(0);
+    if (oturum.tur === 'misafir') {
+      var m = oku('eh-cl-tekrar', {});
+      L.forEach(function (w) { m[kod + '|' + w[0]] = { tema: kod, kelime: w[0], anlam: w[1], kutu: 1, sonraki: gunStr(1) }; });
+      yaz('eh-cl-tekrar', m); return Promise.resolve(L.length);
+    }
+    return rpc('tekrar_ekle', { p_token: oturum.token, p_tema: kod, p_kelimeler: L }).catch(function () { return 0; });
+  }
+  function tekrarListesi() {
+    if (!oturum) return Promise.resolve(null);
+    if (oturum.tur === 'misafir') {
+      var m = oku('eh-cl-tekrar', {}), b = gunStr(0), sira = [], kutular = {}, yakin = null;
+      Object.keys(m).forEach(function (k) {
+        var x = m[k]; kutular[x.kutu] = (kutular[x.kutu] || 0) + 1;
+        if (x.kutu <= 5) { if (x.sonraki <= b) sira.push(x); else if (!yakin || x.sonraki < yakin) yakin = x.sonraki; }
+      });
+      sira.sort(function (a, c) { return a.sonraki < c.sonraki ? -1 : a.sonraki > c.sonraki ? 1 : a.kutu - c.kutu; });
+      return Promise.resolve({ bugun: b, sira: sira.slice(0, 30), bekleyen: sira.length, kutular: kutular, yakin: yakin });
+    }
+    return rpc('tekrar_listesi', { p_token: oturum.token }).catch(function () { return null; });
+  }
+  function tekrarSonuc(sonuclar) {
+    if (oturum.tur === 'misafir') {
+      var m = oku('eh-cl-tekrar', {}), b = gunStr(0), s = { ilerledi: 0, geri: 0, ogrenildi: 0 };
+      sonuclar.forEach(function (r) {
+        var x = m[r.tema + '|' + r.kelime]; if (!x || x.kutu > 5 || x.sonraki > b) return;
+        if (r.dogru) { x.kutu = Math.min(x.kutu + 1, 6); x.sonraki = gunStr(TK_ARALIK[x.kutu]); if (x.kutu === 6) s.ogrenildi++; else s.ilerledi++; }
+        else { x.kutu = 1; x.sonraki = gunStr(1); s.geri++; }
+      });
+      yaz('eh-cl-tekrar', m); return Promise.resolve(s);
+    }
+    return rpc('tekrar_sonuc', { p_token: oturum.token, p_sonuclar: sonuclar });
+  }
+  // 🔔 hatırlatma şeridi: sırası gelen kelime varsa sayfa başlığının altına
+  function tekrarSeridi() {
+    var hash = location.hash;
+    return tekrarListesi().then(function (r) {
+      if (!r || !r.bekleyen || location.hash !== hash) return;
+      var bas = $app.querySelector('.cl-baslik'); if (!bas || $app.querySelector('.tk-serit')) return;
+      tkStil();
+      bas.insertAdjacentHTML('afterend', '<a class="tk-serit eh-cam" href="#/tekrar"><span>🔔 Bugün tekrar etmen gereken <b>' + r.bekleyen + ' kelime</b> var. 2–3 dakika sürer.</span><span class="git">Başla →</span></a>');
+    });
+  }
+  function tekrarKutusuHtml(r) {
+    var k = r.kutular || {}, top = 0; [1, 2, 3, 4, 5, 6].forEach(function (i) { top += +k[i] || 0; });
+    if (!top) return '<p style="margin:0">Kutun boş. Alıştırmalarda yanlış yaptığın kelimeler buraya gelir ve unutmadan önce yeniden sorulur.</p>';
+    return '<div class="tk-kutular">' + [1, 2, 3, 4, 5, 6].map(function (i) { return '<div class="' + (i === 6 ? 'ogr' : '') + '"><b>' + (+k[i] || 0) + '</b><span>' + TK_AD[i] + '</span></div>'; }).join('') + '</div>' +
+      '<div class="cl-dugmeler" style="margin-top:12px">' + (r.bekleyen ? '<a class="cl-dugme petrol" href="#/tekrar">🔔 Bugünün tekrarı (' + r.bekleyen + ' kelime)</a>'
+        : '<span class="cl-not" style="margin:0">Bugün sırası gelen kelime yok.' + (r.yakin ? ' Sıradaki tekrar: ' + gunYaz(r.yakin) + '.' : '') + '</span>') + '</div>';
+  }
+  function tekrarGoster() {
+    tkStil();
+    var ust = yol([['Sınıflar', '#/s'], ['Kelime tekrarı']]) + '<div class="cl-baslik"><h1>🧠 Kelime tekrarı</h1><p>Yanlış yaptığın kelimeler, unutmadan hemen önce yeniden sorulur. Bildikçe daha seyrek gelir.</p></div>';
+    return tekrarListesi().then(function (r) {
+      if (!r) { if (oturum && oturum.tur === 'ogrenci') { oturumKapat(true); location.hash = '#/'; } else ciz(ust + '<div class="cl-panel eh-cam">Yüklenemedi. Sayfayı yenile.</div>'); return; }
+      if (!r.sira.length) {
+        ciz(ust + '<div class="cl-panel eh-cam" style="margin-top:16px"><h2>🎉 Bugün tekrar edecek kelimen yok</h2>' + tekrarKutusuHtml(r) +
+          '<div class="cl-dugmeler" style="margin-top:12px"><a class="cl-dugme ikincil" href="#/s">Alıştırmalara dön</a></div></div>');
+        return;
+      }
+      var temalarL = []; r.sira.forEach(function (x) { if (temalarL.indexOf(x.tema) < 0) temalarL.push(x.tema); });
+      return Promise.all(temalarL.map(function (k) { return getir(k + '/kelime.json').catch(function () { return []; }); })).then(function (V) {
+        var havuz = {}, hepsi = [];
+        temalarL.forEach(function (k, i) { havuz[k] = []; (V[i] || []).forEach(function (c) { c.words.forEach(function (w) { havuz[k].push(w); hepsi.push(w); }); }); });
+        var sorular = karistir(r.sira).slice(0, 20).map(function (x) {   // anlamı boşsa temadan bul
+          if (!x.anlam) { var w = (havuz[x.tema] || []).filter(function (y) { return y[0] === x.kelime; })[0]; x.anlam = w ? w[1] : ''; }
+          return x;
+        }).filter(function (x) { return x.anlam; });
+        var i = 0, dogru = 0, sonuclar = [];
+        function secenekler(x) {
+          var gor = {}, sec = [x.anlam]; gor[x.anlam.toLowerCase()] = 1;
+          karistir((havuz[x.tema] || []).concat(hepsi)).some(function (w) { var a = w[1], k = String(a).toLowerCase(); if (a && !gor[k] && w[0] !== x.kelime) { gor[k] = 1; sec.push(a); } return sec.length >= 4; });
+          return karistir(sec);
+        }
+        function soru() {
+          if (i >= sorular.length) return bitir();
+          var x = sorular[i], ops = secenekler(x);
+          $app.querySelector('.cl-oyun').innerHTML = ilerlemeCubugu(i, sorular.length, dogru) +
+            '<div class="cl-soru"><div class="yonerge">Bu kelimenin Türkçesi hangisi? <span style="opacity:.7">· ' + TK_AD[x.kutu] + '</span></div><div class="metin">' + esc(x.kelime) + '</div>' +
+            '<button class="cl-ses" id="dinle-k" aria-label="Dinle" style="margin:10px auto 0">🔊</button></div><div class="cl-secenekler">' +
+            ops.map(function (o, j) { return '<button class="cl-secenek" data-j="' + j + '">' + esc(o) + '</button>'; }).join('') + '</div>';
+          document.getElementById('dinle-k').onclick = function () { soyle(x.kelime); };
+          setTimeout(function () { soyle(x.kelime); }, 250);
+          $app.querySelectorAll('.cl-secenek').forEach(function (b) {
+            b.onclick = function () {
+              var ok = ops[+b.dataset.j] === x.anlam;
+              $app.querySelectorAll('.cl-secenek').forEach(function (y) { y.disabled = true; if (ops[+y.dataset.j] === x.anlam) y.classList.add('dogru'); });
+              if (!ok) b.classList.add('yanlis'); else dogru++;
+              sonuclar.push({ tema: x.tema, kelime: x.kelime, dogru: ok });
+              bip(ok); i++; setTimeout(soru, ok ? 850 : 1800);
+            };
+          });
+        }
+        function bitir() {
+          $app.querySelector('.cl-oyun').innerHTML = '<div class="cl-sonuc"><div class="yuzde">' + dogru + ' / ' + sorular.length + '</div><p id="tk-d">Kaydediliyor…</p></div>';
+          tekrarSonuc(sonuclar).then(function (s) {
+            if (s === null) { oturumKapat(true); location.hash = '#/'; return; }
+            var kalan = r.bekleyen - sorular.length;
+            document.getElementById('tk-d').innerHTML = (s.ilerledi ? '⬆️ <b>' + s.ilerledi + '</b> kelime bir sonraki kutuya geçti, daha seyrek sorulacak.<br>' : '') +
+              (s.ogrenildi ? '🎓 <b>' + s.ogrenildi + '</b> kelimeyi artık öğrendin!<br>' : '') +
+              (s.geri ? '🔁 <b>' + s.geri + '</b> kelime yarın yeniden sorulacak.' : '') ;
+            $app.querySelector('.cl-oyun').insertAdjacentHTML('beforeend', '<div class="cl-dugmeler" style="justify-content:center">' +
+              (kalan > 0 ? '<button class="cl-dugme petrol" id="tk-devam">Devam et (' + kalan + ' kelime daha)</button>' : '') +
+              '<a class="cl-dugme ikincil" href="#/ilerleme">📈 İlerlemem</a><a class="cl-dugme ikincil" href="#/s">Alıştırmalara dön</a></div>');
+            var dv = document.getElementById('tk-devam'); if (dv) dv.onclick = function () { tekrarGoster(); };
+          }).catch(function () { document.getElementById('tk-d').textContent = 'Kaydedilemedi (bağlantı). Biraz sonra yeniden dene.'; });
+        }
+        ciz(ust + '<div class="cl-oyun eh-cam"></div>');
+        soru();
+      });
+    });
+  }
+
   // ---------------- 📈 İlerlemem ----------------
   // Kaynak: ilerleme (tema|etkinlik|öğe → en iyi puan, kaç kez) + öğrencide çalıştığı günler (ogrenci_gunler; misafirde yok)
   var IL_STIL = '<style id="il-css">.il-ozet{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:16px}' +
@@ -666,12 +797,19 @@
         '<div class="cl-baslik"><h1>📈 İlerlemem</h1><p>' + (ogr ? esc(oturum.ad) + ', çalışmaların burada.' : 'Misafir olarak yaptığın çalışmalar (yalnız bu cihazda).') + '</p></div>' +
         ozet +
         (ogr ? '<section class="il-kutu eh-cam"><h2>🗓️ Son 5 hafta</h2><p>Her gün biraz çalışmak, bir günde çok çalışmaktan daha etkilidir.</p>' + (takvim || '<p>Çalıştığın günler yüklenemedi.</p>') + '</section>' : '') +
+        '<section class="il-kutu eh-cam" id="tk-bolum"><h2>🧠 Kelime tekrar kutun</h2><p>Yanlış yaptığın kelimeler burada; bildikçe bir sonraki kutuya geçer ve daha seyrek sorulur.</p><p class="cl-not" style="margin:0">Yükleniyor…</p></section>' +
         '<section class="il-kutu eh-cam"><h2>🔁 Tekrar etmen gerekenler</h2><p>En iyi sonucu %70\'in altında kalan kelime grupları ve çalışma kâğıtları.</p>' + tekrarHtml + '</section>' +
         '<section class="il-kutu eh-cam"><h2>🗂️ Temalarda ilerleme</h2><p>Bir temaya dokun, kaldığın yerden devam et.</p>' +
         '<div class="cl-sekme" style="margin:0 0 8px">' + [5, 6, 7, 8].map(function (s) { return '<a href="#/ilerleme/' + s + '" class="' + (s === sinif ? 'on' : '') + '">' + s + '. Sınıf</a>'; }).join('') + '</div>' +
         temaHtml + '</section>' +
         (ogr ? '<section class="il-kutu eh-cam"><h2>🔗 Diğer sonuçların</h2><p>Sınav sonuçların ve ödevlerin başka bölümlerde.</p><div class="cl-dugmeler">' +
           '<a class="cl-dugme ikincil" href="/veli/">📊 Sınav sonuçlarım (Veli Portalı)</a><a class="cl-dugme ikincil" href="/sinav/odev/">📸 Ödevlerim</a></div></section>' : ''));
+      tkStil();
+      tekrarSeridi();
+      tekrarListesi().then(function (t) {
+        var b = document.getElementById('tk-bolum'); if (!b) return;
+        var p = b.querySelector('.cl-not'); if (p) p.outerHTML = t ? tekrarKutusuHtml(t) : '<p class="cl-not" style="margin:0">Yüklenemedi.</p>';
+      });
     });
   }
 
@@ -690,6 +828,7 @@
     if (!h.length || h[0] === 's' && !h[1]) is = siniflarGoster();
     else if (h[0] === 's') is = temalarGoster(parseInt(h[1], 10));
     else if (h[0] === 'ilerleme') is = ilerlemeGoster(parseInt(h[1], 10) || 0);
+    else if (h[0] === 'tekrar') is = tekrarGoster();
     else if (h[0] === 't' && h[2] === 'ks' && h[3]) is = kagitGoster(h[1], h[3]);
     else if (h[0] === 't' && h[2] === 'oyun' && h[3]) is = oyunGoster(h[1], h[3]);
     else if (h[0] === 't' && h[2] === 'k' && h[3] != null && h[4]) {
