@@ -1,0 +1,7 @@
+# Yayına çıkmayan dosyalar (Coolify statik derlemesi bu listeyi okur; siteden 404 döner)
+.git
+.gitignore
+.dockerignore
+README.md
+araclar/
+logo-src/
