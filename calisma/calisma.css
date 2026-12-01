@@ -228,3 +228,15 @@ body.cl-surukle, body.cl-surukle * { -webkit-user-select: none !important; user-
 
 /* SVG bayraklar (kelime etkinlikleri) */
 .cl-bayrak { display: block; border-radius: 3px; box-shadow: 0 0 0 1px rgba(28,53,99,.12); }
+
+/* ✍️ boşluk doldurma kutuları (çalışma kâğıdı "gaps" bölümleri) */
+.ws.live .gapq { border-bottom: 0; min-width: 0; }
+.ws.live .gapq .wa { display: none; }
+.ws.live.show .gapq .wa { display: inline; visibility: visible; }
+.ws.live.show .gapq .gin { display: none; }
+.ws .gapq .gin { font: inherit; font-weight: 700; color: #1d4ed8; border: 0; border-bottom: 2px dashed #94a3c4; background: rgba(37, 99, 235, .05);
+  border-radius: 6px 6px 0 0; padding: 1px 6px; max-width: 100%; box-sizing: border-box; outline: none; text-align: center; }
+.ws .gapq .gin:focus { background: #eef4ff; border-bottom: 2px solid #2563eb; }
+.ws .gapq.ok .gin { color: #15803d; border-bottom: 2px solid #16a34a; background: #ecfdf3; }
+.ws .gapq.no .gin { color: #b91c1c; border-bottom: 2px solid #dc2626; background: #fef2f2; }
+.ws .gapq .gin:disabled { opacity: 1; -webkit-text-fill-color: #15803d; }

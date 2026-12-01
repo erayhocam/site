@@ -428,8 +428,29 @@
     });
   }
 
+  // ✍️ boşluk cevabı karşılaştırma: büyük/küçük harf, fazla boşluk, sondaki nokta önemsiz; kısaltmalar eşit ("isn't" = "is not",
+  // "can't" = "cannot", "he's got" = "he has got"); kesmesiz yazım da kabul ("isnt"). Yazım hatası yanlış sayılır.
+  function gNorm(s) {
+    return String(s || '').toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').replace(/\s+([?!.,])/g, '$1').replace(/[.!?]+$/, '').trim();
+  }
+  function gAc(s, has) {
+    return s.replace(/\bcan't\b/g, 'cannot').replace(/\bwon't\b/g, 'will not').replace(/\bshan't\b/g, 'shall not').replace(/n't\b/g, ' not')
+      .replace(/'m\b/g, ' am').replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have').replace(/'ll\b/g, ' will').replace(/'d\b/g, ' would')
+      .replace(/\b(he|she|it|that|what|where|who|there|here|how|this)'s\b/g, '$1 ' + (has ? 'has' : 'is'))
+      .replace(/\bcan not\b/g, 'cannot').replace(/\s+/g, ' ').trim();
+  }
+  function gVaryant(s) {
+    var n = gNorm(s), v = {};
+    [n, gAc(n, false), gAc(n, true)].forEach(function (x) { v[x] = 1; v[x.replace(/'/g, '')] = 1; });
+    return v;
+  }
+  function gDogru(girdi, cevaplar) {
+    var g = gVaryant(girdi);
+    return cevaplar.some(function (c) { var v = gVaryant(c); for (var k in g) if (v[k]) return true; return false; });
+  }
+
   function kagitEtkilesim(paper, W, kod, id) {
-    var QSEL = '.ops, .optg, .tfg, .drop, .tfb, .ordi';
+    var QSEL = '.ops, .optg, .tfg, .drop, .tfb, .ordi, .gapq';   // .gapq: boşluk doldurma kutusu (gaps bölümleri)
     var got, ilk, yanlisSay, kaydedildi, bas = Date.now(), cevapAcik = false, sel = null, drag = null, hedef = null, oncedenGordu = false;
     var skor = document.getElementById('ks-skor'), cevapBtn = document.getElementById('ks-cevap');
     var olcek = oku('eh-cl-ks-olcek', null);   // null = ekrana sığdır
@@ -447,6 +468,7 @@
     function kur() {
       paper.innerHTML = W.html; got = new Set(); ilk = new Map(); yanlisSay = 0; kaydedildi = ''; bas = Date.now();
       oncedenGordu = oku(GORULEN, []).indexOf(anahtarK) >= 0;
+      bosluklariKur();
       // ✏️ ekranda cevaplanamayan bölümler (boşluk doldurma "gaps", serbest yazma): öğrenci neden yazamadığını anlasın
       Array.prototype.forEach.call(paper.querySelectorAll('.wsec'), function (s) {
         if (s.closest('.key') || s.querySelector(QSEL)) return;
@@ -456,6 +478,49 @@
           '✏️ Bu bölüm ekranda cevaplanmaz: defterine ya da PDF\'e yaz.</p>');
       });
       secimBirak(); sigdir(); guncelle();
+    }
+    // ✍️ Boşluk doldurma ("gaps") bölümlerine yazma kutusu: Enter'a basınca ya da kutudan çıkınca kontrol (doğruysa kilitlenir, yanlışsa yeniden dener).
+    // Bir cümlede aynı "A / B" cevaplı iki boşluk varsa 1. kutu A'yı, 2. kutu B'yi bekler; tek boşlukta "A / B" iki doğru cevap demektir.
+    function bosluklariKur() {
+      Array.prototype.forEach.call(paper.querySelectorAll('.wsec.gaps'), function (sec) {
+        if (sec.closest('.key')) return;
+        var satirlar = sec.querySelectorAll('li'); if (!satirlar.length) satirlar = [sec];
+        Array.prototype.forEach.call(satirlar, function (li) {
+          var B = Array.prototype.filter.call(li.querySelectorAll('.blank'), function (b) { return b.querySelector('.wa') && !b.querySelector('.drop, .fill'); });
+          var sira = {};
+          B.forEach(function (bl) {
+            var ham = bl.querySelector('.wa').textContent.trim(), parca = ham.split(/\s+\/\s+/), ayni = B.filter(function (x) { return x.querySelector('.wa').textContent.trim() === ham; }).length;
+            var cevap = parca.length > 1 && ayni === parca.length ? [parca[(sira[ham] = (sira[ham] || 0) + 1) - 1]] : parca.length > 1 ? parca : [ham];
+            bl.classList.add('gapq');
+            var inp = document.createElement('input');
+            inp.className = 'gin'; inp.type = 'text'; inp.setAttribute('autocomplete', 'off'); inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('autocorrect', 'off');
+            inp.spellcheck = false; inp.setAttribute('aria-label', 'Boşluğa yaz');
+            var uz = Math.max.apply(null, cevap.map(function (c) { return c.length; }));
+            inp.style.width = uz > 32 ? '100%' : Math.max(5, uz + 2) + 'ch';
+            if (uz > 32) bl.style.display = 'block';
+            bl.appendChild(inp);
+            function kontrol() {
+              var v = inp.value.trim(); if (!v || inp.disabled) return;
+              inp._son = inp.value;
+              var ok = gDogru(v, cevap);
+              bl.classList.remove('ok', 'no'); bl.classList.add(ok ? 'ok' : 'no');
+              if (ok) inp.disabled = true;
+              isaretle(ok, bl);
+              return ok;
+            }
+            inp.addEventListener('keydown', function (e) {
+              if (e.key !== 'Enter') return;
+              e.preventDefault();
+              if (kontrol()) {   // doğruysa sıradaki boş kutuya geç
+                var tum = Array.prototype.slice.call(paper.querySelectorAll('.gin')), s = tum.slice(tum.indexOf(inp) + 1).filter(function (x) { return !x.disabled; })[0];
+                if (s) s.focus();
+              }
+            });
+            inp.addEventListener('blur', function () { if (inp.value.trim() && inp.value !== inp._son) kontrol(); });
+            inp.addEventListener('input', function () { if (bl.classList.contains('no')) bl.classList.remove('no'); });
+          });
+        });
+      });
     }
     function hepsi() { return Array.prototype.slice.call(paper.querySelectorAll(QSEL)).filter(function (e) { return !e.closest('.key'); }); }
     function ilkDogru() { var s = 0; ilk.forEach(function (v) { if (v) s++; }); return s; }
@@ -541,6 +606,7 @@
     document.addEventListener('pointercancel', function () { if (drag && drag.ghost) drag.ghost.remove(); drag = null; hedefYap(null); document.body.classList.remove('cl-surukle'); });
     paper.addEventListener('click', function (e) {
       if (paper.dataset.dragged) return;
+      if (e.target.classList && e.target.classList.contains('gin')) return;   // yazma kutusu: kendi olayları var
       var t = e.target, op = t.closest('.op, .opt, .tfo');
       if (op) {
         var grp = op.closest('.ops, .optg, .tfg');
