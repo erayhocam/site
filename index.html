@@ -55,6 +55,8 @@
   .kart.buyuk .ikon { width: 72px; height: 72px; border-radius: 20px; flex: none; }
   .kart.buyuk .ikon svg { width: 34px; height: 34px; }
   .kart.buyuk h3 { font-size: 24px; }
+  .kart.tam { grid-column: 1 / -1; }
+  #iletisim { scroll-margin-top: 96px; }   /* yapışkan başlığın altında kalmasın */
 
   .hazirlaniyor .etiket { color: var(--eh-petrol-koyu); background: var(--eh-petrol-acik); }
   .yakinda { box-shadow: none; background: rgba(255,255,255,.38); border-style: dashed; border-color: rgba(28,53,99,.16); }
@@ -90,6 +92,7 @@
       <span><span class="eh-marka-ad">Eray Hocam</span><br><span class="eh-marka-alt">İngilizce</span></span>
     </a>
     <nav class="eh-menu" aria-label="Bölümler">
+      <a href="#iletisim" class="eh-gizle-dar">İletişim</a>
       <a href="/veli/" class="eh-vurgu">Veli Girişi</a>
     </nav>
   </header>
@@ -150,12 +153,33 @@
       <p>Sınav tarihleri ve önemli hatırlatmalar.</p>
     </div>
   </div>
+
+  <h2 class="grup-baslik" id="iletisim">İletişim</h2>
+  <!-- Adres spam botları toplamasın diye sayfaya yazıyla konmaz; aşağıdaki betik parçalardan kurar. -->
+  <div class="kartlar">
+    <a class="kart buyuk tam eh-cam petrol" id="eposta-kart" href="#iletisim">
+      <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span>
+      <div class="metin">
+        <h3>Bana e-posta ile yazın</h3>
+        <p>Sorularınız, önerileriniz ya da sitede fark ettiğiniz bir sorun için yazabilirsiniz. Öğrenci numarası, PIN gibi kişisel bilgileri e-postayla göndermeyin.</p>
+        <span class="git"><span id="eposta-adres">eray [at] erayhocam.com</span> <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+  </div>
 </main>
 
 <footer class="eh-alt">
-  <span>© 2026 Eray Hocam</span>
+  <span>© 2026 Eray Hocam · <a href="#iletisim">İletişim</a></span>
   <span>Kişisel veriler Türkiye'deki sunucuda saklanır.</span>
 </footer>
+<script>
+  (function () {   // e-posta adresi: parçalardan kurulur (sayfa kaynağında düz yazı olarak geçmez)
+    var a = ['eray', 'erayhocam.com'].join(String.fromCharCode(64));
+    var k = document.getElementById('eposta-kart'), y = document.getElementById('eposta-adres');
+    if (k) k.href = 'mailto:' + a;
+    if (y) y.textContent = a;
+  })();
+</script>
 <script src="/ortak/sayac.js?v=1" defer></script>
 </body>
 </html>
