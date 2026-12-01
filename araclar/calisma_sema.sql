@@ -181,7 +181,8 @@ begin
   if not public._ogretmen(p_token) then return null; end if;
   return coalesce((select json_agg(x order by x.sinif, x.ad) from (
     select s."Öğrenci No" as no, s."Ad Soyad" as ad, public._sinif(s."Kazanımlar") as sinif,
-           count(k.id) as kayit, count(k.id) filter (where k.zaman > now() - interval '7 days') as hafta,
+           count(k.id) filter (where k.etkinlik <> 'pdf') as kayit, count(k.id) filter (where k.etkinlik <> 'pdf' and k.zaman > now() - interval '7 days') as hafta,
+           count(k.id) filter (where k.etkinlik = 'pdf') as pdf,   -- 📄 kâğıdı PDF olarak kaydetti (kâğıt üzerinde çalışmak için)
            max(k.zaman) as son,
            round(avg(case when k.toplam > 0 then 100.0 * k.dogru / k.toplam end)) as ort,
            count(distinct k.tema) as tema_sayisi

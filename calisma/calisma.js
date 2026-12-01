@@ -410,6 +410,8 @@
         '<span class="cl-ks-skor" id="ks-skor"></span>' +
         '<span class="cl-ks-buyut" aria-label="Yakınlaştır"><button id="ks-kucult" aria-label="Küçült">−</button><span id="ks-olcek"></span><button id="ks-buyut" aria-label="Büyüt">+</button></span>' +
         (konu ? '<a class="cl-dugme ikincil kucuk" href="' + esc(konu) + '">📘 Konuyu oku</a>' : '') +
+        '<a class="cl-dugme ikincil kucuk" id="ks-pdf" href="/calisma/pdf/' + kod + '/' + id + '.pdf" download="' +
+          esc('Eray Hocam - ' + t.sinif + '. Sınıf ' + t.title + ' - ' + W.baslik + '.pdf') + '" title="Yazdırıp kâğıt üzerinde çalışmak için (cevap anahtarı yok)">📄 PDF olarak kaydet</a>' +
         '<button class="cl-dugme ikincil kucuk" id="ks-cevap">💡 Cevapları göster</button>' +
         '<button class="cl-dugme ikincil kucuk" id="ks-temiz">↺ Temizle</button>' +
         '<button class="cl-dugme petrol kucuk" id="ks-bitir">Bitirdim ✓</button></div>' +
@@ -417,6 +419,10 @@
         '<div class="cl-ks-sar"><div class="ws live" id="ks"></div></div>');
       var st = document.getElementById('ks-css'); if (st) st.remove();
       st = document.createElement('style'); st.id = 'ks-css'; st.textContent = W.css; document.head.appendChild(st);
+      // 📄 PDF: öğrenci kâğıdı yazdırıp kâğıt üzerinde çalışabilsin (calisma/pdf, araclar/kagit_pdf.py üretir). Girişli öğrencide öğretmene "PDF olarak kaydetti" kaydı düşer.
+      document.getElementById('ks-pdf').addEventListener('click', function () {
+        if (oturum && oturum.tur === 'ogrenci') rpc('calisma_kaydet', { p_token: oturum.token, p_tema: kod, p_etkinlik: 'pdf', p_oge: id, p_dogru: 0, p_yanlis: 0, p_toplam: 0, p_sure: 0, p_ayrinti: null }).catch(function () {});
+      });
       kagitEtkilesim(document.getElementById('ks'), W, kod, id);
     });
   }

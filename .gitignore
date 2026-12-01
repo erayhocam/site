@@ -1,2 +1,5 @@
 ornekler/
 *.tmp
+_pdf_gecici/
+calisma/pdf/
+araclar/__pycache__/
