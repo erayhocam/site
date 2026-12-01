@@ -214,6 +214,8 @@ begin
 end $$;
 
 -- ---------- yetkiler ----------
+-- DİKKAT: bu bölüm bütün işlevlerin anon yetkisini sıfırlar. Bu dosyayı çalıştırdıktan sonra sayac_sema.sql ve analiz_sema.sql de yeniden çalıştırılmalı
+-- (ziyaret sayacı ve öğretmen sınav analizi yetkileri oradadır).
 revoke all on all tables in schema public from anon, public;
 revoke all on all functions in schema public from public, anon;
 grant execute on function public.veli_sonuc_getir(text, text) to anon;
