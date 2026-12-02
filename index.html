@@ -23,6 +23,11 @@
        letter-spacing: -.025em; font-weight: 800; }
   h1 .vurgu { background: linear-gradient(90deg, var(--eh-petrol-koyu), var(--eh-bronz)); -webkit-background-clip: text;
               background-clip: text; color: transparent; }
+  /* sağ üst slogan (başlıktaki "tek bir yerde" ile aynı renk geçişi); telefonda giriş yapınca yerini ad düğmesine bırakır */
+  .eh-slogan { font-style: italic; font-weight: 700; font-size: 15px; letter-spacing: .01em; white-space: nowrap; padding: 0 6px;
+               background: linear-gradient(90deg, var(--eh-petrol-koyu), var(--eh-bronz)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  @media (max-width: 580px) { .eh-slogan { font-size: 13px; padding: 0 2px; } .eh-girisli .eh-slogan { display: none; } }
+  @media (max-width: 340px) { .eh-slogan { display: none; } }
   .giris p { margin: 0 auto; max-width: 40em; font-size: 17px; line-height: 1.6; color: var(--eh-soluk); }
 
   .grup-baslik { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 800; letter-spacing: .12em;
@@ -146,12 +151,10 @@
   <header class="eh-ust eh-cam">
     <a class="eh-marka" href="/" aria-label="Eray Hocam ana sayfa">
       <img src="/ortak/logo/es-128.png" alt="" width="40" height="40">
-      <span><span class="eh-marka-ad">Eray Hocam</span><br><span class="eh-marka-alt">İngilizce</span></span>
+      <span class="eh-marka-ad">Eray Hocam</span>
     </a>
-    <nav class="eh-menu" aria-label="Bölümler">
-      <a href="#iletisim" class="eh-gizle-dar">İletişim</a>
-      <a href="#karsilama" class="eh-vurgu" data-eh-giris>Giriş yap</a>
-    </nav>
+    <!-- sağ üst: giriş yapınca ad düğmesi (/ortak/oturum.js); giriş seçenekleri sayfanın kendisinde (03.12.2026: "Giriş yap" ve "İletişim" kaldırıldı) -->
+    <nav class="eh-menu" aria-label="Bölümler"><span class="eh-slogan" lang="en">Practice makes progress.</span></nav>
   </header>
 </div>
 
@@ -307,9 +310,6 @@
         h.textContent = e.message === 'kilit' ? 'Çok fazla hatalı deneme yapıldı. Biraz sonra yeniden deneyin.' : 'Bağlantı kurulamadı. İnternetinizi kontrol edip yeniden deneyin.';
       }).then(function () { b.disabled = false; b.textContent = 'Giriş yap'; });
     };
-    // üstteki "Giriş yap": seçeneklere götür (misafirse seçenekleri yeniden aç)
-    var ustGiris = document.querySelector('[data-eh-giris]');
-    if (ustGiris) ustGiris.onclick = function (e) { e.preventDefault(); O.misafir(false); secenekler(); $('karsilama').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
 
     // ---------- kişisel kartlar ----------
     var SVG = {

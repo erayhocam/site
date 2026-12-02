@@ -60,9 +60,17 @@
   max-width: 1080px; margin: 12px auto 0; padding: 10px 14px 10px 12px;
 }
 .eh-ust-sar { position: sticky; top: 12px; z-index: 50; padding: 0 16px; }
-.eh-marka { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--eh-lacivert); }
+.eh-marka { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--eh-lacivert); flex-shrink: 0; }
 .eh-marka img { width: 40px; height: 40px; display: block; }
-.eh-marka-ad { font-weight: 750; font-size: 18px; letter-spacing: -.01em; line-height: 1.1; }
+/* "Eray Hocam" yazısı (03.12.2026): yuvarlak hatlı Baloo 2 ExtraBold; "Eray" lacivert, "Hocam" petrolden bronza (logodaki renkler).
+   Yazı tipi yalnız bu iki kelime için; dosya /ortak/fonts (Baloo 2, SIL Open Font License). */
+@font-face { font-family: 'EH Marka'; font-style: normal; font-weight: 800; font-display: swap; src: url(/ortak/fonts/baloo2-800-latin.woff2) format('woff2'); }
+.eh-marka-ad {
+  font-family: 'EH Marka', var(--eh-yazitipi); font-weight: 800; font-size: 22px; letter-spacing: -.005em; line-height: 1.05; white-space: nowrap;
+  background: linear-gradient(90deg, var(--eh-lacivert) 0, var(--eh-lacivert) 43%, var(--eh-petrol-koyu) 52%, var(--eh-bronz) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@media print { .eh-marka-ad { background: none; color: var(--eh-lacivert); } }
 .eh-marka-alt { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--eh-soluk); font-weight: 600; }
 .eh-menu { display: flex; align-items: center; gap: 6px; }
 .eh-menu a {
@@ -83,7 +91,7 @@
   .eh-ust-sar { top: 8px; padding: 0 10px; }
   .eh-ust { margin-top: 8px; padding: 8px 10px; }
   .eh-marka img { width: 34px; height: 34px; }
-  .eh-marka-ad { font-size: 16px; }
+  .eh-marka-ad { font-size: 19px; }
   .eh-marka-alt { display: none; }
   .eh-menu a { padding: 7px 10px; font-size: 13px; }
   .eh-menu a.eh-gizle-dar { display: none; }
