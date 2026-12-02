@@ -6,6 +6,7 @@ Kaynak projeye dokunmaz (yalnız okur). Çıktı: calisma/veri/
   <s>-<t>/ks/<id>.json               çalışma kâğıdı: {baslik, tur, css, html}
   <s>-<t>/img/<dosya>                kâğıtlarda kullanılan resimler
 SONRA: python araclar/kagit_adlari.py (kâğıtlara Türkçe ad/açıklama ekler; bu betik temalar.json'u sıfırdan yazar)
+Veri değişince calisma/calisma.js içindeki VERI_SURUM'u artır (yoksa tarayıcılar eski temalar.json'u gösterir).
 Kurallar (erayhocam.com): okul adı ve "E-Ray" hiçbir yerde geçmez; logo ortak ES logosu.
 Kullanım:  python -I araclar/calisma_aktar.py
 """

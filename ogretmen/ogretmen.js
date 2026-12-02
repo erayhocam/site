@@ -77,7 +77,7 @@
 
   function ana() {
     $app.innerHTML = '<p class="cl-yukleniyor">Yükleniyor…</p>';
-    return Promise.all([fetch('/calisma/veri/temalar.json').then(function (r) { return r.json(); }), rpc('ogretmen_ozet', { p_token: token })]).then(function (r) {
+    return Promise.all([fetch('/calisma/veri/temalar.json?v=2').then(function (r) { return r.json(); }), rpc('ogretmen_ozet', { p_token: token })]).then(function (r) {
       r[0].forEach(function (t) { TEMA[t.kod] = t; });
       if (r[1] === null) return oturumBitti();
       OGRENCI = r[1]; liste();

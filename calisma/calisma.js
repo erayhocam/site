@@ -7,6 +7,7 @@
   var API = '/veli/rest/v1/rpc/';
   var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6ImVyYXlob2NhbSIsImlhdCI6MTc5NjA2NjU2MH0.zo8FpRf7swAfQ19V5SXvr9QWpNpVpmifSR4d9TmI5tM';   // herkese açık anahtar (yalnız izin verilen fonksiyonlar)
   var VERI = '/calisma/veri/';
+  var VERI_SURUM = '2';  // calisma/veri altındaki dosyalar (temalar.json, kâğıtlar…) değişince artır; yoksa tarayıcı eskisini gösterir
   var SORU_SAYISI = 10;
   var $app = document.getElementById('uygulama');
   var $menu = document.getElementById('menu');
@@ -19,7 +20,7 @@
   function sil(k) { try { localStorage.removeItem(k); } catch (e) {} }
   var onbellek = {};
   function getir(yol) {
-    if (!onbellek[yol]) onbellek[yol] = fetch(VERI + yol, { cache: 'default' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    if (!onbellek[yol]) onbellek[yol] = fetch(VERI + yol + '?v=' + VERI_SURUM, { cache: 'default' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .catch(function (e) { delete onbellek[yol]; throw e; });
     return onbellek[yol];
   }
@@ -696,7 +697,7 @@
       if (!t || !o) return bulunamadi();
       var ad = oturum && oturum.tur === 'ogrenci' && oturum.ad ? oturum.ad : 'Misafir';
       ciz(yol([['Sınıflar', '#/s'], [t.sinif + '. Sınıf', '#/s/' + t.sinif], ['Tema ' + t.no, '#/t/' + kod + '/oyun'], [o[2]]]) +
-        '<div class="cl-oyun-sar eh-cam"><iframe class="cl-oyun-cerceve" title="' + esc(o[2]) + '" src="/calisma/oyun/oyun.html?v=5&t=' + encodeURIComponent(kod) +
+        '<div class="cl-oyun-sar eh-cam"><iframe class="cl-oyun-cerceve" title="' + esc(o[2]) + '" src="/calisma/oyun/oyun.html?v=7&t=' + encodeURIComponent(kod) +
         '&g=' + g + '&ad=' + encodeURIComponent(ad) + '" allow="autoplay; fullscreen" allowfullscreen></iframe></div>');
     });
   }

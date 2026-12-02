@@ -22,3 +22,42 @@ body { overscroll-behavior: contain; }
 #kok-yuk i { display: block; width: 180px; height: 6px; border-radius: 99px; background: rgba(255,255,255,.2); overflow: hidden; }
 #kok-yuk i::after { content: ""; display: block; height: 100%; width: var(--y, 10%); background: #4ade80; transition: width .3s ease; }
 @keyframes kok-zipla { to { transform: translateY(-12px); } }
+
+/* Patron Savaşı: kısa ekranlarda (dizüstü) kaydırmadan sığsın; genişse canavar solda, soru sağda */
+@media (max-height: 820px) {
+  #screen-boss-fight { padding-top: 64px; padding-bottom: 10px; min-height: 0; }
+  #screen-boss-fight .boss-arena-container { gap: 10px; }
+  .boss-top-hud { padding: 8px 14px; gap: 8px; border-radius: 14px; }
+  .boss-student-badge > div:first-child, #boss-student-initial, #boss-student-img { width: 44px !important; height: 44px !important; }
+  #boss-student-initial { line-height: 44px !important; font-size: 1.3em !important; }
+  #boss-student-name { font-size: 1.05em !important; }
+  .boss-stat-pill { padding: 6px 10px; font-size: .95em; }
+  .boss-top-hud .btn-danger { padding: 8px 12px !important; }
+  .boss-stage { padding: 12px 14px; border-radius: 18px; }
+  .boss-info-header { margin-bottom: 8px; gap: 10px; }
+  .boss-name { font-size: 1.25em; }
+  .boss-hp-bar-wrapper { margin-bottom: 6px; }
+  .boss-hp-bar-bg { height: 24px; }
+  .boss-monster-wrapper { min-height: 110px; }
+  .boss-avatar-element { font-size: 5em; }
+  .boss-question-area { padding: 12px; border-radius: 16px; }
+  .boss-word-card { padding: 10px 14px; margin-bottom: 10px; }
+  .boss-target-word { font-size: 1.8em; margin: 2px 0 4px; }
+  .boss-word-card .speak-btn { padding: 4px 12px; font-size: .9em; margin: 0; }
+  .boss-options-grid { gap: 10px; }
+  .boss-opt-btn { padding: 10px 14px; font-size: 1.1em; margin: 0; }
+  .boss-opt-letter { width: 30px; height: 30px; }
+}
+@media (max-height: 1000px) and (min-width: 860px) {
+  #screen-boss-fight .boss-arena-container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: stretch; }
+  .boss-top-hud { grid-column: 1 / -1; }
+  .boss-stage, .boss-question-area { display: flex; flex-direction: column; justify-content: center; }
+}
+@media (max-height: 640px) {
+  #screen-boss-fight { padding-top: 58px; }
+  .boss-monster-wrapper { min-height: 80px; }
+  .boss-avatar-element { font-size: 4em; }
+  .boss-word-card > span { font-size: .75em !important; }
+  .boss-target-word { font-size: 1.6em; }
+  .boss-opt-btn { padding: 8px 12px; font-size: 1em; }
+}

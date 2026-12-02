@@ -211,7 +211,7 @@ body.cl-surukle, body.cl-surukle * { -webkit-user-select: none !important; user-
 
 /* ---------- oyunlar ---------- */
 .cl-oyun-sar { margin-top: 14px; padding: 6px; border-radius: 22px; overflow: hidden; }
-.cl-oyun-cerceve { display: block; width: 100%; height: calc(100vh - 170px); min-height: 560px; border: 0; border-radius: 16px; background: #fff; }
+.cl-oyun-cerceve { display: block; width: 100%; height: calc(100vh - 160px); height: calc(100dvh - 160px); min-height: 420px; border: 0; border-radius: 16px; background: #fff; }
 @media (max-width: 560px) { .cl-oyun-sar { padding: 0; margin-left: -6px; margin-right: -6px; } .cl-oyun-cerceve { height: calc(100vh - 130px); border-radius: 12px; } }
 @media (max-width: 600px) {
   .cl-sekme { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 20px; width: 100%; box-sizing: border-box; }
