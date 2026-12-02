@@ -19,7 +19,7 @@ VERI = os.path.join(KOK, "calisma", "veri")
 CIKTI = os.path.join(KOK, "ingilizce")
 EK = os.path.join(KOK, "araclar", "seo_ek")
 SITE = "https://erayhocam.com"
-SURUM = "4"  # ingilizce.css / ingilizce.js değişince artır
+SURUM = "5"  # ingilizce.css / ingilizce.js değişince artır
 ARAMA_SURUM = "1"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()
@@ -81,7 +81,7 @@ def sayfa(yol, baslik, aciklama, kirinti, govde):
 <link rel="icon" href="/ortak/logo/es-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/ortak/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="/ortak/tema.css?v=2">
-<link rel="stylesheet" href="/calisma/calisma.css?v=10">
+<link rel="stylesheet" href="/calisma/calisma.css?v=11">
 <link rel="stylesheet" href="/ingilizce/ingilizce.css?v={SURUM}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
@@ -236,7 +236,11 @@ def tema_govde(t, K, G, kyollar, onceki, sonraki):
         p.append('<section class="ig-bolum"><h2>📝 Çalışma kâğıtları</h2><p>Ekranda sürükle-bırak ile çözülür; cevaplar anında kontrol edilir.</p><div class="ig-izgara">')
         for x in t["kagitlar"]:
             p.append(f'<a class="ig-konu eh-cam" href="/calisma/#/t/{kod}/ks/{e(x["id"])}"><span style="font-size:22px">📝</span>'
-                     f'<span><strong>{e(x["baslik"])}</strong>' + (f'<small>{e(x["alt"])}</small>' if x.get("alt") else "") + "</span></a>")
+                     + (f'<span><small class="ig-etiket">{e(x.get("etiket") or x["baslik"])}</small><strong>{e(x["ad"])}</strong>'
+                        + (f'<small>{e(x["aciklama"])}</small>' if x.get("aciklama") else "")
+                        if x.get("ad") else
+                        f'<span><strong>{e(x["baslik"])}</strong>' + (f'<small>{e(x["alt"])}</small>' if x.get("alt") else ""))
+                     + "</span></a>")
         p.append("</div></section>")
     p.append('<div class="gr-gezin">'
              + (dugme(onceki[1], f"← {onceki[0]['no']}. tema: {e(baslik_harf(onceki[0]['title']))}", "ikincil") if onceki else "<span></span>")

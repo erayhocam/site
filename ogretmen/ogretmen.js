@@ -23,7 +23,7 @@
   }
   function ogeAdi(k) {
     var t = TEMA[k.tema]; if (!t) return k.oge;
-    if (k.etkinlik === 'kagit' || k.etkinlik === 'pdf') { var s = t.kagitlar.filter(function (x) { return x.id === k.oge; })[0]; return s ? s.baslik : k.oge; }
+    if (k.etkinlik === 'kagit' || k.etkinlik === 'pdf') { var s = t.kagitlar.filter(function (x) { return x.id === k.oge; })[0]; return s ? s.baslik + (s.ad ? ' · ' + s.ad : '') : k.oge; }
     if (k.etkinlik === 'gramer') { var g = (t.gramer || [])[+String(k.oge).replace('g', '')]; return g ? g.tr : k.oge; }
     if (k.oge === 'hepsi') return 'Karışık tekrar';
     var c = t.kategoriler[+String(k.oge).replace('k', '')]; return c ? c.cat : k.oge;

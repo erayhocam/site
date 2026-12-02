@@ -221,9 +221,10 @@
         ciz(ust + gruplar.map(function (g) {
           var l = t.kagitlar.filter(function (k) { return k.tur === g[0]; });
           if (!l.length) return '';
-          return '<h2 class="cl-grup">' + g[1] + '</h2><div class="cl-izgara">' + l.map(function (k) {
+          return '<h2 class="cl-grup">' + g[1] + '</h2><div class="cl-izgara tek">' + l.map(function (k) {
             return '<a class="cl-kart eh-cam" style="--renk:' + esc(t.color) + '" href="#/t/' + kod + '/ks/' + k.id + '"><div class="ust"><span class="ikon">📝</span>' + rozet(enIyi(kod, 'kagit', k.id)) + '</div>' +
-              '<h3>' + esc(k.baslik) + '</h3>' + (k.alt ? '<p>' + esc(k.alt) + '</p>' : '') + '</a>';
+              (k.ad ? '<span class="cl-etiket">' + esc(k.etiket || k.baslik) + '</span><h3>' + esc(k.ad) + '</h3>' + (k.aciklama ? '<p>' + esc(k.aciklama) + '</p>' : '')
+                : '<h3>' + esc(k.baslik) + '</h3>' + (k.alt ? '<p>' + esc(k.alt) + '</p>' : '')) + '</a>';
           }).join('') + '</div>';
         }).join(''));
       }
@@ -406,13 +407,16 @@
     return Promise.all([tema(kod), getir(kod + '/ks/' + id + '.json'), yollar()]).then(function (r) {
       var t = r[0], W = r[1], Y = r[2][kod], konu = Y && Y.gr && Y.gr[id];
       if (!t || !W) return bulunamadi();
+      var K = (t.kagitlar || []).filter(function (x) { return x.id === id; })[0] || {};
+      var dosyaAdi = ('Eray Hocam - ' + t.sinif + '. Sınıf ' + t.title + ' - ' + W.baslik + (K.ad ? ' - ' + K.ad : '')).replace(/[\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').slice(0, 150).trim() + '.pdf';
       ciz(yol([['Sınıflar', '#/s'], [t.sinif + '. Sınıf', '#/s/' + t.sinif], ['Tema ' + t.no, '#/t/' + kod + '/kagit'], [W.baslik]]) +
-        '<div class="cl-ks-cubuk eh-cam"><h2>' + esc(W.baslik) + '<small>' + esc(t.title) + (W.alt ? ' · ' + esc(W.alt) : '') + '</small></h2>' +
+        '<div class="cl-ks-cubuk eh-cam"><h2' + (K.ad ? ' class="cl-ks-ad">' + esc(K.ad) + '<small>' + esc(K.etiket || W.baslik) + ' · ' + esc(t.title) + '</small>' + (K.aciklama ? '<small class="cl-ks-aciklama">' + esc(K.aciklama) + '</small>' : '')
+          : '>' + esc(W.baslik) + '<small>' + esc(t.title) + (W.alt ? ' · ' + esc(W.alt) : '') + '</small>') + '</h2>' +
         '<span class="cl-ks-skor" id="ks-skor"></span>' +
         '<span class="cl-ks-buyut" aria-label="Yakınlaştır"><button id="ks-kucult" aria-label="Küçült">−</button><span id="ks-olcek"></span><button id="ks-buyut" aria-label="Büyüt">+</button></span>' +
         (konu ? '<a class="cl-dugme ikincil kucuk" href="' + esc(konu) + '">📘 Konuyu oku</a>' : '') +
         '<a class="cl-dugme ikincil kucuk" id="ks-pdf" href="/calisma/pdf/' + kod + '/' + id + '.pdf" download="' +
-          esc('Eray Hocam - ' + t.sinif + '. Sınıf ' + t.title + ' - ' + W.baslik + '.pdf') + '" title="Yazdırıp kâğıt üzerinde çalışmak için (cevap anahtarı yok)">📄 PDF olarak kaydet</a>' +
+          esc(dosyaAdi) + '" title="Yazdırıp kâğıt üzerinde çalışmak için (cevap anahtarı yok)">📄 PDF olarak kaydet</a>' +
         '<button class="cl-dugme ikincil kucuk" id="ks-cevap">💡 Cevapları göster</button>' +
         '<button class="cl-dugme ikincil kucuk" id="ks-temiz">↺ Temizle</button>' +
         '<button class="cl-dugme petrol kucuk" id="ks-bitir">Bitirdim ✓</button></div>' +
@@ -880,7 +884,7 @@
       var temaHtml = L.map(function (t) {
         var kb = 0, kg = 0;
         t.kategoriler.forEach(function (k) { var p = ogeEnIyi(t.kod, 'k' + k.i); if (p != null) { kb++; if (p < 70) tekrar.push({ p: p, ad: k.cat, alt: t.title + ' · kelime grubu', yol: '#/t/' + t.kod + '/k/' + k.i }); } });
-        t.kagitlar.forEach(function (k) { var p = enIyi(t.kod, 'kagit', k.id); if (p != null) { kg++; if (p < 70) tekrar.push({ p: p, ad: k.baslik, alt: t.title + ' · çalışma kâğıdı', yol: '#/t/' + t.kod + '/ks/' + k.id }); } });
+        t.kagitlar.forEach(function (k) { var p = enIyi(t.kod, 'kagit', k.id); if (p != null) { kg++; if (p < 70) tekrar.push({ p: p, ad: k.ad || k.baslik, alt: t.title + ' · ' + (k.ad ? k.baslik : 'çalışma kâğıdı'), yol: '#/t/' + t.kod + '/ks/' + k.id }); } });
         var top = t.kategoriler.length + t.kagitlar.length, y = top ? Math.round(100 * (kb + kg) / top) : 0;
         return '<a class="il-tema" href="#/t/' + t.kod + '"><div class="ust"><span><b>' + t.no + '. ' + esc(t.title) + '</b> <small>' + esc(t.titleTr) + '</small></span><b>%' + y + '</b></div>' +
           '<small>' + kb + '/' + t.kategoriler.length + ' kelime grubu · ' + kg + '/' + t.kagitlar.length + ' çalışma kâğıdı</small>' +
