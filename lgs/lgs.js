@@ -144,7 +144,7 @@
   }
 
   function anaCiz(d) {
-    var ust = '<div class="cl-baslik"><h1>🧭 LGS Yolculuğu</h1><p>Merhaba ' + esc(d.ad || '') + '! Her hafta sana özel 20 soru; bilmediğin kazanımlar tekrar gelir, öğrendiklerin ara ara yoklanır.</p></div>' + denemeSeridi();
+    var ust = '<div class="cl-baslik"><h1>🧭 LGS Yolculuğu</h1><p>Merhaba ' + esc(d.ad || '') + '!' + (d.uygun ? ' Her hafta sana özel ' + d.soru_sayisi + ' soru; bilmediğin kazanımlar tekrar gelir, öğrendiklerin ara ara yoklanır.' : '') + '</p></div>' + denemeSeridi();
     if (!d.uygun) {
       ciz(ust + '<div class="cl-panel eh-cam lg-kart"><h2>Yakında</h2><p>' + (d.sinif === 6 || d.sinif == null ? 'LGS Yolculuğu henüz başlamadı. Öğretmenin açtığında buradan katılabileceksin.'
         : 'LGS Yolculuğu şimdilik 6. sınıflar için açık. Senin sınıfın için de yakında açılacak.') + '</p></div>');
