@@ -3,5 +3,6 @@ Allow: /
 Disallow: /ogretmen/
 Disallow: /veli/rest/
 Disallow: /calisma/oyun/
+Disallow: /lgs/
 
 Sitemap: https://erayhocam.com/sitemap.xml
