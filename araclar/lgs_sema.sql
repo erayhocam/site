@@ -595,6 +595,46 @@ begin
   return json_build_object('simdi', public._lgs_simdi('9999'));
 end $$;
 
+-- ---------- veli portalı: kısa özet (öğrenci no + veli PIN; veli_sonuc_getir ile aynı kilit) ----------
+-- Yalnız katılımcının özeti döner; PIN yanlışsa ya da katılımcı değilse null. Soru, cevap, çözüm yok.
+-- Başarılı sorgu veli_denemeleri'ne yazılmaz (portal girişi zaten yazıyor); başarısızlar kilit sayacına girer.
+create or replace function public.lgs_veli_ozet(p_no text, p_pin text) returns json
+language plpgsql volatile security definer set search_path = public as $$
+declare
+  v_no text := ltrim(trim(coalesce(p_no, '')), '0');
+  v_ip text := public._istek_ip();
+  k public.lgs_katilimci; s public.lgs_set; a public.lgs_ayar; v_hafta date; v_toplam int; v_ogrendi int; v_acik boolean;
+begin
+  if (select count(*) from public.veli_denemeleri where not basarili and ip = v_ip and zaman > now() - interval '15 minutes') >= 20
+     or (select count(*) from public.veli_denemeleri where not basarili and ogrenci_no = v_no and zaman > now() - interval '1 hour') >= 30 then
+    return null;
+  end if;
+  if v_no = '' or not exists (select 1 from public."Sonuçlar" where ltrim("Öğrenci No", '0') = v_no and "Veli Pin" = trim(coalesce(p_pin, ''))) then
+    insert into public.veli_denemeleri (ip, ogrenci_no, basarili) values (v_ip, left(v_no, 20), false);
+    return null;
+  end if;
+  select * into k from public.lgs_katilimci where ogrenci_no = v_no;
+  if k.ogrenci_no is null then return null; end if;
+  select * into a from public.lgs_ayar where sinif = k.sinif;
+  perform public._lgs_kapat(x.id) from public.lgs_set x where x.ogrenci_no = v_no and x.basladi is not null and x.bitti is null;
+  v_hafta := public._lgs_haftasi(public._lgs_simdi(v_no));
+  select * into s from public.lgs_set where ogrenci_no = v_no and hafta = v_hafta;
+  select count(distinct kazanim) into v_toplam from public.lgs_soru where sinif = k.sinif and aktif;
+  select count(*) into v_ogrendi from public._lgs_kazanim(v_no) d
+   where d.son1 and d.son2 and d.kazanim in (select kazanim from public.lgs_soru where sinif = k.sinif and aktif);
+  v_acik := exists (select 1 from public.lgs_tema where sinif = k.sinif and acik) and coalesce(a.katilima_acik, false);
+  return json_build_object(
+    'durum', k.durum, 'sinif', k.sinif, 'ogrendi', v_ogrendi, 'toplam', v_toplam, 'seri', public._lgs_seri(v_no),
+    'soru_sayisi', a.soru_sayisi, 'hafta', v_hafta, 'acik', v_acik,
+    'bu_hafta', case when s.id is null then null else json_build_object(
+        'durum', case when s.bitti is not null then 'bitti' when s.basladi is not null then 'basladi' else 'hazir' end,
+        'dogru', s.dogru, 'yanlis', s.yanlis, 'bos', s.bos) end,
+    'son', (select json_build_object('hafta', z.hafta, 'dogru', z.dogru, 'yanlis', z.yanlis, 'bos', z.bos)
+              from public.lgs_set z where z.ogrenci_no = v_no and z.bitti is not null and z.hafta < v_hafta order by z.hafta desc limit 1));
+end $$;
+revoke all on function public.lgs_veli_ozet(text, text) from public;
+grant execute on function public.lgs_veli_ozet(text, text) to anon;
+
 -- ---------- yetkiler ----------
 revoke all on table public.lgs_soru, public.lgs_tema, public.lgs_ayar, public.lgs_katilimci, public.lgs_set, public.lgs_cevap, public.lgs_saat from public, anon;
 revoke all on function public._lgs_simdi(text), public._lgs_haftasi(timestamptz), public._lgs_ogrenci(text), public._lgs_kazanim(text),
