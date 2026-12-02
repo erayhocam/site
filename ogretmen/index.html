@@ -22,6 +22,24 @@
   .og-kelimeler { font-size: 13px; color: #b91c1c; }
   .og-ozet { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
   .og-ozet div { padding: 14px 16px; } .og-ozet b { display: block; font-size: 26px; color: var(--eh-lacivert); } .og-ozet span { font-size: 13px; color: var(--eh-soluk); font-weight: 700; }
+  /* 🧭 LGS Yolculuğu */
+  .og-anahtar { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; font-size: 14px; user-select: none; }
+  .og-anahtar input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .og-anahtar i { flex: none; position: relative; width: 44px; height: 25px; border-radius: 99px; background: #c4ccd6; transition: background .15s; }
+  .og-anahtar i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 19px; height: 19px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .15s; }
+  .og-anahtar input:checked + i { background: #16a34a; } .og-anahtar input:checked + i::after { transform: translateX(19px); }
+  .og-anahtar input:focus-visible + i { outline: 3px solid var(--eh-bronz); outline-offset: 2px; }
+  .og-secim { font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 10px; border: 1.5px solid rgba(28,53,99,.15); background: #fff; color: var(--eh-lacivert); }
+  .og-kucuk { appearance: none; font: inherit; font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 99px; border: 0; cursor: pointer; background: rgba(28,53,99,.08); color: var(--eh-lacivert); }
+  .og-kucuk:hover { background: rgba(28,53,99,.16); }
+  .og-harita { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-top: 8px; }
+  .og-tema { padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.7); box-shadow: inset 0 0 0 1px rgba(28,53,99,.08); font-size: 14px; }
+  .og-tema.kapali { opacity: .55; }
+  .og-kaz { display: flex; align-items: center; gap: 8px; font-size: 13.5px; padding: 3px 0; }
+  .og-kaz i { flex: none; width: 11px; height: 11px; border-radius: 50%; background: #c4ccd6; }
+  .og-kaz.ogrendi i { background: #16a34a; } .og-kaz.calisiyor i { background: #f59e0b; }
+  .og-kaz em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--eh-soluk); white-space: nowrap; }
+  @media (max-width: 560px) { .og-gizle-dar { display: none; } .og-tablo .og-anahtar span { display: none; } }
 </style>
 </head>
 <body class="eh-zemin">
@@ -35,6 +53,6 @@
   </header>
 </div>
 <main id="uygulama" class="cl-sayfa"><p class="cl-yukleniyor">Yükleniyor…</p></main>
-<script src="/ogretmen/ogretmen.js?v=12"></script>
+<script src="/ogretmen/ogretmen.js?v=13"></script>
 </body>
 </html>

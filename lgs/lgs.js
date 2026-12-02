@@ -130,7 +130,7 @@
     var t = new Date(D.simdi);
     return '<div class="lg-deneme"><b>🧪 Deneme öğrencisi · sistem tarihi ' + t.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }) + '</b>' +
       '<button class="cl-dugme kucuk ikincil" data-gun="7">+1 hafta</button><button class="cl-dugme kucuk ikincil" data-gun="0">Saati bugüne al</button>' +
-      '<button class="cl-dugme kucuk ikincil" data-sil="1">Deneme kayıtlarını sil</button></div>';
+      '<button class="cl-dugme kucuk ikincil" data-sil="1">Deneme kayıtlarını sil</button><a class="cl-dugme kucuk ikincil" href="/ogretmen/">‹ Öğretmen sayfası</a></div>';
   }
   function denemeBagla() {
     [].forEach.call($app.querySelectorAll('.lg-deneme button'), function (b) {
