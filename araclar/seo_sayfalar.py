@@ -19,7 +19,7 @@ VERI = os.path.join(KOK, "calisma", "veri")
 CIKTI = os.path.join(KOK, "ingilizce")
 EK = os.path.join(KOK, "araclar", "seo_ek")
 SITE = "https://erayhocam.com"
-SURUM = "5"  # ingilizce.css / ingilizce.js değişince artır
+SURUM = "6"  # ingilizce.css / ingilizce.js değişince artır
 ARAMA_SURUM = "1"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()
@@ -30,6 +30,12 @@ YASAK = re.compile(r"E-Ray\b|(?i:bart[ıi]n|ortaokulu)")  # okul adı vb. sızma
 
 TR = str.maketrans("çğıöşüÇĞİÖŞÜâîû", "cgiosucgiosuaiu")
 KUCUK = {"and", "in", "the", "of", "on", "at", "to", "a", "an", "for", "with"}
+
+
+def pdf_listesi():
+    """Sunucuya yüklenmiş kâğıt PDF'leri (araclar/kagit_pdf.py'nin liste.json'u): yalnız bunlara PDF bağlantısı konur."""
+    yol = os.path.join(os.path.dirname(VERI), "pdf", "liste.json")
+    return set(json.load(open(yol, encoding="utf-8"))) if os.path.exists(yol) else set()
 
 
 def e(s):
@@ -233,14 +239,22 @@ def tema_govde(t, K, G, kyollar, onceki, sonraki):
     p.append("</section>")
     # kâğıtlar
     if t.get("kagitlar"):
-        p.append('<section class="ig-bolum"><h2>📝 Çalışma kâğıtları</h2><p>Ekranda sürükle-bırak ile çözülür; cevaplar anında kontrol edilir.</p><div class="ig-izgara">')
+        p.append('<section class="ig-bolum"><h2>📝 Çalışma kâğıtları</h2><p>Ekranda sürükle-bırak ile çözülür; cevaplar anında kontrol edilir. '
+                 'Yazdırıp kâğıt üzerinde çalışmak için 📄 PDF bağlantısını kullan (cevap anahtarı yok).</p><div class="ig-izgara">')
+        pdfler = pdf_listesi()
         for x in t["kagitlar"]:
-            p.append(f'<a class="ig-konu eh-cam" href="/calisma/#/t/{kod}/ks/{e(x["id"])}"><span style="font-size:22px">📝</span>'
+            pdf = ""
+            if f'{kod}/{x["id"]}' in pdfler:
+                dosya = re.sub(r'\s+', " ", re.sub(r'[\/:*?"<>|]+', " ", f'Eray Hocam - {t["sinif"]}. Sınıf {t["title"]} - {x["baslik"]}'
+                                                   + (f' - {x["ad"]}' if x.get("ad") else "")))[:150].strip() + ".pdf"
+                pdf = (f'<a class="ig-ks-pdf" href="/calisma/pdf/{kod}/{e(x["id"])}.pdf" download="{e(dosya)}" '
+                       f'aria-label="{e(x.get("ad") or x["baslik"])} — PDF indir">📄 PDF</a>')
+            p.append(f'<div class="ig-konu ig-ks eh-cam"><a class="ig-ks-ana" href="/calisma/#/t/{kod}/ks/{e(x["id"])}"><span style="font-size:22px">📝</span>'
                      + (f'<span><small class="ig-etiket">{e(x.get("etiket") or x["baslik"])}</small><strong>{e(x["ad"])}</strong>'
                         + (f'<small>{e(x["aciklama"])}</small>' if x.get("aciklama") else "")
                         if x.get("ad") else
                         f'<span><strong>{e(x["baslik"])}</strong>' + (f'<small>{e(x["alt"])}</small>' if x.get("alt") else ""))
-                     + "</span></a>")
+                     + "</span></a>" + pdf + "</div>")
         p.append("</div></section>")
     p.append('<div class="gr-gezin">'
              + (dugme(onceki[1], f"← {onceki[0]['no']}. tema: {e(baslik_harf(onceki[0]['title']))}", "ikincil") if onceki else "<span></span>")

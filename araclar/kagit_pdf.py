@@ -9,6 +9,7 @@ PDF'ler Git deposunda DEĞİL (toplam ~200 MB; .gitignore): sunucuda Coolify "an
 (psbpblcfnybdc7fpn8x18kkq-kagit-pdf → /usr/share/nginx/html/calisma/pdf) durur. Kâğıt ekleyip değiştirince: üret, sonra --yukle.
 
 Öğrenci /calisma/'da kâğıdı açınca "📄 PDF olarak kaydet" ile indirir (yazdırıp kâğıt üzerinde çalışmak için).
+Her PDF'te başlıkta "erayhocam.com" rozeti ve her sayfanın altında alt bilgi (erayhocam.com · sayfa no) var.
 PDF'de yalnız kâğıdın kendisi (1. sayfa) var; cevap anahtarı (2. sayfa) konmaz. Boşluklar boş, kelime kutuları görünür.
 Ekrana özgü yönerge ("Drag the correct word…") kâğıda uygun yazılır. Kâğıtlar zaten A4 (210×297 mm) tasarlandı.
 Çeviri yerel Chrome ile yapılır (başsız, --print-to-pdf); site kökü geçici bir yerel sunucudan verilir (resimler, logo, yazı tipleri).
@@ -22,7 +23,7 @@ CIKTI = os.path.join(KOK, "calisma", "pdf")
 GECICI = os.path.join(KOK, "_pdf_gecici")
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 PROFIL = r"D:\DevCache\chrome-kagit-pdf"   # C dolmasın
-SURUM = "5"   # yazdırma düzeni değişince artır (hepsi yeniden üretilir)
+SURUM = "6"   # yazdırma düzeni değişince artır (hepsi yeniden üretilir)
 ANAHTAR = '<div class="wpage"><div class="key">'
 YAZI = [("Drag the correct word under each picture.", "Write the correct word under each picture.")]
 EK_CSS = """
@@ -31,7 +32,13 @@ html, body { margin: 0; padding: 0; background: #fff; }
 * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .ws .wpage { margin: 0 !important; min-height: 0; padding-top: 2mm; padding-bottom: 0; box-shadow: none !important; }
 .ws .key { display: none !important; }
+/* erayhocam.com imzası (02.12.2026, kullanıcı "E" seçeneğini seçti): başlıkta rozet + her sayfanın altında alt bilgi.
+   Alt bilgi sayfa kenar boşluğuna yazılır (@page kutusu): içeriğin üstüne binmez, sayfa sayısını değiştirmez. */
+.eh-bas { flex-shrink: 0; align-self: center; font: 800 12px/1 Arial, sans-serif; color: #fff; background: #3d8aa6; padding: 6px 10px; border-radius: 99px; letter-spacing: .02em; }
+@page { @bottom-center { content: "erayhocam.com  ·  Eray Hocam İngilizce çalışma kâğıtları  ·  " counter(page) " / " counter(pages);
+  font: 600 8.5pt Arial, sans-serif; color: #6b7a90; vertical-align: middle; } }
 """
+ROZET = ('</div></div><div class="wname">', '</div><span class="eh-bas">erayhocam.com</span></div><div class="wname">')
 
 
 def resim_veri(yol):
@@ -79,6 +86,7 @@ def sayfa(W):
         html = html[:i]
     for a, b in YAZI:
         html = html.replace(a, b)
+    html = html.replace(*ROZET, 1)
     html = resim_gom(html)
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>' + W.get("baslik", "") + "</title>"
             '<link rel="stylesheet" href="/calisma/fonts/fonts.css"><style>' + W["css"] + EK_CSS + "</style></head>"
