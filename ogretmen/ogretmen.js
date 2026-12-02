@@ -337,17 +337,26 @@
         }).join('') + '</div>';
       }).join('') + '</div><p class="sol" style="font-size:12.5px;margin:10px 0 0">🟢 öğrendi (iki farklı haftada üst üste doğru) · 🟠 çalışıyor · ⚪ henüz soru gelmedi</p>';
 
+      // ↺ geri gelen soru: aynı soru daha önceki bir haftada da sorulduysa hangi hafta ve sonucu (haftalar eskiden yeniye numaralanır)
+      var sirali = (d.setler || []).slice().sort(function (x, y) { return x.hafta < y.hafta ? -1 : 1; }), no = {}, once = {}, gorulen = {};
+      sirali.forEach(function (s, i) {
+        no[s.id] = i + 1;
+        (s.sorular || []).forEach(function (q) {
+          if (gorulen[q.soru]) once[s.id + '|' + q.sira] = gorulen[q.soru];
+          gorulen[q.soru] = { hafta: i + 1, tarih: s.hafta, sonuc: !s.bitti ? null : q.isaret == null ? 'boş' : q.dogru ? '✓ doğru' : '✗ yanlış' };
+        });
+      });
       var setler = (d.setler || []).map(function (s, i) {
         var bas = s.bitti ? '<b>' + s.dogru + '/' + (s.dogru + s.yanlis + s.bos) + ' doğru</b> <span class="sol">· ' + s.yanlis + ' yanlış · ' + s.bos + ' boş · ' + lgsSure(s.sure_sn) + '</span>'
           : s.basladi ? '<b>⏳ sınavda</b>' : '<span class="sol">henüz başlamadı</span>';
         var sorular = (s.sorular || []).map(function (q) {
           var sonuc = !s.bitti ? '<span class="sol">—</span>' : q.isaret == null ? '<span class="cl-rozet">boş</span>' : q.dogru ? '<b style="color:#16a34a">✓</b>' : '<b style="color:#e11d48">✗</b>';
           var ikinci = q.ikinci ? (q.ikinci_dogru ? '<span style="color:#16a34a">✓ ' + esc(q.ikinci) + '</span>' : '<span style="color:#e11d48">✗ ' + esc(q.ikinci) + '</span>') : '';
-          return '<tr><td class="sol">' + q.sira + '</td><td>' + esc(ad[q.kazanim] || q.kazanim) + '<div class="sol" style="font-size:12px">' + esc(q.soru) + (q.karisik ? ' · şıkları karışık' : '') + '</div></td>' +
+          return '<tr><td class="sol">' + q.sira + '</td><td>' + esc(ad[q.kazanim] || q.kazanim) + '<div class="sol" style="font-size:12px">' + esc(q.soru) + (q.karisik ? ' · şıkları karışık' : '') + '</div>' + (function (g) { return g ? '<div class="og-geri" title="Bu soru ' + esc(lgsHafta(g.tarih)) + ' haftasında da sorulmuştu">↺ ' + g.hafta + '. haftada görmüştü' + (g.sonuc ? ' (' + g.sonuc + ')' : '') + '</div>' : ''; })(once[s.id + '|' + q.sira]) + '</td>' +
             '<td class="sol">' + esc(LGS_NEDEN[q.neden] || q.neden) + '</td><td>' + (q.isaret ? '<b>' + esc(q.isaret) + '</b>' : '') + '</td><td>' + sonuc + '</td><td class="sol">' + (q.sure_sn ? lgsSure(q.sure_sn) : '') + '</td><td>' + ikinci + '</td></tr>';
         }).join('');
         return '<div class="og-kutu eh-cam" style="padding:14px 18px"><div class="og-set-bas" data-set="' + i + '" style="cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline">' +
-          '<h3 style="margin:0;color:var(--eh-lacivert)">' + lgsHafta(s.hafta) + (s.ilk ? ' <span class="cl-rozet">ilk hafta</span>' : '') + '</h3>' + bas + '<span class="sol" style="margin-left:auto;font-size:13px">' + (i ? 'aç ▾' : 'kapat ▴') + '</span></div>' +
+          '<h3 style="margin:0;color:var(--eh-lacivert)">' + no[s.id] + '. hafta · ' + lgsHafta(s.hafta) + (s.ilk ? ' <span class="cl-rozet">ilk hafta</span>' : '') + '</h3>' + bas + '<span class="sol" style="margin-left:auto;font-size:13px">' + (i ? 'aç ▾' : 'kapat ▴') + '</span></div>' +
           '<div class="og-set" data-set="' + i + '"' + (i ? ' hidden' : '') + ' style="overflow-x:auto"><table class="og-tablo" style="margin-top:8px"><thead><tr><th>#</th><th>Kazanım · soru</th><th>Neden geldi</th><th>Cevabı</th><th>Sonuç</th><th>Süre</th><th>İkinci deneme</th></tr></thead><tbody>' + sorular + '</tbody></table></div></div>';
       }).join('');
 
