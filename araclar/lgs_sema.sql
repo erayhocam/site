@@ -232,6 +232,8 @@ begin
   v_hafta := public._lgs_haftasi(public._lgs_simdi(p_no));
   select id into v_set from public.lgs_set where ogrenci_no = p_no and hafta = v_hafta;
   if v_set is not null then return v_set; end if;
+  -- önce süresi dolmuş, yarıda bırakılmış eski setleri kapat: sonuçları bu haftanın seçimine (ve "ilk" kararına) girsin
+  perform public._lgs_kapat(x.id) from public.lgs_set x where x.ogrenci_no = p_no and x.basladi is not null and x.bitti is null;
 
   v_acik := array(select distinct q.kazanim from public.lgs_soru q
                     join public.lgs_tema t on t.sinif = q.sinif and t.tema = q.tema and t.acik
