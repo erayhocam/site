@@ -416,7 +416,7 @@
         '<span class="cl-ks-skor" id="ks-skor"></span>' +
         '<span class="cl-ks-buyut" aria-label="Yakınlaştır"><button id="ks-kucult" aria-label="Küçült">−</button><span id="ks-olcek"></span><button id="ks-buyut" aria-label="Büyüt">+</button></span>' +
         (konu ? '<a class="cl-dugme ikincil kucuk" href="' + esc(konu) + '">📘 Konuyu oku</a>' : '') +
-        '<a class="cl-dugme ikincil kucuk" id="ks-pdf" href="/calisma/pdf/' + kod + '/' + id + '.pdf" download="' +
+        '<a class="cl-dugme ikincil kucuk" id="ks-pdf" href="/calisma/pdf/' + kod + '/' + id + '.pdf?v=6" download="' +
           esc(dosyaAdi) + '" title="Yazdırıp kâğıt üzerinde çalışmak için (cevap anahtarı yok)">📄 PDF olarak kaydet</a>' +
         '<button class="cl-dugme ikincil kucuk" id="ks-cevap">💡 Cevapları göster</button>' +
         '<button class="cl-dugme ikincil kucuk" id="ks-temiz">↺ Temizle</button>' +

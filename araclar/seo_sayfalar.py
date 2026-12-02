@@ -247,7 +247,7 @@ def tema_govde(t, K, G, kyollar, onceki, sonraki):
             if f'{kod}/{x["id"]}' in pdfler:
                 dosya = re.sub(r'\s+', " ", re.sub(r'[\/:*?"<>|]+', " ", f'Eray Hocam - {t["sinif"]}. Sınıf {t["title"]} - {x["baslik"]}'
                                                    + (f' - {x["ad"]}' if x.get("ad") else "")))[:150].strip() + ".pdf"
-                pdf = (f'<a class="ig-ks-pdf" href="/calisma/pdf/{kod}/{e(x["id"])}.pdf" download="{e(dosya)}" '
+                pdf = (f'<a class="ig-ks-pdf" href="/calisma/pdf/{kod}/{e(x["id"])}.pdf?v=6" download="{e(dosya)}" '
                        f'aria-label="{e(x.get("ad") or x["baslik"])} — PDF indir">📄 PDF</a>')
             p.append(f'<div class="ig-konu ig-ks eh-cam"><a class="ig-ks-ana" href="/calisma/#/t/{kod}/ks/{e(x["id"])}"><span style="font-size:22px">📝</span>'
                      + (f'<span><small class="ig-etiket">{e(x.get("etiket") or x["baslik"])}</small><strong>{e(x["ad"])}</strong>'
