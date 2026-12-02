@@ -56,15 +56,17 @@
     var o = oku('eh-cl-oturum', null);
     return o && o.tur === 'ogrenci' && o.token ? o : null;
   }
+  function ortakBildir() { if (window.EHOturum) window.EHOturum.yenile(); }   // /ortak/oturum.js: ad düğmesi + şerit
   function cikis() {
     var o = oturum();
     if (o && o.tur === 'deneme') { sYaz('eh-lgs-deneme', null); }
     else if (o) { rpc('ogrenci_cikis', { p_token: o.token }).catch(function () {}); sil('eh-cl-oturum'); }
-    location.hash = '#/'; yonlendir();
+    ortakBildir(); location.hash = '#/'; yonlendir();
   }
   function menuCiz() {
     var o = oturum();
-    $menu.innerHTML = o ? '<a href="#/">🧭 Yolculuğum</a><a href="/calisma/" class="eh-gizle-dar">Alıştırmalar</a><a href="#/cikis" class="eh-vurgu">Çıkış</a>'
+    $menu.innerHTML = o ? '<a href="#/">🧭 Yolculuğum</a><a href="/calisma/" class="eh-gizle-dar">Alıştırmalar</a>' +
+        (o.tur === 'deneme' || !window.EHOturum ? '<a href="#/cikis" class="eh-vurgu">Çıkış</a>' : '')   // öğrenci çıkışı ortak ad düğmesinde
       : '<a href="/calisma/">Alıştırmalar</a>';
   }
 
@@ -92,7 +94,7 @@
       if (!no || !pin) { h.textContent = 'Okul numaranı ve PIN kodunu yaz.'; h.hidden = false; return; }
       var b = document.getElementById('gir'); b.disabled = true; b.textContent = 'Kontrol ediliyor…';
       rpc('ogrenci_giris', { p_no: no, p_pin: pin }).then(function (r) {
-        if (r && r.token) { yaz('eh-cl-oturum', { tur: 'ogrenci', token: r.token, ad: r.ad, sinif: r.sinif }); sYaz('eh-lgs-deneme', null); yonlendir(); return; }
+        if (r && r.token) { yaz('eh-cl-oturum', { tur: 'ogrenci', token: r.token, ad: r.ad, sinif: r.sinif }); sYaz('eh-lgs-deneme', null); ortakBildir(); yonlendir(); return; }
         h.textContent = r && r.hata === 'kilit' ? 'Çok fazla hatalı deneme. Biraz bekleyip yeniden dene.' : 'Okul numarası ya da PIN yanlış.'; h.hidden = false;
       }).catch(function () { h.textContent = 'Bağlantı kurulamadı.'; h.hidden = false; })
         .then(function () { b.disabled = false; b.textContent = 'Giriş yap'; });
@@ -103,7 +105,7 @@
       var mevcut = sOku('eh-og-token');
       var p = mevcut && !s ? Promise.resolve(mevcut) : rpc('ogretmen_giris', { p_sifre: s });
       p.then(function (t) {
-        if (t && t !== 'kilit') { sYaz('eh-og-token', t); sYaz('eh-lgs-deneme', '1'); yonlendir(); return; }
+        if (t && t !== 'kilit') { sYaz('eh-og-token', t); sYaz('eh-lgs-deneme', '1'); ortakBildir(); yonlendir(); return; }
         oh.textContent = t === 'kilit' ? 'Çok fazla hatalı deneme. Biraz bekle.' : 'Şifre yanlış.'; oh.hidden = false;
       }).catch(function () { oh.textContent = 'Bağlantı kurulamadı.'; oh.hidden = false; });
     };
@@ -114,7 +116,7 @@
   function durumGetir() {
     var o = oturum();
     return rpc('lgs_durum', { p_token: o.token }).then(function (d) {
-      if (d === null) { if (o.tur === 'deneme') { sYaz('eh-og-token', null); sYaz('eh-lgs-deneme', null); } else sil('eh-cl-oturum'); throw new Error('oturum'); }
+      if (d === null) { if (o.tur === 'deneme') { sYaz('eh-og-token', null); sYaz('eh-lgs-deneme', null); } else { sil('eh-cl-oturum'); ortakBildir(); } throw new Error('oturum'); }
       D = d; return d;
     });
   }

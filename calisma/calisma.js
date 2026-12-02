@@ -94,10 +94,21 @@
   function oturumKapat(sessiz) {
     if (oturum && oturum.tur === 'ogrenci') rpc('ogrenci_cikis', { p_token: oturum.token }).catch(function () {});
     oturum = null; sil('eh-cl-oturum'); ilerleme = {};
-    menuCiz();
+    ortakBildir(); menuCiz();
     if (!sessiz) location.hash = '#/';
   }
+  // Giriş yapmış öğrenci yalnız KENDİ sınıfını görür (sınıf seçimi yok; kullanıcı kararı 03.12.2026).
+  // Tek tek tema adresleri açık kalır: Veli Portalı "önceki yıl konusu" için alt sınıfın temasına bağlantı verir.
+  function benimSinif() { var n = oturum && oturum.tur === 'ogrenci' ? parseInt(oturum.sinif, 10) : 0; return n >= 5 && n <= 8 ? n : 0; }
+  function ortakBildir() { if (window.EHOturum) window.EHOturum.yenile(); }
+  // Veli görünümü (ortak oturumda gorunum:'veli'): "İlerlemem" → "Çalışma takibi", metinler çocuğu anlatır (03.12.2026)
+  function veliGor() { var o = oku('eh-cl-oturum', null); return !!(oturum && oturum.tur === 'ogrenci' && o && o.gorunum === 'veli'); }
+  function S(sen, veli) { return veliGor() ? veli : sen; }
   function menuCiz() {
+    if (oturum && oturum.tur === 'ogrenci' && window.EHOturum) {   // ad + çıkış: ortak ad düğmesinde (/ortak/oturum.js)
+      $menu.innerHTML = '<a href="/ingilizce/' + (benimSinif() ? benimSinif() + '-sinif/' : '') + '" class="eh-gizle-dar">Konu Anlatımları</a><a href="#/ilerleme">📈 ' + S('İlerlemem', 'Çalışma takibi') + '</a>';
+      return;
+    }
     if (!oturum) { $menu.innerHTML = '<a href="/ingilizce/" class="eh-gizle-dar">Konu Anlatımları</a>'; return; }
     var ad = oturum.tur === 'ogrenci' ? '👤 ' + esc(oturum.ad || 'Öğrenci') : '👤 Misafir';
     $menu.innerHTML = '<a href="/ingilizce/" class="eh-gizle-dar">Konu Anlatımları</a><a href="#/ilerleme">📈 İlerlemem</a><a href="#/" class="eh-gizle-dar">' + ad + '</a><a href="#/cikis" class="eh-vurgu">' + (oturum.tur === 'ogrenci' ? 'Çıkış' : 'Giriş yap') + '</a>';
@@ -113,6 +124,8 @@
   // ---------------- görünümler ----------------
   function ciz(html) { $app.innerHTML = html; window.scrollTo(0, 0); }
   function yol(parcalar) {
+    if (benimSinif()) parcalar = parcalar.filter(function (p) { return p[1] !== '#/s'; });   // "Sınıflar" adımı yok
+    if (parcalar.length < 2) return '';   // tek adım (ör. yalnız "6. Sınıf"): konum satırı gereksiz
     return '<nav class="cl-yol" aria-label="Konum">' + parcalar.map(function (p, i) {
       return (i ? '<span aria-hidden="true">›</span>' : '') + (p[1] ? '<a href="' + p[1] + '">' + esc(p[0]) + '</a>' : '<span>' + esc(p[0]) + '</span>');
     }).join('') + '</nav>';
@@ -150,7 +163,7 @@
       var b = document.getElementById('ogr-gir'); b.disabled = true; b.textContent = 'Kontrol ediliyor…';
       rpc('ogrenci_giris', { p_no: no, p_pin: pin }).then(function (r) {
         if (r && r.token) {
-          oturum = { tur: 'ogrenci', token: r.token, ad: r.ad, sinif: r.sinif }; yaz('eh-cl-oturum', oturum);
+          oturum = { tur: 'ogrenci', token: r.token, ad: r.ad, sinif: r.sinif }; yaz('eh-cl-oturum', oturum); ortakBildir();
           return ilerlemeYukle().then(function () { menuCiz(); girisSonrasi(); });
         }
         hata.textContent = r && r.hata === 'kilit' ? 'Çok fazla hatalı deneme yapıldı. Biraz sonra yeniden dene.' : 'Okul numarası ya da PIN hatalı.';
@@ -849,9 +862,9 @@
   }
   function tekrarKutusuHtml(r) {
     var k = r.kutular || {}, top = 0; [1, 2, 3, 4, 5, 6].forEach(function (i) { top += +k[i] || 0; });
-    if (!top) return '<p style="margin:0">Kutun boş. Alıştırmalarda yanlış yaptığın kelimeler buraya gelir ve unutmadan önce yeniden sorulur.</p>';
+    if (!top) return '<p style="margin:0">' + S('Kutun boş. Alıştırmalarda yanlış yaptığın', 'Kutu boş. Alıştırmalarda yanlış yaptığı') + ' kelimeler buraya gelir ve unutmadan önce yeniden sorulur.</p>';
     return '<div class="tk-kutular">' + [1, 2, 3, 4, 5, 6].map(function (i) { return '<div class="' + (i === 6 ? 'ogr' : '') + '"><b>' + (+k[i] || 0) + '</b><span>' + TK_AD[i] + '</span></div>'; }).join('') + '</div>' +
-      '<div class="cl-dugmeler" style="margin-top:12px">' + (r.bekleyen ? '<a class="cl-dugme petrol" href="#/tekrar">🔔 Bugünün tekrarı (' + r.bekleyen + ' kelime)</a>'
+      '<div class="cl-dugmeler" style="margin-top:12px">' + (r.bekleyen ? (veliGor() ? '<span class="cl-not" style="margin:0">Bugün tekrar sırası gelen ' + r.bekleyen + ' kelime var.</span>' : '<a class="cl-dugme petrol" href="#/tekrar">🔔 Bugünün tekrarı (' + r.bekleyen + ' kelime)</a>')
         : '<span class="cl-not" style="margin:0">Bugün sırası gelen kelime yok.' + (r.yakin ? ' Sıradaki tekrar: ' + gunYaz(r.yakin) + '.' : '') + '</span>') + '</div>';
   }
   function tekrarGoster() {
@@ -939,7 +952,7 @@
       Object.keys(ilerleme).forEach(function (k) { var p = k.split('|'); calisilan[p[0]] = 1; toplamKez += ilerleme[k].kez || 0; });
       var sinifSay = {}; Object.keys(calisilan).forEach(function (kod) { var s = parseInt(kod, 10); sinifSay[s] = (sinifSay[s] || 0) + 1; });
       var enCok = Object.keys(sinifSay).sort(function (a, b) { return sinifSay[b] - sinifSay[a]; })[0];
-      var sinif = secSinif || (ogr && parseInt(oturum.sinif, 10)) || parseInt(enCok, 10) || 5;
+      var sinif = benimSinif() || secSinif || (ogr && parseInt(oturum.sinif, 10)) || parseInt(enCok, 10) || 5;
       var L = T.filter(function (t) { return t.sinif === sinif; }).sort(function (a, b) { return a.no - b.no; });
 
       // özet kutuları
@@ -961,11 +974,12 @@
           takvim += '<i class="' + (n >= 8 ? 'g3' : n >= 3 ? 'g2' : n ? 'g1' : '') + (k === G.bugun ? ' bugun' : '') + '" title="' + gun.getUTCDate() + '.' + (gun.getUTCMonth() + 1) + ': ' + n + ' etkinlik"' +
             (gelecek ? ' style="opacity:.25"' : '') + '>' + gun.getUTCDate() + '</i>';
         }
-        takvim += '</div><p class="cl-not" style="margin-top:8px">Koyu yeşil: o gün çok çalıştın. Çerçeveli kutu bugün.</p>';
+        takvim += '</div><p class="cl-not" style="margin-top:8px">Koyu yeşil: o gün çok ' + S('çalıştın', 'çalıştı') + '. Çerçeveli kutu bugün.</p>';
       }
+      var V = ogr && veliGor(), ilgi = function (a) { return window.EHOturum ? EHOturum.ilgi(a) : a; };
       var ozet = '<div class="il-ozet">' +
-        (ogr ? '<div class="eh-cam"><b>' + buHafta + '</b><span>bu hafta çalıştın</span></div><div class="eh-cam"><b>' + seri + '</b><span>üst üste çalışma</span></div>' : '') +
-        '<div class="eh-cam"><b>' + toplamKez + '</b><span>toplam etkinlik</span></div><div class="eh-cam"><b>' + Object.keys(calisilan).length + '</b><span>çalıştığın tema</span></div></div>';
+        (ogr ? '<div class="eh-cam"><b>' + buHafta + '</b><span>bu hafta ' + S('çalıştın', 'çalıştı') + '</span></div><div class="eh-cam"><b>' + seri + '</b><span>üst üste çalışma</span></div>' : '') +
+        '<div class="eh-cam"><b>' + toplamKez + '</b><span>toplam etkinlik</span></div><div class="eh-cam"><b>' + Object.keys(calisilan).length + '</b><span>' + S('çalıştığın', 'çalıştığı') + ' tema</span></div></div>';
 
       // tema tema ilerleme + tekrar edilecekler
       var tekrar = [];
@@ -982,18 +996,22 @@
       var tekrarHtml = tekrar.length ? tekrar.slice(0, 12).map(function (x) {
         return '<div class="il-tekrar"><span><b>' + esc(x.ad) + '</b><br><small style="color:var(--eh-soluk)">' + esc(x.alt) + ' · en iyi %' + x.p + '</small></span>' +
           '<a class="cl-dugme kucuk" href="' + x.yol + '">Tekrar et</a></div>';
-      }).join('') : '<p style="margin:0">' + (toplamKez ? 'Harika! Bu sınıfta %70\'in altında kalan bir çalışman yok.' : 'Henüz bu sınıfta çalışma yok. Bir tema seçip başlayabilirsin.') + '</p>';
+      }).join('') : '<p style="margin:0">' + (toplamKez ? 'Harika! Bu sınıfta %70\'in altında kalan bir ' + S('çalışman', 'çalışması') + ' yok.' : 'Henüz bu sınıfta çalışma yok.' + S(' Bir tema seçip başlayabilirsin.', '')) + '</p>';
 
-      ciz(IL_STIL + yol([['Sınıflar', '#/s'], ['İlerlemem']]) +
-        '<div class="cl-baslik"><h1>📈 İlerlemem</h1><p>' + (ogr ? esc(oturum.ad) + ', çalışmaların burada.' : 'Misafir olarak yaptığın çalışmalar (yalnız bu cihazda).') + '</p></div>' +
+      ciz(IL_STIL + yol([['Sınıflar', '#/s'], [S('İlerlemem', 'Çalışma takibi')]]) +
+        '<div class="cl-baslik"><h1>📈 ' + (V ? esc(ilgi(oturum.ad || 'Öğrenci')) + ' çalışmaları' : 'İlerlemem') + '</h1><p>' +
+        (V ? 'Çalışmalar bölümünde yaptığı alıştırmalar, çalıştığı günler ve temalardaki ilerlemesi. Her çalışmadan sonra hemen güncellenir.'
+          : ogr ? esc(oturum.ad) + ', çalışmaların burada.' : 'Misafir olarak yaptığın çalışmalar (yalnız bu cihazda).') + '</p></div>' +
         ozet +
-        (ogr ? '<section class="il-kutu eh-cam"><h2>🗓️ Son 5 hafta</h2><p>Her gün biraz çalışmak, bir günde çok çalışmaktan daha etkilidir.</p>' + (takvim || '<p>Çalıştığın günler yüklenemedi.</p>') + '</section>' : '') +
-        '<section class="il-kutu eh-cam" id="tk-bolum"><h2>🧠 Kelime tekrar kutun</h2><p>Yanlış yaptığın kelimeler burada; bildikçe bir sonraki kutuya geçer ve daha seyrek sorulur.</p><p class="cl-not" style="margin:0">Yükleniyor…</p></section>' +
-        '<section class="il-kutu eh-cam"><h2>🔁 Tekrar etmen gerekenler</h2><p>En iyi sonucu %70\'in altında kalan kelime grupları ve çalışma kâğıtları.</p>' + tekrarHtml + '</section>' +
-        '<section class="il-kutu eh-cam"><h2>🗂️ Temalarda ilerleme</h2><p>Bir temaya dokun, kaldığın yerden devam et.</p>' +
-        '<div class="cl-sekme" style="margin:0 0 8px">' + [5, 6, 7, 8].map(function (s) { return '<a href="#/ilerleme/' + s + '" class="' + (s === sinif ? 'on' : '') + '">' + s + '. Sınıf</a>'; }).join('') + '</div>' +
+        (ogr ? '<section class="il-kutu eh-cam"><h2>🗓️ Son 5 hafta</h2><p>Her gün biraz çalışmak, bir günde çok çalışmaktan daha etkilidir.</p>' + (takvim || '<p>' + S('Çalıştığın', 'Çalıştığı') + ' günler yüklenemedi.</p>') + '</section>' : '') +
+        '<section class="il-kutu eh-cam" id="tk-bolum"><h2>🧠 Kelime tekrar ' + S('kutun', 'kutusu') + '</h2><p>' + S('Yanlış yaptığın', 'Yanlış yaptığı') + ' kelimeler burada; bildikçe bir sonraki kutuya geçer ve daha seyrek sorulur.</p><p class="cl-not" style="margin:0">Yükleniyor…</p></section>' +
+        '<section class="il-kutu eh-cam"><h2>🔁 Tekrar ' + S('etmen', 'etmesi') + ' gerekenler</h2><p>En iyi sonucu %70\'in altında kalan kelime grupları ve çalışma kâğıtları.</p>' + tekrarHtml + '</section>' +
+        '<section class="il-kutu eh-cam"><h2>🗂️ Temalarda ilerleme</h2><p>' + S('Bir temaya dokun, kaldığın yerden devam et.', 'Her temada en az bir kez çalışılan kelime grubu ve çalışma kâğıdı oranı.') + '</p>' +
+        (benimSinif() ? '' : '<div class="cl-sekme" style="margin:0 0 8px">' + [5, 6, 7, 8].map(function (s) { return '<a href="#/ilerleme/' + s + '" class="' + (s === sinif ? 'on' : '') + '">' + s + '. Sınıf</a>'; }).join('') + '</div>') +
         temaHtml + '</section>' +
-        (ogr ? '<section class="il-kutu eh-cam"><h2>🔗 Diğer sonuçların</h2><p>Sınav sonuçların ve ödevlerin başka bölümlerde.</p><div class="cl-dugmeler">' +
+        (V ? '<section class="il-kutu eh-cam"><h2>🔗 Diğer sonuçları</h2><p>Sınav sonuçları ve dönem raporu Veli Portalı\'nda.</p><div class="cl-dugmeler">' +
+          '<a class="cl-dugme ikincil" href="/veli/">📊 Sınav sonuçları (Veli Portalı)</a></div></section>'
+          : ogr ? '<section class="il-kutu eh-cam"><h2>🔗 Diğer sonuçların</h2><p>Sınav sonuçların ve ödevlerin başka bölümlerde.</p><div class="cl-dugmeler">' +
           '<a class="cl-dugme ikincil" href="/veli/">📊 Sınav sonuçlarım (Veli Portalı)</a><a class="cl-dugme ikincil" href="/sinav/odev/">📸 Ödevlerim</a></div></section>' : ''));
       tkStil();
       tekrarSeridi();
@@ -1015,8 +1033,9 @@
     // dil bilgisi /ingilizce/'ye taşındı: eski bağlantılar giriş istemeden oraya gider
     if (h[0] === 't' && (h[2] === 'g' || h[2] === 'gramer')) { gramerGoster(h[1], h[2] === 'g' ? +h[3] : -1); return; }
     if (!oturum) { girisGoster(); return; }
-    var is = null;
-    if (!h.length || h[0] === 's' && !h[1]) is = siniflarGoster();
+    var is = null, ben = benimSinif();
+    if (ben && (!h.length || h[0] === 's')) is = temalarGoster(ben);   // sınıf listesi ya da başka sınıf → kendi sınıfı
+    else if (!h.length || h[0] === 's' && !h[1]) is = siniflarGoster();
     else if (h[0] === 's') is = temalarGoster(parseInt(h[1], 10));
     else if (h[0] === 'ilerleme') is = ilerlemeGoster(parseInt(h[1], 10) || 0);
     else if (h[0] === 'tekrar') is = tekrarGoster();
@@ -1027,10 +1046,14 @@
     }
     else if (h[0] === 't' && h[2] === 'k' && h[3] != null) is = kategoriGoster(h[1], h[3]);
     else if (h[0] === 't') is = temaGoster(h[1], h[2]);
-    else is = siniflarGoster();
+    else is = ben ? temalarGoster(ben) : siniflarGoster();
     if (is && is.catch) is.catch(function () { ciz('<div class="cl-baslik"><h1>Yüklenemedi</h1><p>İnternet bağlantını kontrol edip sayfayı yenile.</p></div>'); });
   }
   window.addEventListener('hashchange', yonlendir);
+  document.addEventListener('eh-oturum', function () {   // şeritten görünüm değişince menü ve "Çalışma takibi" yeniden yazılır
+    if (!oturum || oturum.tur !== 'ogrenci' || !window.EHOturum || !EHOturum.oku()) return;
+    menuCiz(); if (/^#\/ilerleme/.test(location.hash)) yonlendir();
+  });
   menuCiz();
   ilerlemeYukle().then(function () { menuCiz(); yonlendir(); });
 })();

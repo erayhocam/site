@@ -1,4 +1,16 @@
 /* /ingilizce/ sayfaları: 🔊 sesli okuma ve "Hızlı kontrol" soruları (sonuç kaydedilmez). */
+// Ortak giriş (/ortak/oturum.js: ad düğmesi + görünüm şeridi). Giriş yapmış öğrenci /ingilizce/ ana sayfasından doğrudan
+// kendi sınıfına gider (başka sınıfları görmez; kullanıcı kararı 03.12.2026). Sınıf ve konu sayfaları herkese açık kalır (Google).
+(function () {
+  try {
+    var o = JSON.parse(localStorage.getItem('eh-cl-oturum') || 'null');
+    var n = o && o.tur === 'ogrenci' && o.token ? parseInt(o.sinif, 10) : 0;
+    if (n >= 5 && n <= 8 && /^\/ingilizce\/(index\.html)?$/.test(location.pathname)) { location.replace('/ingilizce/' + n + '-sinif/'); return; }
+    if (o && o.tur === 'ogrenci' && o.token && !window.EHOturum) {
+      var sc = document.createElement('script'); sc.src = '/ortak/oturum.js?v=3'; document.head.appendChild(sc);
+    }
+  } catch (e) {}
+})();
 (function () {
   'use strict';
   var ses = null;

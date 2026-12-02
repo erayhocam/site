@@ -1,0 +1,175 @@
+/* erayhocam.com — ortak giriş (tek oturum) ve görünüm
+   Oturum: localStorage 'eh-cl-oturum' {tur:'ogrenci', token, ad, sinif, gorunum:'ogrenci'|'veli'} — Çalışmalar ve LGS ile ortak.
+   Veli ve öğrenci AYNI okul no + veli PIN'iyle girer; "görünüm" yalnız tercih, güvenlik ayrımı değil (velinin görüp öğrencinin
+   görmemesi gereken bir şey yok). Misafir: yalnız bu ziyaret (sessionStorage 'eh-misafir'), ertesi açılışta seçenekler yine çıkar.
+   Sayfaya ekledikleri (giriş yapılmışsa): üst menüde ad düğmesi (görünüm değiştir · çıkış), menünün altında görünüm şeridi,
+   alt bilgide "Çıkış yap". Sayfa kendi işi için: window.EHOturum (oku, giris, cikis, gorunum, misafir) ve document'a 'eh-oturum' olayı.
+   Sayfa kendi giriş formuyla oturum açar/kapatırsa EHOturum.yenile() çağırır.
+   <html> sınıfları: eh-girisli + eh-g-ogrenci|eh-g-veli, eh-misafir ya da eh-yeni (sayfa CSS'i buna göre gösterir/gizler). */
+(function () {
+  'use strict';
+  var API = '/veli/rest/v1/rpc/';
+  var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6ImVyYXlob2NhbSIsImlhdCI6MTc5NjA2NjU2MH0.zo8FpRf7swAfQ19V5SXvr9QWpNpVpmifSR4d9TmI5tM';   // herkese açık anahtar (yalnız izin verilen fonksiyonlar)
+  var K = 'eh-cl-oturum', KM = 'eh-misafir';
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function oku() {
+    try { var o = JSON.parse(localStorage.getItem(K) || 'null'); return o && o.tur === 'ogrenci' && o.token ? o : null; } catch (e) { return null; }
+  }
+  function yaz(o) { try { if (o) localStorage.setItem(K, JSON.stringify(o)); else localStorage.removeItem(K); } catch (e) {} }
+  function misafirMi() { try { return !!sessionStorage.getItem(KM); } catch (e) { return false; } }
+  function misafirYaz(v) { try { if (v) sessionStorage.setItem(KM, '1'); else sessionStorage.removeItem(KM); } catch (e) {} }
+  function rpc(fn, govde) {
+    return fetch(API + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: ANON, Authorization: 'Bearer ' + ANON }, body: JSON.stringify(govde || {}) })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(function (t) { return t ? JSON.parse(t) : null; });
+  }
+  function simge(g, boy) { return '<img class="eh-simge" src="/ortak/simge/giris-' + (g === 'veli' ? 'veli' : 'ogrenci') + '.webp?v=2" alt="" width="' + boy + '" height="' + boy + '">'; }
+  function gorunumu(o) { return o && o.gorunum === 'veli' ? 'veli' : 'ogrenci'; }
+  function sinifNo(o) { var m = /^([5-8])/.exec(String(o && o.sinif || '')); return m ? +m[1] : null; }
+
+  // Türkçe ilgi eki: Ali'nin, Mert'in, Ayşe'nin, Onur'un, Göktürk'ün
+  function ilgi(ad) {
+    var s = String(ad || '').trim(), kucuk = s.toLocaleLowerCase('tr'), m = kucuk.match(/[aıoueiöü](?=[^aıoueiöü]*$)/);
+    var u = m ? { a: 'ı', 'ı': 'ı', o: 'u', u: 'u', e: 'i', i: 'i', 'ö': 'ü', 'ü': 'ü' }[m[0]] : 'i';
+    return s + "'" + (/[aıoueiöü]$/.test(kucuk) ? 'n' : '') + u + 'n';
+  }
+
+  // ---------------- işlemler ----------------
+  function siniflar() {
+    var h = document.documentElement, o = oku();
+    h.classList.remove('eh-girisli', 'eh-g-ogrenci', 'eh-g-veli', 'eh-misafir', 'eh-yeni');
+    if (o) h.classList.add('eh-girisli', 'eh-g-' + gorunumu(o));
+    else h.classList.add(misafirMi() ? 'eh-misafir' : 'eh-yeni');
+  }
+  function duyur() {
+    siniflar(); ciz();
+    var o = oku();
+    try { document.dispatchEvent(new CustomEvent('eh-oturum', { detail: o })); } catch (e) {}
+  }
+  // Dönen: oturum nesnesi | null (numara/PIN hatalı); kilitte Error('kilit')
+  function giris(no, pin, g) {
+    no = String(no || '').replace(/\D/g, '').replace(/^0+(?=\d)/, ''); pin = String(pin || '').trim();
+    return rpc('ogrenci_giris', { p_no: no, p_pin: pin }).then(function (r) {
+      if (r && r.hata === 'kilit') throw new Error('kilit');
+      if (!r || !r.token) return null;
+      try { sessionStorage.removeItem('eh-lgs-deneme'); } catch (e) {}
+      yaz({ tur: 'ogrenci', token: r.token, ad: r.ad, sinif: r.sinif, gorunum: g === 'veli' ? 'veli' : 'ogrenci' });
+      misafirYaz(false); duyur();
+      return oku();
+    });
+  }
+  function cikis(git) {
+    var o = oku();
+    yaz(null); misafirYaz(false);
+    var bitti = o ? rpc('ogrenci_cikis', { p_token: o.token }).catch(function () {}) : Promise.resolve();
+    if (git === false) { duyur(); return bitti; }
+    bitti.then(function () { location.href = '/'; });   // çıkış her yerden ana sayfaya (seçenekler) döner
+    setTimeout(function () { location.href = '/'; }, 1500);
+    return bitti;
+  }
+  function gorunum(g) { var o = oku(); if (!o) return; o.gorunum = g === 'veli' ? 'veli' : 'ogrenci'; yaz(o); duyur(); }
+  function misafir(v) { misafirYaz(v !== false); duyur(); }
+
+  // ---------------- görünüm: ad düğmesi, şerit, alt bilgi ----------------
+  var STIL = '' +
+    '.eh-simge{border-radius:24%;display:block;flex:none}' +
+    '.eh-sag{display:flex;align-items:center;gap:6px}' +
+    '.eh-kim{position:relative}' +
+    '.eh-kim-dugme{font:inherit;font-size:14px;font-weight:700;border:0;cursor:pointer;border-radius:999px;padding:4px 14px 4px 4px;background:var(--eh-lacivert);color:#fff;display:inline-flex;align-items:center;gap:6px;max-width:44vw}' +
+    '.eh-kim-dugme span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+    '.eh-kim-dugme:hover,.eh-kim-dugme:focus-visible{background:var(--eh-lacivert-koyu);outline:none}' +
+    '.eh-kim-dugme:focus-visible{box-shadow:0 0 0 3px rgba(61,138,166,.45)}' +
+    '.eh-kim-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:250px;background:#fff;border-radius:16px;box-shadow:var(--eh-golge-ust);padding:8px;z-index:60}' +
+    '.eh-kim-menu[hidden]{display:none}' +
+    '.eh-kim-menu .baslik{padding:8px 12px 10px;font-size:13px;color:var(--eh-soluk);border-bottom:1px solid var(--eh-cizgi);margin-bottom:6px}' +
+    '.eh-kim-menu .baslik b{display:block;color:var(--eh-lacivert);font-size:15px}' +
+    '.eh-kim-menu button{display:flex;width:100%;align-items:center;gap:10px;font:inherit;font-size:14px;font-weight:650;text-align:left;border:0;background:none;color:var(--eh-yazi);padding:10px 12px;border-radius:10px;cursor:pointer}' +
+    '.eh-kim-menu button:hover,.eh-kim-menu button:focus-visible{background:rgba(28,53,99,.07);outline:none}' +
+    '.eh-kim-menu button.cikis{color:#b8574c}' +
+    '.eh-serit{max-width:1080px;margin:12px auto 0;padding:0 20px}' +
+    '.eh-serit>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 16px;border-radius:16px;font-size:14.5px;line-height:1.4}' +
+    '.eh-serit .veli{background:#fdeee4;color:#a5481b;border:1px solid rgba(240,120,60,.30)}' +       /* veli turuncu, öğrenci mavi: giriş simgeleriyle aynı */
+    '.eh-serit .ogrenci{background:#e5f1fb;color:#1b5c96;border:1px solid rgba(42,139,216,.28)}' +
+    '.eh-serit .yazi{flex:1;min-width:12em}' +
+    '.eh-serit button{font:inherit;font-size:13.5px;font-weight:750;border:0;cursor:pointer;border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.75);color:inherit}' +
+    '.eh-serit button:hover,.eh-serit button:focus-visible{background:#fff;outline:none;box-shadow:0 0 0 2px currentColor}' +
+    '@media (max-width:580px){.eh-serit{padding:0 10px;margin-top:10px}.eh-serit>div{font-size:14px;padding:9px 12px}.eh-kim-dugme{padding:3px 11px 3px 3px;font-size:13px}}' +
+    '@media print{.eh-serit,.eh-kim{display:none}}';
+
+  var $menu = null, $sag = null, $giris = [], $serit = null, $kim = null, $altCikis = null;
+  function hazirla() {
+    if (!document.getElementById('eh-oturum-stil')) {
+      var st = document.createElement('style'); st.id = 'eh-oturum-stil'; st.textContent = STIL; document.head.appendChild(st);
+    }
+    $menu = document.querySelector('.eh-menu[data-eh-oturum]') || document.querySelector('.eh-menu');   // birden çok çubuk varsa işaretli olan
+    if ($menu && !$menu.parentNode.classList.contains('eh-sag')) {   // [menü][ad düğmesi] yan yana; menü sayfanın kendi işi
+      var sag = document.createElement('div'); sag.className = 'eh-sag';
+      $menu.parentNode.insertBefore(sag, $menu); sag.appendChild($menu); $sag = sag;
+    } else if ($menu) $sag = $menu.parentNode;
+    // giriş yapılınca gizlenecek bağlantılar: "Veli Girişi" / "Giriş yap" (data-eh-giris ya da /veli/ vurgulu bağlantı)
+    if ($menu) $giris = Array.prototype.slice.call($menu.querySelectorAll('[data-eh-giris], a.eh-vurgu[href="/veli/"]'));
+    document.addEventListener('click', function (e) {
+      if ($kim && !$kim.contains(e.target)) menuKapat();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menuKapat(true); });
+    window.addEventListener('storage', function (e) { if (e.key === K) { siniflar(); ciz(); } });   // başka sekmede giriş/çıkış
+  }
+  function menuKapat(odak) {
+    if (!$kim) return;
+    var m = $kim.querySelector('.eh-kim-menu'), d = $kim.querySelector('.eh-kim-dugme');
+    if (m.hidden) return;
+    m.hidden = true; d.setAttribute('aria-expanded', 'false');
+    if (odak) d.focus();
+  }
+  function denemeKipi() { try { return !!(sessionStorage.getItem('eh-lgs-deneme') && sessionStorage.getItem('eh-og-token')); } catch (e) { return false; } }
+  function ciz() {
+    var o = denemeKipi() ? null : oku(), g = gorunumu(o);
+    $giris.forEach(function (a) { a.hidden = !!o; });
+    // ad düğmesi + menü
+    if ($kim) { $kim.remove(); $kim = null; }
+    if (o && $menu) {
+      var diger = g === 'veli' ? 'ogrenci' : 'veli';
+      $kim = document.createElement('div'); $kim.className = 'eh-kim';
+      $kim.innerHTML = '<button type="button" class="eh-kim-dugme" aria-haspopup="true" aria-expanded="false">' +
+        simge(g, 24) + '<span>' + esc(o.ad || 'Hesabım') + '</span><span aria-hidden="true">▾</span></button>' +
+        '<div class="eh-kim-menu" hidden><div class="baslik"><b>' + esc(o.ad || '') + (o.sinif ? ' · ' + esc(o.sinif) : '') + '</b>' +
+        (g === 'veli' ? 'Veli görünümündesiniz' : 'Öğrenci görünümündesin') + '</div>' +
+        '<button type="button" data-g="' + diger + '">' + simge(diger, 26) + (diger === 'veli' ? 'Veli görünümüne geç' : 'Öğrenci görünümüne geç') + '</button>' +
+        '<button type="button" class="cikis" data-cikis>↩ Çıkış yap</button></div>';
+      $sag.appendChild($kim);
+      var d = $kim.querySelector('.eh-kim-dugme'), m = $kim.querySelector('.eh-kim-menu');
+      d.onclick = function () { var ac = m.hidden; m.hidden = !ac; d.setAttribute('aria-expanded', String(ac)); if (ac) m.querySelector('button').focus(); };
+      m.querySelector('[data-g]').onclick = function () { gorunum(diger); };
+      m.querySelector('[data-cikis]').onclick = function () { cikis(); };
+    }
+    // görünüm şeridi (üst menünün hemen altında)
+    if ($serit) { $serit.remove(); $serit = null; }
+    if (o) {
+      var ust = ($menu && $menu.closest('.eh-ust-sar')) || document.querySelector('.eh-ust-sar');
+      $serit = document.createElement('div'); $serit.className = 'eh-serit';
+      var sinif = o.sinif ? ' (' + esc(o.sinif) + ')' : '';
+      $serit.innerHTML = g === 'veli'
+        ? '<div class="veli" role="status">' + simge('veli', 30) + '<span class="yazi"><b>' + esc(ilgi(o.ad || 'Öğrenci')) + '</b>' + sinif + ' velisi olarak görüntülüyorsunuz.</span><button type="button" data-g="ogrenci">Öğrenci görünümüne geç</button></div>'
+        : '<div class="ogrenci" role="status">' + simge('ogrenci', 30) + '<span class="yazi"><b>' + esc(o.ad || 'Öğrenci') + '</b>' + sinif + ' olarak girdin.</span><button type="button" data-g="veli">Veli görünümüne geç</button></div>';
+      $serit.querySelector('[data-g]').onclick = function () { gorunum(this.getAttribute('data-g')); };
+      if (ust && ust.parentNode) ust.parentNode.insertBefore($serit, ust.nextSibling);
+      else document.body.insertBefore($serit, document.body.firstChild);
+    }
+    // alt bilgide çıkış
+    if ($altCikis) { $altCikis.remove(); $altCikis = null; }
+    var alt = document.querySelector('.eh-alt span');
+    if (o && alt) {
+      $altCikis = document.createElement('span');
+      $altCikis.innerHTML = ' · <a href="/" data-cikis>Çıkış yap</a>';
+      $altCikis.querySelector('a').onclick = function (e) { e.preventDefault(); cikis(); };
+      alt.appendChild($altCikis);
+    }
+  }
+
+  window.EHOturum = { yenile: duyur, oku: oku, giris: giris, cikis: cikis, gorunum: gorunum, misafir: misafir, misafirMi: misafirMi,
+                      gorunumu: function () { return gorunumu(oku()); }, sinifNo: function () { return sinifNo(oku()); }, ilgi: ilgi, rpc: rpc };
+  siniflar();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { hazirla(); ciz(); });
+  else { hazirla(); ciz(); }
+})();
