@@ -19,7 +19,7 @@ VERI = os.path.join(KOK, "calisma", "veri")
 CIKTI = os.path.join(KOK, "ingilizce")
 EK = os.path.join(KOK, "araclar", "seo_ek")
 SITE = "https://erayhocam.com"
-SURUM = "6"  # ingilizce.css / ingilizce.js değişince artır
+SURUM = "7"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
 ARAMA_SURUM = "1"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()

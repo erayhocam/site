@@ -46,3 +46,13 @@
 /* 4 sınıf: geniş ekranda tek sıra, dar ekranda 2×2 */
 .cl-izgara.ig-dort { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 760px) { .cl-izgara.ig-dort { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+/* çalışma kâğıdı kartı: üstte küçük numara/tür etiketi; bütün kart kâğıda gider, sağ üstteki 📄 PDF ayrı bağlantı */
+.ig-konu small.ig-etiket { margin: 0 0 2px; font-size: 12.5px; font-weight: 700; }
+.ig-ks { position: relative; align-items: flex-start; }
+.ig-ks-ana { display: flex; gap: 12px; align-items: center; flex: 1; min-width: 0; text-decoration: none; color: inherit; }
+.ig-ks-ana::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.ig-ks-ana:focus-visible { outline: none; }
+.ig-ks:focus-within { box-shadow: var(--eh-golge-ust), 0 0 0 3px rgba(61,138,166,.45); }
+.ig-ks-pdf { position: relative; z-index: 1; flex-shrink: 0; font-size: 12.5px; font-weight: 750; color: var(--eh-petrol-koyu); text-decoration: none;
+  padding: 4px 9px; border-radius: 99px; background: rgba(61,138,166,.1); white-space: nowrap; }
+.ig-ks-pdf:hover, .ig-ks-pdf:focus-visible { background: rgba(61,138,166,.2); outline: none; }
