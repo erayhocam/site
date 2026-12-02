@@ -471,6 +471,8 @@
     }
     // Puan: her sorunun İLK denemesi esas (ilk: soru sırası → ilk deneme doğru mu). Deneyerek bulunan soru "tamamlandı" sayılır, puana girmez.
     function kur() {
+      if (act) { act._bl.classList.remove('yb-aktif'); act = null; }
+      if (bar) { bar.hidden = true; document.body.classList.remove('yb-acik'); }
       paper.innerHTML = W.html; got = new Set(); ilk = new Map(); yanlisSay = 0; kaydedildi = ''; bas = Date.now();
       oncedenGordu = oku(GORULEN, []).indexOf(anahtarK) >= 0;
       bosluklariKur();
@@ -504,6 +506,7 @@
             inp.style.width = uz > 32 ? '100%' : Math.max(5, uz + 2) + 'ch';
             if (uz > 32) bl.style.display = 'block';
             bl.appendChild(inp);
+            inp._bl = bl; inp._li = li;   // telefondaki yazma çubuğu için
             function kontrol() {
               var v = inp.value.trim(); if (!v || inp.disabled) return;
               inp._son = inp.value;
@@ -521,11 +524,94 @@
                 if (s) s.focus();
               }
             });
+            inp._kontrol = kontrol;
             inp.addEventListener('blur', function () { if (inp.value.trim() && inp.value !== inp._son) kontrol(); });
             inp.addEventListener('input', function () { if (bl.classList.contains('no')) bl.classList.remove('no'); });
           });
         });
       });
+    }
+    // 📱 Telefonda (kâğıt %75'ten küçük gösterilirken) boşluk kutuları çok küçük kalır: kutuya dokununca ekranın altında
+    // büyük bir yazma çubuğu açılır (cümle okunaklı + büyük kutu + Sonraki). Yazılan kâğıttaki kutuya aynen geçer;
+    // kontrol ve puanlama kutunun kendi kontrol() işleviyle yapılır (masaüstündeki Enter / kutudan çıkma ile aynı).
+    var telefon = false, act = null;
+    var bar = document.createElement('div');
+    bar.className = 'ks-yazbar'; bar.hidden = true;
+    bar.innerHTML = '<div class="ks-yb-cumle" aria-live="polite"></div><div class="ks-yb-satir">' +
+      '<input class="ks-yb-inp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="Boşluğa yaz">' +
+      '<button type="button" class="cl-dugme petrol kucuk ks-yb-sonraki">Sonraki ›</button>' +
+      '<button type="button" class="ks-yb-kapat" aria-label="Kapat">✕</button></div>';
+    paper.parentNode.insertAdjacentElement('afterend', bar);
+    var big = bar.querySelector('.ks-yb-inp'), cumle = bar.querySelector('.ks-yb-cumle');
+    bar.addEventListener('mousedown', function (e) { if (e.target !== big) e.preventDefault(); });   // düğmeye basınca klavye kapanmasın
+    function ybCumle() {
+      if (!act) return;
+      var kopya = (act._li || act._bl).cloneNode(true), B = kopya.querySelectorAll('.blank'), asil = (act._li || act._bl).querySelectorAll('.blank');
+      Array.prototype.forEach.call(kopya.querySelectorAll('.wa, .ks-yaz-not'), function (x) { x.remove(); });   // cevap metni asla gösterilmez
+      Array.prototype.forEach.call(B, function (b, i) {
+        var g = asil[i] && asil[i].querySelector('.gin'), v = g ? g.value.trim() : '';
+        b.textContent = asil[i] === act._bl ? '\u0001' : (v || '＿＿');
+      });
+      var t = kopya.textContent.replace(/\s+/g, ' ').trim(), i = t.indexOf('\u0001');
+      if (t.length > 170 && i >= 0) { var b0 = Math.max(0, i - 80); t = (b0 ? '… ' : '') + t.slice(b0, i + 80) + (i + 80 < t.length ? ' …' : ''); }
+      var v = big.value.trim();
+      cumle.innerHTML = esc(t).replace('\u0001', '<mark>' + (v ? esc(v) : '＿＿＿') + '</mark>');
+    }
+    function ybKonum() {
+      var vv = window.visualViewport; if (!vv || bar.hidden) return;
+      bar.style.bottom = Math.max(0, window.innerHeight - vv.height - vv.offsetTop) + 'px';
+    }
+    function ybGoster() {   // seçili boşluk çubuğun ve klavyenin arkasında kalmasın
+      if (!act || bar.hidden) return;
+      var vv = window.visualViewport, ust = vv ? vv.offsetTop : 0, alt = (vv ? vv.offsetTop + vv.height : window.innerHeight) - bar.offsetHeight;
+      var r = act._bl.getBoundingClientRect();
+      if (r.top < ust + 70 || r.bottom > alt - 12) window.scrollBy(0, r.top - (ust + (alt - ust) / 2));
+    }
+    function ybAc(inp) {
+      if (act && act !== inp) ybBirak();
+      act = inp; act._bl.classList.add('yb-aktif');
+      big.value = inp.value; big.classList.remove('ok', 'no');
+      bar.hidden = false; document.body.classList.add('yb-acik');
+      ybCumle(); ybKonum(); big.focus();
+      setTimeout(function () { ybKonum(); ybGoster(); }, 350);
+    }
+    function ybBirak() {   // bu kutudan ayrılırken: yazılmış ama kontrol edilmemişse kontrol et (masaüstündeki "kutudan çıkınca" gibi)
+      if (!act) return true;
+      var ok = true;
+      if (!act.disabled && act.value.trim() && act.value !== act._son) ok = act._kontrol();
+      act._bl.classList.remove('yb-aktif'); act = null;
+      return ok;
+    }
+    function ybKapat() { ybBirak(); bar.hidden = true; document.body.classList.remove('yb-acik'); if (document.activeElement === big) big.blur(); }
+    function ybSonraki() {
+      if (!act) return;
+      var simdiki = act, ok = ybBirak();
+      if (!ok) { act = simdiki; act._bl.classList.add('yb-aktif'); big.classList.remove('ok'); big.classList.add('no'); ybCumle(); return; }   // yanlış: burada kal, yeniden dene
+      var tum = Array.prototype.slice.call(paper.querySelectorAll('.gin')).filter(function (x) { return !x.closest('.key'); });
+      var i = tum.indexOf(simdiki), s = tum.slice(i + 1).concat(tum.slice(0, i)).filter(function (x) { return !x.disabled; })[0];
+      if (s) ybAc(s); else ybKapat();
+    }
+    big.addEventListener('input', function () {
+      if (!act) return;
+      act.value = big.value; big.classList.remove('no'); act._bl.classList.remove('no');
+      ybCumle();
+    });
+    big.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); ybSonraki(); } });
+    big.addEventListener('blur', function () { setTimeout(function () { if (!bar.hidden && document.activeElement !== big) ybKapat(); }, 200); });
+    bar.querySelector('.ks-yb-sonraki').onclick = ybSonraki;
+    bar.querySelector('.ks-yb-kapat').onclick = ybKapat;
+    paper.addEventListener('click', function (e) {
+      if (!telefon) return;
+      var g = e.target.closest && e.target.closest('.gin');
+      if (g && !g.disabled) ybAc(g);
+      else if (!bar.hidden && !e.target.closest('.blank')) ybKapat();
+    });
+    if (window.visualViewport) { window.visualViewport.addEventListener('resize', ybKonum); window.visualViewport.addEventListener('scroll', ybKonum); }
+    window.addEventListener('hashchange', function () { document.body.classList.remove('yb-acik'); });
+    function telefonAyarla(z) {
+      telefon = z < 0.75;
+      Array.prototype.forEach.call(paper.querySelectorAll('.gin'), function (g) { g.readOnly = telefon; g.setAttribute('inputmode', telefon ? 'none' : 'text'); });
+      if (!telefon && !bar.hidden) ybKapat();
     }
     function hepsi() { return Array.prototype.slice.call(paper.querySelectorAll(QSEL)).filter(function (e) { return !e.closest('.key'); }); }
     function ilkDogru() { var s = 0; ilk.forEach(function (v) { if (v) s++; }); return s; }
@@ -652,6 +738,7 @@
       var z = olcek ? Math.max(0.35, Math.min(1.8, olcek)) : sigdirOlcek();
       paper.style.zoom = z;
       document.getElementById('ks-olcek').textContent = '%' + Math.round(z * 100);
+      telefonAyarla(z);
       return z;
     }
     document.getElementById('ks-buyut').onclick = function () { var z = sigdir(); olcek = Math.min(1.8, Math.round(z * 1.2 * 100) / 100); yaz('eh-cl-ks-olcek', olcek); sigdir(); };

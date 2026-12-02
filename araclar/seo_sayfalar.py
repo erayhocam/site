@@ -87,7 +87,7 @@ def sayfa(yol, baslik, aciklama, kirinti, govde):
 <link rel="icon" href="/ortak/logo/es-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/ortak/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="/ortak/tema.css?v=2">
-<link rel="stylesheet" href="/calisma/calisma.css?v=12">
+<link rel="stylesheet" href="/calisma/calisma.css?v=13">
 <link rel="stylesheet" href="/ingilizce/ingilizce.css?v={SURUM}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
