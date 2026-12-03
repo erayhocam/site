@@ -392,16 +392,64 @@
       (hata ? ' · <span style="color:#b91c1c">' + hata + ' hatalı deneme</span>' : ' · hatasız') +
       (a.cevap_goruldu ? ' · <span style="color:#b45309" title="Öğrenci bu kâğıdın cevaplarına daha önce bakmıştı; sonra temizleyip yeniden çözdü">👁 cevaplar önceden görülmüştü</span>' : '') + '</div>';
   }
+  // 📊 Bölüm dökümü (03.12.2026'dan sonraki kâğıt kayıtlarında ayrinti.bolum var): A Kelime 6/8 · D Dil bilgisi 2/8 …
+  function oranSinif(d, n) { var p = n ? d / n : 0; return p >= 0.8 ? 'iyi' : p >= 0.5 ? 'orta' : 'zayif'; }
+  function bolumDokum(k) {
+    var B = k.etkinlik === 'kagit' && k.ayrinti && k.ayrinti.bolum; if (!B || !B.length) return '';
+    return '<div class="og-bolumler">' + B.map(function (b) {
+      var bos = !b.c, kism = b.c && b.c < b.n;
+      return '<span class="og-bol ' + (bos ? 'bos' : oranSinif(b.d, b.n)) + '" title="' + esc(b.h + ' · ' + (b.y || '') + (bos ? ' · cevaplanmadı' : kism ? ' · ' + b.c + '/' + b.n + ' soru cevaplandı' : '')) + '">' +
+        '<b>' + esc(b.h) + '</b> ' + esc(b.b) + ' <em>' + (bos ? '—' : b.d + '/' + b.n) + '</em></span>';
+    }).join('') + '</div>';
+  }
+  function yanlisCevaplar(k) {
+    var a = k.ayrinti || {};
+    if (k.etkinlik !== 'kagit') return esc(a.yanlis ? a.yanlis.join(', ') : '');
+    if (!a.hatalar || !a.hatalar.length) return '';
+    var sat = a.hatalar.map(function (h) { return '<div><b>' + esc(h[0]) + '</b> ' + esc(h[1]) + ' <span class="sol">→</span> <span class="og-dogrusu">' + esc(h[2]) + '</span></div>'; });
+    return sat.slice(0, 6).join('') + (sat.length > 6 ? '<details><summary>+' + (sat.length - 6) + ' daha</summary>' + sat.slice(6).join('') + '</details>' : '');
+  }
+  // 🎯 Öğrencinin beceri özeti: her kâğıdın İLK tam çözümü (tam çözümü yoksa son kaydı); bölümler ilk denemeye göre
+  function beceriOzeti(kayitlar) {
+    var sec = {};
+    kayitlar.slice().sort(function (x, y) { return x.zaman < y.zaman ? -1 : 1; }).forEach(function (k) {
+      var a = k.ayrinti; if (k.etkinlik !== 'kagit' || !a || !a.bolum) return;
+      var anah = k.tema + '|' + k.oge, eski = sec[anah];
+      if (!eski || !eski.tam) sec[anah] = { k: k, tam: (a.tamamlanan || 0) >= k.toplam };
+    });
+    var L = Object.keys(sec).map(function (a) { return sec[a].k; });
+    if (!L.length) return '<div class="cl-panel eh-cam" style="margin-top:16px;font-size:14px">🎯 <b>Beceri özeti</b> <span class="sol">· Bölüm ayrıntısı 3 Aralık 2026 sonrasında çözülen çalışma kâğıtlarında görünür.</span></div>';
+    var BC = {}, zor = [];
+    L.forEach(function (k) {
+      k.ayrinti.bolum.forEach(function (b) {
+        if (!b.c) return;
+        var x = BC[b.b] || (BC[b.b] = { d: 0, c: 0, kagit: {} }); x.d += b.d; x.c += b.c; x.kagit[k.tema + '|' + k.oge] = 1;
+        if (b.c >= 3 && b.d / b.c < 0.7) zor.push({ k: k, b: b, p: b.d / b.c });
+      });
+    });
+    var bc = Object.keys(BC).map(function (a) { var x = BC[a]; return { ad: a, d: x.d, c: x.c, p: Math.round(100 * x.d / x.c), n: Object.keys(x.kagit).length }; }).sort(function (x, y) { return x.p - y.p; });
+    var cubuk = bc.map(function (x) {
+      return '<div class="og-beceri"><span class="ad">' + esc(x.ad) + '</span><span class="cubuk"><i class="' + oranSinif(x.d, x.c) + '" style="width:' + Math.max(3, x.p) + '%"></i></span>' +
+        '<b>%' + x.p + '</b><span class="sol">' + x.d + '/' + x.c + ' soru · ' + x.n + ' kâğıt</span></div>';
+    }).join('');
+    zor.sort(function (x, y) { return x.p - y.p || y.b.c - x.b.c; });
+    var zorHtml = zor.length ? '<h4 class="og-alt">En çok zorlandığı bölümler</h4>' + zor.slice(0, 6).map(function (z) {
+      return '<div class="og-zor"><span class="og-bol ' + oranSinif(z.b.d, z.b.c) + '"><b>' + esc(z.b.h) + '</b> ' + esc(z.b.b) + ' <em>' + z.b.d + '/' + z.b.c + '</em></span> ' +
+        esc(temaAdi(z.k.tema)) + ' · ' + esc(ogeAdi(z.k)) + '<div class="sol" style="font-size:12.5px">' + esc(z.b.y || '') + '</div></div>';
+    }).join('') : '<p class="sol" style="font-size:13px;margin:10px 0 0">Yüzde 70 altında kalan bölüm yok.</p>';
+    return '<div class="og-kutu eh-cam" style="padding:16px 18px"><h3 style="margin:0;color:var(--eh-lacivert)">🎯 Beceri özeti</h3>' +
+      '<p class="sol" style="margin:4px 0 10px;font-size:13px">Çalışma kâğıtlarından; her kâğıdın ilk çözümü, soruların ilk denemesine göre · ' + L.length + ' kâğıt</p>' + cubuk + zorHtml + '</div>';
+  }
 
   function satirlar(kayitlar, adli) {
-    return '<div class="og-kutu eh-cam"><table class="og-tablo"><thead><tr><th>Zaman</th>' + (adli ? '<th>Öğrenci</th>' : '') + '<th>Tema</th><th>Etkinlik</th><th>Bölüm</th><th>Sonuç</th>' + (adli ? '' : '<th>Yanlış kelimeler</th>') + '</tr></thead><tbody>' +
+    return '<div class="og-kutu eh-cam"><table class="og-tablo"><thead><tr><th>Zaman</th>' + (adli ? '<th>Öğrenci</th>' : '') + '<th>Tema</th><th>Etkinlik</th><th>Bölüm</th><th>Sonuç</th>' + (adli ? '' : '<th>Yanlış cevaplar</th>') + '</tr></thead><tbody>' +
       kayitlar.map(function (k) {
         var p = k.toplam ? Math.round(100 * k.dogru / k.toplam) : 0;
         return '<tr><td class="sol">' + tarih(k.zaman) + '</td>' + (adli ? '<td>' + esc(k.ad || k.no) + '</td>' : '') + '<td>' + esc(temaAdi(k.tema)) + '</td><td>' + esc(ETK[k.etkinlik] || k.etkinlik) + '</td>' +
-          '<td>' + esc(ogeAdi(k)) + '</td><td>' + (k.etkinlik === 'pdf' ? '<span class="sol">indirdi (kâğıt üzerinde çalışmak için)</span>' :
+          '<td>' + esc(ogeAdi(k)) + bolumDokum(k) + '</td><td>' + (k.etkinlik === 'pdf' ? '<span class="sol">indirdi (kâğıt üzerinde çalışmak için)</span>' :
           (k.etkinlik === 'kagit' ? '<span class="sol" style="font-size:12px">ilk denemede </span>' : '') +
           '<b>' + k.dogru + '/' + k.toplam + '</b> <span class="cl-rozet ' + (p >= 80 ? 'iyi' : p >= 50 ? 'orta' : '') + '">%' + p + '</span>' + kagitAyrinti(k)) + '</td>' +
-          (adli ? '' : '<td class="og-kelimeler">' + esc(k.ayrinti && k.ayrinti.yanlis ? k.ayrinti.yanlis.join(', ') : '') + '</td>') + '</tr>';
+          (adli ? '' : '<td class="og-kelimeler">' + yanlisCevaplar(k) + '</td>') + '</tr>';
       }).join('') + '</tbody></table></div>';
   }
 
@@ -412,6 +460,7 @@
       if (k === null) return oturumBitti();
       $app.innerHTML = '<nav class="cl-yol"><a href="#" id="geri">‹ Bütün öğrenciler</a></nav>' +
         '<div class="cl-baslik"><h1>' + esc(o.ad) + '</h1><p>' + esc(o.sinif || '') + ' · Okul no ' + esc(no) + ' · ' + k.length + ' etkinlik</p></div>' +
+        (k.some(function (x) { return x.etkinlik === 'kagit'; }) ? beceriOzeti(k) : '') +
         (k.length ? satirlar(k, false) : '<div class="cl-panel eh-cam" style="margin-top:16px">Bu öğrenci henüz giriş yapıp çalışmadı.</div>');
       document.getElementById('geri').onclick = function (e) { e.preventDefault(); liste(); };
     });

@@ -20,6 +20,20 @@
   .og-filtre button { appearance: none; border: 0; font: inherit; font-weight: 750; font-size: 14px; padding: 8px 14px; border-radius: 999px; cursor: pointer; background: rgba(255,255,255,.8); color: var(--eh-lacivert); box-shadow: inset 0 0 0 1.5px rgba(28,53,99,.12); }
   .og-filtre button.on { background: var(--eh-lacivert); color: #fff; box-shadow: none; }
   .og-kelimeler { font-size: 13px; color: #b91c1c; }
+  .og-kelimeler > div, .og-kelimeler details div { margin: 1px 0; } .og-kelimeler b { color: var(--eh-soluk); font-size: 11.5px; }
+  .og-kelimeler .og-dogrusu { color: #166534; font-weight: 700; } .og-kelimeler summary { cursor: pointer; color: var(--eh-soluk); font-size: 12px; }
+  /* 📊 bölüm dökümü ve beceri özeti */
+  .og-bolumler { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .og-bol { display: inline-flex; align-items: baseline; gap: 4px; padding: 2px 8px; border-radius: 99px; font-size: 12px; font-weight: 650; white-space: nowrap; background: #eef1f5; color: #475569; }
+  .og-bol b { font-weight: 850; } .og-bol em { font-style: normal; font-weight: 800; }
+  .og-bol.iyi { background: #dcfce7; color: #166534; } .og-bol.orta { background: #fef3c7; color: #92400e; } .og-bol.zayif { background: #fee2e2; color: #991b1b; } .og-bol.bos { opacity: .7; }
+  .og-beceri { display: grid; grid-template-columns: 110px minmax(80px, 1fr) 46px auto; align-items: center; gap: 10px; padding: 4px 0; font-size: 14px; }
+  .og-beceri .ad { font-weight: 750; color: var(--eh-lacivert); } .og-beceri .sol { font-size: 12.5px; }
+  .og-beceri .cubuk { height: 10px; border-radius: 99px; background: #e5e9ef; overflow: hidden; } .og-beceri .cubuk i { display: block; height: 100%; border-radius: 99px; }
+  .og-beceri .cubuk i.iyi { background: #16a34a; } .og-beceri .cubuk i.orta { background: #f59e0b; } .og-beceri .cubuk i.zayif { background: #e11d48; }
+  .og-alt { margin: 14px 0 6px; font-size: 14px; color: var(--eh-lacivert); }
+  .og-zor { padding: 6px 0; border-top: 1px solid var(--eh-cizgi); font-size: 13.5px; }
+  @media (max-width: 560px) { .og-beceri { grid-template-columns: 90px 1fr 40px; } .og-beceri > .sol { grid-column: 1 / -1; margin-top: -4px; } }
   .og-ozet { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
   .og-ozet div { padding: 14px 16px; } .og-ozet b { display: block; font-size: 26px; color: var(--eh-lacivert); } .og-ozet span { font-size: 13px; color: var(--eh-soluk); font-weight: 700; }
   /* 🧭 LGS Yolculuğu */
@@ -54,6 +68,6 @@
   </header>
 </div>
 <main id="uygulama" class="cl-sayfa"><p class="cl-yukleniyor">Yükleniyor…</p></main>
-<script src="/ogretmen/ogretmen.js?v=16"></script>
+<script src="/ogretmen/ogretmen.js?v=17"></script>
 </body>
 </html>

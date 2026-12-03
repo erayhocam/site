@@ -467,9 +467,70 @@
     return cevaplar.some(function (c) { var v = gVaryant(c); for (var k in g) if (v[k]) return true; return false; });
   }
 
+  // 🏷️ Bölümün becerisi (öğretmen sayfasındaki analiz için): Okuma, Cümle kurma, İletişim, Dil bilgisi, Kelime.
+  // Kâğıt türü id'den: gr = Dil bilgisi kâğıdı, ws = Çalışma kâğıdı, wb = Alıştırma. Seçenekli bölümlerde seçeneklere bakılır:
+  // aynı kelimenin biçimleri (sing / sings), ortak kelime (There is / There are) ya da işlev kelimeleri (is / are, in / on) → Dil bilgisi; ayrı kelimeler → Kelime.
+  var ISLEV = ('am is are was were be been being do does did don\'t doesn\'t didn\'t have has had haven\'t hasn\'t got can can\'t cannot could couldn\'t ' +
+    'must mustn\'t should shouldn\'t will won\'t would may might shall let\'s let isn\'t aren\'t wasn\'t weren\'t a an the some any no much many more most less ' +
+    'than as so too very enough in on at to of for from by with about into onto out off up down over under near next behind between opposite across through among ' +
+    'past my your his her its our their mine yours hers ours theirs me him us them i you he she it we they this that these those there here ' +
+    'always usually often sometimes rarely seldom never ever already yet just still once twice who whom whose what where when why how which because or and but if ' +
+    'not one ones each every all both either neither other another first then next finally after before while until ' +
+    'myself yourself himself herself itself ourselves yourselves themselves going').split(' ');
+  var ISLEV_K = {}; ISLEV.forEach(function (w) { ISLEV_K[w] = 1; });
+  var DUZENSIZ = {};   // düzensiz biçimler aynı köke: went / go, better / good
+  ('go went gone|see saw seen|take took taken|ride rode ridden|eat ate eaten|have had|do did done|make made|buy bought|get got|come came|give gave given|' +
+   'write wrote written|run ran|swim swam swum|sing sang sung|win won|find found|think thought|teach taught|bring brought|catch caught|fly flew flown|' +
+   'drink drank drunk|drive drove driven|fall fell fallen|feel felt|fight fought|forget forgot forgotten|grow grew grown|hear heard|hold held|keep kept|' +
+   'know knew known|leave left|lose lost|meet met|pay paid|put|say said|sell sold|send sent|sit sat|sleep slept|speak spoke spoken|spend spent|stand stood|' +
+   'tell told|understand understood|wear wore worn|break broke broken|choose chose chosen|begin began begun|build built|wake woke woken|throw threw thrown|' +
+   'good better best|bad worse worst|well|many much more most|little less least|far further farther furthest').split('|').forEach(function (g) {
+    var w = g.split(' '); w.forEach(function (x) { DUZENSIZ[x] = w[0]; });
+  });
+  function kNorm(x) { return String(x || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z' -]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function bicim(a, b) {   // play / playing / plays, fish / fishes / fishing, big / bigger, go / went (uydurma biçimler de: goed, gooder)
+    if (a === b) return true;
+    if (DUZENSIZ[a] && (DUZENSIZ[a] === DUZENSIZ[b] || DUZENSIZ[a] === b.replace(/(er|ed|est)$/, ''))) return true;
+    if (DUZENSIZ[b] && DUZENSIZ[b] === a.replace(/(er|ed|est)$/, '')) return true;
+    var o = 0; while (o < a.length && a[o] === b[o]) o++;
+    return o >= 3 && o >= Math.max(a.length, b.length) - 4;
+  }
+  function gramerGrup(sec) {   // seçenekler dil bilgisi mi?
+    var s = sec.map(kNorm).filter(Boolean); if (s.length < 2) return false;
+    var tk = s.map(function (x) { return x.split(' '); });
+    var fark = tk.map(function (t) { return t.filter(function (w) { return !tk.every(function (u) { return u.indexOf(w) >= 0; }); }); });   // seçenekleri ayıran kelimeler
+    if (fark.every(function (f) { return !f.length; })) return true;                                          // always wears / wears always
+    var ic = fark.map(function (f) { return f.filter(function (w) { return !ISLEV_K[w]; }); });            // işlev kelimeleri atılınca kalanlar
+    if (ic.every(function (f) { return !f.length; })) return true;                                             // There is / There are, in / on, taller / more tall
+    return ic.every(function (f, i) {                                                                          // sing / sings, is fishing / fishes, went / goed
+      return f.every(function (w) { return ic.some(function (g, j) { return j !== i && g.some(function (x) { return bicim(w, x); }); }); });
+    });
+  }
+  function kagitBeceri(sec, id) {
+    var tur = String(id || '').replace(/\d+/g, ''), h3 = sec.querySelector('h3'), metin = sec.textContent, h = '';
+    if (h3) { var k = h3.cloneNode(true), i = k.querySelector('i'); if (i) i.remove(); h = ' ' + kNorm(k.textContent); }   // harf (A, B…) yönergeye yapışmasın
+    if (sec.querySelector('.tfg, .tfb') || /(^| )read /.test(h)) return 'Okuma';
+    if (sec.querySelector('.ordi') || /order/.test(h)) return 'Cümle kurma';
+    if (tur === 'gr') return 'Dil bilgisi';
+    if (/meaning|turkish|drag the correct word|odd one out/.test(h)) return 'Kelime';
+    if (/match the (questions|sentence|problems|requests|rules)|accepting|answers/.test(h) || (/(^|\s)A:\s/.test(metin) && /(^|\s)B:\s/.test(metin))) return 'İletişim';
+    if (sec.classList.contains('gaps') || /form of|pronoun|question word|adverb/.test(h)) return 'Dil bilgisi';
+    var oy = [0, 0];   // [dil bilgisi, kelime]
+    sec.querySelectorAll('.optg, .ops').forEach(function (g) {
+      var s = Array.prototype.map.call(g.querySelectorAll('.opt, .op'), function (o) { var k = o.cloneNode(true), i = k.querySelector('i'); if (i) i.remove(); return k.textContent; });
+      oy[gramerGrup(s) ? 0 : 1]++;
+    });
+    var banka = Array.prototype.map.call(sec.querySelectorAll('.bank .drg'), function (d) { return kNorm(d.dataset.v || d.textContent); });
+    if (banka.length) {
+      var gr = banka.filter(function (w) { return w.split(' ').every(function (x) { return ISLEV_K[x]; }) || /ing$/.test(w); }).length;
+      oy[gr * 2 >= banka.length ? 0 : 1] += 2;
+    }
+    return oy[0] >= oy[1] && oy[0] ? 'Dil bilgisi' : 'Kelime';
+  }
+
   function kagitEtkilesim(paper, W, kod, id) {
     var QSEL = '.ops, .optg, .tfg, .drop, .tfb, .ordi, .gapq';   // .gapq: boşluk doldurma kutusu (gaps bölümleri)
-    var got, ilk, yanlisSay, kaydedildi, bas = Date.now(), cevapAcik = false, sel = null, drag = null, hedef = null, oncedenGordu = false;
+    var got, ilk, ilkYanlis, yanlisSay, kaydedildi, bas = Date.now(), cevapAcik = false, sel = null, drag = null, hedef = null, oncedenGordu = false;
     var skor = document.getElementById('ks-skor'), cevapBtn = document.getElementById('ks-cevap');
     var olcek = oku('eh-cl-ks-olcek', null);   // null = ekrana sığdır
     // 💡 Cevaplar ancak her soru en az bir kez cevaplanınca açılır (istatistik ilk cevaba göre; ondan sonra bakmak kaydı değiştirmez).
@@ -486,7 +547,7 @@
     function kur() {
       if (act) { act._bl.classList.remove('yb-aktif'); act = null; }
       if (bar) { bar.hidden = true; document.body.classList.remove('yb-acik'); }
-      paper.innerHTML = W.html; got = new Set(); ilk = new Map(); yanlisSay = 0; kaydedildi = ''; bas = Date.now();
+      paper.innerHTML = W.html; got = new Set(); ilk = new Map(); ilkYanlis = new Map(); yanlisSay = 0; kaydedildi = ''; bas = Date.now();
       oncedenGordu = oku(GORULEN, []).indexOf(anahtarK) >= 0;
       bosluklariKur();
       // ✏️ ekranda cevaplanamayan bölümler (boşluk doldurma "gaps", serbest yazma): öğrenci neden yazamadığını anlasın
@@ -526,7 +587,7 @@
               var ok = gDogru(v, cevap);
               bl.classList.remove('ok', 'no'); bl.classList.add(ok ? 'ok' : 'no');
               if (ok) inp.disabled = true;
-              isaretle(ok, bl);
+              isaretle(ok, bl, v, cevap[0]);
               return ok;
             }
             inp.addEventListener('keydown', function (e) {
@@ -627,6 +688,37 @@
       if (!telefon && !bar.hidden) ybKapat();
     }
     function hepsi() { return Array.prototype.slice.call(paper.querySelectorAll(QSEL)).filter(function (e) { return !e.closest('.key'); }); }
+    function secMetin(o) { if (!o) return ''; var k = o.cloneNode(true), i = k.querySelector('i'); if (i) i.remove(); return k.textContent.replace(/\s+/g, ' ').trim(); }
+    // 📊 Bölüm analizi (03.12.2026): her bölümün (A, B, C…) ilk denemedeki sonucu + becerisi, ilk denemede yanlış verilen cevaplar.
+    // ayrinti.bolum = [{h:'A', b:'Kelime', y:'Look at the pictures…', d:ilk denemede doğru, c:cevaplanan, n:soru}]
+    // ayrinti.hatalar = [[bölüm harfi, verilen, doğrusu], …]   (sunucu 6000 karakterden uzun ayrıntıyı atar; 5500'de kesilir)
+    function bolumAyrinti(ayr) {
+      var all = hepsi(), B = [], bul = {};
+      all.forEach(function (el, i) {
+        var sec = el.closest('.wsec'); if (!sec) return;
+        var b = sec._bol;
+        if (!b) {
+          var h3 = sec.querySelector('h3'), harf = h3 && h3.querySelector('i') ? h3.querySelector('i').textContent.trim() : String.fromCharCode(65 + B.length);
+          var yon = h3 ? secMetin(h3).replace(/^[^A-Za-z]+/, '') : '';
+          b = sec._bol = { h: harf, b: kagitBeceri(sec, id), y: yon.length > 70 ? yon.slice(0, 68) + '…' : yon, d: 0, c: 0, n: 0 };
+        }
+        if (!bul[b.h]) { bul[b.h] = 1; B.push(b); }
+        b.n++;
+        if (ilk.has(i)) { b.c++; if (ilk.get(i)) b.d++; }
+      });
+      paper.querySelectorAll('.wsec').forEach(function (s) { delete s._bol; });
+      if (!B.length) return;
+      ayr.bolum = B;
+      var kis = function (x) { x = String(x == null ? '' : x).replace(/\s+/g, ' ').trim(); return x.length > 40 ? x.slice(0, 38) + '…' : x; };
+      var H = [];
+      Array.from(ilkYanlis.keys()).sort(function (a, b) { return a - b; }).forEach(function (i) {
+        var sec = all[i] && all[i].closest('.wsec'), h = sec && sec.querySelector('h3 i') ? sec.querySelector('h3 i').textContent.trim() : '';
+        H.push([h, kis(ilkYanlis.get(i)[0]), kis(ilkYanlis.get(i)[1])]);
+      });
+      if (H.length) ayr.hatalar = H.slice(0, 40);
+      while (ayr.hatalar && ayr.hatalar.length && JSON.stringify(ayr).length > 5500) ayr.hatalar.pop();
+      if (JSON.stringify(ayr).length > 5500) B.forEach(function (b) { b.y = b.y.slice(0, 30); });
+    }
     function ilkDogru() { var s = 0; ilk.forEach(function (v) { if (v) s++; }); return s; }
     function ozet(n) {
       var d = ilkDogru(), p = yuzde(d, n);
@@ -638,10 +730,11 @@
       cevapDurumu();
       if (n && got.size >= n && kaydedildi !== 'tam') bitir(true);
     }
-    function isaretle(ok, el) {
+    // verilen / dogrusu: ilk denemesi yanlış olan sorunun cevabı öğretmene gider (ör. "sing" yerine "sings"); T/F'de gönderilmez
+    function isaretle(ok, el, verilen, dogrusu) {
       bip(ok);
       var all = hepsi(), i = all.indexOf(el.closest(QSEL) || el);
-      if (i >= 0 && !ilk.has(i)) ilk.set(i, ok);
+      if (i >= 0 && !ilk.has(i)) { ilk.set(i, ok); if (!ok && verilen != null) ilkYanlis.set(i, [verilen, dogrusu]); }
       if (!ok) { yanlisSay++; guncelle(); return; }
       if (i >= 0) got.add(i);
       guncelle();
@@ -652,6 +745,7 @@
       if (!oto && kaydedildi) { skor.textContent = ozet(n) + ' · kaydedildi ✓'; return; }
       kaydedildi = tam ? 'tam' : 'kismi';
       var ayr = { tamamlanan: got.size, hatali: yanlisSay }; if (oncedenGordu) ayr.cevap_goruldu = true;
+      bolumAyrinti(ayr);
       kaydet(kod, 'kagit', id, ilkDogru(), yanlisSay, n, (Date.now() - bas) / 1000, ayr).then(function (ok) {
         skor.textContent = ozet(n) + ' · ' + (oturum && oturum.tur === 'ogrenci' ? (ok ? 'kaydedildi ✓' : 'kaydedilemedi') : 'bu cihaza kaydedildi');
       });
@@ -672,7 +766,7 @@
       drop.classList.remove('no'); void drop.offsetWidth; drop.classList.add(ok ? 'ok' : 'no');
       if (ok && !drg.dataset.keep) drg.classList.add('used');
       else if (!ok) setTimeout(function () { if (drop.classList.contains('no')) { drop.classList.remove('no'); drop.querySelector('.fill').textContent = ''; } }, 900);
-      isaretle(ok, drop);
+      isaretle(ok, drop, drg.dataset.v, drop.dataset.ans);
       secimBirak();
     }
     function hayalet(x, y) {
@@ -716,7 +810,10 @@
         var grp = op.closest('.ops, .optg, .tfg');
         grp.querySelectorAll('.op, .opt, .tfo').forEach(function (o) { o.classList.remove('pick-ok', 'pick-no'); });
         var ok = op.hasAttribute('data-ok') || op.classList.contains('cv');
-        op.classList.add(ok ? 'pick-ok' : 'pick-no'); isaretle(ok, grp); return;
+        op.classList.add(ok ? 'pick-ok' : 'pick-no');
+        if (grp.classList.contains('tfg')) isaretle(ok, grp);
+        else isaretle(ok, grp, secMetin(op), secMetin(grp.querySelector('[data-ok], .cv')));
+        return;
       }
       var d = t.closest('.drg');
       if (d) { if (d.classList.contains('used')) return; if (sel === d) secimBirak(); else sec(d); return; }
@@ -738,7 +835,7 @@
         if (built.children.length === li.querySelectorAll('.wchip').length) {
           var norm = function (x) { return x.toLowerCase().replace(/\s+([?!.,])/g, '$1').replace(/[.!?]$/, '').replace(/\s+/g, ' ').trim(); };
           var dz = Array.prototype.map.call(built.children, function (x) { return x.textContent; }).join(' ');
-          var ok2 = norm(dz) === norm(li.dataset.ans); li.classList.add(ok2 ? 'ok' : 'no'); isaretle(ok2, li);
+          var ok2 = norm(dz) === norm(li.dataset.ans); li.classList.add(ok2 ? 'ok' : 'no'); isaretle(ok2, li, dz, li.dataset.ans);
         }
         return;
       }
