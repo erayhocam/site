@@ -205,7 +205,7 @@
   }
 
   // ---------- 🧭 LGS Yolculuğu (haftalık 20 soru; kurallar sunucuda: araclar/lgs_sema.sql, lgs_ogretmen_*) ----------
-  var LGS_SINIFLAR = [6, 7];   // soruları yüklenmiş sınıflar (araclar/lgs_yukle.py)
+  var LGS_SINIFLAR = [5, 6, 7, 8];   // soruları yüklenmiş sınıflar (araclar/lgs_yukle.py)
   var LGS = null, LGS_SINIF = (function () { try { return +sessionStorage.getItem('eh-og-lgs-sinif') || 6; } catch (e) { return 6; } })(), lgsSira = 'zor';
   var LGS_NEDEN = { ilk: 'başlangıç', zayif: 'zayıf kazanım', gormedi: 'görmediği kazanım', yeni: 'yeni tema', tekrar: 'unutma kontrolü', ek: 'ek soru' };
   var LGS_HAFTA = { hazir: 'başlamadı', basladi: '⏳ sınavda', bitti: '✓ bitirdi' };

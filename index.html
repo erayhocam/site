@@ -220,7 +220,7 @@
     <a class="kart eh-cam bronz" href="/lgs/">
       <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg></span>
       <h3>LGS Yolculuğu</h3>
-      <p>6. ve 7. sınıflar için: her hafta sana özel 20 LGS tipi soru. Okul numaran ve PIN'inle gir.</p>
+      <p>5–8. sınıflar için: her hafta sana özel 20 LGS tipi soru. Okul numaran ve PIN'inle gir.</p>
       <span class="git">Yolculuğa başla <span aria-hidden="true">→</span></span>
     </a>
     <a class="kart buyuk eh-cam yesil" href="/calisma/">
@@ -331,7 +331,7 @@
       if (!o) { el.innerHTML = ''; return; }
       var n = O.sinifNo(), veli = O.gorunumu() === 'veli', ad = esc(o.ad || ''), ilgi = esc(O.ilgi(o.ad || 'Öğrenci'));
       var sinifYazi = n ? n + '. sınıf' : '', konuAdres = n ? '/ingilizce/' + n + '-sinif/' : '/ingilizce/', calismaAdres = n ? '/calisma/#/s/' + n : '/calisma/';
-      var L = [], baslik, lgsVar = n === 6 || n === 7;   // LGS Yolculuğu olan sınıflar
+      var L = [], baslik, lgsVar = n >= 5 && n <= 8;   // LGS Yolculuğu olan sınıflar
       if (veli) {
         baslik = 'Veli sayfası · ' + ad + (o.sinif ? ' (' + esc(o.sinif) + ')' : '');
         L.push(['buyuk', 'petrol', 'grafik', 'Sınav Sonuçları ve Dönem Raporu', ilgi + ' sınav sonuçları, konu konu analizi ve dönem raporu.', 'Sonuçları gör', '/veli/']);

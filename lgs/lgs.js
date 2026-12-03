@@ -131,7 +131,7 @@
     if (!D || !D.deneme) return '';
     var t = new Date(D.simdi);
     return '<div class="lg-deneme"><b>🧪 Deneme öğrencisi · ' + D.sinif + '. sınıf · sistem tarihi ' + t.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }) + '</b>' +
-      [6, 7].filter(function (n) { return n !== D.sinif; }).map(function (n) { return '<button class="cl-dugme kucuk ikincil" data-sinif="' + n + '">' + n + '. sınıfa geç</button>'; }).join('') +
+      [5, 6, 7, 8].filter(function (n) { return n !== D.sinif; }).map(function (n) { return '<button class="cl-dugme kucuk ikincil" data-sinif="' + n + '">' + n + '. sınıfa geç</button>'; }).join('') +
       '<button class="cl-dugme kucuk ikincil" data-gun="7">+1 hafta</button><button class="cl-dugme kucuk ikincil" data-gun="0">Saati bugüne al</button>' +
       '<button class="cl-dugme kucuk ikincil" data-sil="1">Deneme kayıtlarını sil</button><a class="cl-dugme kucuk ikincil" href="/ogretmen/">‹ Öğretmen sayfası</a></div>';
   }
@@ -152,7 +152,7 @@
     var ust = '<div class="cl-baslik"><h1>🧭 LGS Yolculuğu</h1><p>Merhaba ' + esc(d.ad || '') + '!' + (d.uygun ? ' Her hafta sana özel ' + d.soru_sayisi + ' soru; bilmediğin kazanımlar tekrar gelir, öğrendiklerin ara ara yoklanır.' : '') + '</p></div>' + denemeSeridi();
     if (!d.uygun) {
       ciz(ust + '<div class="cl-panel eh-cam lg-kart"><h2>Yakında</h2><p>' + ((d.temalar || []).length || d.sinif == null ? 'LGS Yolculuğu henüz başlamadı. Öğretmenin açtığında buradan katılabileceksin.'
-        : 'LGS Yolculuğu şimdilik 6. ve 7. sınıflar için. Senin sınıfın için de ileride açılabilir.') + '</p></div>');
+        : 'LGS Yolculuğu senin sınıfın için henüz açılmadı.') + '</p></div>');
       return denemeBagla();
     }
     var k = d.katilim;
