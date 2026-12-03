@@ -14,7 +14,8 @@
 --    öğrenilen kazanım 3 hafta sonra yoklanır, yanlışsa yeniden çalışılanlara döner.
 --  * Görülen soru 8 hafta tekrar gelmez; sonra (önce hiç görülmeyenler) şıkları karışık hâliyle gelebilir.
 --  * Cevap anahtarı ve çözüm, set bitmeden hiçbir işlevden dönmez. Önce "yanlışlarını yeniden çöz" (ya da atla), sonra cevaplar.
---  * Deneme öğrencisi: öğretmen oturumuyla öğrenci işlevleri "9999" (6. sınıf) olarak çalışır; saati ileri sarılabilir.
+--  * Deneme öğrencisi: öğretmen oturumuyla öğrenci işlevleri "9999" olarak çalışır; saati ileri sarılabilir.
+--    Sınıfı lgs_deneme tablosunda (varsayılan 6); lgs_deneme_sinif ile değişir, değişince deneme kayıtları silinir.
 -- =====================================================================
 \set ON_ERROR_STOP on
 
@@ -105,6 +106,11 @@ create table if not exists public.lgs_saat (     -- yalnız deneme öğrencisi: 
   kaydirma    interval not null default '0'
 );
 
+create table if not exists public.lgs_deneme (   -- deneme öğrencisinin sınıfı (tek satır; yoksa 6)
+  tek    boolean primary key default true check (tek),
+  sinif  smallint not null default 6
+);
+
 alter table public.lgs_soru enable row level security;
 alter table public.lgs_tema enable row level security;
 alter table public.lgs_ayar enable row level security;
@@ -112,6 +118,7 @@ alter table public.lgs_katilimci enable row level security;
 alter table public.lgs_set enable row level security;
 alter table public.lgs_cevap enable row level security;
 alter table public.lgs_saat enable row level security;
+alter table public.lgs_deneme enable row level security;
 
 -- ---------- yardımcılar ----------
 create or replace function public._lgs_simdi(p_no text) returns timestamptz
@@ -125,7 +132,7 @@ create or replace function public._lgs_haftasi(t timestamptz) returns date langu
   select date_trunc('week', t at time zone 'Europe/Istanbul')::date;
 $$;
 
--- Oturumdan öğrenci: öğrenci belirteci → kendi kaydı; öğretmen belirteci → deneme öğrencisi 9999 (6. sınıf)
+-- Oturumdan öğrenci: öğrenci belirteci → kendi kaydı; öğretmen belirteci → deneme öğrencisi 9999 (sınıfı lgs_deneme'de, yoksa 6)
 create or replace function public._lgs_ogrenci(p_token text, out no text, out sinif int, out sube text, out ad text)
 language plpgsql volatile security definer set search_path = public as $$
 declare v_row public."Sonuçlar";
@@ -137,7 +144,7 @@ begin
     sinif := nullif(substring(sube from '^[0-9]+'), '')::int;
     ad := split_part(trim(coalesce(v_row."Ad Soyad", '')), ' ', 1);
   elsif public._ogretmen(p_token) then
-    no := '9999'; sinif := 6; sube := 'Deneme'; ad := 'Deneme öğrencisi';
+    no := '9999'; sinif := coalesce((select d.sinif from public.lgs_deneme d limit 1), 6); sube := 'Deneme'; ad := 'Deneme öğrencisi';
   end if;
 end $$;
 
@@ -595,6 +602,23 @@ begin
   return json_build_object('simdi', public._lgs_simdi('9999'));
 end $$;
 
+-- Deneme öğrencisinin sınıfını değiştir (öğretmen). Sınıf değişirse deneme kayıtları silinir (setler ve harita sınıfa bağlı).
+create or replace function public.lgs_deneme_sinif(p_token text, p_sinif int) returns json
+language plpgsql volatile security definer set search_path = public as $$
+declare v_eski int;
+begin
+  if not public._ogretmen(p_token) then return null; end if;
+  if not exists (select 1 from public.lgs_ayar a where a.sinif = p_sinif) then return json_build_object('hata', 'sinif'); end if;
+  select d.sinif into v_eski from public.lgs_deneme d limit 1;
+  if coalesce(v_eski, 6) <> p_sinif then
+    delete from public.lgs_set where ogrenci_no = '9999';
+    delete from public.lgs_katilimci where ogrenci_no = '9999';
+    delete from public.lgs_saat where ogrenci_no = '9999';
+  end if;
+  insert into public.lgs_deneme (tek, sinif) values (true, p_sinif) on conflict (tek) do update set sinif = excluded.sinif;
+  return json_build_object('sinif', p_sinif);
+end $$;
+
 -- ---------- veli portalı: kısa özet (öğrenci no + veli PIN; veli_sonuc_getir ile aynı kilit) ----------
 -- Yalnız katılımcının özeti döner; PIN yanlışsa ya da katılımcı değilse null. Soru, cevap, çözüm yok.
 -- Başarılı sorgu veli_denemeleri'ne yazılmaz (portal girişi zaten yazıyor); başarısızlar kilit sayacına girer.
@@ -636,19 +660,19 @@ revoke all on function public.lgs_veli_ozet(text, text) from public;
 grant execute on function public.lgs_veli_ozet(text, text) to anon;
 
 -- ---------- yetkiler ----------
-revoke all on table public.lgs_soru, public.lgs_tema, public.lgs_ayar, public.lgs_katilimci, public.lgs_set, public.lgs_cevap, public.lgs_saat from public, anon;
+revoke all on table public.lgs_soru, public.lgs_tema, public.lgs_ayar, public.lgs_katilimci, public.lgs_set, public.lgs_cevap, public.lgs_saat, public.lgs_deneme from public, anon;
 revoke all on function public._lgs_simdi(text), public._lgs_haftasi(timestamptz), public._lgs_ogrenci(text), public._lgs_kazanim(text),
   public._lgs_durum_adi(boolean, boolean), public._lgs_kapat(bigint, boolean), public._lgs_doldur(bigint, text, date, text[], int, text, text),
   public._lgs_set_hazirla(text, int), public._lgs_seri(text), public._lgs_harita(text, int) from public, anon;
 revoke all on function public.lgs_durum(text), public.lgs_katil(text), public.lgs_birak(text), public.lgs_basla(text),
   public.lgs_isaretle(text, int, text, jsonb), public.lgs_bitir(text, jsonb), public.lgs_sonuc(text, bigint), public.lgs_yeniden(text, bigint, jsonb),
   public.lgs_ogretmen_ozet(text, int), public.lgs_ogretmen_ogrenci(text, text), public.lgs_ogretmen_tema(text, int, int, boolean),
-  public.lgs_ogretmen_ayar(text, int, boolean, int), public.lgs_ogretmen_katilimci(text, text, text), public.lgs_deneme_saat(text, int, boolean) from public;
+  public.lgs_ogretmen_ayar(text, int, boolean, int), public.lgs_ogretmen_katilimci(text, text, text), public.lgs_deneme_saat(text, int, boolean), public.lgs_deneme_sinif(text, int) from public;
 grant execute on function public.lgs_durum(text), public.lgs_katil(text), public.lgs_birak(text), public.lgs_basla(text),
   public.lgs_isaretle(text, int, text, jsonb), public.lgs_bitir(text, jsonb), public.lgs_sonuc(text, bigint), public.lgs_yeniden(text, bigint, jsonb),
   public.lgs_ogretmen_ozet(text, int), public.lgs_ogretmen_ogrenci(text, text), public.lgs_ogretmen_tema(text, int, int, boolean),
-  public.lgs_ogretmen_ayar(text, int, boolean, int), public.lgs_ogretmen_katilimci(text, text, text), public.lgs_deneme_saat(text, int, boolean) to anon;
-grant all on table public.lgs_soru, public.lgs_tema, public.lgs_ayar, public.lgs_katilimci, public.lgs_set, public.lgs_cevap, public.lgs_saat to service_role;
+  public.lgs_ogretmen_ayar(text, int, boolean, int), public.lgs_ogretmen_katilimci(text, text, text), public.lgs_deneme_saat(text, int, boolean), public.lgs_deneme_sinif(text, int) to anon;
+grant all on table public.lgs_soru, public.lgs_tema, public.lgs_ayar, public.lgs_katilimci, public.lgs_set, public.lgs_cevap, public.lgs_saat, public.lgs_deneme to service_role;
 grant usage, select on sequence public.lgs_set_id_seq to service_role;
 
 notify pgrst, 'reload schema';

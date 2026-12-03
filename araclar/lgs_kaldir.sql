@@ -10,6 +10,6 @@ begin
     execute 'drop function ' || f.imza;
   end loop;
 end $$;
-drop table if exists public.lgs_cevap, public.lgs_set, public.lgs_saat, public.lgs_katilimci, public.lgs_ayar, public.lgs_tema, public.lgs_soru;
+drop table if exists public.lgs_cevap, public.lgs_set, public.lgs_saat, public.lgs_deneme, public.lgs_katilimci, public.lgs_ayar, public.lgs_tema, public.lgs_soru;
 commit;
 notify pgrst, 'reload schema';

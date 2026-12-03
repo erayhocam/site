@@ -220,7 +220,7 @@
     <a class="kart eh-cam bronz" href="/lgs/">
       <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg></span>
       <h3>LGS Yolculuğu</h3>
-      <p>6. sınıflar için: her hafta sana özel 20 LGS tipi soru. Okul numaran ve PIN'inle gir.</p>
+      <p>6. ve 7. sınıflar için: her hafta sana özel 20 LGS tipi soru. Okul numaran ve PIN'inle gir.</p>
       <span class="git">Yolculuğa başla <span aria-hidden="true">→</span></span>
     </a>
     <a class="kart buyuk eh-cam yesil" href="/calisma/">
@@ -331,12 +331,12 @@
       if (!o) { el.innerHTML = ''; return; }
       var n = O.sinifNo(), veli = O.gorunumu() === 'veli', ad = esc(o.ad || ''), ilgi = esc(O.ilgi(o.ad || 'Öğrenci'));
       var sinifYazi = n ? n + '. sınıf' : '', konuAdres = n ? '/ingilizce/' + n + '-sinif/' : '/ingilizce/', calismaAdres = n ? '/calisma/#/s/' + n : '/calisma/';
-      var L = [], baslik;
+      var L = [], baslik, lgsVar = n === 6 || n === 7;   // LGS Yolculuğu olan sınıflar
       if (veli) {
         baslik = 'Veli sayfası · ' + ad + (o.sinif ? ' (' + esc(o.sinif) + ')' : '');
         L.push(['buyuk', 'petrol', 'grafik', 'Sınav Sonuçları ve Dönem Raporu', ilgi + ' sınav sonuçları, konu konu analizi ve dönem raporu.', 'Sonuçları gör', '/veli/']);
         var takip = ['', 'yesil', 'kalem', 'Çalışma takibi', ilgi + ' sitede yaptığı alıştırmalar: hangi günler çalıştı, hangi temalarda ne kadar ilerledi.', 'Takibe bak', '/calisma/#/ilerleme', 'calisma-durum'];
-        if (n === 6) {
+        if (lgsVar) {
           L.push(['', 'bronz', 'pusula', 'LGS Yolculuğu', ilgi + ' haftalık LGS soruları ve ilerleme haritası.', 'İlerlemeyi gör', '/lgs/', 'lgs-durum'], takip);
           L.push(['buyuk', 'mercan', 'kitap', sinifYazi + ' konu anlatımları', ilgi + ' derste işlediği konular ve kelime listeleri. Evde birlikte tekrar etmek için.', 'Konulara bak', konuAdres]);
         } else {
@@ -349,7 +349,7 @@
         var odev = ['', 'mor', 'kamera', 'Ödev Gönder', 'Ödevinin fotoğrafını çek, gönder; öğretmenin incelesin.', 'Ödev gönder', '/sinav/odev/'];
         var sonuc = ['', 'petrol', 'grafik', 'Sınav sonuçlarım', 'Sınav sonucun, konu analizin ve dönem raporun.', 'Sonuçlarıma bak', '/veli/'];
         var hazirlik = ['', 'bronz', 'sinav', 'Sınava Hazırlık', 'Yazılı formatında çalışma soruları ve cevap anahtarları.', 'Sorulara git', '/sinav/'];
-        if (n === 6) {
+        if (lgsVar) {
           L.push(['buyuk', 'bronz', 'pusula', 'LGS Yolculuğu', 'Her hafta sana özel sorular; bilmediğin kazanımlar tekrar gelir, öğrendiklerin ara ara yoklanır.', 'Yolculuğuna git', '/lgs/', 'lgs-durum'], sonuc, konu, hazirlik, calisma, odev);
         } else {   // Ödev Gönder hep en sonda (İletişim'in hemen üstünde; az kullanılır)
           calisma[0] = 'buyuk tam'; hazirlik[0] = 'buyuk';
@@ -357,7 +357,7 @@
         }
       }
       el.innerHTML = '<h2 class="grup-baslik">' + baslik + '</h2><div class="kartlar">' + L.map(kart).join('') + '</div>';
-      if (n === 6) lgsDurum(o, veli);
+      if (lgsVar) lgsDurum(o, veli);
       calismaDurum(o, veli);
     }
     // Çalışma kartında: bu hafta kaç gün çalıştı, en son ne zaman (Çalışmalar'daki "İlerlemem" ile aynı veri: ogrenci_gunler)

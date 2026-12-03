@@ -205,7 +205,8 @@
   }
 
   // ---------- 🧭 LGS Yolculuğu (haftalık 20 soru; kurallar sunucuda: araclar/lgs_sema.sql, lgs_ogretmen_*) ----------
-  var LGS = null, LGS_SINIF = 6, lgsSira = 'zor';
+  var LGS_SINIFLAR = [6, 7];   // soruları yüklenmiş sınıflar (araclar/lgs_yukle.py)
+  var LGS = null, LGS_SINIF = (function () { try { return +sessionStorage.getItem('eh-og-lgs-sinif') || 6; } catch (e) { return 6; } })(), lgsSira = 'zor';
   var LGS_NEDEN = { ilk: 'başlangıç', zayif: 'zayıf kazanım', gormedi: 'görmediği kazanım', yeni: 'yeni tema', tekrar: 'unutma kontrolü', ek: 'ek soru' };
   var LGS_HAFTA = { hazir: 'başlamadı', basladi: '⏳ sınavda', bitti: '✓ bitirdi' };
   var LGS_AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
@@ -283,7 +284,8 @@
       '<div class="cl-baslik"><h1>🧭 LGS Yolculuğu · ' + LGS_SINIF + '. sınıf</h1><p>Her öğrenciye haftada ' + (a.soru_sayisi || 20) + ' kişiye özel beceri temelli soru. Bu hafta: ' + lgsHafta(L.hafta) + '.</p></div>' +
       '<div class="og-ozet"><div class="eh-cam"><b>' + aktif.length + '</b><span>katılan öğrenci</span></div><div class="eh-cam"><b>' + bitiren + '</b><span>bu hafta bitiren</span></div>' +
       '<div class="eh-cam"><b>' + acikTema.length + '/' + TM.length + '</b><span>açık tema</span></div><div class="eh-cam"><b>' + L.soru_sayisi_toplam + '</b><span>soru havuzu</span></div></div>' +
-      '<div class="og-filtre"><button id="lgs-deneme">🧪 Deneme öğrencisi olarak aç</button><button id="lgs-yenile">↻ Yenile</button></div>' +
+      '<div class="og-filtre">' + LGS_SINIFLAR.map(function (n) { return '<button data-lsinif="' + n + '" class="' + (n === LGS_SINIF ? 'on' : '') + '">' + n + '. sınıf</button>'; }).join('') + '</div>' +
+      '<div class="og-filtre"><button id="lgs-deneme">🧪 ' + LGS_SINIF + '. sınıf deneme öğrencisi olarak aç</button><button id="lgs-yenile">↻ Yenile</button></div>' +
       lgsKutu('⚙️ Ayarlar', '', ayarHtml) +
       lgsKutu('📚 Temalar', 'Sınıfta işlediğin temayı aç. Açtığın temadan sonraki setlere 4 "yeni tema" sorusu gelir; kapalı temalardan soru gelmez. Bu haftanın setini almış öğrencininki değişmez.', temaHtml) +
       lgsKutu('👥 Katılımcılar', 'Satıra dokun, öğrencinin haftalarını ve kazanım haritasını gör. Durdurulan öğrenciye yeni set gelmez; geçmişi silinmez.', katHtml) +
@@ -291,7 +293,17 @@
 
     document.getElementById('geri').onclick = function (e) { e.preventDefault(); liste(); };
     document.getElementById('lgs-yenile').onclick = function () { lgs(true); };
-    document.getElementById('lgs-deneme').onclick = function () { try { sessionStorage.setItem('eh-lgs-deneme', '1'); } catch (x) {} location.href = '/lgs/'; };
+    $app.querySelectorAll('button[data-lsinif]').forEach(function (b) {
+      b.onclick = function () { LGS_SINIF = +b.dataset.lsinif; try { sessionStorage.setItem('eh-og-lgs-sinif', LGS_SINIF); } catch (x) {} lgs(true); };
+    });
+    document.getElementById('lgs-deneme').onclick = function () {
+      var el = this; el.disabled = true;
+      // deneme öğrencisi bu sınıfa geçer (sınıf değiştiyse eski deneme kayıtları silinir)
+      rpc('lgs_deneme_sinif', { p_token: token, p_sinif: LGS_SINIF }).then(function (r) {
+        if (!r || r.hata) throw 0;
+        try { sessionStorage.setItem('eh-lgs-deneme', '1'); } catch (x) {} location.href = '/lgs/';
+      }).catch(function () { el.disabled = false; lgsHata(); });
+    };
     document.getElementById('lgs-katilim').onchange = function () {
       var acik = this.checked, el = this;
       if (acik && !acikTema.length && !confirm('Henüz açık tema yok; katılan öğrenciler tema açılana kadar soru alamaz. Yine de katılımı açayım mı?')) { el.checked = false; return; }

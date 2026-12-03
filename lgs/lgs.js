@@ -130,7 +130,8 @@
   function denemeSeridi() {
     if (!D || !D.deneme) return '';
     var t = new Date(D.simdi);
-    return '<div class="lg-deneme"><b>🧪 Deneme öğrencisi · sistem tarihi ' + t.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }) + '</b>' +
+    return '<div class="lg-deneme"><b>🧪 Deneme öğrencisi · ' + D.sinif + '. sınıf · sistem tarihi ' + t.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }) + '</b>' +
+      [6, 7].filter(function (n) { return n !== D.sinif; }).map(function (n) { return '<button class="cl-dugme kucuk ikincil" data-sinif="' + n + '">' + n + '. sınıfa geç</button>'; }).join('') +
       '<button class="cl-dugme kucuk ikincil" data-gun="7">+1 hafta</button><button class="cl-dugme kucuk ikincil" data-gun="0">Saati bugüne al</button>' +
       '<button class="cl-dugme kucuk ikincil" data-sil="1">Deneme kayıtlarını sil</button><a class="cl-dugme kucuk ikincil" href="/ogretmen/">‹ Öğretmen sayfası</a></div>';
   }
@@ -138,6 +139,8 @@
     [].forEach.call($app.querySelectorAll('.lg-deneme button'), function (b) {
       b.onclick = function () {
         var sil_ = !!b.dataset.sil;
+        if (b.dataset.sinif) return pencere(b.dataset.sinif + '. sınıfa geçilsin mi?', '<p>Deneme öğrencisi ' + b.dataset.sinif + '. sınıf olur; şimdiki deneme kayıtları silinir. Gerçek öğrencilere dokunulmaz.</p>',
+          [['Vazgeç', 'ikincil'], ['Geç', '', function () { rpc('lgs_deneme_sinif', { p_token: oturum().token, p_sinif: +b.dataset.sinif }).then(ana); }]]);
         var yap = function () { rpc('lgs_deneme_saat', { p_token: oturum().token, p_gun: +(b.dataset.gun || 0), p_sil: sil_ }).then(ana); };
         if (sil_) pencere('Deneme kayıtları silinsin mi?', '<p>Deneme öğrencisinin bütün haftaları ve cevapları silinir, saat bugüne döner. Gerçek öğrencilere dokunulmaz.</p>', [['Vazgeç', 'ikincil'], ['Sil', '', yap]]);
         else yap();
@@ -148,8 +151,8 @@
   function anaCiz(d) {
     var ust = '<div class="cl-baslik"><h1>🧭 LGS Yolculuğu</h1><p>Merhaba ' + esc(d.ad || '') + '!' + (d.uygun ? ' Her hafta sana özel ' + d.soru_sayisi + ' soru; bilmediğin kazanımlar tekrar gelir, öğrendiklerin ara ara yoklanır.' : '') + '</p></div>' + denemeSeridi();
     if (!d.uygun) {
-      ciz(ust + '<div class="cl-panel eh-cam lg-kart"><h2>Yakında</h2><p>' + (d.sinif === 6 || d.sinif == null ? 'LGS Yolculuğu henüz başlamadı. Öğretmenin açtığında buradan katılabileceksin.'
-        : 'LGS Yolculuğu şimdilik 6. sınıflar için açık. Senin sınıfın için de yakında açılacak.') + '</p></div>');
+      ciz(ust + '<div class="cl-panel eh-cam lg-kart"><h2>Yakında</h2><p>' + ((d.temalar || []).length || d.sinif == null ? 'LGS Yolculuğu henüz başlamadı. Öğretmenin açtığında buradan katılabileceksin.'
+        : 'LGS Yolculuğu şimdilik 6. ve 7. sınıflar için. Senin sınıfın için de ileride açılabilir.') + '</p></div>');
       return denemeBagla();
     }
     var k = d.katilim;
@@ -213,7 +216,9 @@
     var SIRA = ['R1', 'R2', 'R3', 'SI1', 'SI2', 'V1', 'G1'], sira = function (k) { var i = SIRA.indexOf(k.kazanim.split('.').pop()); return i < 0 ? 9 : i; };
     d.harita.slice().sort(function (a, b) { return a.tema - b.tema || sira(a) - sira(b); }).forEach(function (k) { (temalar[k.tema] = temalar[k.tema] || []).push(k); });
     var adlar = {}; (d.temalar || []).forEach(function (t) { adlar[t.tema] = t; });
-    return '<div class="cl-panel eh-cam lg-kart"><h2>Yolculuk haritan</h2><p>Her tema 4 kazanımdan oluşuyor. Kilitli temalar sınıfta işlendikçe açılır.</p><div class="lg-harita">' +
+    var boy = Object.keys(temalar).map(function (t) { return temalar[t].length; }), enAz = Math.min.apply(null, boy), enCok = Math.max.apply(null, boy);
+    var boyYazi = !boy.length ? '' : enAz === enCok ? 'Her tema ' + enAz + ' kazanımdan oluşuyor. ' : 'Temalar ' + enAz + '–' + enCok + ' kazanımdan oluşuyor. ';
+    return '<div class="cl-panel eh-cam lg-kart"><h2>Yolculuk haritan</h2><p>' + boyYazi + 'Kilitli temalar sınıfta işlendikçe açılır.</p><div class="lg-harita">' +
       Object.keys(temalar).sort(function (a, b) { return a - b; }).map(function (t) {
         var acik = adlar[t] ? adlar[t].acik : temalar[t][0].acik;
         return '<div class="lg-tema' + (acik ? '' : ' kapali') + '"><h3>' + (acik ? '' : '🔒 ') + 'Tema ' + t + '<small>' + esc(adlar[t] ? adlar[t].ad : '') + '</small></h3>' +
