@@ -1,4 +1,4 @@
-/* /ingilizce/ sayfaları: 🔊 sesli okuma ve "Hızlı kontrol" soruları (sonuç kaydedilmez). */
+/* /ingilizce/ ve /kelimeler/ sayfaları: 🔊 sesli okuma, 🖨 yazdır ve "Hızlı kontrol" soruları (sonuç kaydedilmez). */
 (function () {
   'use strict';
   var ses = null;
@@ -18,6 +18,7 @@
     } catch (e) {}
   }
   document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-yazdir]')) { window.print(); return; }   // 📖 kelime listesi: 🖨 Yazdır (sıkı düzen: ingilizce.css @media print)
     var b = e.target.closest('[data-soyle]');
     if (b) { soyle(b.getAttribute('data-soyle')); return; }
     var s = e.target.closest('.gr-soru .cl-secenek');

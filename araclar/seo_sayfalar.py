@@ -7,6 +7,11 @@
   /ingilizce/<N>-sinif/                         sınıfın temaları
   /ingilizce/<N>-sinif/<tema>/                  tema: kelime listesi (kategori kategori), dil bilgisi konuları, kâğıtlar
   /ingilizce/<N>-sinif/<tema>/<konu>/           dil bilgisi konu anlatımı
+  /kelimeler/                                   📖 Kelime Listeleri bölümü (04.12.2026'da ayrıldı; ana sayfada kendi kartı var)
+  /kelimeler/<N>-sinif/                         sınıfın temaları (her biri kelime sayısı ve 📄 PDF)
+  /kelimeler/<N>-sinif/<tema>/                  temanın kelime listesi (kategori kategori) + 📄 PDF olarak kaydet / 🖨 Yazdır
+  /kelimeler/pdf/<N>-sinif-<tema>.pdf           araclar/kelime_pdf.py üretir (Git'te; yazdırma düzeni = sayfanın @media print'i, sıkı 2 sütun)
+Kelime sayfaları değişince SONRA: python -I araclar/kelime_pdf.py (yalnız değişen PDF'leri yeniden üretir).
 Burası ÖĞRENME bölümü (konu anlatımı + kelime listesi, giriş yok). PRATİK /calisma/ ("Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar")
 uygulamasındadır; iki bölüm birbirini tekrar etmez, düğmelerle birbirine bağlanır.
 calisma/veri/ingilizce_yollar.json: uygulamanın bu sayfalara bağlanması için adresler (kod → tema, konular, gr kâğıdı → konu).
@@ -17,14 +22,16 @@ import datetime, html, json, os, re, shutil, sys
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERI = os.path.join(KOK, "calisma", "veri")
 CIKTI = os.path.join(KOK, "ingilizce")
+KCIKTI = os.path.join(KOK, "kelimeler")   # pdf/ alt klasörü silinmez (kelime_pdf.py'nin çıktısı)
+KELIME_PDF_SURUM = "2"   # kelime sayfasının yazdırma düzeni (seo_ek/ingilizce.css @media print) değişince artır → bütün kelime PDF'leri yeniden üretilir
 EK = os.path.join(KOK, "araclar", "seo_ek")
 SITE = "https://erayhocam.com"
-SURUM = "7"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
-ARAMA_SURUM = "1"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
+SURUM = "8"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
+ARAMA_SURUM = "2"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()
 
-SABIT = [("/", "1.0"), ("/calisma/", "0.9"), ("/sinav/", "0.8"), ("/veli/", "0.7"), ("/sinav/odev/", "0.5")]
+SABIT = [("/", "1.0"), ("/kelimeler/", "0.9"), ("/calisma/", "0.9"), ("/sinav/", "0.8"), ("/veli/", "0.7"), ("/sinav/odev/", "0.5")]
 SINAV_KOK = r"D:\Projelerim\sinav-hazirlik"   # deneme sayfaları buradan okunur (site haritası için)
 YASAK = re.compile(r"E-Ray\b|(?i:bart[ıi]n|ortaokulu)")  # okul adı vb. sızmasın (calisma_aktar.py ile aynı ilke)
 
@@ -66,7 +73,7 @@ def kisalt(s, n=155):
     return s if len(s) <= n else s[: n - 1].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
 
 
-def sayfa(yol, baslik, aciklama, kirinti, govde):
+def sayfa(yol, baslik, aciklama, kirinti, govde, govde_sinif=""):
     """yol: '/ingilizce/...' (sonu /). kirinti: [(ad, yol|None)] — Ana sayfa dahil."""
     url = SITE + yol
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -100,7 +107,7 @@ def sayfa(yol, baslik, aciklama, kirinti, govde):
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
-<body class="eh-zemin">
+<body class="eh-zemin{(" " + govde_sinif) if govde_sinif else ""}">
 <div class="eh-ust-sar">
   <header class="eh-ust eh-cam">
     <a class="eh-marka" href="/" aria-label="Eray Hocam ana sayfa">
@@ -109,6 +116,7 @@ def sayfa(yol, baslik, aciklama, kirinti, govde):
     </a>
     <nav class="eh-menu" aria-label="Bölümler">
       <a href="/ingilizce/" class="eh-gizle-dar">Konu Anlatımları</a>
+      <a href="/kelimeler/" class="eh-gizle-dar">Kelime Listeleri</a>
       <a href="/calisma/" class="eh-vurgu">Alıştırmalar</a>
     </nav>
   </header>
@@ -119,7 +127,7 @@ def sayfa(yol, baslik, aciklama, kirinti, govde):
 </main>
 <footer class="eh-alt">
   <span>© {datetime.date.today().year} Eray Hocam</span>
-  <span><a href="/ingilizce/">Bütün sınıflar ve temalar</a> · <a href="/calisma/">Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</a></span>
+  <span><a href="/ingilizce/">Konu Anlatımları</a> · <a href="/kelimeler/">Kelime Listeleri</a> · <a href="/calisma/">Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</a></span>
 </footer>
 <script src="/ingilizce/ingilizce.js?v={SURUM}" defer></script>
 {'<script src="/ortak/arama.js?v=' + ARAMA_SURUM + '" defer></script>' + chr(10) if 'data-arama' in govde else ''}<script src="/ortak/sayac.js?v=1" defer></script>
@@ -205,10 +213,11 @@ def tema_govde(t, K, G, kyollar, onceki, sonraki):
     p.append('<div class="ig-bas eh-cam">'
              f'<span class="gr-kucuk">{sinif}. Sınıf İngilizce · {no}. Tema</span>'
              f'<h1>{e(ad)} <small style="font-weight:600;color:var(--eh-soluk)">({e(t["titleTr"])})</small></h1>'
-             f'<p>{sinif}. sınıf İngilizce {no}. tema “{e(ad)}” için kelime listesi ({kelime_say} kelime ve kalıp, Türkçe anlamlarıyla), '
-             f'{len(G["topics"])} dil bilgisi konusunun anlatımı, çalışma kâğıtları ve oyunlar.</p>'
+             f'<p>{sinif}. sınıf İngilizce {no}. tema “{e(ad)}” için {len(G["topics"])} dil bilgisi konusunun anlatımı, '
+             f'<a href="{e(kelime_yol(t))}">kelime listesi</a> ({kelime_say} kelime ve kalıp, Türkçe anlamlarıyla), çalışma kâğıtları ve oyunlar.</p>'
              '<div class="cl-dugmeler">'
-             + dugme(f"/calisma/#/t/{kod}/kelime", "🔤 Kelime alıştırmaları", "kucuk")
+             + dugme(kelime_yol(t), "📖 Kelime listesi", "kucuk")
+             + dugme(f"/calisma/#/t/{kod}/kelime", "🔤 Kelime alıştırmaları", "ikincil kucuk")
              + dugme(f"/calisma/#/t/{kod}/kagit", "📝 Çalışma kâğıtları", "petrol kucuk")
              + dugme(f"/calisma/#/t/{kod}/oyun", "🎮 Oyunlar", "ikincil kucuk")
              + "</div></div>")
@@ -227,16 +236,14 @@ def tema_govde(t, K, G, kyollar, onceki, sonraki):
     if grup is not None:
         p.append("</div>")
     p.append("</section>")
-    # kelimeler
-    p.append(f'<section class="ig-bolum"><h2>🔤 {e(ad)} kelimeleri</h2>'
-             '<p>Kelimeler konularına göre gruplandı. 🔊 düğmesine basarak okunuşunu dinleyebilirsin.</p>')
-    for ci, c in enumerate(K):
-        p.append(f'<div class="ig-kat eh-cam" id="kelime-{ci}"><h3>{e(c.get("icon", ""))} {e(c["cat"])} <small>{e(c["tr"])} · {len(c["words"])}</small>'
-                 f'<a href="/calisma/#/t/{kod}/k/{ci}">Alıştırma yap →</a></h3><table class="ig-kelimeler"><tbody>'
-                 + "".join(f'<tr><td><button class="ig-ses" type="button" data-soyle="{e(w[0])}" aria-label="{e(w[0])} — dinle">🔊</button>{e(w[0])}</td><td>{e(w[1])}</td></tr>'
-                           for w in c["words"])
-                 + "</tbody></table></div>")
-    p.append("</section>")
+    # kelimeler: listenin kendisi 📖 Kelime Listeleri bölümünde (/kelimeler/…); burada bağlantı kartı
+    kyol = kelime_yol(t)
+    p.append(f'<section class="ig-bolum" id="kelimeler"><h2>🔤 {e(ad)} kelimeleri</h2>'
+             '<p>Temanın kelime listesi Kelime Listeleri bölümünde: Türkçe anlamları, okunuşları ve PDF olarak kaydetme.</p><div class="ig-izgara">'
+             f'<div class="ig-konu ig-ks eh-cam"><a class="ig-ks-ana" href="{e(kyol)}"><span style="font-size:22px">📖</span>'
+             f'<span><strong>Kelime listesini aç</strong><small>{kelime_say} kelime ve kalıp · {len(K)} grup: '
+             + e(", ".join(c["cat"] for c in K[:4]) + (" …" if len(K) > 4 else "")) + '</small></span></a>'
+             + pdf_bag(t) + '</div></div></section>')
     # kâğıtlar
     if t.get("kagitlar"):
         p.append('<section class="ig-bolum"><h2>📝 Çalışma kâğıtları</h2><p>Ekranda sürükle-bırak ile çözülür; cevaplar anında kontrol edilir. '
@@ -263,6 +270,63 @@ def tema_govde(t, K, G, kyollar, onceki, sonraki):
     return "\n".join(p)
 
 
+def kelime_yol(t):
+    return f"/kelimeler/{t['sinif']}-sinif/{slug(t['title'])}/"
+
+
+def kelime_pdf_ad(t):
+    """kelimeler/pdf/ altındaki dosya adı (uzantısız): 6-sinif-school-life"""
+    return f"{t['sinif']}-sinif-{slug(t['title'])}"
+
+
+def kelime_ozet(t, K):
+    """PDF'in yeniden üretilmesi gerekip gerekmediği: kelimeler + başlık + yazdırma düzeni sürümü (kelime_pdf.py de bunu kullanır)."""
+    import hashlib
+    veri = json.dumps([KELIME_PDF_SURUM, SURUM, t["sinif"], t["no"], t["title"], t["titleTr"], K], ensure_ascii=False)
+    return hashlib.sha1(veri.encode("utf-8")).hexdigest()[:10]
+
+
+def pdf_bag(t, metin="📄 PDF"):
+    """Kelime listesinin hazır PDF'ine indirme bağlantısı (?v= içerik özeti: liste değişince yeni dosya)."""
+    ad = f'Eray Hocam - {t["sinif"]}. Sınıf {baslik_harf(t["title"])} Kelimeleri.pdf'
+    return (f'<a class="ig-ks-pdf" href="/kelimeler/pdf/{kelime_pdf_ad(t)}.pdf?v={t["_kozet"]}" download="{e(ad)}" '
+            f'aria-label="{e(baslik_harf(t["title"]))} kelimeleri — PDF indir">{metin}</a>')
+
+
+def kelime_govde(t, K, onceki, sonraki, konu_yol):
+    kod, sinif, no = t["kod"], t["sinif"], t["no"]
+    ad = baslik_harf(t["title"])
+    kelime_say = sum(len(c["words"]) for c in K)
+    pdf_ad = f'Eray Hocam - {sinif}. Sınıf {ad} Kelimeleri.pdf'
+    p = []
+    p.append('<div class="ig-bas eh-cam kl-bas">'
+             f'<span class="gr-kucuk">{sinif}. Sınıf İngilizce · {no}. Tema</span>'
+             '<span class="kl-rozet">erayhocam.com</span>'
+             f'<h1>{e(ad)} Kelimeleri <small>({e(t["titleTr"])})</small></h1>'
+             f'<p class="kl-ozet">{kelime_say} kelime ve kalıp, Türkçe anlamlarıyla; konularına göre {len(K)} grup. 🔊 düğmesine basarak okunuşunu dinleyebilirsin.</p>'
+             '<div class="cl-dugmeler">'
+             f'<a class="cl-dugme petrol kucuk" href="/kelimeler/pdf/{kelime_pdf_ad(t)}.pdf?v={t["_kozet"]}" download="{e(pdf_ad)}">📄 PDF olarak kaydet</a>'
+             '<button class="cl-dugme ikincil kucuk" type="button" data-yazdir>🖨 Yazdır</button>'
+             + dugme(f"/calisma/#/t/{kod}/kelime", "🔤 Kelime alıştırmaları", "ikincil kucuk")
+             + dugme(konu_yol, "📘 Konu anlatımı", "ikincil kucuk")
+             + '</div><nav class="kl-gez" aria-label="Kelime grupları">'
+             + "".join(f'<a href="#kelime-{ci}">{e(c.get("icon", ""))} {e(c["cat"])}</a>' for ci, c in enumerate(K))
+             + "</nav></div>")
+    p.append('<div class="kl-liste">')
+    for ci, c in enumerate(K):
+        p.append(f'<section class="ig-kat eh-cam" id="kelime-{ci}"><h2><span class="kl-ikon">{e(c.get("icon", ""))}</span> {e(c["cat"])} <small>{e(c["tr"])} · {len(c["words"])}</small>'
+                 f'<a href="/calisma/#/t/{kod}/k/{ci}">Alıştırma yap →</a></h2><table class="ig-kelimeler"><tbody>'
+                 + "".join(f'<tr><td><button class="ig-ses" type="button" data-soyle="{e(w[0])}" aria-label="{e(w[0])} — dinle">🔊</button>{e(w[0])}</td><td>{e(w[1])}</td></tr>'
+                           for w in c["words"])
+                 + "</tbody></table></section>")
+    p.append("</div>")
+    p.append('<div class="gr-gezin">'
+             + (dugme(onceki[1], f"← {onceki[0]['no']}. tema: {e(baslik_harf(onceki[0]['title']))}", "ikincil") if onceki else "<span></span>")
+             + (dugme(sonraki[1], f"{sonraki[0]['no']}. tema: {e(baslik_harf(sonraki[0]['title']))} →") if sonraki else dugme(f"/kelimeler/{sinif}-sinif/", f"{sinif}. sınıf kelime listeleri"))
+             + "</div>")
+    return "\n".join(p)
+
+
 def yaz(yol, icerik):
     hedef = os.path.join(KOK, yol.strip("/").replace("/", os.sep), "index.html")
     os.makedirs(os.path.dirname(hedef), exist_ok=True)
@@ -280,14 +344,20 @@ def main():
     os.makedirs(CIKTI)
     for f in ("ingilizce.css", "ingilizce.js"):
         shutil.copy(os.path.join(EK, f), os.path.join(CIKTI, f))
+    # 📖 Kelime Listeleri: sayfalar her seferinde yeniden kurulur, pdf/ (kelime_pdf.py çıktısı) korunur
+    os.makedirs(KCIKTI, exist_ok=True)
+    for d in os.listdir(KCIKTI):
+        if d != "pdf":
+            yol_ = os.path.join(KCIKTI, d)
+            shutil.rmtree(yol_) if os.path.isdir(yol_) else os.remove(yol_)
 
     tyol = {t["kod"]: f"/ingilizce/{t['sinif']}-sinif/{slug(t['title'])}/" for t in temalar}
     assert len(set(tyol.values())) == len(tyol), "tema adresi çakışıyor"
     adresler = []
     siniflar = sorted({t["sinif"] for t in temalar})
-    say = {"tema": 0, "konu": 0}
+    say = {"tema": 0, "konu": 0, "kelime": 0}
     yollar = {}
-    # 🔍 arama dizini (küçük olsun diye diziler): T temalar [ad, Türkçe ad, sınıf, adres] · K konular [Türkçe, İngilizce, tema sırası, adres eki]
+    # 🔍 arama dizini (küçük olsun diye diziler): T temalar [ad, Türkçe ad, sınıf, adres, kelime listesi adresi] · K konular [Türkçe, İngilizce, tema sırası, adres eki]
     #    W kelimeler [İngilizce, Türkçe, tema sırası, kategori sırası]  → /ingilizce/arama.json, /ortak/arama.js okur
     arama = {"T": [], "K": [], "W": []}
 
@@ -309,9 +379,10 @@ def main():
         for k, y in zip(G["topics"], kyollar):
             if k.get("ws"):
                 gr.setdefault(f"gr{k['ws']}", y)
-        yollar[kod] = {"tema": tyol[kod], "g": kyollar, "gr": gr}
+        t["_kozet"] = kelime_ozet(t, K)
+        yollar[kod] = {"tema": tyol[kod], "k": kelime_yol(t), "g": kyollar, "gr": gr}
         ti = len(arama["T"])
-        arama["T"].append([ad, t["titleTr"], sinif, tyol[kod]])
+        arama["T"].append([ad, t["titleTr"], sinif, tyol[kod], kelime_yol(t)])
         for k, y in zip(G["topics"], kyollar):
             arama["K"].append([duz(k["tr"]), duz(k.get("en", "")), ti, y[len(tyol[kod]):]])
         goruldu = set()
@@ -327,11 +398,23 @@ def main():
         kir = [("Ana sayfa", "/"), ("İngilizce", "/ingilizce/"), (f"{sinif}. Sınıf", f"/ingilizce/{sinif}-sinif/"), (f"{t['no']}. Tema: {ad}", tyol[kod])]
         kelime_say = sum(len(c["words"]) for c in K)
         yaz(tyol[kod], sayfa(
-            tyol[kod], f"{sinif}. Sınıf İngilizce {t['no']}. Tema {ad}: Kelimeler ve Konu Anlatımı — Eray Hocam",
-            kisalt(f"{sinif}. sınıf İngilizce {t['no']}. tema {ad} ({t['titleTr']}): {kelime_say} kelime Türkçe anlamlarıyla, "
-                   f"dil bilgisi konu anlatımları, çalışma kâğıtları ve oyunlar."),
+            tyol[kod], f"{sinif}. Sınıf İngilizce {t['no']}. Tema {ad}: Konu Anlatımı — Eray Hocam",
+            kisalt(f"{sinif}. sınıf İngilizce {t['no']}. tema {ad} ({t['titleTr']}): dil bilgisi konu anlatımları, "
+                   f"{kelime_say} kelimelik kelime listesi, çalışma kâğıtları ve oyunlar."),
             kir, tema_govde(t, K, G, kyollar, onceki, sonraki)))
         adresler.append((tyol[kod], "0.7")); say["tema"] += 1
+        # 📖 temanın kelime listesi sayfası
+        ky = kelime_yol(t)
+        konceki = (ayni[j - 1], kelime_yol(ayni[j - 1])) if j else None
+        ksonraki = (ayni[j + 1], kelime_yol(ayni[j + 1])) if j + 1 < len(ayni) else None
+        yaz(ky, sayfa(
+            ky, f"{sinif}. Sınıf İngilizce {t['no']}. Tema {ad} Kelimeleri (PDF) — Eray Hocam",
+            kisalt(f"{sinif}. sınıf İngilizce {t['no']}. tema {ad} ({t['titleTr']}) kelime listesi: {kelime_say} kelime ve kalıp, "
+                   f"Türkçe anlamları ve okunuşlarıyla. PDF olarak kaydet ya da yazdır."),
+            [("Ana sayfa", "/"), ("Kelime Listeleri", "/kelimeler/"), (f"{sinif}. Sınıf", f"/kelimeler/{sinif}-sinif/"), (f"{t['no']}. Tema: {ad}", ky)],
+            kelime_govde(t, K, konceki, ksonraki, tyol[kod]), "kl-sayfa"))
+        adresler.append((ky, "0.7")); say["kelime"] += 1
+        t["_ksay"] = kelime_say
         for i, k in enumerate(G["topics"]):
             yaz(kyollar[i], sayfa(
                 kyollar[i], f"{k['tr']} — {sinif}. Sınıf İngilizce Konu Anlatımı | Eray Hocam",
@@ -343,30 +426,65 @@ def main():
     for s in siniflar:
         ts = [t for t in temalar if t["sinif"] == s]
         govde = (f'<div class="ig-bas eh-cam"><h1>{s}. Sınıf İngilizce</h1>'
-                 f'<p>{s}. sınıf İngilizce temalarının kelime listeleri ve dil bilgisi konu anlatımları. Bir tema seç.</p>' + ARAMA_KUTUSU
-                 + '<div class="cl-dugmeler">' + dugme(f"/calisma/#/s/{s}", "✏️ Bu sınıfın alıştırmaları", "kucuk") + "</div></div>"
+                 f'<p>{s}. sınıf İngilizce temalarının dil bilgisi konu anlatımları. Bir tema seç.</p>' + ARAMA_KUTUSU
+                 + '<div class="cl-dugmeler">' + dugme(f"/kelimeler/{s}-sinif/", "📖 Bu sınıfın kelime listeleri", "kucuk")
+                 + dugme(f"/calisma/#/s/{s}", "✏️ Bu sınıfın alıştırmaları", "ikincil kucuk") + "</div></div>"
                  + '<div class="cl-izgara ig-iki">'
                  + "".join(f'<a class="cl-kart eh-cam ig-renkli" style="{renk(t["color"], 0.2)}" href="{e(tyol[t["kod"]])}">'
                            f'<span class="gr-kucuk">{t["no"]}. Tema</span><h3>{e(baslik_harf(t["title"]))}</h3>'
                            f'<p>{e(t["titleTr"])} · {t["kelime"]} kelime · {len(t.get("gramer", []))} dil bilgisi konusu</p></a>' for t in ts)
                  + "</div>")
         yaz(f"/ingilizce/{s}-sinif/", sayfa(
-            f"/ingilizce/{s}-sinif/", f"{s}. Sınıf İngilizce Temaları: Kelimeler ve Konu Anlatımları — Eray Hocam",
-            kisalt(f"{s}. sınıf İngilizce: " + ", ".join(baslik_harf(t["title"]) for t in ts) + " temalarının kelime listeleri ve dil bilgisi konu anlatımları."),
+            f"/ingilizce/{s}-sinif/", f"{s}. Sınıf İngilizce Konu Anlatımları — Eray Hocam",
+            kisalt(f"{s}. sınıf İngilizce: " + ", ".join(baslik_harf(t["title"]) for t in ts) + " temalarının dil bilgisi konu anlatımları ve kelime listeleri."),
             [("Ana sayfa", "/"), ("İngilizce", "/ingilizce/"), (f"{s}. Sınıf", f"/ingilizce/{s}-sinif/")], govde))
         adresler.append((f"/ingilizce/{s}-sinif/", "0.8"))
 
+    # 📖 Kelime Listeleri: sınıf sayfaları
+    for s in siniflar:
+        ts = [t for t in temalar if t["sinif"] == s]
+        govde = (f'<div class="ig-bas eh-cam"><h1>{s}. Sınıf İngilizce Kelime Listeleri</h1>'
+                 f'<p>{s}. sınıf İngilizce temalarının kelimeleri, Türkçe anlamları ve okunuşlarıyla. Bir tema seç; '
+                 'her listeyi 📄 PDF olarak kaydedip yazdırabilirsin.</p>' + ARAMA_KUTUSU
+                 + '<div class="cl-dugmeler">' + dugme(f"/ingilizce/{s}-sinif/", "📘 Bu sınıfın konu anlatımları", "ikincil kucuk")
+                 + dugme(f"/calisma/#/s/{s}", "✏️ Bu sınıfın alıştırmaları", "ikincil kucuk") + "</div></div>"
+                 + '<div class="ig-izgara kl-temalar">'
+                 + "".join(f'<div class="ig-konu ig-ks eh-cam kl-tema" style="{renk(t["color"], 0.2)}"><a class="ig-ks-ana" href="{e(kelime_yol(t))}">'
+                           f'<span class="gr-no" style="--renk:{e(t["color"])}">{t["no"]}</span>'
+                           f'<span><strong>{e(baslik_harf(t["title"]))}</strong><small>{e(t["titleTr"])} · {t["_ksay"]} kelime</small></span></a>'
+                           + pdf_bag(t) + "</div>" for t in ts)
+                 + "</div>")
+        yaz(f"/kelimeler/{s}-sinif/", sayfa(
+            f"/kelimeler/{s}-sinif/", f"{s}. Sınıf İngilizce Kelime Listeleri (PDF) — Eray Hocam",
+            kisalt(f"{s}. sınıf İngilizce kelime listeleri: " + ", ".join(baslik_harf(t["title"]) for t in ts) + " temalarının kelimeleri Türkçe anlamlarıyla, PDF olarak."),
+            [("Ana sayfa", "/"), ("Kelime Listeleri", "/kelimeler/"), (f"{s}. Sınıf", f"/kelimeler/{s}-sinif/")], govde))
+        adresler.append((f"/kelimeler/{s}-sinif/", "0.8"))
+    # 📖 Kelime Listeleri: genel sayfa
+    govde = ('<div class="ig-bas eh-cam"><h1>İngilizce Kelime Listeleri</h1>'
+             '<p>5, 6, 7 ve 8. sınıf İngilizce temalarının kelime listeleri: Türkçe anlamları ve okunuşlarıyla, konularına göre gruplanmış. '
+             'Her listeyi 📄 PDF olarak kaydedip yazdırabilirsin. Sınıfını seç. Kelimeleri pekiştirmek için '
+             '<a href="/calisma/">Kelime Alıştırmaları</a> bölümüne geç.</p>' + ARAMA_KUTUSU + '</div>'
+             '<div class="cl-izgara ig-dort">'
+             + "".join(f'<a class="cl-kart cl-sinif eh-cam ig-renkli" style="{renk(SINIF_RENK.get(s, "#3d8aa6"), 0.24)}" href="/kelimeler/{s}-sinif/">'
+                       f'<span class="rakam">{s}</span><h3>{s}. Sınıf</h3>'
+                       f'<small>{sum(1 for t in temalar if t["sinif"] == s)} tema · {sum(t["_ksay"] for t in temalar if t["sinif"] == s)} kelime</small></a>'
+                       for s in siniflar)
+             + "</div>")
+    yaz("/kelimeler/", sayfa("/kelimeler/", "5–8. Sınıf İngilizce Kelime Listeleri (PDF) — Eray Hocam",
+                             "5, 6, 7 ve 8. sınıf İngilizce temalarına göre kelime listeleri: Türkçe anlamları ve okunuşlarıyla, PDF olarak kaydedilebilir.",
+                             [("Ana sayfa", "/"), ("Kelime Listeleri", "/kelimeler/")], govde))
+
     # genel sayfa
-    govde = ('<div class="ig-bas eh-cam"><h1>İngilizce Kelimeler ve Konu Anlatımları</h1>'
-             '<p>5, 6, 7 ve 8. sınıf İngilizce temalarının kelime listeleri (Türkçe anlamları ve okunuşlarıyla) ve dil bilgisi konu anlatımları. Sınıfını seç. '
-             'Öğrendiklerini pekiştirmek için <a href="/calisma/">Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</a> bölümüne geç.</p>' + ARAMA_KUTUSU + '</div>'
+    govde = ('<div class="ig-bas eh-cam"><h1>İngilizce Konu Anlatımları</h1>'
+             '<p>5, 6, 7 ve 8. sınıf İngilizce temalarının dil bilgisi konu anlatımları. Sınıfını seç. '
+             'Kelimeler için <a href="/kelimeler/">Kelime Listeleri</a> bölümüne bak; öğrendiklerini pekiştirmek için <a href="/calisma/">Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</a> bölümüne geç.</p>' + ARAMA_KUTUSU + '</div>'
              '<div class="cl-izgara ig-dort">'
              + "".join(f'<a class="cl-kart cl-sinif eh-cam ig-renkli" style="{renk(SINIF_RENK.get(s, "#3d8aa6"), 0.24)}" href="/ingilizce/{s}-sinif/">'
                        f'<span class="rakam">{s}</span><h3>{s}. Sınıf</h3>'
                        f'<small>{sum(1 for t in temalar if t["sinif"] == s)} tema · {sum(len(t.get("gramer", [])) for t in temalar if t["sinif"] == s)} dil bilgisi konusu</small></a>'
                        for s in siniflar)
              + "</div>")
-    yaz("/ingilizce/", sayfa("/ingilizce/", "5–8. Sınıf İngilizce Kelimeler ve Konu Anlatımları — Eray Hocam",
+    yaz("/ingilizce/", sayfa("/ingilizce/", "5–8. Sınıf İngilizce Konu Anlatımları — Eray Hocam",
                              "5, 6, 7 ve 8. sınıf İngilizce temalarına göre kelime listeleri, dil bilgisi konu anlatımları, çalışma kâğıtları ve oyunlar.",
                              [("Ana sayfa", "/"), ("İngilizce", "/ingilizce/")], govde))
     adresler.insert(0, ("/ingilizce/", "0.9"))
@@ -389,7 +507,7 @@ def main():
     satirlar = [f"  <url><loc>{SITE}{y}</loc><lastmod>{BUGUN}</lastmod><priority>{p}</priority></url>" for y, p in SABIT + adresler]
     with open(os.path.join(KOK, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(satirlar) + "\n</urlset>\n")
-    print(f"tema {say['tema']}, konu {say['konu']}, sınıf {len(siniflar)}; site haritasında {len(SABIT) + len(adresler)} adres")
+    print(f"tema {say['tema']}, konu {say['konu']}, kelime listesi {say['kelime']}, sınıf {len(siniflar)}; site haritasında {len(SABIT) + len(adresler)} adres")
 
 
 if __name__ == "__main__":

@@ -221,7 +221,7 @@ body.cl-surukle, body.cl-surukle * { -webkit-user-select: none !important; user-
 .cl-sayfa:has(.cl-oyun-sar) { max-width: 1560px; }
 
 /* tema başlığında öğrenme bölümüne (/ingilizce/) bağlantı */
-.cl-konu-bag { display: inline-block; margin-top: 8px; font-weight: 750; font-size: 15px; color: var(--eh-petrol-koyu); text-decoration: none; }
+.cl-konu-bag { display: inline-block; margin: 8px 14px 0 0; font-weight: 750; font-size: 15px; color: var(--eh-petrol-koyu); text-decoration: none; }
 .cl-konu-bag:hover { text-decoration: underline; }
 .cl-baslik p a { color: var(--eh-petrol-koyu); font-weight: 700; }
 /* sınıf ve tema kartları hafif renkli (ana sayfa kartları gibi) */

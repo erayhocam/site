@@ -35,11 +35,11 @@
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function (j) {
-      var T = j.T.map(function (t) { return { ad: t[0], tr: t[1], sinif: t[2], yol: t[3] }; });
+      var T = j.T.map(function (t) { return { ad: t[0], tr: t[1], sinif: t[2], yol: t[3], k: t[4] || t[3] }; });   // t[4]: 📖 kelime listesi sayfası (/kelimeler/…)
       var hepsi = [];
       T.forEach(function (t) { hepsi.push({ tur: 'tema', b: t.ad, a: t.tr + ' · ' + t.sinif + '. sınıf', yol: t.yol, s: t.sinif, n1: duz(t.ad + ' ' + t.tr), n2: '' }); });
       j.K.forEach(function (k) { var t = T[k[2]]; hepsi.push({ tur: 'konu', b: k[0], a: k[1], yol: t.yol + k[3], s: t.sinif, tema: t.ad, n1: duz(k[0]), n2: duz(k[1]) }); });
-      j.W.forEach(function (w) { var t = T[w[2]]; hepsi.push({ tur: 'kelime', b: w[0], a: w[1], yol: t.yol + '#kelime-' + w[3], s: t.sinif, tema: t.ad, n1: duz(w[0]), n2: duz(w[1]) }); });
+      j.W.forEach(function (w) { var t = T[w[2]]; hepsi.push({ tur: 'kelime', b: w[0], a: w[1], yol: t.k + '#kelime-' + w[3], s: t.sinif, tema: t.ad, n1: duz(w[0]), n2: duz(w[1]) }); });
       DIZIN = hepsi;
       return hepsi;
     }).catch(function (e) { yukleniyor = null; throw e; });

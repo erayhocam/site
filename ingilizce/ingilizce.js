@@ -1,16 +1,4 @@
-/* /ingilizce/ sayfaları: 🔊 sesli okuma ve "Hızlı kontrol" soruları (sonuç kaydedilmez). */
-// Ortak giriş (/ortak/oturum.js: ad düğmesi + görünüm şeridi). Giriş yapmış öğrenci /ingilizce/ ana sayfasından doğrudan
-// kendi sınıfına gider (başka sınıfları görmez; kullanıcı kararı 03.12.2026). Sınıf ve konu sayfaları herkese açık kalır (Google).
-(function () {
-  try {
-    var o = JSON.parse(localStorage.getItem('eh-cl-oturum') || 'null');
-    var n = o && o.tur === 'ogrenci' && o.token ? parseInt(o.sinif, 10) : 0;
-    if (n >= 5 && n <= 8 && /^\/ingilizce\/(index\.html)?$/.test(location.pathname)) { location.replace('/ingilizce/' + n + '-sinif/'); return; }
-    if (o && o.tur === 'ogrenci' && o.token && !window.EHOturum) {
-      var sc = document.createElement('script'); sc.src = '/ortak/oturum.js?v=3'; document.head.appendChild(sc);
-    }
-  } catch (e) {}
-})();
+/* /ingilizce/ ve /kelimeler/ sayfaları: 🔊 sesli okuma, 🖨 yazdır ve "Hızlı kontrol" soruları (sonuç kaydedilmez). */
 (function () {
   'use strict';
   var ses = null;
@@ -30,6 +18,7 @@
     } catch (e) {}
   }
   document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-yazdir]')) { window.print(); return; }   // 📖 kelime listesi: 🖨 Yazdır (sıkı düzen: ingilizce.css @media print)
     var b = e.target.closest('[data-soyle]');
     if (b) { soyle(b.getAttribute('data-soyle')); return; }
     var s = e.target.closest('.gr-soru .cl-secenek');

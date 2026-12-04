@@ -7,7 +7,7 @@
   var API = '/veli/rest/v1/rpc/';
   var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6ImVyYXlob2NhbSIsImlhdCI6MTc5NjA2NjU2MH0.zo8FpRf7swAfQ19V5SXvr9QWpNpVpmifSR4d9TmI5tM';   // herkese açık anahtar (yalnız izin verilen fonksiyonlar)
   var VERI = '/calisma/veri/';
-  var VERI_SURUM = '2';  // calisma/veri altındaki dosyalar (temalar.json, kâğıtlar…) değişince artır; yoksa tarayıcı eskisini gösterir
+  var VERI_SURUM = '3';  // calisma/veri altındaki dosyalar (temalar.json, kâğıtlar…) değişince artır; yoksa tarayıcı eskisini gösterir
   var SORU_SAYISI = 10;
   var $app = document.getElementById('uygulama');
   var $menu = document.getElementById('menu');
@@ -140,7 +140,7 @@
   // Girişten sonra: başka sayfadan (ör. /ingilizce/) belirli bir etkinliğe gelindiyse oraya devam et
   function girisSonrasi() { if (/^#\/(t|s)\/./.test(location.hash)) yonlendir(); else location.hash = '#/s'; }
   function girisGoster() {
-    ciz('<div class="cl-baslik"><h1>Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</h1><p>Sınıfını ve temanı seç; kelime alıştırmaları yap, etkileşimli çalışma kâğıtlarını çöz ve oyunlarla tekrar et. Konu anlatımları ve kelime listeleri için <a href="/ingilizce/">Konu Anlatımları</a> bölümüne bak.</p></div>' +
+    ciz('<div class="cl-baslik"><h1>Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</h1><p>Sınıfını ve temanı seç; kelime alıştırmaları yap, etkileşimli çalışma kâğıtlarını çöz ve oyunlarla tekrar et. Konu anlatımları için <a href="/ingilizce/">Konu Anlatımları</a>, kelimelerin listesi için <a href="/kelimeler/">Kelime Listeleri</a> bölümüne bak.</p></div>' +
       '<div class="cl-giris">' +
       '<form class="cl-panel eh-cam" id="ogr-form" novalidate><h2>Öğrenci girişi</h2>' +
       '<p>Okul numaran ve PIN kodunla gir; nereye çalıştığını ve sonuçlarını öğretmenin görebilsin.</p>' +
@@ -211,7 +211,7 @@
       sekme = sekme === 'kagit' || sekme === 'oyun' ? sekme : 'kelime';
       var ust = yol([['Sınıflar', '#/s'], [t.sinif + '. Sınıf', '#/s/' + t.sinif], ['Tema ' + t.no]]) +
         '<div class="cl-baslik"><h1>' + esc(t.title) + '</h1><p>' + esc(t.titleTr) + ' · ' + t.sinif + '. Sınıf, Tema ' + t.no + '</p>' +
-        (Y ? '<a class="cl-konu-bag" href="' + esc(Y.tema) + '">📘 Bu temanın konu anlatımı ve kelime listesi →</a>' : '') + '</div>' +
+        (Y ? '<a class="cl-konu-bag" href="' + esc(Y.tema) + '">📘 Konu anlatımı →</a>' + (Y.k ? ' <a class="cl-konu-bag" href="' + esc(Y.k) + '">📖 Kelime listesi →</a>' : '') : '') + '</div>' +
         '<div class="cl-sekme eh-cam"><a href="#/t/' + kod + '" class="' + (sekme === 'kelime' ? 'on' : '') + '">🔤 Kelime Alıştırmaları</a>' +
         '<a href="#/t/' + kod + '/kagit" class="' + (sekme === 'kagit' ? 'on' : '') + '">📝 Çalışma Kâğıtları</a>' +
         '<a href="#/t/' + kod + '/oyun" class="' + (sekme === 'oyun' ? 'on' : '') + '">🎮 Oyunlar</a></div>';

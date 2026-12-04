@@ -24,6 +24,18 @@ JS_OKU = os.path.join(os.path.dirname(os.path.abspath(__file__)), "js_oku.js")
 YASAK = re.compile(r"bart[ıi]n|imam hatip|e-ray|eray bayram|şah[iİ]n", re.I)
 
 
+MASTAR = re.compile(r"(mak|mek)\b", re.I)
+
+
+def to_siz(en, tr, kat):
+    """Fiillerin başındaki "to" atılır (04.12.2026, kullanıcı: "öğrenciler karıştırır"): "to act" → "act".
+    Yalnız küçük harfli "to " ile başlayan ve Verbs kategorisinde olan ya da Türkçesi -mak/-mek ile biten (fiil) kelimeler;
+    "to each other", "To be honest, …" gibi kalıplara dokunulmaz."""
+    if en.startswith("to ") and (kat == "Verbs" or MASTAR.search(tr)):
+        return en[3:].strip()
+    return en
+
+
 def js(dosya):
     """data.js / worksheet.js gibi dosyayı node ile çalıştırıp window'a eklenenleri döndürür."""
     r = subprocess.run(["node", JS_OKU, dosya], capture_output=True, check=True)
@@ -60,7 +72,7 @@ def main():
 
         vocab = js(os.path.join(tdir, "data.js"))["THEME"]["vocab"]
         vocab = [{"cat": c["cat"], "tr": c.get("tr", ""), "icon": c.get("icon", ""),
-                  "words": [[w[0], w[1]] for w in c["words"] if len(w) >= 2 and w[0] and w[1]]} for c in vocab]
+                  "words": [[to_siz(w[0], w[1], c["cat"]), w[1]] for w in c["words"] if len(w) >= 2 and w[0] and w[1]]} for c in vocab]
         vocab = [c for c in vocab if c["words"]]
         json.dump(vocab, open(os.path.join(hdir, "kelime.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
