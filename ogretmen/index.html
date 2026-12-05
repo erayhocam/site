@@ -81,10 +81,10 @@
 
   /* 🏠 bölüm çubuğu (her ekranın üstünde): dört ana bölüm belirgin, ayrıntılar küçük ve ayraçtan sonra */
   .og-sekme-sar { max-width: 1080px; margin: 14px auto 0; padding: 0 16px; }
-  .og-sekmeler { display: flex; align-items: center; gap: 6px; padding: 6px; overflow-x: auto; scrollbar-width: none; border-radius: 18px; }
+  .og-sekmeler { display: flex; align-items: center; gap: 4px; padding: 6px; overflow-x: auto; scrollbar-width: none; border-radius: 18px; }
   .og-sekmeler::-webkit-scrollbar { display: none; } .og-sekmeler[hidden] { display: none; }
   .og-sekmeler button { flex: none; appearance: none; border: 0; font: inherit; font-size: 14.5px; font-weight: 750; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
-    padding: 9px 14px; border-radius: 13px; background: transparent; color: var(--eh-lacivert); white-space: nowrap; }
+    padding: 9px 12px; border-radius: 13px; background: transparent; color: var(--eh-lacivert); white-space: nowrap; }
   .og-sekmeler button svg { width: 18px; height: 18px; flex: none; opacity: .85; }
   .og-sekmeler button:hover { background: rgba(28,53,99,.07); }
   .og-sekmeler button:focus-visible { outline: 3px solid rgba(61,138,166,.45); outline-offset: 1px; }
@@ -92,6 +92,7 @@
   .og-sekmeler button.kucuk { font-size: 13px; font-weight: 650; color: var(--eh-soluk); padding: 8px 11px; }
   .og-sekmeler button.kucuk svg { width: 15px; height: 15px; }
   .og-sekmeler button.kucuk.on { color: #fff; }
+  @media (max-width: 1120px) { .og-sekmeler button.kucuk span { display: none; } .og-sekmeler button.kucuk { padding: 8px 10px; } }   /* sığmazsa Son etkinlikler / Ziyaretler yalnız simge */
   .og-sekmeler .ayrac { flex: none; width: 1px; height: 24px; margin: 0 4px; background: rgba(28,53,99,.15); }
   @media (max-width: 560px) { .og-sekme-sar { padding: 0 10px; margin-top: 10px; } .og-sekmeler button.ev span { display: none; } .og-sekmeler button { padding: 8px 11px; } }
   @media print { .og-sekme-sar { display: none; } }
@@ -145,6 +146,6 @@
 </div>
 <div class="og-sekme-sar"><nav id="bolumler" class="og-sekmeler eh-cam" aria-label="Öğretmen bölümleri" hidden></nav></div>
 <main id="uygulama" class="cl-sayfa"><p class="cl-yukleniyor">Yükleniyor…</p></main>
-<script src="/ogretmen/ogretmen.js?v=23"></script>
+<script src="/ogretmen/ogretmen.js?v=24"></script>
 </body>
 </html>

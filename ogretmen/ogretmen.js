@@ -772,7 +772,7 @@
     if (r == null) { $s.hidden = true; $s.innerHTML = ''; return; }
     var etkin = r === '/' ? '/' : /^\/ogrenci\//.test(r) ? '/alistirma' : '/' + r.split('/')[1];
     var dugme = function (b, kucuk) {
-      return '<button type="button" data-bolum="' + b[0] + '" class="' + (kucuk ? 'kucuk ' : '') + (etkin === b[0] ? 'on' : '') + '"' + (etkin === b[0] ? ' aria-current="page"' : '') + '>' + svg(b[1]) + '<span>' + b[2] + '</span></button>';
+      return '<button type="button" data-bolum="' + b[0] + '" class="' + (kucuk ? 'kucuk ' : '') + (etkin === b[0] ? 'on' : '') + '"' + (etkin === b[0] ? ' aria-current="page"' : '') + (kucuk ? ' title="' + b[2] + '" aria-label="' + b[2] + '"' : '') + '>' + svg(b[1]) + '<span>' + b[2] + '</span></button>';
     };
     $s.innerHTML = '<button type="button" data-bolum="/" class="ev' + (etkin === '/' ? ' on' : '') + '"' + (etkin === '/' ? ' aria-current="page"' : '') + ' title="Öğretmen paneli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>Panel</span></button>' +
       BOLUMLER.map(function (b) { return dugme(b); }).join('') + '<span class="ayrac" aria-hidden="true"></span>' + AYRINTILAR.map(function (b) { return dugme(b, true); }).join('');
