@@ -82,10 +82,15 @@
   function kaydet(tema, etk, oge, dogru, yanlis, toplam, sure, ayrinti) {
     var k = ilerlemeAnahtar(tema, etk, oge), p = yuzde(dogru, toplam), e = ilerleme[k] || { en_iyi: 0, kez: 0 };
     ilerleme[k] = { en_iyi: Math.max(e.en_iyi || 0, p), kez: (e.kez || 0) + 1 };
-    if (!oturum || oturum.tur === 'misafir') { yaz('eh-cl-misafir', ilerleme); return Promise.resolve(true); }
+    if (!oturum || oturum.tur === 'misafir') {
+      yaz('eh-cl-misafir', ilerleme);
+      if (oturum && window.EHOturum && EHOturum.misafirKaydet) EHOturum.misafirKaydet(tema, etk, oge, dogru, yanlis, toplam, sure);   // öğretmen: misafir analizi
+      return Promise.resolve(true);
+    }
     return rpc('calisma_kaydet', { p_token: oturum.token, p_tema: tema, p_etkinlik: etk, p_oge: oge, p_dogru: dogru, p_yanlis: yanlis,
       p_toplam: toplam, p_sure: Math.round(sure || 0), p_ayrinti: ayrinti || null }).catch(function () { return false; });
   }
+  function misafirAdi() { return (window.EHOturum && EHOturum.misafirAd && EHOturum.misafirAd()) || ''; }
   function enIyi(tema, etk, oge) { var x = ilerleme[ilerlemeAnahtar(tema, etk, oge)]; return x ? x.en_iyi : null; }
   function ogeEnIyi(tema, oge) {
     var m = null; ['kart', 'en-tr', 'tr-en', 'dinle', 'yaz', 'kagit'].forEach(function (e) { var p = enIyi(tema, e, oge); if (p != null) m = Math.max(m || 0, p); });
@@ -94,6 +99,7 @@
   function oturumKapat(sessiz) {
     if (oturum && oturum.tur === 'ogrenci') rpc('ogrenci_cikis', { p_token: oturum.token }).catch(function () {});
     oturum = null; sil('eh-cl-oturum'); ilerleme = {};
+    if (window.EHOturum && EHOturum.misafirMi && EHOturum.misafirMi()) EHOturum.misafir(false);   // "Giriş yap": ana sayfadaki misafir seçimi de biter
     ortakBildir(); menuCiz();
     if (!sessiz) location.hash = '#/';
   }
@@ -110,7 +116,7 @@
       return;
     }
     if (!oturum) { $menu.innerHTML = '<a href="/ingilizce/" class="eh-gizle-dar">Konu Anlatımları</a>'; return; }
-    var ad = oturum.tur === 'ogrenci' ? '👤 ' + esc(oturum.ad || 'Öğrenci') : '👤 Misafir';
+    var ad = oturum.tur === 'ogrenci' ? '👤 ' + esc(oturum.ad || 'Öğrenci') : '👤 ' + esc(misafirAdi() || 'Misafir');
     $menu.innerHTML = '<a href="/ingilizce/" class="eh-gizle-dar">Konu Anlatımları</a><a href="#/ilerleme">📈 İlerlemem</a><a href="#/" class="eh-gizle-dar">' + ad + '</a><a href="#/cikis" class="eh-vurgu">' + (oturum.tur === 'ogrenci' ? 'Çıkış' : 'Giriş yap') + '</a>';
   }
 
@@ -149,11 +155,17 @@
       '<div id="ogr-hata" class="cl-hata" hidden></div>' +
       '<div class="cl-dugmeler"><button class="cl-dugme" id="ogr-gir" type="submit">Giriş yap</button></div>' +
       '<p class="cl-not">PIN kodu, Veli Portalı\'na girerken kullanılan koddur. Bilmiyorsan öğretmenine sor.</p></form>' +
-      '<div class="cl-panel eh-cam"><h2>Misafir olarak çalış</h2>' +
-      '<p>Giriş yapmadan bütün alıştırmaları, çalışma kâğıtlarını ve oyunları kullanabilirsin. İlerlemen yalnız bu cihazda tutulur, hiçbir yere gönderilmez.</p>' +
-      '<div class="cl-dugmeler"><button class="cl-dugme ikincil" id="misafir">Misafir olarak devam et →</button></div></div>' +
+      '<form class="cl-panel eh-cam" id="misafir-form" novalidate><h2>Misafir olarak çalış</h2>' +
+      '<p>Giriş yapmadan bütün alıştırmaları, çalışma kâğıtlarını ve oyunları kullanabilirsin. İlerlemen bu cihazda tutulur.</p>' +
+      '<label class="cl-alan"><span>Adın (isteğe bağlı)</span><input id="misafir-ad" maxlength="30" autocomplete="nickname" placeholder="Örn. Elif" value="' + esc(misafirAdi()) + '"></label>' +
+      '<div class="cl-dugmeler"><button class="cl-dugme ikincil" id="misafir" type="submit">Misafir olarak devam et →</button></div>' +
+      '<p class="cl-not">Oyunlarda bu adla oynarsın; ad bu tarayıcıda saklanır. Öğretmen, sitenin nasıl kullanıldığını görebilmek için misafir çalışmalarını bu adla görür. Okul numarası ya da başka bir bilgi istenmez.</p></form>' +
       '</div>');
-    document.getElementById('misafir').onclick = function () { oturum = { tur: 'misafir' }; yaz('eh-cl-oturum', oturum); ilerlemeYukle().then(function () { menuCiz(); girisSonrasi(); }); };
+    document.getElementById('misafir-form').onsubmit = function (e) {
+      e.preventDefault();
+      if (window.EHOturum && EHOturum.misafirAdYaz) EHOturum.misafirAdYaz(document.getElementById('misafir-ad').value);
+      oturum = { tur: 'misafir' }; yaz('eh-cl-oturum', oturum); ilerlemeYukle().then(function () { menuCiz(); girisSonrasi(); });
+    };
     var f = document.getElementById('ogr-form'), hata = document.getElementById('ogr-hata');
     ['ogr-no', 'ogr-pin'].forEach(function (id) { document.getElementById(id).addEventListener('input', function (e) { e.target.value = e.target.value.replace(/\D/g, ''); hata.hidden = true; }); });
     f.onsubmit = function (e) {
@@ -441,6 +453,7 @@
       // 📄 PDF: öğrenci kâğıdı yazdırıp kâğıt üzerinde çalışabilsin (calisma/pdf, araclar/kagit_pdf.py üretir). Girişli öğrencide öğretmene "PDF olarak kaydetti" kaydı düşer.
       document.getElementById('ks-pdf').addEventListener('click', function () {
         if (oturum && oturum.tur === 'ogrenci') rpc('calisma_kaydet', { p_token: oturum.token, p_tema: kod, p_etkinlik: 'pdf', p_oge: id, p_dogru: 0, p_yanlis: 0, p_toplam: 0, p_sure: 0, p_ayrinti: null }).catch(function () {});
+        else if (oturum && oturum.tur === 'misafir' && window.EHOturum && EHOturum.misafirKaydet) EHOturum.misafirKaydet(kod, 'pdf', id, 0, 0, 0, 0);
       });
       kagitEtkilesim(document.getElementById('ks'), W, kod, id);
     });
@@ -892,7 +905,8 @@
     return tema(kod).then(function (t) {
       var o = OYUNLAR.filter(function (x) { return x[0] === g; })[0];
       if (!t || !o) return bulunamadi();
-      var ad = oturum && oturum.tur === 'ogrenci' && oturum.ad ? oturum.ad : 'Misafir';
+      var ad = oturum && oturum.tur === 'ogrenci' && oturum.ad ? oturum.ad : (misafirAdi() || 'Misafir');
+      if (oturum && oturum.tur === 'misafir' && window.EHOturum && EHOturum.misafirKaydet) EHOturum.misafirKaydet(kod, 'oyun', g, 0, 0, 0, 0);   // öğretmen: hangi oyunu açtı
       ciz(yol([['Sınıflar', '#/s'], [t.sinif + '. Sınıf', '#/s/' + t.sinif], ['Tema ' + t.no, '#/t/' + kod + '/oyun'], [o[2]]]) +
         '<div class="cl-oyun-sar eh-cam"><iframe class="cl-oyun-cerceve" title="' + esc(o[2]) + '" src="/calisma/oyun/oyun.html?v=7&t=' + encodeURIComponent(kod) +
         '&g=' + g + '&ad=' + encodeURIComponent(ad) + '" allow="autoplay; fullscreen" allowfullscreen></iframe></div>');
@@ -1098,7 +1112,7 @@
       ciz(IL_STIL + yol([['Sınıflar', '#/s'], [S('İlerlemem', 'Çalışma takibi')]]) +
         '<div class="cl-baslik"><h1>📈 ' + (V ? esc(ilgi(oturum.ad || 'Öğrenci')) + ' çalışmaları' : 'İlerlemem') + '</h1><p>' +
         (V ? 'Çalışmalar bölümünde yaptığı alıştırmalar, çalıştığı günler ve temalardaki ilerlemesi. Her çalışmadan sonra hemen güncellenir.'
-          : ogr ? esc(oturum.ad) + ', çalışmaların burada.' : 'Misafir olarak yaptığın çalışmalar (yalnız bu cihazda).') + '</p></div>' +
+          : ogr ? esc(oturum.ad) + ', çalışmaların burada.' : (misafirAdi() ? esc(misafirAdi()) + ', bu cihazda' : 'Bu cihazda') + ' misafir olarak yaptığın çalışmalar.') + '</p></div>' +
         ozet +
         (ogr ? '<section class="il-kutu eh-cam"><h2>🗓️ Son 5 hafta</h2><p>Her gün biraz çalışmak, bir günde çok çalışmaktan daha etkilidir.</p>' + (takvim || '<p>' + S('Çalıştığın', 'Çalıştığı') + ' günler yüklenemedi.</p>') + '</section>' : '') +
         '<section class="il-kutu eh-cam" id="tk-bolum"><h2>🧠 Kelime tekrar ' + S('kutun', 'kutusu') + '</h2><p>' + S('Yanlış yaptığın', 'Yanlış yaptığı') + ' kelimeler burada; bildikçe bir sonraki kutuya geçer ve daha seyrek sorulur.</p><p class="cl-not" style="margin:0">Yükleniyor…</p></section>' +
@@ -1151,6 +1165,7 @@
     if (!oturum || oturum.tur !== 'ogrenci' || !window.EHOturum || !EHOturum.oku()) return;
     menuCiz(); if (/^#\/ilerleme/.test(location.hash)) yonlendir();
   });
+  if (!oturum && window.EHOturum && EHOturum.misafirMi && EHOturum.misafirMi()) { oturum = { tur: 'misafir' }; yaz('eh-cl-oturum', oturum); }   // ana sayfada "Misafir" seçildi
   menuCiz();
   ilerlemeYukle().then(function () { menuCiz(); yonlendir(); });
 })();

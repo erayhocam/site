@@ -45,6 +45,36 @@
     } catch (e) {}
   }
 
+  // 🙋 Misafir adı ve kimliği (bu tarayıcıda kalıcı). Ad isteğe bağlı; kimlik rastgele (24 hex), kişiyi tanımlamaz.
+  // misafirKaydet: Alıştırmalar'daki misafir çalışmasını öğretmen için sunucuya yazar (araclar/misafir_sema.sql). Öğretmen cihazı yazmaz.
+  var KAD = 'eh-misafir-ad', KKIM = 'eh-misafir-kimlik';
+  function misafirAd() { try { return (localStorage.getItem(KAD) || '').trim(); } catch (e) { return ''; } }
+  function misafirAdYaz(a) {
+    a = String(a || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 30);
+    try { if (a) localStorage.setItem(KAD, a); else localStorage.removeItem(KAD); } catch (e) {}
+    return a;
+  }
+  function misafirKimlik() {
+    try {
+      var k = localStorage.getItem(KKIM);
+      if (!/^[0-9a-f]{24}$/.test(k || '')) {
+        var b = new Uint8Array(12), s = ''; crypto.getRandomValues(b);
+        for (var i = 0; i < b.length; i++) s += (b[i] < 16 ? '0' : '') + b[i].toString(16);
+        k = s; localStorage.setItem(KKIM, k);
+      }
+      return k;
+    } catch (e) { return null; }
+  }
+  function misafirKaydet(tema, etk, oge, dogru, yanlis, toplam, sure) {
+    try {
+      if (localStorage.getItem('eh-sayma') === '1' || navigator.webdriver) return;
+      var k = misafirKimlik(); if (!k) return;
+      fetch(API + 'misafir_kaydet', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: ANON, Authorization: 'Bearer ' + ANON },
+        body: JSON.stringify({ p_kimlik: k, p_ad: misafirAd(), p_tema: String(tema || ''), p_etkinlik: etk, p_oge: String(oge == null ? '' : oge),
+          p_dogru: dogru | 0, p_yanlis: yanlis | 0, p_toplam: toplam | 0, p_sure: Math.round(sure || 0), p_cihaz: cihaz() }) }).catch(function () {});
+    } catch (e) {}
+  }
+
   function simge(g, boy) { return '<img class="eh-simge" src="/ortak/simge/giris-' + (g === 'veli' ? 'veli' : 'ogrenci') + '.webp?v=2" alt="" width="' + boy + '" height="' + boy + '">'; }
   function gorunumu(o) { return o && o.gorunum === 'veli' ? 'veli' : 'ogrenci'; }
   function sinifNo(o) { var m = /^([5-8])/.exec(String(o && o.sinif || '')); return m ? +m[1] : null; }
@@ -189,7 +219,8 @@
   }
 
   window.EHOturum = { yenile: duyur, oku: oku, giris: giris, cikis: cikis, gorunum: gorunum, misafir: misafir, misafirMi: misafirMi,
-                      gorunumu: function () { return gorunumu(oku()); }, sinifNo: function () { return sinifNo(oku()); }, ilgi: ilgi, rpc: rpc };
+                      gorunumu: function () { return gorunumu(oku()); }, sinifNo: function () { return sinifNo(oku()); }, ilgi: ilgi, rpc: rpc,
+                      misafirAd: misafirAd, misafirAdYaz: misafirAdYaz, misafirKaydet: misafirKaydet };
   siniflar();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { hazirla(); ciz(); iz('sayfa'); });
   else { hazirla(); ciz(); iz('sayfa'); }

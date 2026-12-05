@@ -105,6 +105,8 @@
   .secenek.misafir small { display: inline; margin: 0 0 0 6px; }
   .giris-form { display: grid; gap: 12px; }
   .giris-form[hidden], .secenekler[hidden] { display: none; }
+  .giris-form.gri { --renk: #475569; }
+  .k-misafir .ad-degis { background: rgba(28,53,99,.08); color: var(--eh-lacivert); padding: 6px 12px; }
   .giris-form h2 { display: flex; align-items: center; gap: 10px; justify-content: center; }
   .giris-form h2 img, .k-misafir img { border-radius: 24%; display: block; }
   .giris-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 700; color: var(--eh-lacivert); }
@@ -179,8 +181,15 @@
         <p class="hata" id="gf-hata" role="alert"></p>
         <div class="dugmeler"><button class="gir" id="gf-gir" type="submit">Giriş yap</button><button class="geri" id="gf-geri" type="button">‹ Seçeneklere dön</button></div>
       </form>
+      <!-- 🙋 misafir: isteğe bağlı ad (bu tarayıcıda kalır; oyunlarda ve çalışmalarda bu adla görünür) -->
+      <form class="giris-form gri" id="misafir-form" hidden novalidate>
+        <h2>🙋 Misafir olarak devam et</h2>
+        <label><span>Adın <span class="ipucu">(isteğe bağlı)</span></span><input id="mf-ad" maxlength="30" autocomplete="nickname" placeholder="Örn. Elif"></label>
+        <span class="ipucu">Oyunlarda ve çalışmalarında bu adı görürsün; ad bu tarayıcıda saklanır. Öğretmen, sitenin nasıl kullanıldığını görebilmek için misafir çalışmalarını bu adla görür. Okul numarası ya da başka bir bilgi istenmez.</span>
+        <div class="dugmeler"><button class="gir" id="mf-gir" type="submit">Devam et</button><button class="geri" id="mf-geri" type="button">‹ Seçeneklere dön</button></div>
+      </form>
     </div>
-    <div class="k-misafir" id="k-misafir"><span>👋 Misafir olarak geziyorsun.</span><button type="button" data-rol="ogrenci"><img src="/ortak/simge/giris-ogrenci.webp?v=2" alt="" width="26" height="26">Öğrenci girişi yap</button></div>
+    <div class="k-misafir" id="k-misafir"><span id="k-misafir-yazi">👋 Misafir olarak geziyorsun.</span><button type="button" class="ad-degis" id="k-misafir-ad">✏️ Adım</button><button type="button" data-rol="ogrenci"><img src="/ortak/simge/giris-ogrenci.webp?v=2" alt="" width="26" height="26">Öğrenci girişi yap</button></div>
     <p>5–8. sınıf İngilizce için temalara göre konu anlatımları ve kelime listeleri (PDF); çalışma kâğıtları, kelime alıştırmaları ve oyunlar; yazılı sınavlara hazırlık soruları ve ödev gönderme. Veliler de çocuklarının sınav sonuçlarını ve gelişim raporlarını buradan görür.</p>
     <div class="eh-arama-yer" data-arama></div>   <!-- 🔍 site içi arama (/ortak/arama.js; dizin /ingilizce/arama.json) -->
   </section>
@@ -297,11 +306,31 @@
       document.getElementById('karsilama').scrollIntoView({ block: 'nearest' });
       $('gf-no').focus();
     }
-    function secenekler() { $('giris-form').hidden = true; $('secenekler').hidden = false; }
+    function secenekler() { $('giris-form').hidden = true; $('misafir-form').hidden = true; $('secenekler').hidden = false; }
+    // 🙋 misafir adı
+    function misafirYazi() {
+      var ad = O.misafirAd ? O.misafirAd() : '';
+      $('k-misafir-yazi').textContent = ad ? '👋 ' + ad + ', misafir olarak geziyorsun.' : '👋 Misafir olarak geziyorsun.';
+    }
+    function misafirAc() {
+      O.misafir(false);
+      $('secenekler').hidden = true; $('giris-form').hidden = true; $('misafir-form').hidden = false;
+      $('mf-ad').value = O.misafirAd ? O.misafirAd() : '';
+      document.getElementById('karsilama').scrollIntoView({ block: 'nearest' });
+      $('mf-ad').focus();
+    }
+    $('misafir-form').onsubmit = function (e) {
+      e.preventDefault();
+      if (O.misafirAdYaz) O.misafirAdYaz($('mf-ad').value);
+      secenekler(); misafirYazi(); O.misafir(true);
+    };
+    $('mf-geri').onclick = secenekler;
+    $('k-misafir-ad').onclick = misafirAc;
+    misafirYazi();
     Array.prototype.forEach.call(document.querySelectorAll('[data-rol]'), function (b) {
       b.onclick = function () {
         var r = b.getAttribute('data-rol');
-        if (r === 'misafir') { O.misafir(true); return; }
+        if (r === 'misafir') { misafirAc(); return; }
         formAc(r);
       };
     });
