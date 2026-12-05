@@ -35,6 +35,11 @@
   .og-zor { padding: 6px 0; border-top: 1px solid var(--eh-cizgi); font-size: 13.5px; }
   @media (max-width: 560px) { .og-beceri { grid-template-columns: 90px 1fr 40px; } .og-beceri > .sol { grid-column: 1 / -1; margin-top: -4px; } }
   .og-ozet { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
+  .og-zgrup { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 16px; }
+  .og-zgrup section { display: flex; flex-direction: column; padding: 14px 16px 16px; border-radius: 22px; background: rgba(28,53,99,.04); box-shadow: inset 0 0 0 1.5px rgba(28,53,99,.08); }
+  .og-zgrup h2 { margin: 0; font-size: 15px; letter-spacing: .02em; color: var(--eh-lacivert); }
+  .og-zaciklama { margin: 8px 0 0; font-size: 13px; color: var(--eh-soluk); }
+  .og-zgrup .og-filtre { margin-top: 10px; } .og-zgrup .og-ozet { margin-top: auto; padding-top: 12px; }
   .og-ozet div { padding: 14px 16px; } .og-ozet b { display: block; font-size: 26px; color: var(--eh-lacivert); } .og-ozet span { font-size: 13px; color: var(--eh-soluk); font-weight: 700; }
   /* 🧭 LGS Yolculuğu */
   .og-anahtar { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; font-size: 14px; user-select: none; }
@@ -136,6 +141,6 @@
 </div>
 <div class="og-sekme-sar"><nav id="bolumler" class="og-sekmeler eh-cam" aria-label="Öğretmen bölümleri" hidden></nav></div>
 <main id="uygulama" class="cl-sayfa"><p class="cl-yukleniyor">Yükleniyor…</p></main>
-<script src="/ogretmen/ogretmen.js?v=21"></script>
+<script src="/ogretmen/ogretmen.js?v=22"></script>
 </body>
 </html>
