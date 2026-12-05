@@ -68,6 +68,59 @@
   /* 🧭 LGS: son hareket */
   .og-yeni { display: inline-block; padding: 1px 7px; border-radius: 99px; background: #dcfce7; color: #166534; font-size: 11.5px; font-weight: 800; }
   .og-geri { display: inline-block; margin-top: 3px; padding: 1px 8px; border-radius: 99px; background: #fff4d6; color: #8a5a00; font-size: 12px; font-weight: 700; }
+
+  /* 🏠 bölüm çubuğu (her ekranın üstünde): dört ana bölüm belirgin, ayrıntılar küçük ve ayraçtan sonra */
+  .og-sekme-sar { max-width: 1080px; margin: 14px auto 0; padding: 0 16px; }
+  .og-sekmeler { display: flex; align-items: center; gap: 6px; padding: 6px; overflow-x: auto; scrollbar-width: none; border-radius: 18px; }
+  .og-sekmeler::-webkit-scrollbar { display: none; } .og-sekmeler[hidden] { display: none; }
+  .og-sekmeler button { flex: none; appearance: none; border: 0; font: inherit; font-size: 14.5px; font-weight: 750; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+    padding: 9px 14px; border-radius: 13px; background: transparent; color: var(--eh-lacivert); white-space: nowrap; }
+  .og-sekmeler button svg { width: 18px; height: 18px; flex: none; opacity: .85; }
+  .og-sekmeler button:hover { background: rgba(28,53,99,.07); }
+  .og-sekmeler button:focus-visible { outline: 3px solid rgba(61,138,166,.45); outline-offset: 1px; }
+  .og-sekmeler button.on { background: var(--eh-lacivert); color: #fff; box-shadow: 0 4px 12px rgba(20,38,74,.22); }
+  .og-sekmeler button.kucuk { font-size: 13px; font-weight: 650; color: var(--eh-soluk); padding: 8px 11px; }
+  .og-sekmeler button.kucuk svg { width: 15px; height: 15px; }
+  .og-sekmeler button.kucuk.on { color: #fff; }
+  .og-sekmeler .ayrac { flex: none; width: 1px; height: 24px; margin: 0 4px; background: rgba(28,53,99,.15); }
+  @media (max-width: 560px) { .og-sekme-sar { padding: 0 10px; margin-top: 10px; } .og-sekmeler button.ev span { display: none; } .og-sekmeler button { padding: 8px 11px; } }
+  @media print { .og-sekme-sar { display: none; } }
+
+  /* 🏠 panel kartları (ana sayfadaki kartlarla aynı dil) */
+  .yesil   { --renk: #2f7d57; --renk-acik: #e1f3e9; --renk-zemin: rgba(47,125,87,.22); }
+  .turuncu { --renk: #c4541f; --renk-acik: #fdeee4; --renk-zemin: rgba(240,120,60,.22); }
+  .petrol  { --renk: var(--eh-petrol-koyu); --renk-acik: var(--eh-petrol-acik); --renk-zemin: rgba(61,138,166,.24); }
+  .bronz   { --renk: var(--eh-bronz-koyu); --renk-acik: var(--eh-bronz-acik); --renk-zemin: rgba(211,154,85,.28); }
+  .mor     { --renk: var(--eh-mor); --renk-acik: var(--eh-mor-acik); --renk-zemin: rgba(90,99,176,.20); }
+  .mavi    { --renk: #1f6fb5; --renk-acik: #e5f1fb; --renk-zemin: rgba(42,139,216,.20); }
+  .og-kartlar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 18px; }
+  .og-kart { position: relative; overflow: hidden; display: flex; gap: 20px; align-items: flex-start; padding: 26px; text-decoration: none; color: inherit;
+    background: linear-gradient(135deg, var(--renk-zemin) 0%, rgba(255,255,255,.3) 65%, rgba(255,255,255,.5) 100%), var(--eh-cam);
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+  .og-kart::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--renk); }
+  .og-kart:hover, .og-kart:focus-visible { transform: translateY(-4px); box-shadow: var(--eh-golge-ust); outline: none;
+    background: linear-gradient(135deg, var(--renk-zemin) 0%, rgba(255,255,255,.6) 60%, rgba(255,255,255,.8) 100%), rgba(255,255,255,.7); }
+  .og-kart:focus-visible { box-shadow: var(--eh-golge-ust), 0 0 0 3px rgba(61,138,166,.45); }
+  .og-kart .ikon { flex: none; width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; color: var(--renk); background: #fff;
+    box-shadow: 0 4px 12px var(--renk-zemin), inset 0 0 0 1px rgba(255,255,255,.8); }
+  .og-kart .ikon svg { width: 30px; height: 30px; }
+  .og-kart .metin { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .og-kart h2 { margin: 0; font-size: 23px; color: var(--eh-lacivert); letter-spacing: -.01em; }
+  .og-kart h3 { margin: 0; font-size: 17px; color: var(--eh-lacivert); }
+  .og-kart p { margin: 0; font-size: 14.5px; color: var(--eh-soluk); line-height: 1.45; }
+  .og-sayilar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 14px; color: var(--eh-yazi); min-height: 1.5em; }
+  .og-sayilar b { font-size: 22px; color: var(--renk); margin-right: 2px; }
+  .og-sayilar .sol { font-size: 13px; }
+  .og-kart .git { font-size: 14px; font-weight: 800; color: var(--renk); display: inline-flex; gap: 6px; }
+  .og-kart .git span { transition: transform .2s ease; } .og-kart:hover .git span { transform: translateX(4px); }
+  .og-grup { margin: 30px 4px 0; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--eh-soluk); }
+  .og-kartlar.kucuk { margin-top: 12px; }
+  .og-kart.kucuk { padding: 18px 20px; gap: 14px; align-items: center; }
+  .og-kart.kucuk::before { height: 3px; }
+  .og-kart.kucuk .ikon { width: 44px; height: 44px; border-radius: 13px; } .og-kart.kucuk .ikon svg { width: 21px; height: 21px; }
+  .og-kart.kucuk .metin { gap: 3px; } .og-kart.kucuk p { font-size: 13.5px; }
+  @media (max-width: 760px) { .og-kartlar { grid-template-columns: 1fr; gap: 14px; } .og-kart { padding: 20px; gap: 16px; } .og-kart .ikon { width: 52px; height: 52px; border-radius: 15px; } .og-kart h2 { font-size: 20px; } }
+  @media (prefers-reduced-motion: reduce) { .og-kart, .og-kart .git span { transition: none; } }
 </style>
 </head>
 <body class="eh-zemin">
@@ -80,7 +133,8 @@
     <nav class="eh-menu" id="menu"></nav>
   </header>
 </div>
+<div class="og-sekme-sar"><nav id="bolumler" class="og-sekmeler eh-cam" aria-label="Öğretmen bölümleri" hidden></nav></div>
 <main id="uygulama" class="cl-sayfa"><p class="cl-yukleniyor">Yükleniyor…</p></main>
-<script src="/ogretmen/ogretmen.js?v=19"></script>
+<script src="/ogretmen/ogretmen.js?v=20"></script>
 </body>
 </html>
