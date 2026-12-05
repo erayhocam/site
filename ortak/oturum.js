@@ -24,6 +24,27 @@
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
       .then(function (t) { return t ? JSON.parse(t) : null; });
   }
+  // 👨‍👩‍👧 Giriş takibi (öğretmen sayfasında "Veli girişleri"): girişli kişinin görünümü (veli/öğrenci) ve açtığı sayfa.
+  // Misafir yazılmaz; öğretmen cihazı (eh-sayma) ve LGS deneme kipi yazılmaz. Sunucu aynı sayfayı 10 dakikada bir kez sayar.
+  var sonIz = '';
+  function cihaz() {
+    var u = navigator.userAgent || '';
+    if (/iPad|Tablet/i.test(u) || (/Android/i.test(u) && !/Mobile/i.test(u))) return 'tablet';
+    if (/Mobi|iPhone|Android/i.test(u)) return 'telefon';
+    return 'bilgisayar';
+  }
+  function iz(olay) {
+    try {
+      var o = oku();
+      if (!o || denemeKipi() || localStorage.getItem('eh-sayma') === '1' || navigator.webdriver) return;
+      var yol = (location.pathname + (location.hash || '').replace(/\?.*$/, '')).slice(0, 160), g = gorunumu(o), a = g + '|' + yol;
+      if (olay === 'sayfa' && a === sonIz) return;
+      sonIz = a;
+      fetch(API + 'oturum_iz_kaydet', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: ANON, Authorization: 'Bearer ' + ANON },
+        body: JSON.stringify({ p_token: o.token, p_gorunum: g, p_olay: olay, p_yol: yol, p_cihaz: cihaz() }) }).catch(function () {});
+    } catch (e) {}
+  }
+
   function simge(g, boy) { return '<img class="eh-simge" src="/ortak/simge/giris-' + (g === 'veli' ? 'veli' : 'ogrenci') + '.webp?v=2" alt="" width="' + boy + '" height="' + boy + '">'; }
   function gorunumu(o) { return o && o.gorunum === 'veli' ? 'veli' : 'ogrenci'; }
   function sinifNo(o) { var m = /^([5-8])/.exec(String(o && o.sinif || '')); return m ? +m[1] : null; }
@@ -55,7 +76,7 @@
       if (!r || !r.token) return null;
       try { sessionStorage.removeItem('eh-lgs-deneme'); } catch (e) {}
       yaz({ tur: 'ogrenci', token: r.token, ad: r.ad, sinif: r.sinif, gorunum: g === 'veli' ? 'veli' : 'ogrenci' });
-      misafirYaz(false); duyur();
+      misafirYaz(false); duyur(); iz('giris');
       return oku();
     });
   }
@@ -68,7 +89,7 @@
     setTimeout(function () { location.href = '/'; }, 1500);
     return bitti;
   }
-  function gorunum(g) { var o = oku(); if (!o) return; o.gorunum = g === 'veli' ? 'veli' : 'ogrenci'; yaz(o); duyur(); }
+  function gorunum(g) { var o = oku(); if (!o) return; var eski = gorunumu(o); o.gorunum = g === 'veli' ? 'veli' : 'ogrenci'; yaz(o); duyur(); if (o.gorunum !== eski) iz('gorunum'); }
   function misafir(v) { misafirYaz(v !== false); duyur(); }
 
   // ---------------- görünüm: ad düğmesi, şerit, alt bilgi ----------------
@@ -170,6 +191,7 @@
   window.EHOturum = { yenile: duyur, oku: oku, giris: giris, cikis: cikis, gorunum: gorunum, misafir: misafir, misafirMi: misafirMi,
                       gorunumu: function () { return gorunumu(oku()); }, sinifNo: function () { return sinifNo(oku()); }, ilgi: ilgi, rpc: rpc };
   siniflar();
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { hazirla(); ciz(); });
-  else { hazirla(); ciz(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { hazirla(); ciz(); iz('sayfa'); });
+  else { hazirla(); ciz(); iz('sayfa'); }
+  window.addEventListener('hashchange', function () { iz('sayfa'); });
 })();

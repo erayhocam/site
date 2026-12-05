@@ -524,6 +524,9 @@ begin
                  public._lgs_seri(k.ogrenci_no) as seri,
                  (select count(*) from d where d.ogrenci_no = k.ogrenci_no and d.son1 and d.son2) as ogrendi,
                  (select count(*) from public.lgs_set z where z.ogrenci_no = k.ogrenci_no and z.bitti is not null) as hafta_sayisi,
+                 -- öğretmen listesi "en son hareket" sırası için: son başlama / son bitirme zamanı
+                 (select max(z.basladi) from public.lgs_set z where z.ogrenci_no = k.ogrenci_no) as son_basladi,
+                 (select max(z.bitti) from public.lgs_set z where z.ogrenci_no = k.ogrenci_no) as son_bitti,
                  (select case when z.bitti is not null then 'bitti' when z.basladi is not null then 'basladi' else 'hazir' end
                     from public.lgs_set z where z.ogrenci_no = k.ogrenci_no and z.hafta = public._lgs_haftasi(public._lgs_simdi(k.ogrenci_no))) as bu_hafta,
                  (select json_agg(json_build_object('hafta', z.hafta, 'dogru', z.dogru, 'bos', z.bos) order by z.hafta desc)

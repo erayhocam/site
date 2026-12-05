@@ -54,6 +54,17 @@
   .og-kaz.ogrendi i { background: #16a34a; } .og-kaz.calisiyor i { background: #f59e0b; }
   .og-kaz em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--eh-soluk); white-space: nowrap; }
   @media (max-width: 560px) { .og-gizle-dar { display: none; } .og-tablo .og-anahtar span { display: none; } }
+  /* 👨‍👩‍👧 Veli girişleri (renkler oturum.js'teki görünüm şeridiyle aynı) */
+  .og-g { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+  .og-g.veli { background: #fdeee4; color: #a5481b; } .og-g.ogrenci { background: #e5f1fb; color: #1b5c96; }
+  .og-cipler { display: flex; flex-wrap: wrap; gap: 4px; }
+  .og-cip { display: inline-block; padding: 2px 8px; border-radius: 99px; background: #eef1f5; color: #475569; font-size: 12px; font-weight: 650; }
+  .og-cip b { color: var(--eh-lacivert); }
+  .og-iz { display: flex; align-items: baseline; gap: 10px; padding: 6px 0; border-top: 1px solid var(--eh-cizgi); font-size: 14px; }
+  .og-iz .saat { flex: none; width: 3.2em; font-variant-numeric: tabular-nums; } .og-iz .og-g { flex: none; }
+  .og-iz .ne { flex: 1; min-width: 0; } .og-iz .yol { display: block; font-size: 11.5px; color: var(--eh-soluk); overflow-wrap: anywhere; }
+  /* 🧭 LGS: son hareket */
+  .og-yeni { display: inline-block; padding: 1px 7px; border-radius: 99px; background: #dcfce7; color: #166534; font-size: 11.5px; font-weight: 800; }
   .og-geri { display: inline-block; margin-top: 3px; padding: 1px 8px; border-radius: 99px; background: #fff4d6; color: #8a5a00; font-size: 12px; font-weight: 700; }
 </style>
 </head>
@@ -68,6 +79,6 @@
   </header>
 </div>
 <main id="uygulama" class="cl-sayfa"><p class="cl-yukleniyor">Yükleniyor…</p></main>
-<script src="/ogretmen/ogretmen.js?v=17"></script>
+<script src="/ogretmen/ogretmen.js?v=18"></script>
 </body>
 </html>
