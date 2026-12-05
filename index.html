@@ -26,7 +26,8 @@
   /* sağ üst slogan (başlıktaki "tek bir yerde" ile aynı renk geçişi); telefonda giriş yapınca yerini ad düğmesine bırakır */
   .eh-slogan { font-style: italic; font-weight: 700; font-size: 15px; letter-spacing: .01em; white-space: nowrap; padding: 0 6px;
                background: linear-gradient(90deg, var(--eh-petrol-koyu), var(--eh-bronz)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  @media (max-width: 580px) { .eh-slogan { font-size: 13px; padding: 0 2px; } .eh-girisli .eh-slogan { display: none; } }
+  @media (max-width: 580px) { .eh-slogan { font-size: 12.5px; padding: 0 2px; white-space: normal; max-width: 7.6em; line-height: 1.15; text-align: right; }
+                             .eh-girisli .eh-slogan { display: none; } }   /* dar ekranda iki satır: yanında ☰ Menü düğmesi var (/ortak/menu.js) */
   @media (max-width: 340px) { .eh-slogan { display: none; } }
   .giris p { margin: 0 auto; max-width: 40em; font-size: 17px; line-height: 1.6; color: var(--eh-soluk); }
 
@@ -440,5 +441,6 @@
 </script>
 <script src="/ortak/arama.js?v=2" defer></script>
 <script src="/ortak/sayac.js?v=1" defer></script>
+<script src="/ortak/menu.js?v=1" defer></script>
 </body>
 </html>

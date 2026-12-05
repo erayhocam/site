@@ -130,7 +130,8 @@ def sayfa(yol, baslik, aciklama, kirinti, govde, govde_sinif=""):
   <span><a href="/ingilizce/">Konu Anlatımları</a> · <a href="/kelimeler/">Kelime Listeleri</a> · <a href="/calisma/">Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</a></span>
 </footer>
 <script src="/ingilizce/ingilizce.js?v={SURUM}" defer></script>
-{'<script src="/ortak/arama.js?v=' + ARAMA_SURUM + '" defer></script>' + chr(10) if 'data-arama' in govde else ''}<script src="/ortak/sayac.js?v=1" defer></script>
+{'<script src="/ortak/arama.js?v=' + ARAMA_SURUM + '" defer></script>' + chr(10) if 'data-arama' in govde else ''}<script src="/ortak/menu.js?v=1" defer></script>
+<script src="/ortak/sayac.js?v=1" defer></script>
 </body>
 </html>
 """
