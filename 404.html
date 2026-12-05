@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sayfa bulunamadı — Eray Hocam</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f7fa">
+<link rel="icon" href="/ortak/logo/favicon.ico" sizes="any">
+<link rel="icon" href="/ortak/logo/es-64.png" type="image/png">
+<link rel="stylesheet" href="/ortak/tema.css?v=2">
+<!-- Bütün adreslerde kullanılır (nginx error_page 404 /404.html): her bağlantı ve dosya yolu "/" ile başlamalı.
+     Aynı dosyanın kopyası sinav-hazirlik ve veli-bilgilendirme-portal depolarında da var; değişince üçünü birlikte güncelle. -->
+<style>
+  .sayfa { max-width: 720px; margin: 0 auto; padding: 28px 20px 40px; }
+  .kutu { padding: 30px 26px; text-align: center; }
+  .kod { font-size: 15px; font-weight: 800; letter-spacing: .14em; color: var(--eh-bronz-koyu); }
+  h1 { margin: 8px 0 10px; color: var(--eh-lacivert); font-size: clamp(26px, 5vw, 36px); line-height: 1.15; letter-spacing: -.02em; }
+  .kutu > p { margin: 0 auto 20px; max-width: 32em; color: var(--eh-soluk); font-size: 16px; line-height: 1.6; }
+  .yollar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+  .yollar a { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; text-decoration: none;
+              font-weight: 700; font-size: 15px; color: var(--eh-lacivert); background: rgba(255, 255, 255, .8); border: 1px solid var(--eh-cizgi); }
+  .yollar a:hover { border-color: var(--eh-petrol); color: var(--eh-petrol-koyu); }
+  .yollar a.ana { background: var(--eh-lacivert); color: #fff; border-color: var(--eh-lacivert); }
+  .eh-arama-yer { max-width: 520px; margin: 0 auto; text-align: left; }
+</style>
+</head>
+<body class="eh-zemin">
+<div class="eh-ust-sar">
+  <header class="eh-ust eh-cam">
+    <a class="eh-marka" href="/" aria-label="Eray Hocam ana sayfa">
+      <img src="/ortak/logo/es-128.png" alt="" width="40" height="40">
+      <span class="eh-marka-ad">Eray Hocam</span>
+    </a>
+    <nav class="eh-menu" aria-label="Bölümler"><span class="eh-slogan" lang="en">Practice makes progress.</span></nav>
+  </header>
+</div>
+
+<main class="sayfa">
+  <section class="kutu eh-cam">
+    <div class="kod">404</div>
+    <h1>Aradığın sayfa bulunamadı</h1>
+    <p>Adres yanlış yazılmış ya da sayfa taşınmış olabilir. Aşağıdan arayabilir ya da bir bölüme gidebilirsin.</p>
+    <div class="eh-arama-yer" data-arama></div>
+    <nav class="yollar" aria-label="Bölümler">
+      <a class="ana" href="/">🏠 Ana sayfa</a>
+      <a href="/ingilizce/">📘 Konu Anlatımları</a>
+      <a href="/kelimeler/">📖 Kelime Listeleri</a>
+      <a href="/calisma/">📝 Alıştırmalar</a>
+      <a href="/sinav/">✏️ Sınava Hazırlık</a>
+      <a href="/veli/">👨‍👩‍👧 Veli Portalı</a>
+    </nav>
+  </section>
+</main>
+
+<footer class="eh-alt">
+  <span>© 2026 Eray Hocam</span>
+  <span>Kişisel veriler Türkiye'deki sunucuda saklanır.</span>
+</footer>
+<script src="/ortak/arama.js?v=2" defer></script>
+</body>
+</html>

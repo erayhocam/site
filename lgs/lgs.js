@@ -73,7 +73,8 @@
   function girisGoster(mesaj) {
     menuCiz();
     ciz('<div class="cl-baslik"><h1>🧭 LGS Yolculuğu</h1><p>Her hafta sana özel 20 beceri temelli soru. Bilmediğin kazanımlar tekrar gelir, öğrendiklerin ara ara yoklanır; hedef LGS\'de İngilizcede 10 doğru.</p></div>' +
-      '<div class="cl-giris">' +
+      // Öğretmen kutusu yok (05.12.2026): deneme öğrencisi öğretmen sayfasındaki LGS bölümünden açılır.
+      '<div class="cl-giris" style="grid-template-columns:1fr;max-width:520px">' +
       '<form class="cl-panel eh-cam" id="f" novalidate><h2>Öğrenci girişi</h2>' +
       '<p>Okul numaran ve PIN kodunla gir. (Alıştırmalar\'a girdiğin bilgilerle aynı.)</p>' +
       '<label class="cl-alan"><span>Okul numarası</span><input id="no" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Örn. 128"></label>' +
@@ -81,10 +82,6 @@
       '<div id="h" class="cl-hata"' + (mesaj ? '' : ' hidden') + '>' + esc(mesaj || '') + '</div>' +
       '<div class="cl-dugmeler"><button class="cl-dugme" id="gir" type="submit">Giriş yap</button></div>' +
       '<p class="cl-not">PIN kodu, Veli Portalı\'na girerken kullanılan koddur.</p></form>' +
-      '<form class="cl-panel eh-cam" id="of" novalidate><h2>Öğretmen</h2><p>Öğretmen şifresiyle "deneme öğrencisi" olarak gir; sistemi öğrencilere açmadan önce dene.</p>' +
-      '<label class="cl-alan"><span>Öğretmen şifresi</span><input id="sf" type="password" autocomplete="current-password"></label>' +
-      '<div id="oh" class="cl-hata" hidden></div>' +
-      '<div class="cl-dugmeler"><button class="cl-dugme ikincil" id="ogir" type="submit">Deneme öğrencisi olarak gir</button></div></form>' +
       '</div>');
     var h = document.getElementById('h');
     ['no', 'pin'].forEach(function (id) { document.getElementById(id).addEventListener('input', function (e) { e.target.value = e.target.value.replace(/\D/g, ''); h.hidden = true; }); });
@@ -98,16 +95,6 @@
         h.textContent = r && r.hata === 'kilit' ? 'Çok fazla hatalı deneme. Biraz bekleyip yeniden dene.' : 'Okul numarası ya da PIN yanlış.'; h.hidden = false;
       }).catch(function () { h.textContent = 'Bağlantı kurulamadı.'; h.hidden = false; })
         .then(function () { b.disabled = false; b.textContent = 'Giriş yap'; });
-    };
-    document.getElementById('of').onsubmit = function (e) {
-      e.preventDefault();
-      var oh = document.getElementById('oh'), s = document.getElementById('sf').value;
-      var mevcut = sOku('eh-og-token');
-      var p = mevcut && !s ? Promise.resolve(mevcut) : rpc('ogretmen_giris', { p_sifre: s });
-      p.then(function (t) {
-        if (t && t !== 'kilit') { sYaz('eh-og-token', t); sYaz('eh-lgs-deneme', '1'); ortakBildir(); yonlendir(); return; }
-        oh.textContent = t === 'kilit' ? 'Çok fazla hatalı deneme. Biraz bekle.' : 'Şifre yanlış.'; oh.hidden = false;
-      }).catch(function () { oh.textContent = 'Bağlantı kurulamadı.'; oh.hidden = false; });
     };
   }
 

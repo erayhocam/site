@@ -149,7 +149,7 @@
     ciz('<div class="cl-baslik"><h1>Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</h1><p>Sınıfını ve temanı seç; kelime alıştırmaları yap, etkileşimli çalışma kâğıtlarını çöz ve oyunlarla tekrar et. Konu anlatımları için <a href="/ingilizce/">Konu Anlatımları</a>, kelimelerin listesi için <a href="/kelimeler/">Kelime Listeleri</a> bölümüne bak.</p></div>' +
       '<div class="cl-giris">' +
       '<form class="cl-panel eh-cam" id="ogr-form" novalidate><h2>Öğrenci girişi</h2>' +
-      '<p>Okul numaran ve PIN kodunla gir; nereye çalıştığını ve sonuçlarını öğretmenin görebilsin.</p>' +
+      '<p>Okul numaran ve PIN kodunla gir; neye çalıştığını ve sonuçlarını öğretmenin görebilsin.</p>' +
       '<label class="cl-alan"><span>Okul numarası</span><input id="ogr-no" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Örn. 128"></label>' +
       '<label class="cl-alan"><span>PIN kodu</span><input id="ogr-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="6 haneli kod"></label>' +
       '<div id="ogr-hata" class="cl-hata" hidden></div>' +

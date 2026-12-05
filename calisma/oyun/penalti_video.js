@@ -29,7 +29,9 @@
     v.addEventListener('loadedmetadata', () => { K[tur].push(v); if (sahne) sahne.appendChild(v); yokla(tur, n + 1); }, { once: true });
     v.src = `${KLASOR}${ad}.mp4?v=${SURUM}`;
   }
-  for (const tur of Object.keys(ADAY)) yokla(tur, 0);
+  // Klipler (~27 MB) yalnız Penaltı seçilince yoklanır; öteki oyunlar video indirmez (05.12.2026).
+  let yoklandi = false;
+  const yoklaBasla = () => { if (yoklandi) return; yoklandi = true; for (const tur of Object.keys(ADAY)) yokla(tur, 0); };
   const hazir = () => K.gol.length > 0 && K.kurtaris.length > 0;
 
   // ---------- sahne ----------
@@ -72,7 +74,7 @@
 
   // ---------- oyun akışına bağlan ----------
   const _start = window.startPenaltyGame;
-  window.startPenaltyGame = function () { kur(); return _start.apply(this, arguments); };
+  window.startPenaltyGame = function () { yoklaBasla(); kur(); return _start.apply(this, arguments); };
 
   const _load = window.loadPenaltyQuestion;
   window.loadPenaltyQuestion = function (i) {
@@ -144,7 +146,7 @@
     kutu.insertAdjacentHTML('beforeend', `<button id="penalty-cat-btn-words" class="btn-primary small-btn" style="margin:4px;background:#78909C;" onclick="selectPenaltyCategory('words')">🔤 Kelimeler (${W.length})</button>`);
   }
   const _choose = window.chooseGameMode;
-  window.chooseGameMode = function (m) { const r = _choose.apply(this, arguments); if (m === 'penalty') kelimeDugmesi(); return r; };
+  window.chooseGameMode = function (m) { if (m === 'penalty') yoklaBasla(); const r = _choose.apply(this, arguments); if (m === 'penalty') kelimeDugmesi(); return r; };
 
   window.PenaltiVideo = { K, hazir, acikMi: () => acik };   // deneme / denetim için
 })();
