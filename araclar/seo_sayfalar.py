@@ -361,6 +361,13 @@ def main():
     #    W kelimeler [İngilizce, Türkçe, tema sırası, kategori sırası]  → /ingilizce/arama.json, /ortak/arama.js okur
     arama = {"T": [], "K": [], "W": []}
 
+    # Aynı sınıfta birden çok temada geçen konu adları (ör. 5. sınıf "There is / There are" iki temada):
+    # bunların sayfa başlığına tema adı eklenir, yoksa Google aynı başlıklı iki sayfa görür (05.12.2026).
+    konu_sayisi = {}
+    for t in temalar:
+        for k in json.load(open(os.path.join(VERI, t["kod"], "gramer.json"), encoding="utf-8"))["topics"]:
+            konu_sayisi[(t["sinif"], k["tr"])] = konu_sayisi.get((t["sinif"], k["tr"]), 0) + 1
+
     for t in temalar:
         kod, sinif = t["kod"], t["sinif"]
         K = json.load(open(os.path.join(VERI, kod, "kelime.json"), encoding="utf-8"))
@@ -417,7 +424,7 @@ def main():
         t["_ksay"] = kelime_say
         for i, k in enumerate(G["topics"]):
             yaz(kyollar[i], sayfa(
-                kyollar[i], f"{k['tr']} — {sinif}. Sınıf İngilizce Konu Anlatımı | Eray Hocam",
+                kyollar[i], f"{k['tr']}{f' ({ad})' if konu_sayisi[(sinif, k['tr'])] > 1 else ''} — {sinif}. Sınıf İngilizce Konu Anlatımı | Eray Hocam",
                 kisalt(k.get("intro") or f"{sinif}. sınıf İngilizce {k['tr']} konu anlatımı, örnek cümleler ve alıştırmalar."),
                 kir + [(k["tr"], kyollar[i])], konu_govde(t, G, i, k, tyol[kod], kyollar)))
             adresler.append((kyollar[i], "0.6")); say["konu"] += 1
