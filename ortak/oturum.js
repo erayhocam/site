@@ -19,6 +19,50 @@
   function yaz(o) { try { if (o) localStorage.setItem(K, JSON.stringify(o)); else localStorage.removeItem(K); } catch (e) {} }
   function misafirMi() { try { return !!sessionStorage.getItem(KM); } catch (e) { return false; } }
   function misafirYaz(v) { try { if (v) sessionStorage.setItem(KM, '1'); else sessionStorage.removeItem(KM); } catch (e) {} }
+  // 👁 Öğretmen simülasyonu ("veli / öğrenci gözünden", öğretmen sayfasından açılır; araclar/gozlem_sema.sql):
+  // oturumda gozlem:true, bas (ms), donus (öğretmen sayfası adresi). Giriş kaydına yazılmaz; sayfaların öğrenci işlevi
+  // çağrıları gozlem_cagir üstünden gider: sonuç gelir, sunucuda hiçbir değişiklik kalmaz. Sunucu ayrıca doğrudan yazmayı reddeder.
+  var KG = 'eh-gozlem-onceki', GOZLEM_SURE = 4 * 3600e3 - 60e3;
+  function gozlemde(o) { o = o === undefined ? oku() : o; return !!(o && o.gozlem); }
+  function gozlemTemizle() {   // simülasyon oturumunu kapat, öncesinde bu tarayıcıda açık olan gerçek oturumu geri koy
+    var o = oku(), onceki = null;
+    try { onceki = JSON.parse(localStorage.getItem(KG) || 'null'); localStorage.removeItem(KG); } catch (e) {}
+    yaz(onceki && onceki.tur === 'ogrenci' && !onceki.gozlem ? onceki : null);
+    return { o: o, bitti: o ? rpc('ogrenci_cikis', { p_token: o.token }).catch(function () {}) : Promise.resolve() };
+  }
+  function gozlemBitir(git) {
+    var t = gozlemTemizle(), o = t.o, bitti = t.bitti;
+    if (git === false) { duyur(); return bitti; }
+    var don = function () { location.href = (o && o.donus) || '/ogretmen/'; };
+    bitti.then(function () { try { if (window.opener && !window.opener.closed) { window.close(); } } catch (e) {} setTimeout(don, 150); });
+    setTimeout(don, 1500);
+    return bitti;
+  }
+  (function () {
+    var o = oku();
+    if (gozlemde(o)) {
+      if (!(Date.now() - (o.bas || 0) < GOZLEM_SURE)) gozlemTemizle();   // süresi doldu: simülasyon kendiliğinden kapanır
+      else try { sessionStorage.removeItem('eh-lgs-deneme'); } catch (e) {}
+    }
+    var f0 = window.fetch;
+    if (!f0) return;
+    window.fetch = function (adres, ayar) {
+      try {
+        var g = oku(), url = typeof adres === 'string' ? adres : (adres && adres.url) || '';
+        var m = g && g.gozlem && /\/veli\/rest\/v1\/rpc\/([a-z0-9_]+)/i.exec(url);
+        if (m && ayar && typeof ayar.body === 'string' && ['ogrenci_cikis', 'ogrenci_giris', 'gozlem_cagir'].indexOf(m[1]) < 0) {
+          var a = JSON.parse(ayar.body);
+          if (a && a.p_token === g.token) {
+            if (m[1] === 'oturum_iz_kaydet') return Promise.resolve(new Response('', { status: 204 }));
+            var yeni = {}; for (var k in ayar) yeni[k] = ayar[k];
+            yeni.method = 'POST'; yeni.body = JSON.stringify({ p_fn: m[1], p_args: a });
+            return f0.call(window, url.replace(/rpc\/[a-z0-9_]+.*$/i, 'rpc/gozlem_cagir'), yeni);
+          }
+        }
+      } catch (e) {}
+      return f0.apply(window, arguments);
+    };
+  })();
   function rpc(fn, govde) {
     return fetch(API + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: ANON, Authorization: 'Bearer ' + ANON }, body: JSON.stringify(govde || {}) })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
@@ -36,7 +80,7 @@
   function iz(olay) {
     try {
       var o = oku();
-      if (!o || denemeKipi() || localStorage.getItem('eh-sayma') === '1' || navigator.webdriver) return;
+      if (!o || o.gozlem || denemeKipi() || localStorage.getItem('eh-sayma') === '1' || navigator.webdriver) return;
       var yol = (location.pathname + (location.hash || '').replace(/\?.*$/, '')).slice(0, 160), g = gorunumu(o), a = g + '|' + yol;
       if (olay === 'sayfa' && a === sonIz) return;
       sonIz = a;
@@ -112,6 +156,7 @@
   }
   function cikis(git) {
     var o = oku();
+    if (gozlemde(o)) return gozlemBitir(git);
     yaz(null); misafirYaz(false);
     var bitti = o ? rpc('ogrenci_cikis', { p_token: o.token }).catch(function () {}) : Promise.resolve();
     if (git === false) { duyur(); return bitti; }
@@ -146,9 +191,17 @@
     '.eh-serit button{font:inherit;font-size:13.5px;font-weight:750;border:0;cursor:pointer;border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.75);color:inherit}' +
     '.eh-serit button:hover,.eh-serit button:focus-visible{background:#fff;outline:none;box-shadow:0 0 0 2px currentColor}' +
     '@media (max-width:580px){.eh-serit{padding:0 10px;margin-top:10px}.eh-serit>div{font-size:14px;padding:9px 12px}.eh-kim-dugme{padding:3px 11px 3px 3px;font-size:13px}}' +
-    '@media print{.eh-serit,.eh-kim{display:none}}';
+    '.eh-gozlem{position:fixed;left:0;right:0;bottom:0;z-index:9990;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:#3b2a63;color:#fff;font-size:14px;line-height:1.35;box-shadow:0 -4px 18px rgba(0,0,0,.22)}' +
+    '.eh-gozlem b{color:#ffd98a}' +
+    '.eh-gozlem .not{opacity:.85;font-size:13px}' +
+    '.eh-gozlem button{font:inherit;font-size:13.5px;font-weight:750;border:0;cursor:pointer;border-radius:999px;padding:6px 14px;background:#fff;color:#3b2a63}' +
+    '.eh-gozlem button.ikinci{background:rgba(255,255,255,.16);color:#fff}' +
+    '.eh-gozlem button:hover,.eh-gozlem button:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(255,217,138,.7)}' +
+    'html.eh-gozlemde body{padding-bottom:64px}' +
+    '@media (max-width:580px){.eh-gozlem{font-size:13px;gap:6px 10px}.eh-gozlem .not{display:none}html.eh-gozlemde body{padding-bottom:96px}}' +
+    '@media print{.eh-serit,.eh-kim,.eh-gozlem{display:none}}';
 
-  var $menu = null, $sag = null, $giris = [], $serit = null, $kim = null, $altCikis = null;
+  var $menu = null, $sag = null, $giris = [], $serit = null, $kim = null, $altCikis = null, $gozlem = null;
   function hazirla() {
     if (!document.getElementById('eh-oturum-stil')) {
       var st = document.createElement('style'); st.id = 'eh-oturum-stil'; st.textContent = STIL; document.head.appendChild(st);
@@ -207,6 +260,20 @@
       if (ust && ust.parentNode) ust.parentNode.insertBefore($serit, ust.nextSibling);
       else document.body.insertBefore($serit, document.body.firstChild);
     }
+    // 👁 simülasyon çubuğu (sayfanın altında sabit; her sayfada aynı)
+    if ($gozlem) { $gozlem.remove(); $gozlem = null; }
+    document.documentElement.classList.toggle('eh-gozlemde', gozlemde(o));
+    if (gozlemde(o) && document.body) {
+      var digerG = g === 'veli' ? 'ogrenci' : 'veli';
+      $gozlem = document.createElement('div'); $gozlem.className = 'eh-gozlem'; $gozlem.setAttribute('role', 'status');
+      $gozlem.innerHTML = '<span>👁 <b>Simülasyon</b> · ' + esc(o.ad_soyad || o.ad || '') + (o.sinif ? ' (' + esc(o.sinif) + ')' : '') + ' · ' +
+        (g === 'veli' ? '👨‍👩‍👧 veli gözünden' : '🎒 öğrenci gözünden') + '</span><span class="not">Hiçbir şey kaydedilmez, giriş kaydına yazılmaz.</span>' +
+        '<button type="button" class="ikinci" data-g="' + digerG + '">' + (digerG === 'veli' ? '👨‍👩‍👧 Veli gözüne geç' : '🎒 Öğrenci gözüne geç') + '</button>' +
+        '<button type="button" data-cikis>Simülasyondan çık</button>';
+      $gozlem.querySelector('[data-g]').onclick = function () { gorunum(this.getAttribute('data-g')); };
+      $gozlem.querySelector('[data-cikis]').onclick = function () { cikis(); };
+      document.body.appendChild($gozlem);
+    }
     // alt bilgide çıkış
     if ($altCikis) { $altCikis.remove(); $altCikis = null; }
     var alt = document.querySelector('.eh-alt span');
@@ -220,7 +287,7 @@
 
   window.EHOturum = { yenile: duyur, oku: oku, giris: giris, cikis: cikis, gorunum: gorunum, misafir: misafir, misafirMi: misafirMi,
                       gorunumu: function () { return gorunumu(oku()); }, sinifNo: function () { return sinifNo(oku()); }, ilgi: ilgi, rpc: rpc,
-                      misafirAd: misafirAd, misafirAdYaz: misafirAdYaz, misafirKaydet: misafirKaydet };
+                      misafirAd: misafirAd, misafirAdYaz: misafirAdYaz, misafirKaydet: misafirKaydet, gozlemde: function () { return gozlemde(); } };
   siniflar();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { hazirla(); ciz(); iz('sayfa'); });
   else { hazirla(); ciz(); iz('sayfa'); }

@@ -28,6 +28,7 @@ end $$;
 
 -- Ödev kutusu (odev.erayhocam.com): ana sayfadan giriş yapan öğrenci Ödev Gönder'de PIN'i yeniden yazmasın.
 -- odev_pin_kontrol(no, pin) ile aynı biçim; YALNIZ odev_kutu rolü çağırır (sitenin REST ucundan çağrılamaz).
+-- DİKKAT: gozlem_sema.sql bu işlevi gözlem denetimiyle yeniden tanımlar; bu dosya çalışınca gozlem_sema.sql de yeniden çalıştırılmalı.
 create or replace function public.odev_oturum_kontrol(p_token text)
 returns table(no text, ad text, sinif text) language plpgsql volatile security definer set search_path = public as $$
 declare v_no text := public._ogrenci(p_token);

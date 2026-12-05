@@ -59,6 +59,7 @@ $$;
 create or replace function public._ozet(p text) returns text language sql immutable as $$
   select encode(digest(coalesce(p, ''), 'sha256'), 'hex');
 $$;
+-- DİKKAT: gozlem_sema.sql bu işlevi genişletir (öğretmen simülasyonu); bu dosya çalışınca gozlem_sema.sql de yeniden çalıştırılmalı.
 create or replace function public._ogrenci(p_token text) returns text
 language plpgsql volatile security definer set search_path = public as $$
 declare v_no text;

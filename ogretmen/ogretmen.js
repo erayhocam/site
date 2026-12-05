@@ -488,7 +488,7 @@
     rpc('ogretmen_ogrenci', { p_token: token, p_no: no }).then(function (k) {
       if (k === null) return oturumBitti();
       $app.innerHTML = '<nav class="cl-yol"><a href="#" id="geri">‹ Alıştırma takibi</a></nav>' +
-        '<div class="cl-baslik"><h1>' + esc(o.ad) + '</h1><p>' + esc(o.sinif || '') + ' · Okul no ' + esc(no) + ' · ' + k.length + ' etkinlik</p></div>' +
+        '<div class="cl-baslik"><h1>' + esc(o.ad) + '</h1><p>' + esc(o.sinif || '') + ' · Okul no ' + esc(no) + ' · ' + k.length + ' etkinlik</p></div>' + gozlemDugmeleri(no) +
         (k.some(function (x) { return x.etkinlik === 'kagit'; }) ? beceriOzeti(k) : '') +
         (k.length ? satirlar(k, false) : '<div class="cl-panel eh-cam" style="margin-top:16px">Bu öğrenci henüz giriş yapıp çalışmadı.</div>');
       document.getElementById('geri').onclick = function (e) { e.preventDefault(); geri('/alistirma'); };
@@ -675,7 +675,7 @@
       }).join('');
       $app.innerHTML = '<nav class="cl-yol"><a href="#" id="geri">‹ Veli girişleri</a></nav>' +
         '<div class="cl-baslik"><h1>' + esc(ad) + '</h1><p>' + esc(sinif) + (sinif ? ' · ' : '') + 'Okul no ' + esc(no) + ' · ' + veliGun + ' gün veli görünümünde giriş · ' +
-        'bu numarayla yapılan bütün girişler (veli ve öğrenci görünümü), en yeni önce</p></div>' +
+        'bu numarayla yapılan bütün girişler (veli ve öğrenci görünümü), en yeni önce</p></div>' + gozlemDugmeleri(no) +
         (gunHtml || '<div class="cl-panel eh-cam" style="margin-top:16px">Bu numarayla giriş kaydı yok.</div>');
       document.getElementById('geri').onclick = function (e) { e.preventDefault(); geri('/veli'); };
     }).catch(function () { $app.innerHTML = '<p class="cl-yukleniyor">Yüklenemedi. Sayfayı yenile.</p>'; });
@@ -756,10 +756,11 @@
     analiz: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
     lgs: '<circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z"/>',
     son: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
-    ziyaret: '<path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/>'
+    ziyaret: '<path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/>',
+    gozlem: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
   };
   function svg(ad) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SVG[ad] + '</svg>'; }
-  var BOLUMLER = [['/alistirma', 'alistirma', 'Alıştırmalar'], ['/veli', 'veli', 'Veli girişleri'], ['/analiz', 'analiz', 'Sınav analizi'], ['/lgs', 'lgs', 'LGS Yolculuğu']];
+  var BOLUMLER = [['/alistirma', 'alistirma', 'Alıştırmalar'], ['/veli', 'veli', 'Veli girişleri'], ['/analiz', 'analiz', 'Sınav analizi'], ['/lgs', 'lgs', 'LGS Yolculuğu'], ['/gozlem', 'gozlem', 'Gözünden gör']];
   var AYRINTILAR = [['/son', 'son', 'Son etkinlikler'], ['/ziyaret', 'ziyaret', 'Ziyaretler']];
   function bolumAc(r) {   // bölüme her girişte taze veri (ayrıntı ekranından Geri ile dönüşte önbellekteki kullanılır)
     if (r === '/lgs') LGS = null;
@@ -798,6 +799,10 @@
           '<span class="sol">şube şube net ortalamaları ve en çok yanlış yapılan konular</span>') +
         kart('/lgs', 'lgs', 'bronz', 'LGS Yolculuğu', 'Haftalık kişiye özel 20 soru: katılımcılar, kazanım haritası, tema ve katılım ayarları.', bekle) +
       '</div>' +
+      '<h2 class="og-grup">👁 Veli ve öğrenci gözünden</h2><div class="og-kartlar kucuk">' +
+        '<a class="og-kart kucuk eh-cam turuncu" href="#/gozlem/veli" data-bolum="/gozlem/veli"><span class="ikon">' + svg('veli') + '</span><span class="metin"><h3>Veli gözünden</h3><p>Bir öğrenci seç; site o öğrencinin velisi giriş yapmış gibi açılır. Hiçbir şey kaydedilmez.</p></span></a>' +
+        '<a class="og-kart kucuk eh-cam mavi" href="#/gozlem/ogrenci" data-bolum="/gozlem/ogrenci"><span class="ikon">' + svg('gozlem') + '</span><span class="metin"><h3>Öğrenci gözünden</h3><p>Bir öğrenci seç; site o öğrenci giriş yapmış gibi açılır. Hiçbir şey kaydedilmez.</p></span></a>' +
+      '</div>' +
       '<h2 class="og-grup">Ayrıntılar</h2><div class="og-kartlar kucuk">' +
         '<a class="og-kart kucuk eh-cam mor" href="#/son" data-bolum="/son"><span class="ikon">' + svg('son') + '</span><span class="metin"><h3>Son etkinlikler</h3><p>Bütün öğrencilerin en yeni 300 alıştırması, zaman sırasıyla.</p></span></a>' +
         '<a class="og-kart kucuk eh-cam mavi" href="#/ziyaret" data-bolum="/ziyaret"><span class="ikon">' + svg('ziyaret') + '</span><span class="metin"><h3>Ziyaretler</h3><p>Sitenin kişisiz ziyaret sayacı: günler, sayfalar, nereden gelindiği.</p></span></a>' +
@@ -823,6 +828,65 @@
     }).catch(function () { yaz('st-lgs', ''); });
   }
 
+  // ---------- 👁 Veli / öğrenci gözünden (simülasyon; sunucuda araclar/gozlem_sema.sql) ----------
+  // Öğretmen anahtarıyla seçilen öğrencinin 4 saatlik "gözlem" oturumu açılır, site yeni sekmede o öğrenci/velisi olarak açılır.
+  // Giriş kaydına (Veli girişleri) yazılmaz; çalışma, LGS, tekrar kayıtları sunucuda geri alınır; ödev gönderilemez.
+  var GZ = { sinif: 'hepsi', ara: '' };
+  function gozlemDugmeleri(no) {
+    return '<div class="og-filtre og-gozlem-dugme"><button type="button" data-gozlem="veli" data-no="' + esc(no) + '">👨‍👩‍👧 Veli gözünden gör ↗</button>' +
+      '<button type="button" data-gozlem="ogrenci" data-no="' + esc(no) + '">🎒 Öğrenci gözünden gör ↗</button></div>';
+  }
+  function gozlemAc(no, g, el) {
+    var w = null; try { w = window.open('about:blank', '_blank'); } catch (x) {}   // tıklama anında açılır (açılır pencere engeli)
+    if (el) el.disabled = true;
+    rpc('ogretmen_gozlem', { p_token: token, p_no: no }).then(function (r) {
+      if (r === null) { if (w) w.close(); return oturumBitti(); }
+      if (!r || r.hata || !r.token) throw 0;
+      try {
+        var eski = localStorage.getItem('eh-cl-oturum'), e = eski ? JSON.parse(eski) : null;
+        if (e && e.gozlem) rpc('ogrenci_cikis', { p_token: e.token }).catch(function () {});   // önceki simülasyon kapanır
+        else if (e) localStorage.setItem('eh-gozlem-onceki', eski);                             // bu tarayıcıdaki gerçek oturum, çıkışta geri gelir
+        localStorage.setItem('eh-cl-oturum', JSON.stringify({ tur: 'ogrenci', token: r.token, ad: r.ad, ad_soyad: r.ad_soyad, sinif: r.sinif,
+          gorunum: g === 'veli' ? 'veli' : 'ogrenci', gozlem: true, bas: Date.now(), donus: location.pathname + location.hash }));
+      } catch (x) { if (w) w.close(); throw x; }
+      if (w) w.location.href = '/'; else location.href = '/';
+    }).catch(function () { if (w) try { w.close(); } catch (x) {} alert('Simülasyon açılamadı. Bağlantını kontrol edip yeniden dene.'); })
+      .then(function () { if (el) el.disabled = false; });
+  }
+  $app.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-gozlem]');
+    if (b) { e.preventDefault(); e.stopPropagation(); gozlemAc(b.dataset.no, b.dataset.gozlem, b); }
+  });
+  function gozlemSayfa(g) {
+    var veli = g === 'veli';
+    var siniflar = Array.from(new Set(OGRENCI.map(function (o) { return o.sinif; }).filter(Boolean))).sort();
+    if (GZ.sinif !== 'hepsi' && siniflar.indexOf(GZ.sinif) < 0) GZ.sinif = 'hepsi';
+    $app.innerHTML = '<div class="og-filtre og-alt-sekme">' + [['/gozlem/veli', 'veli', '👨‍👩‍👧 Veli gözünden'], ['/gozlem/ogrenci', 'ogrenci', '🎒 Öğrenci gözünden']].map(function (s) {
+        return '<button data-gsek="' + s[0] + '" class="' + (g === s[1] ? 'on' : '') + '">' + s[2] + '</button>'; }).join('') + '</div>' +
+      '<div class="cl-baslik"><h1>' + (veli ? '👨‍👩‍👧 Veli gözünden' : '🎒 Öğrenci gözünden') + '</h1><p>' +
+      (veli ? 'Bir öğrenci seçin: site yeni sekmede, o öğrencinin velisi giriş yapmış gibi açılır. Veli ana sayfada sınav sonuçlarını ve dönem raporunu (Veli Portalı), LGS ilerlemesini ve çocuğunun çalışma takibini görür.'
+            : 'Bir öğrenci seçin: site yeni sekmede, o öğrenci giriş yapmış gibi açılır. Öğrenci yalnız kendi sınıfını görür: bu haftanın LGS seti, konu anlatımları, alıştırmalar, sınava hazırlık, ödev gönder.') + '</p></div>' +
+      '<div class="cl-panel eh-cam" style="margin-top:4px;font-size:14px;line-height:1.5">👁 <b>Simülasyonda hiçbir şey kaydedilmez:</b> Veli girişleri listesine yazılmaz; alıştırma sonuçları, LGS cevapları ve kelime tekrarı sunucuda geri alınır; ödev gönderilemez. ' +
+      'Sayfanın altındaki mor çubuktan veli/öğrenci gözü arasında geçebilir ya da çıkabilirsiniz. Simülasyon 4 saat sonra kendiliğinden kapanır.</div>' +
+      '<div class="og-filtre">' + ['hepsi'].concat(siniflar).map(function (s) { return '<button data-gs="' + esc(s) + '" class="' + (s === GZ.sinif ? 'on' : '') + '">' + (s === 'hepsi' ? 'Bütün sınıflar' : esc(s)) + '</button>'; }).join('') + '</div>' +
+      '<div style="margin-top:12px"><input id="gz-ara" type="search" placeholder="Ad ya da okul no ile ara" autocomplete="off" value="' + esc(GZ.ara) + '" style="font:inherit;font-size:15px;width:100%;max-width:360px;padding:10px 14px;border-radius:12px;border:1.5px solid rgba(28,53,99,.18);background:#fff"></div>' +
+      '<div class="og-kutu eh-cam"><table class="og-tablo"><thead><tr><th>Öğrenci</th><th>Sınıf</th><th></th></tr></thead><tbody id="gz-liste"></tbody></table></div>';
+    var ciz = function () {
+      var a = trKucuk(GZ.ara);
+      var l = OGRENCI.filter(function (o) { return (GZ.sinif === 'hepsi' || o.sinif === GZ.sinif) && (!a || trKucuk(o.ad).indexOf(a) >= 0 || noSade(o.no).indexOf(noSade(a)) === 0); })
+        .sort(function (x, y) { return String(x.sinif || '~').localeCompare(String(y.sinif || '~'), 'tr') || String(x.ad).localeCompare(String(y.ad), 'tr'); });
+      document.getElementById('gz-liste').innerHTML = l.length ? l.map(function (o) {
+        return '<tr><td><b>' + esc(o.ad) + '</b> <span class="sol">' + esc(noSade(o.no)) + '</span></td><td>' + (esc(o.sinif) || '<span class="sol">—</span>') + '</td>' +
+          '<td style="text-align:right"><button type="button" class="og-gz-ac" data-gozlem="' + g + '" data-no="' + esc(noSade(o.no)) + '">' + (veli ? '👨‍👩‍👧 Velisi olarak aç ↗' : '🎒 Öğrenci olarak aç ↗') + '</button></td></tr>';
+      }).join('') : '<tr><td colspan="3" class="sol">Bu aramaya uyan öğrenci yok.</td></tr>';
+    };
+    ciz();
+    $app.querySelectorAll('[data-gsek]').forEach(function (b) { b.onclick = function () { history.replaceState(history.state, '', adres(b.dataset.gsek)); yonlendir(); }; });
+    $app.querySelectorAll('[data-gs]').forEach(function (b) { b.onclick = function () { GZ.sinif = b.dataset.gs; gozlemSayfa(g); }; });
+    var ara = document.getElementById('gz-ara');
+    ara.oninput = function () { GZ.ara = ara.value; ciz(); };
+  }
+
   // ---------- ↩ tarayıcının Geri tuşu: her ekranın kendi adresi (#/lgs, #/lgs/123, #/ogrenci/123, #/veli …) ----------
   // Ekrana geçiş history.pushState ile; Geri tuşu (popstate) bir önceki ekranı çizer ve kaydırma yerini geri getirir. Sayfa noindex: Google'a etkisi yok.
   var KAYDIR = {};
@@ -846,6 +910,7 @@
       else rpc('lgs_ogretmen_ozet', { p_token: token, p_sinif: LGS_SINIF }).then(function (o) { if (o === null) return oturumBitti(); LGS = o; lgsOgrenci(m[1]); });
     }
     else if (r === '/lgs') lgs();
+    else if ((m = /^\/gozlem(?:\/(veli|ogrenci))?$/.exec(r))) gozlemSayfa(m[1] || 'veli');
     else if ((m = /^\/ogrenci\/(\w+)$/.exec(r))) ogrenci(m[1]);
     else if ((m = /^\/veli\/(\w+)$/.exec(r))) girisKisi(m[1]);
     else if (r === '/veli') girisTakip();
