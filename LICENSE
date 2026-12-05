@@ -19,16 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Scope: this license covers the source code only (HTML, CSS, JavaScript,
-Python and SQL files). It does NOT cover the following, which are excluded:
-
-- Learning content and data derived from Ministry of National Education (MEB)
-  textbooks: calisma/veri/, ingilizce/, kelimeler/ (vocabulary lists,
-  worksheets, grammar texts and their images).
-- Logos, icons, images and videos: ortak/logo/, ortak/simge/, logo-src/,
-  calisma/oyun/maskot/, calisma/oyun/penalti/, calisma/oyun/stadyum.jpg.
-- Fonts in calisma/fonts/ and ortak/fonts/, which keep their own licenses
-  (SIL Open Font License).

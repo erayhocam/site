@@ -8,7 +8,7 @@
 
 ## Lisans / License
 
-Kaynak kod (HTML, CSS, JS, Python, SQL) MIT lisanslıdır; ayrıntı ve kapsam `LICENSE` dosyasında.
+Kaynak kod (HTML, CSS, JS, Python, SQL) MIT lisanslıdır; metin `LICENSE`, kapsam `NOTICE` dosyasında.
 MEB ders kitaplarından gelen içerik (`calisma/veri/`, `ingilizce/`, `kelimeler/`), logo, görsel, video ve yazı tipleri lisansa dahil değildir.
 
-The source code is MIT-licensed (see `LICENSE` for scope). Textbook-derived content, logos, images, videos and fonts are excluded.
+The source code is MIT-licensed (see `LICENSE`; scope in `NOTICE`). Textbook-derived content, logos, images, videos and fonts are excluded.
