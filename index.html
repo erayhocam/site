@@ -191,7 +191,7 @@
       </form>
     </div>
     <div class="k-misafir" id="k-misafir"><span id="k-misafir-yazi">👋 Misafir olarak geziyorsun.</span><button type="button" class="ad-degis" id="k-misafir-ad">✏️ Adım</button><button type="button" data-rol="ogrenci"><img src="/ortak/simge/giris-ogrenci.webp?v=2" alt="" width="26" height="26">Öğrenci girişi yap</button></div>
-    <p>5–8. sınıf İngilizce için temalara göre konu anlatımları ve kelime listeleri (PDF); çalışma kâğıtları, kelime alıştırmaları ve oyunlar; yazılı sınavlara hazırlık soruları ve ödev gönderme. Veliler de çocuklarının sınav sonuçlarını ve gelişim raporlarını buradan görür.</p>
+    <p>5–8. sınıf İngilizce: konu anlatımları, kelime listeleri, alıştırmalar, oyunlar ve yazılı hazırlık soruları. Veliler çocuklarının sonuçlarını buradan görür.</p>
     <div class="eh-arama-yer" data-arama></div>   <!-- 🔍 site içi arama (/ortak/arama.js; dizin /ingilizce/arama.json) -->
   </section>
 
@@ -201,7 +201,7 @@
   <div class="genel">
   <h2 class="grup-baslik">Veliler için</h2>
   <div class="kartlar">
-    <a class="kart buyuk eh-cam petrol" href="/veli/">
+    <a class="kart buyuk tam eh-cam petrol" href="/veli/">
       <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
       <div class="metin">
         <h3>Veli Portalı</h3>
@@ -209,16 +209,11 @@
         <span class="git">Giriş yap <span aria-hidden="true">→</span></span>
       </div>
     </a>
-    <a class="kart eh-cam bronz" href="/sinav/">
-      <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h6"/></svg></span>
-      <h3>Sınava Hazırlık</h3>
-      <p>5–8. sınıf yazılı formatında çalışma soruları ve cevap anahtarları.</p>
-      <span class="git">Sorulara git <span aria-hidden="true">→</span></span>
-    </a>
   </div>
 
   <h2 class="grup-baslik">Öğrenciler için</h2>
-  <!-- Önce öğren (Konu Anlatımları, Kelime Listeleri), sonra pratik yap (Alıştırmalar); her büyük kartın yanında bir küçük kart -->
+  <!-- Önce öğren (Konu Anlatımları, Kelime Listeleri), sonra pratik yap (Alıştırmalar, Sınava Hazırlık); her büyük kartın yanında bir küçük kart.
+       Satırlar: Konu+Kelime · Alıştırmalar+Sınava Hazırlık · LGS+Ödev Gönder (Sınava Hazırlık 05.12.2026'da "Veliler için"den taşındı) -->
   <div class="kartlar ogrenci">
     <a class="kart buyuk eh-cam mercan" href="/ingilizce/">
       <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span>
@@ -242,13 +237,19 @@
         <span class="git">Alıştırmaya başla <span aria-hidden="true">→</span></span>
       </div>
     </a>
+    <a class="kart eh-cam bronz" href="/sinav/">
+      <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h6"/></svg></span>
+      <h3>Sınava Hazırlık</h3>
+      <p>5–8. sınıf yazılı formatında çalışma soruları ve cevap anahtarları.</p>
+      <span class="git">Sorulara git <span aria-hidden="true">→</span></span>
+    </a>
     <a class="kart eh-cam bronz" href="/lgs/">
       <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg></span>
       <h3>LGS Yolculuğu</h3>
       <p>5–8. sınıflar için: her hafta sana özel 20 LGS tipi soru. Okul numaran ve PIN'inle gir.</p>
       <span class="git">Yolculuğa başla <span aria-hidden="true">→</span></span>
     </a>
-    <a class="kart buyuk tam eh-cam mor" href="/sinav/odev/">
+    <a class="kart buyuk eh-cam mor" href="/sinav/odev/">
       <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
       <div class="metin">
         <h3>Ödev Gönder</h3>
