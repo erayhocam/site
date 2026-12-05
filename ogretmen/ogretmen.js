@@ -80,7 +80,7 @@
     return Promise.all([fetch('/calisma/veri/temalar.json?v=2').then(function (r) { return r.json(); }), rpc('ogretmen_ozet', { p_token: token })]).then(function (r) {
       r[0].forEach(function (t) { TEMA[t.kod] = t; });
       if (r[1] === null) return oturumBitti();
-      OGRENCI = r[1]; liste();
+      OGRENCI = r[1]; yonlendir();
     }).catch(function () { $app.innerHTML = '<p class="cl-yukleniyor">Yüklenemedi. Sayfayı yenile.</p>'; });
   }
 
@@ -109,12 +109,12 @@
       }).join('') + '</tbody></table></div>';
     $app.querySelectorAll('.og-filtre button[data-s]').forEach(function (b) { b.onclick = function () { sinifFiltre = b.dataset.s; liste(); }; });
     $app.querySelectorAll('th[data-o]').forEach(function (th) { th.onclick = function () { siralama = th.dataset.o; liste(); }; });
-    $app.querySelectorAll('tr.tik').forEach(function (tr) { tr.onclick = function () { ogrenci(tr.dataset.no); }; });
-    document.getElementById('son-btn').onclick = sonEtkinlikler;
-    document.getElementById('ziy-btn').onclick = function () { ziyaretler(30); };
-    document.getElementById('veli-btn').onclick = function () { girisTakip(); };
-    document.getElementById('ana-btn').onclick = function () { analiz(); };
-    document.getElementById('lgs-btn').onclick = function () { lgs(true); };
+    $app.querySelectorAll('tr.tik').forEach(function (tr) { tr.onclick = function () { git('/ogrenci/' + tr.dataset.no); }; });
+    document.getElementById('son-btn').onclick = function () { git('/son'); };
+    document.getElementById('ziy-btn').onclick = function () { git('/ziyaret'); };
+    document.getElementById('veli-btn').onclick = function () { GT_VERI = null; git('/veli'); };
+    document.getElementById('ana-btn').onclick = function () { git('/analiz'); };
+    document.getElementById('lgs-btn').onclick = function () { LGS = null; git('/lgs'); };
   }
 
   // ---------- 📊 sınav analizi (deneme + kazanım takip + yazılı; hesap sunucuda: ogretmen_sinav_analizi) ----------
@@ -199,7 +199,7 @@
       kutu('❗ En çok yanlış ya da boş bırakılan konular', 'O konudan soru gelen öğrencilerin yüzde kaçı en az bir soruda yanlış/boş bıraktı (en az 3 öğrenci). 🧪 deneme · 📝 kazanım takip sınavı.', konuHtml) +
       kutu('📘 Yazılı kazanımları', 'Dönem raporundaki kazanım başarısının şube ortalaması, en zayıftan.', raporHtml) + '</div>' +
       kutu('👀 Dikkat edilmesi gereken öğrenciler', 'Son denemeye katılmayanlar, son denemede İngilizce bölümünü boş bırakanlar ve katıldığı son iki denemede neti 2 ya da daha çok düşenler. Satıra dokununca bütün denemeleri açılır.', dikkatHtml);
-    document.getElementById('geri').onclick = function (e) { e.preventDefault(); liste(); };
+    document.getElementById('geri').onclick = function (e) { e.preventDefault(); geri('/'); };
     document.getElementById('yenile-btn').onclick = function () { ANALIZ = null; analiz(); };
     $app.querySelectorAll('.og-filtre button[data-a]').forEach(function (b) { b.onclick = function () { analiz(b.dataset.a); }; });
     $app.querySelectorAll('tr.tik[data-i]').forEach(function (tr) { tr.onclick = function () { var x = $app.querySelector('tr.og-ac[data-i="' + tr.dataset.i + '"]'); if (x) x.hidden = !x.hidden; }; });
@@ -209,6 +209,7 @@
   var LGS_SINIFLAR = [5, 6, 7, 8];   // soruları yüklenmiş sınıflar (araclar/lgs_yukle.py)
   var LGS = null, LGS_SINIF = (function () { try { return +sessionStorage.getItem('eh-og-lgs-sinif') || 6; } catch (e) { return 6; } })(), lgsSira = 'zor';
   var lgsKatSira = 'son';
+  function lgsAyarAcik() { try { return !!sessionStorage.getItem('eh-og-lgs-ayar'); } catch (e) { return false; } }
   // LGS'ye son bakış zamanı (sınıf başına, bu cihazda). Sekmede ilk açılışta önceki bakış saklanır; ↻ Yenile "yeni" işaretlerini silmesin.
   function lgsBakis() {
     var a = 'eh-og-lgs-bakis-' + LGS_SINIF, onceki = null;
@@ -312,14 +313,19 @@
       '<div class="og-ozet"><div class="eh-cam"><b>' + aktif.length + '</b><span>katılan öğrenci</span></div><div class="eh-cam"><b>' + bitiren + '</b><span>bu hafta bitiren</span></div>' +
       '<div class="eh-cam"><b>' + acikTema.length + '/' + TM.length + '</b><span>açık tema</span></div><div class="eh-cam"><b>' + L.soru_sayisi_toplam + '</b><span>soru havuzu</span></div></div>' +
       '<div class="og-filtre">' + LGS_SINIFLAR.map(function (n) { return '<button data-lsinif="' + n + '" class="' + (n === LGS_SINIF ? 'on' : '') + '">' + n + '. sınıf</button>'; }).join('') + '</div>' +
-      '<div class="og-filtre"><button id="lgs-deneme">🧪 ' + LGS_SINIF + '. sınıf deneme öğrencisi olarak aç</button><button id="lgs-yenile">↻ Yenile</button></div>' +
-      lgsKutu('⚙️ Ayarlar', '', ayarHtml) +
-      lgsKutu('📚 Temalar', 'Sınıfta işlediğin temayı aç. Açtığın temadan sonraki setlere 4 "yeni tema" sorusu gelir; kapalı temalardan soru gelmez. Bu haftanın setini almış öğrencininki değişmez.', temaHtml) +
+      '<div class="og-filtre"><button id="lgs-deneme">🧪 ' + LGS_SINIF + '. sınıf deneme öğrencisi olarak aç</button><button id="lgs-yenile">↻ Yenile</button><button id="lgs-ayar-git">⚙️ Ayarlar ve temalar</button></div>' +
       lgsKutu('👥 Katılımcılar', (yeniSay ? '<b style="color:#166534">' + yeniSay + ' öğrencide son bakışından beri hareket var (yeşil "yeni").</b> ' : '') +
         'Satıra dokun, öğrencinin haftalarını ve kazanım haritasını gör. Durdurulan öğrenciye yeni set gelmez; geçmişi silinmez.', katHtml) +
-      lgsKutu('🎯 Kazanımlar', '"Öğrenen": iki farklı haftada üst üste doğru yapan katılımcı sayısı. "Doğru": bitmiş setlerdeki bütün cevapların doğru yüzdesi.', kzHtml);
+      lgsKutu('🎯 Kazanımlar', '"Öğrenen": iki farklı haftada üst üste doğru yapan katılımcı sayısı. "Doğru": bitmiş setlerdeki bütün cevapların doğru yüzdesi.', kzHtml) +
+      // ⚙️ katılım/süre ve tema aç-kapa en altta, kapalı bölmede (açık/kapalı hâli sekmede hatırlanır: tema değişince sayfa yeniden çizilir)
+      '<details id="lgs-ayarlar" class="og-kutu eh-cam og-bolme"' + (lgsAyarAcik() ? ' open' : '') + '><summary>⚙️ Ayarlar ve temalar <span class="sol">· katılım ' + (a.katilima_acik ? 'açık' : 'kapalı') +
+        ' · ' + acikTema.length + '/' + TM.length + ' tema açık · ' + (a.sure_dk || '') + ' dk</span></summary>' +
+        '<h3 style="margin:14px 0 0;color:var(--eh-lacivert)">Ayarlar</h3>' + ayarHtml +
+        '<h3 style="margin:22px 0 0;color:var(--eh-lacivert)">📚 Temalar</h3><p class="sol" style="margin:4px 0 10px;font-size:13px">Sınıfta işlediğin temayı aç. Açtığın temadan sonraki setlere 4 "yeni tema" sorusu gelir; kapalı temalardan soru gelmez. Bu haftanın setini almış öğrencininki değişmez.</p>' + temaHtml + '</details>';
+    document.getElementById('lgs-ayarlar').ontoggle = function () { try { sessionStorage.setItem('eh-og-lgs-ayar', this.open ? '1' : ''); } catch (x) {} };
+    document.getElementById('lgs-ayar-git').onclick = function () { var d = document.getElementById('lgs-ayarlar'); d.open = true; d.scrollIntoView({ block: 'start' }); };
 
-    document.getElementById('geri').onclick = function (e) { e.preventDefault(); liste(); };
+    document.getElementById('geri').onclick = function (e) { e.preventDefault(); geri('/'); };
     document.getElementById('lgs-yenile').onclick = function () { lgs(true); };
     $app.querySelectorAll('button[data-lsinif]').forEach(function (b) {
       b.onclick = function () { LGS_SINIF = +b.dataset.lsinif; try { sessionStorage.setItem('eh-og-lgs-sinif', LGS_SINIF); } catch (x) {} lgs(true); };
@@ -355,7 +361,7 @@
         rpc('lgs_ogretmen_katilimci', { p_token: token, p_no: no, p_durum: dur ? 'durduruldu' : 'aktif' }).then(function (ok) { if (!ok) throw 0; lgs(true); }).catch(lgsHata);
       };
     });
-    $app.querySelectorAll('tr.tik[data-lgs]').forEach(function (tr) { tr.onclick = function () { lgsOgrenci(tr.dataset.lgs); }; });
+    $app.querySelectorAll('tr.tik[data-lgs]').forEach(function (tr) { tr.onclick = function () { git('/lgs/' + tr.dataset.lgs); }; });
     $app.querySelectorAll('button[data-ls]').forEach(function (b) { b.onclick = function () { lgsSira = b.dataset.ls; lgs(); }; });
     $app.querySelectorAll('button[data-lks]').forEach(function (b) { b.onclick = function () { lgsKatSira = b.dataset.lks; lgs(); }; });
   }
@@ -406,7 +412,7 @@
         '<div class="cl-baslik"><h1>' + esc(o.ad || no) + '</h1><p>' + esc(d.sube || '') + ' · Okul no ' + esc(no) + ' · ' + durum + ' · ' + ogrendi + '/' + (d.harita || []).length + ' kazanım öğrenildi' + (d.seri ? ' · 🔥 ' + d.seri + ' hafta seri' : '') + '</p></div>' +
         lgsKutu('🗺️ Kazanım haritası', '', haritaHtml) +
         (setler || '<div class="cl-panel eh-cam" style="margin-top:16px">Henüz set yok.</div>');
-      document.getElementById('geri').onclick = function (e) { e.preventDefault(); lgs(); };
+      document.getElementById('geri').onclick = function (e) { e.preventDefault(); geri('/lgs'); };
       $app.querySelectorAll('.og-set-bas').forEach(function (h) {
         h.onclick = function () { var x = $app.querySelector('.og-set[data-set="' + h.dataset.set + '"]'); x.hidden = !x.hidden; h.lastChild.textContent = x.hidden ? 'aç ▾' : 'kapat ▴'; };
       });
@@ -491,7 +497,7 @@
         '<div class="cl-baslik"><h1>' + esc(o.ad) + '</h1><p>' + esc(o.sinif || '') + ' · Okul no ' + esc(no) + ' · ' + k.length + ' etkinlik</p></div>' +
         (k.some(function (x) { return x.etkinlik === 'kagit'; }) ? beceriOzeti(k) : '') +
         (k.length ? satirlar(k, false) : '<div class="cl-panel eh-cam" style="margin-top:16px">Bu öğrenci henüz giriş yapıp çalışmadı.</div>');
-      document.getElementById('geri').onclick = function (e) { e.preventDefault(); liste(); };
+      document.getElementById('geri').onclick = function (e) { e.preventDefault(); geri('/'); };
     });
   }
 
@@ -501,7 +507,7 @@
       if (k === null) return oturumBitti();
       $app.innerHTML = '<nav class="cl-yol"><a href="#" id="geri">‹ Bütün öğrenciler</a></nav><div class="cl-baslik"><h1>Son etkinlikler</h1><p>Bütün öğrencilerin en yeni 300 etkinliği.</p></div>' +
         (k.length ? satirlar(k, true) : '<div class="cl-panel eh-cam" style="margin-top:16px">Henüz kayıt yok.</div>');
-      document.getElementById('geri').onclick = function (e) { e.preventDefault(); liste(); };
+      document.getElementById('geri').onclick = function (e) { e.preventDefault(); geri('/'); };
     });
   }
 
@@ -568,7 +574,7 @@
             return '<div title="' + s + ':00 — ' + v + ' görüntüleme" style="flex:1;height:' + Math.max(2, Math.round(66 * v / enSaat)) + 'px;border-radius:3px;background:' + (v ? 'var(--eh-mor)' : 'rgba(28,53,99,.08)') + '"></div>'; }).join('') +
           '</div><div class="sol" style="display:flex;justify-content:space-between;font-size:11px;margin-top:4px"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>') +
         '</div>';
-      document.getElementById('geri').onclick = function (e) { e.preventDefault(); liste(); };
+      document.getElementById('geri').onclick = function (e) { e.preventDefault(); geri('/'); };
       $app.querySelectorAll('.og-filtre button[data-g]').forEach(function (b) { b.onclick = function () { ziyaretler(+b.dataset.g); }; });
     });
   }
@@ -638,13 +644,13 @@
             return '<div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-top:1px solid var(--eh-cizgi);font-size:14px"><span>' + esc(o.ad) + ' <span class="sol">' + esc(o.no) + '</span></span><span class="sol">' + esc(o.sinif) + '</span></div>';
           }).join('') + '</details>' : '<p class="sol">Hepsi en az bir kez girmiş.</p>') + '</div>' : '') +
       '</div>';
-    document.getElementById('geri').onclick = function (e) { e.preventDefault(); liste(); };
+    document.getElementById('geri').onclick = function (e) { e.preventDefault(); geri('/'); };
     document.getElementById('gt-yenile').onclick = function () { GT_VERI = null; girisTakip(); };
     $app.querySelectorAll('button[data-gg]').forEach(function (b) { b.onclick = function () { girisTakip({ g: b.dataset.gg }); }; });
     $app.querySelectorAll('button[data-gd]').forEach(function (b) { b.onclick = function () { girisTakip({ gun: +b.dataset.gd }); }; });
     $app.querySelectorAll('button[data-gc]').forEach(function (b) { b.onclick = function () { girisTakip({ sinif: b.dataset.gc }); }; });
     $app.querySelectorAll('th[data-gs]').forEach(function (h) { h.onclick = function () { girisTakip({ sira: h.dataset.gs }); }; });
-    $app.querySelectorAll('tr.tik[data-gno]').forEach(function (tr) { tr.onclick = function () { girisKisi(tr.dataset.gno); }; });
+    $app.querySelectorAll('tr.tik[data-gno]').forEach(function (tr) { tr.onclick = function () { git('/veli/' + tr.dataset.gno); }; });
   }
 
   function girisKisi(no) {
@@ -680,9 +686,42 @@
         '<div class="cl-baslik"><h1>' + esc(ad) + '</h1><p>' + esc(sinif) + (sinif ? ' · ' : '') + 'Okul no ' + esc(no) + ' · ' + veliGun + ' gün veli görünümünde giriş · ' +
         'bu numarayla yapılan bütün girişler (veli ve öğrenci görünümü), en yeni önce</p></div>' +
         (gunHtml || '<div class="cl-panel eh-cam" style="margin-top:16px">Bu numarayla giriş kaydı yok.</div>');
-      document.getElementById('geri').onclick = function (e) { e.preventDefault(); girisTakip(); };
+      document.getElementById('geri').onclick = function (e) { e.preventDefault(); geri('/veli'); };
     }).catch(function () { $app.innerHTML = '<p class="cl-yukleniyor">Yüklenemedi. Sayfayı yenile.</p>'; });
   }
+
+  // ---------- ↩ tarayıcının Geri tuşu: her ekranın kendi adresi (#/lgs, #/lgs/123, #/ogrenci/123, #/veli …) ----------
+  // Ekrana geçiş history.pushState ile; Geri tuşu (popstate) bir önceki ekranı çizer ve kaydırma yerini geri getirir. Sayfa noindex: Google'a etkisi yok.
+  var KAYDIR = {};
+  function rota() { return (location.hash || '').replace(/^#/, '') || '/'; }
+  function adres(r) { return r === '/' ? location.pathname : '#' + r; }
+  function git(r) {
+    KAYDIR[rota()] = window.scrollY;
+    history.pushState({ og: 1 }, '', adres(r));
+    window.scrollTo(0, 0); yonlendir();
+  }
+  function geri(ust) {   // sayfadaki "‹ …" bağlantısı: içeriden geldiysek tarayıcının Geri'si gibi, doğrudan açıldıysa üst ekrana
+    if (history.state && history.state.og) { history.back(); return; }
+    history.replaceState(null, '', adres(ust)); yonlendir();
+  }
+  function yonlendir(geriDondu) {
+    if (!token) return;
+    var r = rota(), m;
+    if ((m = /^\/lgs\/(\w+)$/.exec(r))) {
+      if (LGS) lgsOgrenci(m[1]);
+      else rpc('lgs_ogretmen_ozet', { p_token: token, p_sinif: LGS_SINIF }).then(function (o) { if (o === null) return oturumBitti(); LGS = o; lgsOgrenci(m[1]); });
+    }
+    else if (r === '/lgs') lgs();
+    else if ((m = /^\/ogrenci\/(\w+)$/.exec(r))) ogrenci(m[1]);
+    else if ((m = /^\/veli\/(\w+)$/.exec(r))) girisKisi(m[1]);
+    else if (r === '/veli') girisTakip();
+    else if (r === '/son') sonEtkinlikler();
+    else if (r === '/ziyaret') ziyaretler(30);
+    else if (r === '/analiz') analiz();
+    else liste();
+    if (geriDondu && KAYDIR[r] != null) { var y = KAYDIR[r]; setTimeout(function () { window.scrollTo(0, y); }, 0); }
+  }
+  window.addEventListener('popstate', function () { yonlendir(true); });
 
   menuCiz();
   if (token) ana(); else girisGoster();
