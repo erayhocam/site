@@ -1,5 +1,5 @@
 /* 🔍 Eray Hocam · site içi arama — sayfadaki her [data-arama] kutusunu doldurur.
-   Dizin: /ingilizce/arama.json (araclar/seo_sayfalar.py üretir): konular, temalar, kelimeler.
+   Dizin: /ingilizce/arama.json (araclar/seo_sayfalar.py üretir): konular, temalar, kelimeler, çalışma kâğıtları, deneme sınavları.
    Arama tamamen tarayıcıda yapılır; ne arandığı hiçbir yere gönderilmez ve kaydedilmez.
    Türkçe karakter ve büyük/küçük harf farkı aramayı etkilemez ("gecmis" → "Geçmiş Zaman"); İngilizce dil bilgisi adları da bulunur ("past simple").
    Eski Safari için ES5 (?. ve ?? yok). */
@@ -39,6 +39,8 @@
       var hepsi = [];
       T.forEach(function (t) { hepsi.push({ tur: 'tema', b: t.ad, a: t.tr + ' · ' + t.sinif + '. sınıf', yol: t.yol, s: t.sinif, n1: duz(t.ad + ' ' + t.tr), n2: '' }); });
       j.K.forEach(function (k) { var t = T[k[2]]; hepsi.push({ tur: 'konu', b: k[0], a: k[1], yol: t.yol + k[3], s: t.sinif, tema: t.ad, n1: duz(k[0]), n2: duz(k[1]) }); });
+      (j.S || []).forEach(function (x) { hepsi.push({ tur: 'sinav', b: x[0], a: x[1], yol: x[3], s: x[2], n1: duz(x[0]), n2: duz(x[1] + ' yazili sinav deneme hazirlik sorulari exam test') }); });
+      (j.C || []).forEach(function (c) { var t = T[c[2]]; hepsi.push({ tur: 'kagit', b: c[0], a: c[1], yol: '/calisma/#/t/' + c[3] + '/ks/' + c[4], s: t.sinif, tema: t.ad, n1: duz(c[0]), n2: duz(c[1] + ' calisma kagit worksheet ' + t.ad + ' ' + t.tr) }); });
       j.W.forEach(function (w) { var t = T[w[2]]; hepsi.push({ tur: 'kelime', b: w[0], a: w[1], yol: t.k + '#kelime-' + w[3], s: t.sinif, tema: t.ad, n1: duz(w[0]), n2: duz(w[1]) }); });
       DIZIN = hepsi;
       return hepsi;
@@ -74,7 +76,7 @@
       if (en > 0) bulunan.push({ o: o, p: en });
     });
     bulunan.sort(function (a, b) { return b.p - a.p || a.o.s - b.o.s; });
-    var grup = { konu: [], tema: [], kelime: [] }, sinir = { konu: 8, tema: 4, kelime: 8 }, ayni = {};
+    var grup = { konu: [], tema: [], sinav: [], kagit: [], kelime: [] }, sinir = { konu: 8, tema: 4, sinav: 6, kagit: 5, kelime: 8 }, ayni = {};
     bulunan.forEach(function (x) {
       var o = x.o, g = grup[o.tur];
       if (o.tur === 'kelime') {   // aynı kelime birçok temada geçer: bir kez göster, temaları alt satırda say
@@ -90,9 +92,10 @@
   }
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  var BASLIK = { konu: '📖 Konu anlatımları', tema: '🗂️ Temalar', kelime: '🔤 Kelimeler' };
+  var BASLIK = { konu: '📖 Konu anlatımları', tema: '🗂️ Temalar', sinav: '✏️ Deneme sınavları', kagit: '📝 Çalışma kâğıtları', kelime: '🔤 Kelimeler' };
+  var SIRA = ['konu', 'tema', 'sinav', 'kagit', 'kelime'];
   function satir(o) {
-    var alt = o.tur === 'tema' ? o.a : o.tur === 'konu' ? (o.a ? o.a + ' · ' : '') + o.tema
+    var alt = o.tur === 'tema' || o.tur === 'sinav' ? o.a : o.tur === 'konu' || o.tur === 'kagit' ? (o.a ? o.a + ' · ' : '') + o.tema
       : o.tema + ' kelimeleri' + (o.diger && o.diger.length ? ' · ayrıca ' + o.diger.slice(0, 2).join(', ') + (o.diger.length > 2 ? ' ve ' + (o.diger.length - 2) + ' temada daha' : '') : '');
     return '<a class="ar-sonuc" href="' + esc(o.yol) + '"><span class="ar-sinif ar-s' + o.s + '">' + o.s + '</span><span class="ar-metin"><b>' + esc(o.b) +
       (o.tur === 'kelime' ? '</b> — ' + esc(o.a) : '</b>') + '<small>' + esc(alt) + '</small></span></a>';
@@ -119,8 +122,8 @@
 
   Array.prototype.forEach.call(yerler, function (yer) {
     yer.innerHTML = '<div class="ar-kutu" role="search"><span class="ar-ikon" aria-hidden="true">🔍</span>' +
-      '<input type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Sitede ara: konu ya da kelime" ' +
-      'placeholder="Konu ya da kelime ara: geçmiş zaman, past simple, library…"></div><div class="ar-sonuclar" hidden></div>';
+      '<input type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Sitede ara: konu, kelime, çalışma kâğıdı ya da deneme sınavı" ' +
+      'placeholder="Konu, kelime, kâğıt ya da sınav ara: geçmiş zaman, library, 7. sınıf yazılı…"></div><div class="ar-sonuclar" hidden></div>';
     var inp = yer.querySelector('input'), kutu = yer.querySelector('.ar-sonuclar'), zaman = null;
     function goster() {
       var q = inp.value;
@@ -128,7 +131,7 @@
       yukle().then(function () {
         if (inp.value !== q) return;
         var g = ara(q), h = '';
-        ['konu', 'tema', 'kelime'].forEach(function (t) { if (g[t].length) h += '<div class="ar-grup">' + BASLIK[t] + '</div>' + g[t].map(satir).join(''); });
+        SIRA.forEach(function (t) { if (g[t].length) h += '<div class="ar-grup">' + BASLIK[t] + '</div>' + g[t].map(satir).join(''); });
         kutu.innerHTML = h || '<div class="ar-bos">Sonuç bulunamadı. Başka bir yazılışla ya da Türkçe/İngilizce dene.</div>';
         kutu.hidden = false;
       }, function () { kutu.innerHTML = '<div class="ar-bos">Arama şu an yüklenemedi. Sayfayı yenileyip tekrar dene.</div>'; kutu.hidden = false; });

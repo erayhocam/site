@@ -27,7 +27,7 @@ KELIME_PDF_SURUM = "2"   # kelime sayfasının yazdırma düzeni (seo_ek/ingiliz
 EK = os.path.join(KOK, "araclar", "seo_ek")
 SITE = "https://erayhocam.com"
 SURUM = "8"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
-ARAMA_SURUM = "2"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
+ARAMA_SURUM = "3"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()
 
@@ -359,8 +359,10 @@ def main():
     say = {"tema": 0, "konu": 0, "kelime": 0}
     yollar = {}
     # 🔍 arama dizini (küçük olsun diye diziler): T temalar [ad, Türkçe ad, sınıf, adres, kelime listesi adresi] · K konular [Türkçe, İngilizce, tema sırası, adres eki]
-    #    W kelimeler [İngilizce, Türkçe, tema sırası, kategori sırası]  → /ingilizce/arama.json, /ortak/arama.js okur
-    arama = {"T": [], "K": [], "W": []}
+    #    W kelimeler [İngilizce, Türkçe, tema sırası, kategori sırası]
+    #    C çalışma kâğıtları [ad, etiket, tema sırası, tema kodu, kâğıt kimliği] → /calisma/#/t/<kod>/ks/<kimlik>
+    #    S deneme sınavları [başlık, temalar, sınıf, adres] (sinav-hazirlik/veri.js; 05.12.2026)  → /ingilizce/arama.json, /ortak/arama.js okur
+    arama = {"T": [], "K": [], "W": [], "C": [], "S": []}
 
     # Aynı sınıfta birden çok temada geçen konu adları (ör. 5. sınıf "There is / There are" iki temada):
     # bunların sayfa başlığına tema adı eklenir, yoksa Google aynı başlıklı iki sayfa görür (05.12.2026).
@@ -399,6 +401,8 @@ def main():
                 if (w[0].lower(), w[1]) not in goruldu:
                     goruldu.add((w[0].lower(), w[1]))
                     arama["W"].append([w[0], w[1], ti, ci])
+        for x in t.get("kagitlar", []):
+            arama["C"].append([x.get("ad") or x["baslik"], x.get("etiket") or x.get("alt") or x["baslik"], ti, kod, x["id"]])
         ayni = [x for x in temalar if x["sinif"] == sinif]
         j = ayni.index(t)
         onceki = (ayni[j - 1], tyol[ayni[j - 1]["kod"]]) if j else None
@@ -497,10 +501,6 @@ def main():
                              [("Ana sayfa", "/"), ("İngilizce", "/ingilizce/")], govde))
     adresler.insert(0, ("/ingilizce/", "0.9"))
 
-    # 🔍 arama dizini
-    with open(os.path.join(CIKTI, "arama.json"), "w", encoding="utf-8", newline="\n") as f:
-        json.dump(arama, f, ensure_ascii=False, separators=(",", ":"))
-
     # uygulamanın (/calisma/) bu sayfalara bağlanması için adres listesi
     with open(os.path.join(VERI, "ingilizce_yollar.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(yollar, f, ensure_ascii=False, separators=(",", ":"))
@@ -511,6 +511,20 @@ def main():
             f = os.path.join(SINAV_KOK, d, "index.html")
             if os.path.isfile(f) and open(f, encoding="utf-8").read(80).startswith("<!-- Otomatik üretildi: _araclar/sinav_sayfalari.js"):
                 adresler.append((f"/sinav/{d}/", "0.7"))
+    # 🔍 aramaya deneme sınavları (yalnız sayfası üretilmiş olanlar)
+    vj = os.path.join(SINAV_KOK, "veri.js")
+    if os.path.isfile(vj):
+        metin = open(vj, encoding="utf-8").read()
+        DERS = {"ingilizce": "İngilizce", "secmeli": "Seçmeli İngilizce"}
+        for x in json.loads(metin[metin.index("["):metin.rindex("]") + 1]):
+            if (f"/sinav/{x['kod']}/", "0.7") not in adresler:
+                continue
+            temalar_ = list(dict.fromkeys(q.get("tema_adi") for q in x["sorular"] if q.get("tema_adi")))
+            arama["S"].append([f"{x['sinif']}. Sınıf {DERS.get(x['ders'], 'İngilizce')} {x['donem'].replace(' Ortak Yazılı', ' Yazılı')} — Deneme {x['deneme']}",
+                               ", ".join(temalar_), x["sinif"], f"/sinav/{x['kod']}/"])
+    # 🔍 arama dizini (denemeler eklendikten sonra yazılır)
+    with open(os.path.join(CIKTI, "arama.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(arama, f, ensure_ascii=False, separators=(",", ":"))
     # site haritası
     satirlar = [f"  <url><loc>{SITE}{y}</loc><lastmod>{BUGUN}</lastmod><priority>{p}</priority></url>" for y, p in SABIT + adresler]
     with open(os.path.join(KOK, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
