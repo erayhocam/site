@@ -89,6 +89,38 @@
   }
   @media (prefers-reduced-motion: reduce) { .kart, .git span { transition: none; } }
 
+  /* ---- 📢 öne çıkan duyuru: 1. Dönem 2. Yazılı hazırlık sınavları (06.12.2026); herkes görür, girişliyken de ---- */
+  .duyuru { position: relative; max-width: 760px; margin: 22px auto 0; padding: 18px 20px 18px 24px; text-align: left; border-radius: 22px; overflow: hidden;
+            display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center;
+            background: linear-gradient(120deg, rgba(211,154,85,.34) 0%, rgba(255,255,255,.78) 70%), var(--eh-cam);
+            border: 1px solid rgba(178,120,52,.35); box-shadow: var(--eh-golge); }
+  .duyuru::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--eh-bronz-koyu); }
+  .duyuru .d-ikon { grid-row: span 2; width: 60px; height: 60px; border-radius: 18px; background: #fff; display: grid; place-items: center;
+                    font-size: 30px; box-shadow: 0 4px 12px rgba(211,154,85,.35); }
+  .duyuru .d-ust { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .duyuru .d-yeni { font-size: 11px; font-weight: 900; letter-spacing: .12em; color: #fff; background: #c4541f; padding: 3px 9px; border-radius: 999px; }
+  .duyuru h2 { margin: 0; font-size: 21px; line-height: 1.25; color: var(--eh-lacivert); }
+  .giris .duyuru p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--eh-yazi); max-width: none; }
+  .duyuru .d-siniflar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .duyuru .d-siniflar a { flex: 1 1 120px; text-align: center; text-decoration: none; font-weight: 800; font-size: 15px; padding: 10px 12px; border-radius: 14px;
+                          color: var(--eh-lacivert); background: rgba(255,255,255,.85); border: 1px solid rgba(28,53,99,.14);
+                          transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+  .duyuru .d-siniflar a:hover, .duyuru .d-siniflar a:focus-visible { transform: translateY(-2px); background: #fff; box-shadow: var(--eh-golge); outline: none; }
+  .duyuru .d-siniflar a.secili { color: #fff; background: var(--eh-bronz-koyu); border-color: transparent; }
+  .duyuru .d-siniflar a small { display: block; font-size: 12px; font-weight: 700; opacity: .75; }
+  @media (max-width: 580px) {
+    .duyuru { grid-template-columns: 1fr; padding: 16px 16px 16px 22px; margin-top: 16px; }
+    .duyuru .d-ikon { display: none; }
+    .duyuru h2 { font-size: 18px; }
+    .duyuru .d-siniflar { display: grid; grid-template-columns: 1fr 1fr; }
+  }
+  .eh-girisli .giris .duyuru p { display: block; }   /* girişliyken .giris p gizleniyor; duyuru metni kalsın */
+  /* öne çıkan kart (Sınava Hazırlık, 2. yazılı dönemi): bronz çerçeve */
+  .kart.one-cikan { border: 2px solid var(--eh-bronz-koyu); box-shadow: 0 10px 28px rgba(211,154,85,.35); }
+  .kart.one-cikan::before { height: 6px; }
+  .kart .yeni-etiket { align-self: flex-start; font-size: 11.5px; font-weight: 900; letter-spacing: .08em; color: #fff; background: #c4541f;
+                       padding: 4px 10px; border-radius: 999px; }
+
   /* ---- karşılama: Öğrenci / Veli / Misafir (perde değil: altındaki içerik sayfada durur, Google görür) ---- */
   .karsilama { max-width: 760px; margin: 22px auto 18px; padding: 22px; text-align: left; }
   .karsilama h2 { margin: 0 0 14px; font-size: 18px; color: var(--eh-lacivert); text-align: center; }
@@ -165,6 +197,18 @@
 <main class="sayfa">
   <section class="giris">
     <h1>İngilizce dersine dair her şey,<br><span class="vurgu">tek bir yerde.</span></h1>
+    <!-- 📢 öne çıkan duyuru (06.12.2026): 2. yazılı senaryo sınavları; girişli öğrencide/velide kendi sınıfı vurgulanır (aşağıdaki betik) -->
+    <aside class="duyuru" id="duyuru-y2" aria-label="Yeni: 1. Dönem 2. Yazılı hazırlık soruları">
+      <span class="d-ikon" aria-hidden="true">📝</span>
+      <div class="d-ust"><span class="d-yeni">YENİ</span><h2>1. Dönem 2. Yazılı hazırlık soruları yayında</h2></div>
+      <p>5–8. sınıf İngilizce: MEB senaryolarının her biri için ayrı sınav, görselli sorular ve cevap anahtarı. Sınav tarihi açıklanmadı; şimdiden hepsine çalış, okulunun senaryosu belli olunca yalnız onu çöz.</p>
+      <nav class="d-siniflar" aria-label="Sınıfını seç">
+        <a href="/sinav/#/5/ingilizce" data-sinif="5">5. Sınıf<small>5 senaryo</small></a>
+        <a href="/sinav/#/6/ingilizce" data-sinif="6">6. Sınıf<small>5 senaryo</small></a>
+        <a href="/sinav/#/7/ingilizce" data-sinif="7">7. Sınıf<small>5 senaryo</small></a>
+        <a href="/sinav/#/8/ingilizce" data-sinif="8">8. Sınıf<small>5 senaryo</small></a>
+      </nav>
+    </aside>
     <div class="karsilama eh-cam" id="karsilama">
       <div class="secenekler" id="secenekler">
         <h2 style="grid-column:1/-1">Nasıl girmek istersin?</h2>
@@ -237,10 +281,11 @@
         <span class="git">Alıştırmaya başla <span aria-hidden="true">→</span></span>
       </div>
     </a>
-    <a class="kart eh-cam bronz" href="/sinav/">
+    <a class="kart eh-cam bronz one-cikan" href="/sinav/">
       <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h6"/></svg></span>
+      <span class="yeni-etiket">YENİ · 2. YAZILI</span>
       <h3>Sınava Hazırlık</h3>
-      <p>5–8. sınıf yazılı formatında çalışma soruları ve cevap anahtarları.</p>
+      <p>5–8. sınıf yazılı formatında sorular ve cevap anahtarları. Yeni: 1. Dönem 2. Yazılı senaryo sınavları.</p>
       <span class="git">Sorulara git <span aria-hidden="true">→</span></span>
     </a>
     <a class="kart eh-cam bronz" href="/lgs/">
@@ -361,14 +406,17 @@
       sinav: '<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h6"/>',
       liste: '<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>'
     };
-    // k: [boyut ('buyuk' | 'buyuk tam' | ''), renk, ikon, başlık, açıklama, bağlantı yazısı, adres, durum kutusu kimliği]
+    // k: [boyut ('buyuk' | 'buyuk tam' | ''), renk, ikon, başlık, açıklama, bağlantı yazısı, adres, durum kutusu kimliği, üst etiket]
     function kart(k) {
       var ikon = '<span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + SVG[k[2]] + '</svg></span>';
-      var ic = '<h3>' + k[3] + '</h3><p>' + k[4] + '</p>' + (k[7] ? '<span class="durum" id="' + k[7] + '"></span>' : '') + '<span class="git">' + k[5] + ' <span aria-hidden="true">→</span></span>';
+      var ic = (k[8] ? '<span class="yeni-etiket">' + k[8] + '</span>' : '') + '<h3>' + k[3] + '</h3><p>' + k[4] + '</p>' + (k[7] ? '<span class="durum" id="' + k[7] + '"></span>' : '') + '<span class="git">' + k[5] + ' <span aria-hidden="true">→</span></span>';
       return '<a class="kart ' + k[0] + ' eh-cam ' + k[1] + '" href="' + k[6] + '">' + ikon + (/buyuk/.test(k[0]) ? '<div class="metin">' + ic + '</div>' : ic) + '</a>';
     }
     function ciz() {
       var o = O.oku(), el = $('kisisel');
+      Array.prototype.forEach.call(document.querySelectorAll('#duyuru-y2 [data-sinif]'), function (a) {   // 📢 duyuruda kendi sınıfı vurgulu
+        a.classList.toggle('secili', !!o && String(O.sinifNo()) === a.getAttribute('data-sinif'));
+      });
       if (!o) { el.innerHTML = ''; return; }
       var n = O.sinifNo(), veli = O.gorunumu() === 'veli', ad = esc(o.ad || ''), ilgi = esc(O.ilgi(o.ad || 'Öğrenci'));
       var sinifYazi = n ? n + '. sınıf' : '', konuAdres = n ? '/ingilizce/' + n + '-sinif/' : '/ingilizce/', kelimeAdres = n ? '/kelimeler/' + n + '-sinif/' : '/kelimeler/', calismaAdres = n ? '/calisma/#/s/' + n : '/calisma/';
@@ -392,12 +440,12 @@
         var calisma = ['buyuk', 'yesil', 'kalem', 'Çalışma kâğıtları, alıştırmalar ve oyunlar', (sinifYazi ? sinifYazi + ' temalarında ' : '') + 'kelime alıştırmaları yap, çalışma kâğıtlarını çöz, oyunlarla tekrar et.', 'Alıştırmaya başla', calismaAdres, 'calisma-durum'];
         var odev = ['', 'mor', 'kamera', 'Ödev Gönder', 'Ödevinin fotoğrafını çek, gönder; öğretmenin incelesin.', 'Ödev gönder', '/sinav/odev/'];
         var sonuc = ['', 'petrol', 'grafik', 'Sınav sonuçlarım', 'Sınav sonucun, konu analizin ve dönem raporun.', 'Sonuçlarıma bak', '/veli/'];
-        var hazirlik = ['', 'bronz', 'sinav', 'Sınava Hazırlık', 'Yazılı formatında çalışma soruları ve cevap anahtarları.', 'Sorulara git', '/sinav/'];
+        var hazirlik = ['one-cikan', 'bronz', 'sinav', 'Sınava Hazırlık', (sinifYazi ? sinifYazi.charAt(0).toUpperCase() + sinifYazi.slice(1) + ' ' : '') + 'yazılı formatında sorular ve cevap anahtarları. Yeni: 1. Dönem 2. Yazılı senaryo sınavları.', 'Sorulara git', '/sinav/', '', 'YENİ · 2. YAZILI'];
         if (lgsVar) {
           odev[0] = 'buyuk tam';
           L.push(['buyuk', 'bronz', 'pusula', 'LGS Yolculuğu', 'Her hafta sana özel sorular; bilmediğin kazanımlar tekrar gelir, öğrendiklerin ara ara yoklanır.', 'Yolculuğuna git', '/lgs/', 'lgs-durum'], sonuc, konu, kelime, calisma, hazirlik, odev);
         } else {   // Ödev Gönder hep en sonda (İletişim'in hemen üstünde; az kullanılır)
-          hazirlik[0] = 'buyuk';
+          hazirlik[0] = 'buyuk one-cikan';
           L.push(konu, kelime, calisma, sonuc, hazirlik, odev);
         }
       }
