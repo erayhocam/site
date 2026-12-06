@@ -303,7 +303,7 @@
       }).join('') + '</tbody></table>';
 
     var bitiren = aktif.filter(function (k) { return k.bu_hafta === 'bitti'; }).length;
-    $app.innerHTML = 
+    $app.innerHTML = altSekme('lgs', 'ozet') +
       '<div class="cl-baslik"><h1>🧭 LGS Yolculuğu · ' + LGS_SINIF + '. sınıf</h1><p>Her öğrenciye haftada ' + (a.soru_sayisi || 20) + ' kişiye özel beceri temelli soru. Bu hafta: ' + lgsHafta(L.hafta) + '.</p></div>' +
       '<div class="og-ozet"><div class="eh-cam"><b>' + aktif.length + '</b><span>katılan öğrenci</span></div><div class="eh-cam"><b>' + bitiren + '</b><span>bu hafta bitiren</span></div>' +
       '<div class="eh-cam"><b>' + acikTema.length + '/' + TM.length + '</b><span>açık tema</span></div><div class="eh-cam"><b>' + L.soru_sayisi_toplam + '</b><span>soru havuzu</span></div></div>' +
@@ -379,9 +379,9 @@
       }).join('') + '</div><p class="sol" style="font-size:12.5px;margin:10px 0 0">🟢 öğrendi (iki farklı haftada üst üste doğru) · 🟠 çalışıyor · ⚪ henüz soru gelmedi</p>';
 
       // ↺ geri gelen soru: aynı soru daha önceki bir haftada da sorulduysa hangi hafta ve sonucu (haftalar eskiden yeniye numaralanır)
-      var sirali = (d.setler || []).slice().sort(function (x, y) { return x.hafta < y.hafta ? -1 : 1; }), no = {}, once = {}, gorulen = {};
+      var sirali = (d.setler || []).slice().sort(function (x, y) { return x.hafta < y.hafta ? -1 : 1; }), haftaNo = {}, once = {}, gorulen = {};
       sirali.forEach(function (s, i) {
-        no[s.id] = i + 1;
+        haftaNo[s.id] = i + 1;
         (s.sorular || []).forEach(function (q) {
           if (gorulen[q.soru]) once[s.id + '|' + q.sira] = gorulen[q.soru];
           gorulen[q.soru] = { hafta: i + 1, tarih: s.hafta, sonuc: !s.bitti ? null : q.isaret == null ? 'boş' : q.dogru ? '✓ doğru' : '✗ yanlış' };
@@ -397,7 +397,7 @@
             '<td class="sol">' + esc(LGS_NEDEN[q.neden] || q.neden) + '</td><td>' + (q.isaret ? '<b>' + esc(q.isaret) + '</b>' : '') + '</td><td>' + sonuc + '</td><td class="sol">' + (q.sure_sn ? lgsSure(q.sure_sn) : '') + '</td><td>' + ikinci + '</td></tr>';
         }).join('');
         return '<div class="og-kutu eh-cam" style="padding:14px 18px"><div class="og-set-bas" data-set="' + i + '" style="cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline">' +
-          '<h3 style="margin:0;color:var(--eh-lacivert)">' + no[s.id] + '. hafta · ' + lgsHafta(s.hafta) + (s.ilk ? ' <span class="cl-rozet">ilk hafta</span>' : '') + '</h3>' + bas + '<span class="sol" style="margin-left:auto;font-size:13px">' + (i ? 'aç ▾' : 'kapat ▴') + '</span></div>' +
+          '<h3 style="margin:0;color:var(--eh-lacivert)">' + haftaNo[s.id] + '. hafta · ' + lgsHafta(s.hafta) + (s.ilk ? ' <span class="cl-rozet">ilk hafta</span>' : '') + '</h3>' + bas + '<span class="sol" style="margin-left:auto;font-size:13px">' + (i ? 'aç ▾' : 'kapat ▴') + '</span></div>' +
           '<div class="og-set" data-set="' + i + '"' + (i ? ' hidden' : '') + ' style="overflow-x:auto"><table class="og-tablo" style="margin-top:8px"><thead><tr><th>#</th><th>Kazanım · soru</th><th>Neden geldi</th><th>Cevabı</th><th>Sonuç</th><th>Süre</th><th>İkinci deneme</th></tr></thead><tbody>' + sorular + '</tbody></table></div></div>';
       }).join('');
 
@@ -607,7 +607,7 @@
     var bolumler = Object.keys(grup).map(function (a) { return [a, grup[a].kisi, grup[a].n]; }).sort(function (a, b) { return b[1] - a[1] || b[2] - a[2]; });
     var th = function (o, ad) { return '<th data-gs="' + o + '"' + (GT.sira === o ? ' style="color:var(--eh-lacivert)"' : '') + '>' + ad + (GT.sira === o ? ' ▾' : '') + '</th>'; };
 
-    $app.innerHTML = 
+    $app.innerHTML = altSekme('veli', 'gir') +
       '<div class="cl-baslik"><h1>👨‍👩‍👧 Veli girişleri</h1><p>Okul no + veli PIN\'iyle giriş yapanlar, en yeni giren en üstte. Satıra dokununca o numarayla hangi gün hangi bölümlere bakıldığı açılır.</p></div>' +
       '<div class="og-filtre">' + ['veli', 'ogrenci', 'hepsi'].map(function (g) { return '<button data-gg="' + g + '" class="' + (GT.g === g ? 'on' : '') + '">' + GT_GORUNUM[g] + '</button>'; }).join('') + '</div>' +
       '<div class="og-filtre">' + [7, 30, 90].map(function (g) { return '<button data-gd="' + g + '" class="' + (GT.gun === g ? 'on' : '') + '">Son ' + g + ' gün</button>'; }).join('') +
@@ -683,13 +683,7 @@
 
   // ---------- 🙋 Misafirler: giriş yapmadan Alıştırmalar'da çalışanlar (sunucuda araclar/misafir_sema.sql) ----------
   var MS = { gun: 30 }, MS_VERI = null;
-  function alistirmaSekme(hangi) {
-    setTimeout(function () {
-      $app.querySelectorAll('[data-asek]').forEach(function (b) { b.onclick = function () { if (b.dataset.asek === '/alistirma/misafir') MS_VERI = null; git(b.dataset.asek); }; });
-    }, 0);
-    return '<div class="og-filtre og-alt-sekme">' + [['/alistirma', 'ogr', '🎒 Öğrenciler'], ['/alistirma/misafir', 'mis', '🙋 Misafirler']].map(function (s) {
-      return '<button data-asek="' + s[0] + '" class="' + (hangi === s[1] ? 'on' : '') + '">' + s[2] + '</button>'; }).join('') + '</div>';
-  }
+  function alistirmaSekme(hangi) { return altSekme('alistirma', hangi); }
   function trKucuk(s) { return String(s || '').toLocaleLowerCase('tr').replace(/\s+/g, ' ').trim(); }
   function adEslesen(ad) {   // misafirin yazdığı ad bir öğrencimizin adı ya da tam adıyla aynı mı (yalnız ipucu)
     var a = trKucuk(ad); if (a.length < 2) return [];
@@ -747,6 +741,190 @@
         (E.length ? satirlar(E, false) : '<div class="cl-panel eh-cam" style="margin-top:16px">Kayıt yok.</div>');
       document.getElementById('geri').onclick = function (e) { e.preventDefault(); geri('/alistirma/misafir'); };
     }).catch(function () { $app.innerHTML = '<p class="cl-yukleniyor">Yüklenemedi. Sayfayı yenile.</p>'; });
+  }
+
+  // ---------- 🏫 Sınıf listesi: her bölümde (Alıştırmalar, Veli girişleri, LGS) sınıfa dokun → sınıftaki BÜTÜN öğrenciler ----------
+  // Kim en son ne yaptı, kim siteye hiç girmedi, kim girip hiç çalışmadı. Veri: ogretmen_sinif_takip (araclar/sinif_takip_sema.sql), 2 dk önbellek.
+  var ALT_SEKME = {
+    alistirma: [['/alistirma', 'ogr', '🎒 Öğrenciler'], ['/alistirma/sinif', 'sin', '🏫 Sınıf listesi'], ['/alistirma/misafir', 'mis', '🙋 Misafirler']],
+    veli: [['/veli', 'gir', '👨‍👩‍👧 Girişler'], ['/veli/sinif', 'sin', '🏫 Sınıf listesi']],
+    lgs: [['/lgs', 'ozet', '🧭 Yolculuk'], ['/lgs/sinif', 'sin', '🏫 Sınıf listesi']]
+  };
+  function altSekme(bolum, hangi) {
+    setTimeout(function () {
+      $app.querySelectorAll('[data-altsek]').forEach(function (b) {
+        b.onclick = function () {
+          var r = b.dataset.altsek;
+          if (r === '/alistirma/misafir') MS_VERI = null;
+          if (/\/sinif$/.test(r)) ST = null;   // sınıf listesine her girişte taze veri
+          git(r);
+        };
+      });
+    }, 0);
+    return '<div class="og-filtre og-alt-sekme">' + ALT_SEKME[bolum].map(function (s) {
+      return '<button data-altsek="' + s[0] + '" class="' + (hangi === s[1] ? 'on' : '') + '">' + s[2] + '</button>'; }).join('') + '</div>';
+  }
+  var ST = null, ST_ZAMAN = 0, ST_FILTRE = 'hepsi', ST_SIRA = 'son';
+  var ST_BASLIK = { alistirma: '✏️ Alıştırmalar', veli: '👨‍👩‍👧 Veli girişleri', lgs: '🧭 LGS Yolculuğu' };
+  function stSinif(o) { return o.sinif || 'diger'; }
+  function stSinifAdi(s) { return s === 'diger' ? 'Sınıfı belirsiz' : s; }
+  function gunOnce(z) {   // "3 gün önce", "2 hafta önce"
+    if (!z) return '';
+    var g = Math.floor((Date.now() - new Date(z)) / 864e5);
+    return g < 1 ? 'bugün' : g < 2 ? 'dün' : g < 14 ? g + ' gün önce' : g < 60 ? Math.floor(g / 7) + ' hafta önce' : Math.floor(g / 30) + ' ay önce';
+  }
+  function stZaman(z) { return z ? '<span style="white-space:nowrap">' + tarih(z) + '</span><div class="sol" style="font-size:12px">' + gunOnce(z) + '</div>' : '<span class="sol">—</span>'; }
+  // Bir öğrencinin bölüme göre durumu: k (süzgeç anahtarı), ad, renk, sira (küçük olan üstte), zaman (sıralama), ne (en son ne yaptı)
+  function stDurum(bolum, o) {
+    var d = { zaman: null, ne: '' };
+    if (bolum === 'alistirma') {
+      var c = o.cal_son;
+      if (c) {
+        d.zaman = c.zaman; d.sira = 0;
+        if (o.cal_hafta > 0) { d.k = 'hafta'; d.ad = 'Bu hafta çalıştı'; d.renk = 'yesil'; } else { d.k = 'once'; d.ad = 'Bu hafta çalışmadı'; d.renk = 'mavi'; }
+        d.ne = '<b>' + esc(ETK[c.etkinlik] || c.etkinlik) + '</b> · ' + esc(ogeAdi(c)) + (c.toplam > 0 && c.etkinlik !== 'pdf' && c.etkinlik !== 'oyun' ? ' · <b>' + c.dogru + '/' + c.toplam + '</b>' : '') +
+          '<div class="sol" style="font-size:12px">' + esc(temaAdi(c.tema)) + '</div>';
+      } else if (o.giris_son) { d.k = 'girdi'; d.ad = 'Girdi, hiç çalışmadı'; d.renk = 'sari'; d.sira = 1; d.zaman = o.giris_son; d.ne = '<span class="sol">Alıştırma kaydı yok' + (o.son_yol ? ' · en son baktığı yer: ' + esc(sayfaAdi(o.son_yol)) : '') + '</span>'; }
+      else { d.k = 'hic'; d.ad = 'Siteye hiç girmedi'; d.renk = 'kirmizi'; d.sira = 2; d.ne = '<span class="sol">Okul no + PIN ile hiç giriş yok</span>'; }
+    } else if (bolum === 'veli') {
+      if (o.veli_son) { d.k = 'veli'; d.ad = 'Veli girdi'; d.renk = 'yesil'; d.sira = 0; d.zaman = o.veli_son; }
+      else if (o.ogr_son) { d.k = 'ogr'; d.ad = 'Yalnız öğrenci görünümü'; d.renk = 'mavi'; d.sira = 1; d.zaman = o.ogr_son; }
+      else if (o.giris_son) { d.k = 'bilinmiyor'; d.ad = 'Girdi (görünüm bilinmiyor)'; d.renk = 'gri'; d.sira = 1; d.zaman = o.giris_son; }
+      else { d.k = 'hic'; d.ad = 'Hiç girmedi'; d.renk = 'kirmizi'; d.sira = 2; }
+      d.ne = o.son_yol ? 'En son: <b>' + esc(sayfaAdi(o.son_yol)) + '</b> ' + gBadge(o.son_yol_gorunum) + '<div class="sol" style="font-size:12px">' + tarih(o.son_yol_zaman) + '</div>'
+        : o.giris_son ? '<span class="sol">Baktığı sayfalar 5 Aralık\'tan önce tutulmuyordu</span>' : '<span class="sol">Okul no + PIN ile hiç giriş yok</span>';
+    } else {
+      var L = o.lgs, s = L && L.son;
+      if (!L) {
+        if (o.giris_son) { d.k = 'katilmadi'; d.ad = 'Katılmadı'; d.renk = 'sari'; d.sira = 2; d.ne = '<span class="sol">Siteye girdi, LGS Yolculuğu\'na katılmadı</span>'; }
+        else { d.k = 'hic'; d.ad = 'Siteye hiç girmedi'; d.renk = 'kirmizi'; d.sira = 3; d.ne = '<span class="sol">Okul no + PIN ile hiç giriş yok</span>'; }
+      } else {
+        d.zaman = s ? (s.bitti || s.basladi) : L.katildi;
+        d.ne = s ? '<b>' + (s.bitti ? 'Bitirdi' : 'Başladı, bitirmedi') + '</b> · ' + esc(lgsHafta(s.hafta)) + (s.bitti && s.dogru != null ? ' · <b>' + s.dogru + '/' + (s.soru || 20) + ' doğru</b>' + (s.bos ? ' <span class="sol">(' + s.bos + ' boş)</span>' : '') : '')
+          : '<b>Katıldı</b> · <span class="sol">hiç set açmadı</span>';
+        if (L.durum !== 'aktif') { d.k = 'durdu'; d.ad = L.durum === 'birakti' ? 'Bıraktı' : 'Durduruldu'; d.renk = 'gri'; d.sira = 1; }
+        else if (!s) { d.k = 'baslamadi'; d.ad = 'Katıldı, hiç başlamadı'; d.renk = 'sari'; d.sira = 1; }
+        else if (L.bu_hafta === 'bitti') { d.k = 'bitti'; d.ad = 'Bu hafta bitirdi'; d.renk = 'yesil'; d.sira = 0; }
+        else if (L.bu_hafta === 'basladi') { d.k = 'basladi'; d.ad = 'Bu hafta başladı'; d.renk = 'mavi'; d.sira = 0; }
+        else { d.k = 'bekliyor'; d.ad = 'Bu haftayı çözmedi'; d.renk = 'turuncu'; d.sira = 0; }
+      }
+    }
+    return d;
+  }
+  // Süzgeç düğmeleri: sırayla (adı, renk) — sayısı 0 olanlar gösterilmez
+  var ST_SUZGEC = {
+    alistirma: [['hafta', 'Bu hafta çalıştı'], ['once', 'Bu hafta çalışmadı'], ['girdi', 'Girdi, hiç çalışmadı'], ['hic', 'Siteye hiç girmedi']],
+    veli: [['veli', 'Veli girdi'], ['ogr', 'Yalnız öğrenci görünümü'], ['bilinmiyor', 'Görünüm bilinmiyor'], ['hic', 'Hiç girmedi']],
+    lgs: [['bitti', 'Bu hafta bitirdi'], ['basladi', 'Bu hafta başladı'], ['bekliyor', 'Bu haftayı çözmedi'], ['baslamadi', 'Katıldı, hiç başlamadı'], ['durdu', 'Durduruldu'], ['katilmadi', 'Katılmadı'], ['hic', 'Siteye hiç girmedi']]
+  };
+  function stRozet(d) { return '<span class="og-d ' + d.renk + '">' + d.ad + '</span>'; }
+  function sinifTakip(bolum, sube) {
+    if (!ST || Date.now() - ST_ZAMAN > 120000) {
+      $app.innerHTML = altSekme(bolum, 'sin') + '<p class="cl-yukleniyor">Yükleniyor…</p>';
+      return rpc('ogretmen_sinif_takip', { p_token: token }).then(function (d) {
+        if (d === null) return oturumBitti();
+        ST = d; ST_ZAMAN = Date.now(); sinifTakip(bolum, sube);
+      }).catch(function () { $app.innerHTML = '<p class="cl-yukleniyor">Yüklenemedi. Sayfayı yenile.</p>'; });
+    }
+    var hepsi = ST.ogrenciler || [];
+    var siniflar = Array.from(new Set(hepsi.map(stSinif))).sort(function (a, b) { return a === 'diger' ? 1 : b === 'diger' ? -1 : a.localeCompare(b, 'tr', { numeric: true }); });
+    var lgsAcik = {}; (ST.lgs_ayar || []).forEach(function (a) { lgsAcik[a.sinif] = a.acik; });
+    if (!sube || siniflar.indexOf(sube) < 0) return sinifSec(bolum, hepsi, siniflar, lgsAcik);
+    sinifSayfa(bolum, sube, hepsi, siniflar, lgsAcik);
+  }
+  function sinifSec(bolum, hepsi, siniflar, lgsAcik) {
+    var aciklama = {
+      alistirma: 'Bir sınıfa dokun: sınıftaki bütün öğrenciler, kim en son hangi alıştırmayı yaptı, kim siteye girdi ama hiç çalışmadı, kim hiç girmedi.',
+      veli: 'Bir sınıfa dokun: sınıftaki her öğrencinin velisi en son ne zaman girdi, nereye baktı; hiç girmeyenler.',
+      lgs: 'Bir sınıfa dokun: sınıftaki bütün öğrenciler; kim katıldı, kim bu haftanın setini çözdü, kim katılmadı ya da siteye hiç girmedi.'
+    }[bolum];
+    var gruplar = {};
+    siniflar.forEach(function (s) { var n = s === 'diger' ? '?' : (String(s).match(/^\d+/) || ['?'])[0]; (gruplar[n] = gruplar[n] || []).push(s); });
+    var kartlar = Object.keys(gruplar).sort().map(function (n) {
+      var not = bolum === 'lgs' && n !== '?' ? (lgsAcik[n] ? ' <span class="sol" style="text-transform:none;letter-spacing:0">· katılım açık</span>' : ' <span class="sol" style="text-transform:none;letter-spacing:0">· katılım kapalı</span>') : '';
+      return '<h2 class="og-grup">' + (n === '?' ? 'Sınıfı belirsiz' : n + '. sınıflar') + not + '</h2><div class="og-siniflar">' + gruplar[n].map(function (s) {
+        var L = hepsi.filter(function (o) { return stSinif(o) === s; }), say = {};
+        L.forEach(function (o) { var d = stDurum(bolum, o); say[d.k] = (say[d.k] || 0) + 1; });
+        var satir = function (k, ad, renk) { return say[k] ? '<span class="og-d ' + renk + '">' + say[k] + ' ' + ad + '</span>' : ''; };
+        var ic = bolum === 'alistirma' ? satir('hafta', 'bu hafta çalıştı', 'yesil') + satir('girdi', 'girdi, çalışmadı', 'sari') + satir('hic', 'hiç girmedi', 'kirmizi')
+          : bolum === 'veli' ? satir('veli', 'veli girdi', 'yesil') + satir('hic', 'hiç girmedi', 'kirmizi')
+          : satir('bitti', 'bu hafta bitirdi', 'yesil') + satir('bekliyor', 'çözmedi', 'turuncu') + satir('baslamadi', 'hiç başlamadı', 'sari') +
+            '<span class="og-d gri">' + L.filter(function (o) { return o.lgs; }).length + ' katılımcı</span>';
+        return '<button type="button" class="og-sinif eh-cam" data-sube="' + esc(s) + '"><b>' + esc(stSinifAdi(s)) + '</b><span class="sol">' + L.length + ' öğrenci</span><span class="og-sinif-say">' + ic + '</span></button>';
+      }).join('') + '</div>';
+    }).join('');
+    $app.innerHTML = altSekme(bolum, 'sin') +
+      '<div class="cl-baslik"><h1>🏫 Sınıf listesi · ' + ST_BASLIK[bolum].replace(/^\S+\s/, '') + '</h1><p>' + aciklama + '</p></div>' +
+      '<div class="og-filtre"><button id="st-yenile">↻ Yenile</button></div>' + kartlar;
+    document.getElementById('st-yenile').onclick = function () { ST = null; sinifTakip(bolum); };
+    $app.querySelectorAll('[data-sube]').forEach(function (b) { b.onclick = function () { ST_FILTRE = 'hepsi'; git('/' + bolum + '/sinif/' + encodeURIComponent(b.dataset.sube)); }; });
+  }
+  function sinifSayfa(bolum, sube, hepsi, siniflar, lgsAcik) {
+    var L = hepsi.filter(function (o) { return stSinif(o) === sube; }).map(function (o) { return { o: o, d: stDurum(bolum, o) }; });
+    var say = {}; L.forEach(function (x) { say[x.d.k] = (say[x.d.k] || 0) + 1; });
+    if (ST_FILTRE !== 'hepsi' && !say[ST_FILTRE]) ST_FILTRE = 'hepsi';
+    var G = L.filter(function (x) { return ST_FILTRE === 'hepsi' || x.d.k === ST_FILTRE; });
+    G.sort(function (a, b) {
+      if (ST_SIRA === 'ad') return String(a.o.ad).localeCompare(String(b.o.ad), 'tr');
+      return a.d.sira - b.d.sira || String(b.d.zaman || '').localeCompare(String(a.d.zaman || '')) || String(a.o.ad).localeCompare(String(b.o.ad), 'tr');
+    });
+    var renkler = {}; L.forEach(function (x) { renkler[x.d.k] = x.d.renk; });
+    var suzgec = '<div class="og-filtre"><button data-stf="hepsi" class="' + (ST_FILTRE === 'hepsi' ? 'on' : '') + '">Hepsi (' + L.length + ')</button>' +
+      ST_SUZGEC[bolum].filter(function (s) { return say[s[0]]; }).map(function (s) {
+        return '<button data-stf="' + s[0] + '" class="' + (ST_FILTRE === s[0] ? 'on' : '') + '"><span class="og-nokta ' + renkler[s[0]] + '"></span>' + s[1] + ' (' + say[s[0]] + ')</button>';
+      }).join('') + '</div>';
+    var sira = '<div class="og-filtre" style="margin-top:8px">' + [['son', '🕒 En son hareket önce'], ['ad', 'Ada göre']].map(function (s) {
+      return '<button data-sts="' + s[0] + '" class="' + (ST_SIRA === s[0] ? 'on' : '') + '">' + s[1] + '</button>'; }).join('') + '<button id="st-yenile">↻ Yenile</button></div>';
+    var sinifDugme = '<div class="og-filtre">' + siniflar.map(function (s) { return '<button data-stc="' + esc(s) + '" class="' + (s === sube ? 'on' : '') + '">' + esc(stSinifAdi(s)) + '</button>'; }).join('') + '</div>';
+    var hic = say.hic || 0, ozet;
+    if (bolum === 'alistirma') ozet = [[(say.hafta || 0), 'bu hafta çalıştı'], [(say.hafta || 0) + (say.once || 0), 'en az bir kez çalıştı'], [say.girdi || 0, 'girdi, hiç çalışmadı'], [hic, 'siteye hiç girmedi']];
+    else if (bolum === 'veli') ozet = [[say.veli || 0, 'velisi girdi'], [L.filter(function (x) { return x.o.veli_son && new Date(x.o.veli_son) > new Date(Date.now() - 7 * 864e5); }).length, 'son 7 günde veli girdi'], [say.ogr || 0, 'yalnız öğrenci görünümü'], [hic, 'hiç girmedi']];
+    else ozet = [[L.filter(function (x) { return x.o.lgs; }).length, 'katılımcı'], [say.bitti || 0, 'bu hafta bitirdi'], [(say.bekliyor || 0) + (say.baslamadi || 0), 'bu hafta çözmedi'], [(say.katilmadi || 0) + hic, 'katılmadı']];
+    var sinifNo = +(String(sube).match(/^\d+/) || [0])[0];
+    var not = bolum === 'lgs' ? (lgsAcik[sinifNo] ? '' : '<p class="cl-not" style="margin:10px 4px 0">🔒 ' + sinifNo + '. sınıflarda katılım şu an kapalı (LGS Yolculuğu › Ayarlar).</p>')
+      : bolum === 'veli' ? '<p class="cl-not" style="margin:10px 4px 0">Veli ve öğrenci aynı okul no + PIN ile girer; "veli" kişinin seçtiği görünümdür. Baktığı sayfalar 5 Aralık 2026\'dan beri tutuluyor; daha eski girişlerin yalnız tarihi var.</p>'
+      : '<p class="cl-not" style="margin:10px 4px 0">"Siteye hiç girmedi": bu okul no + PIN ile ne öğrenci ne veli olarak hiç giriş yapılmamış. Giriş yapmadan (misafir olarak) çalışmış olabilir; onlar 🙋 Misafirler\'de, adlarıyla.</p>';
+    var bas = bolum === 'alistirma' ? '<th>Durum</th><th>En son ne yaptı</th><th>Ne zaman</th><th class="og-gizle-dar">Bu hafta</th><th class="og-gizle-dar">Toplam</th><th class="og-gizle-dar">Ort.</th><th class="og-gizle-dar">Siteye son giriş</th>'
+      : bolum === 'veli' ? '<th>Durum</th><th>Veli olarak son giriş</th><th class="og-gizle-dar">Öğrenci olarak son giriş</th><th>En son baktığı yer</th><th class="og-gizle-dar">Giriş günü</th>'
+      : '<th>Durum</th><th>En son ne yaptı</th><th>Ne zaman</th><th class="og-gizle-dar">Bitirdiği hafta</th><th class="og-gizle-dar">Seri</th><th class="og-gizle-dar">Siteye son giriş</th>';
+    var satirHtml = G.map(function (x) {
+      var o = x.o, d = x.d, tik = bolum !== 'lgs' || o.lgs;
+      var ad = '<td><b>' + esc(o.ad) + '</b> <span class="sol">' + esc(noSade(o.no)) + '</span></td>';
+      var ic = bolum === 'alistirma' ? '<td>' + stRozet(d) + '</td><td>' + d.ne + '</td><td>' + stZaman(o.cal_son && o.cal_son.zaman) + '</td><td class="og-gizle-dar">' + (o.cal_hafta || '<span class="sol">0</span>') + '</td>' +
+          '<td class="og-gizle-dar">' + (o.cal_kayit || '<span class="sol">0</span>') + '</td><td class="og-gizle-dar">' + (o.cal_ort != null ? '%' + o.cal_ort : '') + '</td><td class="og-gizle-dar">' + stZaman(o.giris_son) + '</td>'
+        : bolum === 'veli' ? '<td>' + stRozet(d) + '</td><td>' + stZaman(o.veli_son) + '</td><td class="og-gizle-dar">' + stZaman(o.ogr_son) + '</td><td>' + d.ne + '</td><td class="og-gizle-dar">' + (o.giris_gun || '<span class="sol">0</span>') + '</td>'
+        : '<td>' + stRozet(d) + '</td><td>' + d.ne + '</td><td>' + stZaman(o.lgs && d.zaman) + '</td><td class="og-gizle-dar">' + (o.lgs ? o.lgs.hafta_sayisi : '') + '</td>' +
+          '<td class="og-gizle-dar">' + (o.lgs && o.lgs.seri ? '🔥 ' + o.lgs.seri : '') + '</td><td class="og-gizle-dar">' + stZaman(o.giris_son) + '</td>';
+      return '<tr class="' + (tik ? 'tik ' : '') + 'og-st-' + d.renk + '" data-stno="' + esc(o.no) + '"' + (o.lgs ? ' data-stlgs="' + o.lgs.sinif + '"' : '') + '>' + ad + ic + '</tr>';
+    }).join('');
+    $app.innerHTML = altSekme(bolum, 'sin') +
+      '<nav class="cl-yol"><a href="#" id="geri">‹ Sınıflar</a></nav>' +
+      '<div class="cl-baslik"><h1>' + esc(stSinifAdi(sube)) + ' · ' + ST_BASLIK[bolum] + '</h1><p>Sınıftaki bütün öğrenciler (' + L.length + '). En son hareket eden en üstte; hiç girmeyen ve hiç çalışmayanlar en altta, renkli.' +
+        (bolum === 'lgs' ? ' Katılımcıya dokun, haftalarını gör.' : ' Öğrenciye dokun, ayrıntısını gör.') + '</p></div>' +
+      sinifDugme +
+      '<div class="og-ozet">' + ozet.map(function (z) { return '<div class="eh-cam"><b>' + z[0] + '</b><span>' + z[1] + '</span></div>'; }).join('') + '</div>' + not +
+      suzgec + sira +
+      '<div class="og-kutu eh-cam">' + (G.length ? '<table class="og-tablo og-st"><thead><tr><th>Öğrenci</th>' + bas + '</tr></thead><tbody>' + satirHtml + '</tbody></table>'
+        : '<p class="sol" style="padding:10px 12px">Bu sınıfta öğrenci yok.</p>') + '</div>';
+    document.getElementById('geri').onclick = function (e) { e.preventDefault(); geri('/' + bolum + '/sinif'); };
+    document.getElementById('st-yenile').onclick = function () { ST = null; sinifTakip(bolum, sube); };
+    $app.querySelectorAll('[data-stf]').forEach(function (b) { b.onclick = function () { ST_FILTRE = b.dataset.stf; sinifSayfa(bolum, sube, hepsi, siniflar, lgsAcik); }; });
+    $app.querySelectorAll('[data-sts]').forEach(function (b) { b.onclick = function () { ST_SIRA = b.dataset.sts; sinifSayfa(bolum, sube, hepsi, siniflar, lgsAcik); }; });
+    $app.querySelectorAll('[data-stc]').forEach(function (b) {   // sınıflar arası geçiş: Geri tuşu yine sınıf seçimine döner
+      b.onclick = function () { ST_FILTRE = 'hepsi'; history.replaceState(history.state, '', adres('/' + bolum + '/sinif/' + encodeURIComponent(b.dataset.stc))); yonlendir(); };
+    });
+    $app.querySelectorAll('tr.tik[data-stno]').forEach(function (tr) {
+      tr.onclick = function () {
+        var no = tr.dataset.stno;
+        if (bolum === 'alistirma') { var og = OGRENCI.filter(function (x) { return noSade(x.no) === no; })[0]; git('/ogrenci/' + (og ? og.no : no)); }
+        else if (bolum === 'veli') git('/veli/' + no);
+        else {
+          var n = +tr.dataset.stlgs;
+          if (n && n !== LGS_SINIF) { LGS_SINIF = n; try { sessionStorage.setItem('eh-og-lgs-sinif', n); } catch (x) {} }
+          LGS = null; git('/lgs/' + no);
+        }
+      };
+    });
   }
 
   // ---------- 🏠 Öğretmen paneli: dört ana bölüm büyük kartlar, ayrıntılar küçük kartlar; her ekranın üstünde bölüm çubuğu ----------
@@ -905,7 +1083,8 @@
     if (!token) return;
     var r = rota(), m;
     sekmeCiz(r);
-    if ((m = /^\/lgs\/(\w+)$/.exec(r))) {
+    if ((m = /^\/(alistirma|veli|lgs)\/sinif(?:\/([^\/]+))?$/.exec(r))) sinifTakip(m[1], m[2] ? decodeURIComponent(m[2]) : null);
+    else if ((m = /^\/lgs\/(\w+)$/.exec(r))) {
       if (LGS) lgsOgrenci(m[1]);
       else rpc('lgs_ogretmen_ozet', { p_token: token, p_sinif: LGS_SINIF }).then(function (o) { if (o === null) return oturumBitti(); LGS = o; lgsOgrenci(m[1]); });
     }

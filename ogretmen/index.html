@@ -71,6 +71,20 @@
   .og-bolme { padding: 14px 18px; scroll-margin-top: 96px; } .og-bolme > summary { cursor: pointer; font-weight: 800; font-size: 17px; color: var(--eh-lacivert); }
   .og-bolme > summary .sol { font-size: 13px; font-weight: 600; }
   .og-alt-sekme { margin-top: 6px; }
+  /* 🏫 Sınıf listesi: durum rozetleri, sınıf kartları, satır renkleri */
+  .og-d { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 800; white-space: nowrap; background: #eef1f5; color: #475569; }
+  .og-d.yesil { background: #dcf3e5; color: #166534; } .og-d.mavi { background: #e5f1fb; color: #1b5c96; } .og-d.sari { background: #fef3c7; color: #92400e; }
+  .og-d.turuncu { background: #fdeee4; color: #a5481b; } .og-d.kirmizi { background: #ffe4e6; color: #be123c; } .og-d.gri { background: #eef1f5; color: #475569; }
+  .og-nokta { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: #94a3b8; }
+  .og-nokta.yesil { background: #16a34a; } .og-nokta.mavi { background: #1f6fb5; } .og-nokta.sari { background: #d97706; } .og-nokta.turuncu { background: #ea580c; } .og-nokta.kirmizi { background: #e11d48; }
+  .og-st tr.og-st-kirmizi td { background: rgba(225,29,72,.06); } .og-st tr.og-st-sari td { background: rgba(245,158,11,.07); }
+  .og-st tr.og-st-kirmizi td:first-child { box-shadow: inset 4px 0 0 #e11d48; } .og-st tr.og-st-sari td:first-child { box-shadow: inset 4px 0 0 #f59e0b; }
+  .og-siniflar { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-top: 12px; }
+  .og-sinif { appearance: none; border: 0; font: inherit; text-align: left; cursor: pointer; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; color: inherit; transition: transform .15s ease, box-shadow .15s ease; }
+  .og-sinif:hover, .og-sinif:focus-visible { transform: translateY(-3px); box-shadow: var(--eh-golge-ust); outline: none; }
+  .og-sinif > b { font-size: 26px; color: var(--eh-lacivert); line-height: 1.1; } .og-sinif > .sol { font-size: 13px; font-weight: 700; }
+  .og-sinif-say { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  @media (prefers-reduced-motion: reduce) { .og-sinif { transition: none; } }
   .og-gz-ac { appearance: none; border: 0; font: inherit; font-weight: 750; font-size: 13.5px; padding: 7px 14px; border-radius: 999px; cursor: pointer; background: var(--eh-lacivert); color: #fff; white-space: nowrap; }
   .og-gz-ac:hover, .og-gz-ac:focus-visible { background: var(--eh-lacivert-koyu); outline: none; }
   .og-gz-ac:disabled, .og-gozlem-dugme button:disabled { opacity: .6; cursor: wait; }
@@ -146,6 +160,6 @@
 </div>
 <div class="og-sekme-sar"><nav id="bolumler" class="og-sekmeler eh-cam" aria-label="Öğretmen bölümleri" hidden></nav></div>
 <main id="uygulama" class="cl-sayfa"><p class="cl-yukleniyor">Yükleniyor…</p></main>
-<script src="/ogretmen/ogretmen.js?v=24"></script>
+<script src="/ogretmen/ogretmen.js?v=25"></script>
 </body>
 </html>
