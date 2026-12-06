@@ -166,8 +166,9 @@ def deneme_listesi():
         if not sinav_sayfasi_var(x["kod"]):
             continue
         ders, donem = DERS.get(x["ders"], "İngilizce"), x["donem"].replace(" Ortak Yazılı", " Yazılı")
-        l.append({"ad": f"{x['sinif']}. Sınıf {ders} {donem} — Deneme {x['deneme']}", "kisa": f"{ders} · Deneme {x['deneme']}",
-                  "donem": donem, "temalar": ", ".join(dict.fromkeys(q.get("tema_adi") for q in x["sorular"] if q.get("tema_adi"))),
+        ad = f"Senaryo {x['senaryo']}" if x.get("yazili") == 2 else f"Deneme {x['deneme']}"   # 2. yazılı: her senaryoya bir sınav (06.12.2026)
+        l.append({"ad": f"{x['sinif']}. Sınıf {ders} {donem} — {ad}", "kisa": f"{ders} · {ad}",
+                  "donem": donem, "yazili": x.get("yazili", 1), "temalar": ", ".join(dict.fromkeys(q.get("tema_adi") for q in x["sorular"] if q.get("tema_adi"))),
                   "sinif": x["sinif"], "adres": f"/sinav/{x['kod']}/"})
     return l
 
@@ -463,7 +464,7 @@ def main():
     denemeler = deneme_listesi()
     for s in siniflar:
         ts = [t for t in temalar if t["sinif"] == s]
-        ds = sorted((x for x in denemeler if x["sinif"] == s), key=lambda x: x["kisa"].startswith("Seçmeli"))   # önce İngilizce, sonra Seçmeli
+        ds = sorted((x for x in denemeler if x["sinif"] == s), key=lambda x: (-x["yazili"], x["kisa"].startswith("Seçmeli")))   # en yeni yazılı üstte; önce İngilizce, sonra Seçmeli
         govde = (f'<div class="ig-bas eh-cam"><h1>{s}. Sınıf İngilizce</h1>'
                  f'<p>{s}. sınıf İngilizce temalarının dil bilgisi konu anlatımları. Bir tema seç.</p>' + ARAMA_KUTUSU
                  + '<div class="cl-dugmeler">' + dugme(f"/kelimeler/{s}-sinif/", "📖 Bu sınıfın kelime listeleri", "kucuk")
@@ -474,7 +475,8 @@ def main():
                            f'<p>{e(t["titleTr"])} · {t["kelime"]} kelime · {len(t.get("gramer", []))} dil bilgisi konusu</p></a>' for t in ts)
                  + "</div>"
                  + (f'<section class="ig-bolum" id="denemeler"><h2>✏️ {s}. sınıf yazılı deneme sınavları</h2>'
-                    '<p>Ortak yazılıya hazırlık için deneme sınavları: ekranda incele, yazdır ya da cevap anahtarıyla kontrol et.</p><div class="ig-izgara">'
+                    '<p>Ortak yazılıya hazırlık için deneme sınavları: ekranda incele, yazdır ya da cevap anahtarıyla kontrol et. '
+                    '1. Dönem 2. Ortak Yazılı için her senaryoya bir sınav var: okulunun senaryosu belli olunca yalnız onu çöz.</p><div class="ig-izgara">'
                     + "".join(f'<a class="ig-konu eh-cam" href="{e(x["adres"])}"><span style="font-size:22px">✏️</span>'
                               f'<span><strong>{e(x["kisa"])}</strong><small>{e(x["donem"])}'
                               + (f' · {e(x["temalar"])}' if x["temalar"] else "") + '</small></span></a>' for x in ds)
