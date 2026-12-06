@@ -260,6 +260,7 @@
     return b.getMonth() === s.getMonth() ? b.getDate() + '–' + s.getDate() + ' ' + LGS_AY[s.getMonth()] : b.getDate() + ' ' + LGS_AY[b.getMonth()] + ' – ' + s.getDate() + ' ' + LGS_AY[s.getMonth()];
   }
   function lgsSure(sn) { sn = Math.round(sn || 0); return sn < 60 ? sn + ' sn' : Math.floor(sn / 60) + ' dk' + (sn % 60 ? ' ' + sn % 60 + ' sn' : ''); }
+  function lgsDk(sn) { sn = Math.round(sn || 0); return sn < 60 ? '<1 dk' : Math.round(sn / 60) + ' dk'; }
   function lgsBeceri(ad) { var i = String(ad).indexOf('·'); return i < 0 ? ad : ad.slice(i + 1).trim(); }
   function lgsKutu(baslik, alt, ic) { return '<div class="og-kutu eh-cam" style="padding:16px 18px"><h3 style="margin:0;color:var(--eh-lacivert)">' + baslik + '</h3>' +
     (alt ? '<p class="sol" style="margin:4px 0 10px;font-size:13px">' + alt + '</p>' : '') + ic + '</div>'; }
@@ -322,7 +323,7 @@
     });
     var katHtml = kat.length ? '<div class="og-filtre" style="margin-top:0">' + [['son', '🕒 En son hareket önce'], ['sube', 'Şube ve ada göre']].map(function (s) {
         return '<button data-lks="' + s[0] + '" class="' + (lgsKatSira === s[0] ? 'on' : '') + '">' + s[1] + '</button>'; }).join('') + '</div>' +
-      '<table class="og-tablo" style="margin-top:8px"><thead><tr><th>Öğrenci</th><th>Şube</th><th>Son hareket</th><th>Öğrendiği</th><th>Seri</th><th>Bu hafta</th><th>Son haftalar (doğru)</th><th>Durum</th></tr></thead><tbody>' + kat.map(function (k) {
+      '<table class="og-tablo" style="margin-top:8px"><thead><tr><th>Öğrenci</th><th>Şube</th><th>Son hareket</th><th>Öğrendiği</th><th>Seri</th><th>Bu hafta</th><th>Son haftalar (doğru · süre)</th><th>Durum</th></tr></thead><tbody>' + kat.map(function (k) {
       var yeni = k.no !== '9999' && k.hareket && oncekiBakis && new Date(k.hareket) > new Date(oncekiBakis);
       if (yeni) yeniSay++;
       var hareket = k.hareket ? (k.hareketAd === 'bitirdi' ? '✓ ' : k.hareketAd === 'başladı' ? '⏳ ' : '') + k.hareketAd + ' <span class="sol">· ' + tarih(k.hareket) + '</span>' +
@@ -330,7 +331,10 @@
       var durum = k.durum === 'aktif' ? '<button class="og-kucuk" data-durdur="' + esc(k.no) + '">Durdur</button>'
         : k.durum === 'durduruldu' ? '<span class="cl-rozet">durduruldu</span> <button class="og-kucuk" data-devam="' + esc(k.no) + '">Devam ettir</button>'
         : '<span class="cl-rozet">kendisi bıraktı</span>';
-      var son = (k.son || []).slice().reverse().map(function (s) { return '<span title="' + esc(lgsHafta(s.hafta)) + (s.bos ? ' · ' + s.bos + ' boş' : '') + '">' + s.dogru + '</span>'; }).join(' · ');
+      var son = (k.son || []).slice().reverse().map(function (s) {
+        var doldu = s.sure_sn != null && s.sure_sn >= (a.sure_dk || 30) * 60;
+        return '<span title="' + esc(lgsHafta(s.hafta)) + (s.bos ? ' · ' + s.bos + ' boş' : '') + (s.sure_sn != null ? ' · ' + lgsSure(s.sure_sn) + (doldu ? ' (süre doldu)' : '') : '') + '">' + s.dogru +
+          (s.sure_sn != null ? ' <span class="sol" style="font-size:12px">' + (doldu ? '⏱ ' : '') + lgsDk(s.sure_sn) + '</span>' : '') + '</span>'; }).join(' <span class="sol">│</span> ');
       return '<tr class="tik" data-lgs="' + esc(k.no) + '"' + (k.durum === 'aktif' ? '' : ' style="opacity:.6"') + '><td>' + kisi(k.no, k.ad, '<b>' + esc(k.ad || '—') + '</b> <span class="sol">' + esc(k.no) + '</span>' + (k.no === '9999' ? ' <span class="cl-rozet">🧪 deneme</span>' : '')) + '</td>' +
         '<td>' + esc(k.sube || '') + '</td><td style="white-space:nowrap">' + hareket + '</td><td><b>' + k.ogrendi + '</b><span class="sol">/' + KZ.length + '</span></td><td>' + (k.seri ? '🔥 ' + k.seri : '<span class="sol">—</span>') + '</td>' +
         '<td>' + (k.bu_hafta ? LGS_HAFTA[k.bu_hafta] : '<span class="sol">set yok</span>') + '</td><td style="white-space:nowrap">' + (son || '<span class="sol">—</span>') + '</td><td style="white-space:nowrap">' + durum + '</td></tr>';

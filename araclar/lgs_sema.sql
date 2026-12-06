@@ -541,7 +541,7 @@ begin
                  (select max(z.bitti) from public.lgs_set z where z.ogrenci_no = k.ogrenci_no) as son_bitti,
                  (select case when z.bitti is not null then 'bitti' when z.basladi is not null then 'basladi' else 'hazir' end
                     from public.lgs_set z where z.ogrenci_no = k.ogrenci_no and z.hafta = public._lgs_haftasi(public._lgs_simdi(k.ogrenci_no))) as bu_hafta,
-                 (select json_agg(json_build_object('hafta', z.hafta, 'dogru', z.dogru, 'bos', z.bos) order by z.hafta desc)
+                 (select json_agg(json_build_object('hafta', z.hafta, 'dogru', z.dogru, 'bos', z.bos, 'sure_sn', z.sure_sn) order by z.hafta desc)
                     from (select * from public.lgs_set z where z.ogrenci_no = k.ogrenci_no and z.bitti is not null order by z.hafta desc limit 6) z) as son
             from k left join lateral (select "Ad Soyad" from public."Sonuçlar" where ltrim("Öğrenci No", '0') = k.ogrenci_no limit 1) s on true) x),
       'kazanimlar', (select coalesce(json_agg(y order by y.tema, y.kazanim), '[]'::json) from (
