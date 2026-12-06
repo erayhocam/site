@@ -226,6 +226,17 @@ begin
   return v_n;
 end $$;
 
+-- Üzerinde çalışılacak set: süresi dolmamış, başlamış set (pazar gece yarısını aşsa da) önce; yoksa bu haftanın seti
+create or replace function public._lgs_aktif_set(p_no text) returns bigint
+language sql stable security definer set search_path = public as $$
+  select coalesce(
+    (select s.id from public.lgs_set s join public.lgs_ayar a on a.sinif = s.sinif
+      where s.ogrenci_no = p_no and s.basladi is not null and s.bitti is null
+        and public._lgs_simdi(p_no) < s.basladi + make_interval(mins => coalesce(a.sure_dk, 30)) + interval '1 minute'
+      order by s.hafta desc limit 1),
+    (select id from public.lgs_set where ogrenci_no = p_no and hafta = public._lgs_haftasi(public._lgs_simdi(p_no))));
+$$;
+
 -- Haftanın setini hazırlar (yoksa). Döner: set id ya da null (açık tema yok)
 create or replace function public._lgs_set_hazirla(p_no text, p_sinif int) returns bigint
 language plpgsql volatile security definer set search_path = public as $$
@@ -334,7 +345,9 @@ begin
   select * into k from public.lgs_katilimci where ogrenci_no = o.no;
   v_uygun := a.sinif is not null and (a.katilima_acik or o.no = '9999');
   v_hafta := public._lgs_haftasi(public._lgs_simdi(o.no));
-  if k.durum = 'aktif' and v_uygun then v_set := public._lgs_set_hazirla(o.no, o.sinif); end if;
+  -- geçen haftadan hâlâ süren sınav (pazar gece yarısını aştı): önce o bitsin, yeni hafta seti sonra hazırlanır
+  select id into v_set from public.lgs_set where id = public._lgs_aktif_set(o.no) and hafta < v_hafta;
+  if v_set is null and k.durum = 'aktif' and v_uygun then v_set := public._lgs_set_hazirla(o.no, o.sinif); end if;
   if v_set is null then select id into v_set from public.lgs_set where ogrenci_no = o.no and hafta = v_hafta; end if;
   if v_set is not null then perform public._lgs_kapat(v_set); select * into s from public.lgs_set where id = v_set; end if;
   if s.basladi is not null and s.bitti is null then
@@ -345,7 +358,7 @@ begin
   return json_build_object(
     'ad', o.ad, 'sube', o.sube, 'sinif', o.sinif, 'deneme', o.no = '9999', 'uygun', v_uygun,
     'katilim', case when k.ogrenci_no is null then null else json_build_object('durum', k.durum, 'katildi', k.katildi) end,
-    'sure_dk', a.sure_dk, 'soru_sayisi', a.soru_sayisi, 'hafta', v_hafta, 'simdi', public._lgs_simdi(o.no),
+    'sure_dk', a.sure_dk, 'soru_sayisi', a.soru_sayisi, 'hafta', coalesce(s.hafta, v_hafta), 'simdi', public._lgs_simdi(o.no),
     'temalar', (select coalesce(json_agg(json_build_object('tema', tema, 'ad', ad, 'acik', acik) order by tema), '[]'::json) from public.lgs_tema where sinif = o.sinif),
     'harita', case when o.sinif is null then '[]'::json else public._lgs_harita(o.no, o.sinif) end,
     'seri', public._lgs_seri(o.no),
@@ -393,8 +406,7 @@ begin
   if o.no is null then return null; end if;
   select * into a from public.lgs_ayar where sinif = o.sinif;
   if not exists (select 1 from public.lgs_katilimci where ogrenci_no = o.no and durum = 'aktif') then return json_build_object('hata', 'katilim'); end if;
-  v_hafta := public._lgs_haftasi(public._lgs_simdi(o.no));
-  select * into s from public.lgs_set where ogrenci_no = o.no and hafta = v_hafta for update;
+  select * into s from public.lgs_set where id = public._lgs_aktif_set(o.no) for update;
   if s.id is null then return json_build_object('hata', 'set_yok'); end if;
   if s.basladi is null then
     update public.lgs_set set basladi = public._lgs_simdi(o.no) where id = s.id returning * into s;
@@ -418,7 +430,7 @@ begin
   select * into o from public._lgs_ogrenci(p_token);
   if o.no is null then return null; end if;
   select * into a from public.lgs_ayar where sinif = o.sinif;
-  select * into s from public.lgs_set where ogrenci_no = o.no and hafta = public._lgs_haftasi(public._lgs_simdi(o.no));
+  select * into s from public.lgs_set where id = public._lgs_aktif_set(o.no);
   if s.id is null or s.basladi is null then return json_build_object('hata', 'set_yok'); end if;
   perform public._lgs_kapat(s.id);
   if exists (select 1 from public.lgs_set where id = s.id and bitti is not null) then return json_build_object('bitti', true); end if;
@@ -440,7 +452,7 @@ declare o record; s public.lgs_set;
 begin
   select * into o from public._lgs_ogrenci(p_token);
   if o.no is null then return null; end if;
-  select * into s from public.lgs_set where ogrenci_no = o.no and hafta = public._lgs_haftasi(public._lgs_simdi(o.no));
+  select * into s from public.lgs_set where id = public._lgs_aktif_set(o.no);
   if s.id is null or s.basladi is null then return json_build_object('hata', 'set_yok'); end if;
   if s.bitti is null then
     perform public.lgs_isaretle(p_token, null, null, p_sureler);
@@ -666,7 +678,7 @@ grant execute on function public.lgs_veli_ozet(text, text) to anon;
 revoke all on table public.lgs_soru, public.lgs_tema, public.lgs_ayar, public.lgs_katilimci, public.lgs_set, public.lgs_cevap, public.lgs_saat, public.lgs_deneme from public, anon;
 revoke all on function public._lgs_simdi(text), public._lgs_haftasi(timestamptz), public._lgs_ogrenci(text), public._lgs_kazanim(text),
   public._lgs_durum_adi(boolean, boolean), public._lgs_kapat(bigint, boolean), public._lgs_doldur(bigint, text, date, text[], int, text, text),
-  public._lgs_set_hazirla(text, int), public._lgs_seri(text), public._lgs_harita(text, int) from public, anon;
+  public._lgs_set_hazirla(text, int), public._lgs_seri(text), public._lgs_harita(text, int), public._lgs_aktif_set(text) from public, anon;
 revoke all on function public.lgs_durum(text), public.lgs_katil(text), public.lgs_birak(text), public.lgs_basla(text),
   public.lgs_isaretle(text, int, text, jsonb), public.lgs_bitir(text, jsonb), public.lgs_sonuc(text, bigint), public.lgs_yeniden(text, bigint, jsonb),
   public.lgs_ogretmen_ozet(text, int), public.lgs_ogretmen_ogrenci(text, text), public.lgs_ogretmen_tema(text, int, int, boolean),
