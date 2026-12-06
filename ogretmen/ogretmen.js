@@ -229,6 +229,16 @@
   function anahtar(id, acik, etiket) {
     return '<label class="og-anahtar"><input type="checkbox" id="' + id + '"' + (acik ? ' checked' : '') + '><i></i><span>' + etiket + '</span></label>';
   }
+  // Seçili sınıf düzeyinin şubeleri: dokununca şubenin sınıf listesi (katılan, çözmeyen, katılmayan, siteye hiç girmeyen)
+  function lgsSubeler(katilan) {
+    var sayi = {}; OGRENCI.forEach(function (o) { if (o.sinif && +(String(o.sinif).match(/^\d+/) || [0])[0] === LGS_SINIF) sayi[o.sinif] = (sayi[o.sinif] || 0) + 1; });
+    var kat = {}; katilan.forEach(function (k) { if (k.durum === 'aktif') kat[k.sube] = (kat[k.sube] || 0) + 1; });
+    var subeler = Object.keys(sayi).sort(function (a, b) { return a.localeCompare(b, 'tr'); });
+    if (!subeler.length) return '';
+    return '<div class="og-filtre og-subeler"><span class="sol">🏫 Şubeler:</span>' + subeler.map(function (s) {
+      return '<button data-lsube="' + esc(s) + '" title="' + esc(s) + ' sınıf listesi: ' + (kat[s] || 0) + ' katılımcı / ' + sayi[s] + ' öğrenci">' + esc(s) + ' <span class="sol">' + (kat[s] || 0) + '/' + sayi[s] + '</span></button>';
+    }).join('') + '</div>';
+  }
   function lgsHata() { alert('Kaydedilemedi. Bağlantını kontrol edip yeniden dene.'); }
 
   function lgs(yenile) {
@@ -308,6 +318,7 @@
       '<div class="og-ozet"><div class="eh-cam"><b>' + aktif.length + '</b><span>katılan öğrenci</span></div><div class="eh-cam"><b>' + bitiren + '</b><span>bu hafta bitiren</span></div>' +
       '<div class="eh-cam"><b>' + acikTema.length + '/' + TM.length + '</b><span>açık tema</span></div><div class="eh-cam"><b>' + L.soru_sayisi_toplam + '</b><span>soru havuzu</span></div></div>' +
       '<div class="og-filtre">' + LGS_SINIFLAR.map(function (n) { return '<button data-lsinif="' + n + '" class="' + (n === LGS_SINIF ? 'on' : '') + '">' + n + '. sınıf</button>'; }).join('') + '</div>' +
+      lgsSubeler(gercek) +
       '<div class="og-filtre"><button id="lgs-deneme">🧪 ' + LGS_SINIF + '. sınıf deneme öğrencisi olarak aç</button><button id="lgs-yenile">↻ Yenile</button><button id="lgs-ayar-git">⚙️ Ayarlar ve temalar</button></div>' +
       lgsKutu('👥 Katılımcılar', (yeniSay ? '<b style="color:#166534">' + yeniSay + ' öğrencide son bakışından beri hareket var (yeşil "yeni").</b> ' : '') +
         'Satıra dokun, öğrencinin haftalarını ve kazanım haritasını gör. Durdurulan öğrenciye yeni set gelmez; geçmişi silinmez.', katHtml) +
@@ -321,6 +332,7 @@
     document.getElementById('lgs-ayar-git').onclick = function () { var d = document.getElementById('lgs-ayarlar'); d.open = true; d.scrollIntoView({ block: 'start' }); };
 
     document.getElementById('lgs-yenile').onclick = function () { lgs(true); };
+    $app.querySelectorAll('button[data-lsube]').forEach(function (b) { b.onclick = function () { ST = null; ST_FILTRE = 'hepsi'; git('/lgs/sinif/' + encodeURIComponent(b.dataset.lsube)); }; });
     $app.querySelectorAll('button[data-lsinif]').forEach(function (b) {
       b.onclick = function () { LGS_SINIF = +b.dataset.lsinif; try { sessionStorage.setItem('eh-og-lgs-sinif', LGS_SINIF); } catch (x) {} lgs(true); };
     });
