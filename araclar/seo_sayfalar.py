@@ -443,7 +443,7 @@ def main():
                  + dugme(f"/calisma/#/s/{s}", "✏️ Bu sınıfın alıştırmaları", "ikincil kucuk") + "</div></div>"
                  + '<div class="cl-izgara ig-iki">'
                  + "".join(f'<a class="cl-kart eh-cam ig-renkli" style="{renk(t["color"], 0.2)}" href="{e(tyol[t["kod"]])}">'
-                           f'<span class="gr-kucuk">{t["no"]}. Tema</span><h3>{e(baslik_harf(t["title"]))}</h3>'
+                           f'<span class="gr-kucuk">{t["no"]}. Tema</span><h2>{e(baslik_harf(t["title"]))}</h2>'
                            f'<p>{e(t["titleTr"])} · {t["kelime"]} kelime · {len(t.get("gramer", []))} dil bilgisi konusu</p></a>' for t in ts)
                  + "</div>")
         yaz(f"/ingilizce/{s}-sinif/", sayfa(
@@ -478,7 +478,7 @@ def main():
              '<a href="/calisma/">Kelime Alıştırmaları</a> bölümüne geç.</p>' + ARAMA_KUTUSU + '</div>'
              '<div class="cl-izgara ig-dort">'
              + "".join(f'<a class="cl-kart cl-sinif eh-cam ig-renkli" style="{renk(SINIF_RENK.get(s, "#3d8aa6"), 0.24)}" href="/kelimeler/{s}-sinif/">'
-                       f'<span class="rakam">{s}</span><h3>{s}. Sınıf</h3>'
+                       f'<span class="rakam">{s}</span><h2>{s}. Sınıf</h2>'
                        f'<small>{sum(1 for t in temalar if t["sinif"] == s)} tema · {sum(t["_ksay"] for t in temalar if t["sinif"] == s)} kelime</small></a>'
                        for s in siniflar)
              + "</div>")
@@ -492,7 +492,7 @@ def main():
              'Kelimeler için <a href="/kelimeler/">Kelime Listeleri</a> bölümüne bak; öğrendiklerini pekiştirmek için <a href="/calisma/">Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</a> bölümüne geç.</p>' + ARAMA_KUTUSU + '</div>'
              '<div class="cl-izgara ig-dort">'
              + "".join(f'<a class="cl-kart cl-sinif eh-cam ig-renkli" style="{renk(SINIF_RENK.get(s, "#3d8aa6"), 0.24)}" href="/ingilizce/{s}-sinif/">'
-                       f'<span class="rakam">{s}</span><h3>{s}. Sınıf</h3>'
+                       f'<span class="rakam">{s}</span><h2>{s}. Sınıf</h2>'
                        f'<small>{sum(1 for t in temalar if t["sinif"] == s)} tema · {sum(len(t.get("gramer", [])) for t in temalar if t["sinif"] == s)} dil bilgisi konusu</small></a>'
                        for s in siniflar)
              + "</div>")

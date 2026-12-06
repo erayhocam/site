@@ -117,7 +117,7 @@
     }
     if (!oturum) { $menu.innerHTML = '<a href="/ingilizce/" class="eh-gizle-dar">Konu Anlatımları</a>'; return; }
     var ad = oturum.tur === 'ogrenci' ? '👤 ' + esc(oturum.ad || 'Öğrenci') : '👤 ' + esc(misafirAdi() || 'Misafir');
-    $menu.innerHTML = '<a href="/ingilizce/" class="eh-gizle-dar">Konu Anlatımları</a><a href="#/ilerleme">📈 İlerlemem</a><a href="#/" class="eh-gizle-dar">' + ad + '</a><a href="#/cikis" class="eh-vurgu">' + (oturum.tur === 'ogrenci' ? 'Çıkış' : 'Giriş yap') + '</a>';
+    $menu.innerHTML = '<a href="/ingilizce/" class="eh-gizle-dar">Konu Anlatımları</a><a href="#/ilerleme">📈 İlerlemem</a><a href="#/" class="eh-gizle-dar">' + ad + '</a>' + (oturum.tur === 'ogrenci' ? '<a href="#/cikis" class="eh-vurgu">Çıkış</a>' : '<a href="#/giris" class="eh-vurgu">Giriş yap</a>');
   }
 
   // ---------------- veri ----------------
@@ -193,7 +193,7 @@
         '<div class="cl-izgara">' + [5, 6, 7, 8].map(function (s) {
           var n = T.filter(function (x) { return x.sinif === s; }).length;
           return '<a class="cl-kart cl-sinif eh-cam cl-renkli' + (s === benim ? ' benim' : '') + '" style="' + renkStil(SINIF_RENK[s], 0.24) + '" href="#/s/' + s + '">' +
-            '<span class="rakam">' + s + '</span><h3>' + s + '. Sınıf</h3><small>' + n + ' tema' + (s === benim ? ' · senin sınıfın' : '') + '</small></a>';
+            '<span class="rakam">' + s + '</span><h2>' + s + '. Sınıf</h2><small>' + n + ' tema' + (s === benim ? ' · senin sınıfın' : '') + '</small></a>';
         }).join('') + '</div>');
       tekrarSeridi();   // 🔔 sırası gelen kelime varsa
     });
@@ -210,7 +210,7 @@
           var top = t.kategoriler.length + t.kagitlar.length;
           return '<a class="cl-kart eh-cam cl-renkli" style="' + renkStil(t.color, 0.2) + '" href="#/t/' + t.kod + '">' +
             '<div class="ust"><small style="font-weight:800;color:' + esc(t.color) + '">TEMA ' + t.no + '</small>' + (bitti ? '<span class="cl-rozet">' + bitti + ' / ' + top + '</span>' : '') + '</div>' +
-            '<h3>' + esc(t.title) + '</h3><p>' + esc(t.titleTr) + '</p>' +
+            '<h2>' + esc(t.title) + '</h2><p>' + esc(t.titleTr) + '</p>' +
             '<p style="font-size:13px">' + t.kategoriler.length + ' kelime grubu · ' + t.kagitlar.length + ' çalışma kâğıdı · 6 oyun</p></a>';
         }).join('') + '</div>');
     });
@@ -230,17 +230,17 @@
       if (sekme === 'kelime') {
         ciz(ust + '<div class="cl-izgara">' +
           '<a class="cl-kart eh-cam" style="--renk:var(--eh-bronz)" href="#/t/' + kod + '/k/hepsi"><div class="ust"><span class="ikon">🎲</span>' + rozet(ogeEnIyi(kod, 'hepsi')) + '</div>' +
-          '<h3>Karışık tekrar</h3><p>Temanın bütün kelimelerinden rastgele</p></a>' +
+          '<h2>Karışık tekrar</h2><p>Temanın bütün kelimelerinden rastgele</p></a>' +
           t.kategoriler.map(function (k) {
             return '<a class="cl-kart eh-cam" style="--renk:' + esc(t.color) + '" href="#/t/' + kod + '/k/' + k.i + '"><div class="ust"><span class="ikon">' + esc(k.icon || '📘') + '</span>' + rozet(ogeEnIyi(kod, 'k' + k.i)) + '</div>' +
-              '<h3>' + esc(k.cat) + '</h3><p>' + esc(k.tr) + ' · ' + k.n + ' kelime</p></a>';
+              '<h2>' + esc(k.cat) + '</h2><p>' + esc(k.tr) + ' · ' + k.n + ' kelime</p></a>';
           }).join('') + '</div>');
       } else if (sekme === 'oyun') {
         ciz(ust + '<p class="cl-not" style="margin:14px 4px 0">Temanın kelimeleri ve cümleleriyle oyna. Oyun sonuçları kaydedilmez; ' +
           (oturum && oturum.tur === 'ogrenci' ? 'oyunda adın görünür.' : 'giriş yaparsan oyunda adın görünür.') + '</p>' +
           '<div class="cl-izgara iki">' + OYUNLAR.map(function (o) {
             return '<a class="cl-kart eh-cam" style="--renk:' + o[4] + '" href="#/t/' + kod + '/oyun/' + o[0] + '"><div class="ust"><span class="ikon">' + o[1] + '</span></div>' +
-              '<h3>' + o[2] + '</h3><p>' + o[3] + '</p></a>';
+              '<h2>' + o[2] + '</h2><p>' + o[3] + '</p></a>';
           }).join('') + '</div>');
       } else {
         var gruplar = [['ws', 'Çalışma kâğıtları'], ['wb', 'Çalışma kitabı kâğıtları'], ['gr', 'Dil bilgisi kâğıtları']];
@@ -284,7 +284,7 @@
         '<div class="cl-baslik"><h1>' + esc(K.icon) + ' ' + esc(K.ad) + '</h1><p>' + esc(K.tr) + ' · ' + K.kelimeler.length + ' kelime</p></div>' +
         '<div class="cl-etkinlikler">' + ETKINLIKLER.map(function (e) {
           return '<a class="cl-kart cl-etkinlik eh-cam" href="#/t/' + kod + '/k/' + ki + '/' + e[0] + '"><div class="ust"><span class="ikon">' + e[1] + '</span>' + rozet(enIyi(kod, e[0], K.oge)) + '</div>' +
-            '<h3>' + e[2] + '</h3><p>' + e[3] + '</p></a>';
+            '<h2>' + e[2] + '</h2><p>' + e[3] + '</p></a>';
         }).join('') + '</div>');
     });
   }
@@ -1140,7 +1140,7 @@
     var h = (location.hash || '#/').slice(1).split('/').filter(Boolean);
     var st = document.getElementById('ks-css'); if (st && !(h[0] === 't' && h[2] === 'ks')) st.remove();
     if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) {}
-    if (h[0] === 'cikis') { oturumKapat(false); return; }
+    if (h[0] === 'cikis' || h[0] === 'giris') { oturumKapat(false); return; }   // misafirin "Giriş yap"ı da oturumu bırakıp giriş ekranına döner
     // dil bilgisi /ingilizce/'ye taşındı: eski bağlantılar giriş istemeden oraya gider
     if (h[0] === 't' && (h[2] === 'g' || h[2] === 'gramer')) { gramerGoster(h[1], h[2] === 'g' ? +h[3] : -1); return; }
     if (!oturum) { girisGoster(); return; }
