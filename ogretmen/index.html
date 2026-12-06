@@ -71,6 +71,17 @@
   .og-bolme { padding: 14px 18px; scroll-margin-top: 96px; } .og-bolme > summary { cursor: pointer; font-weight: 800; font-size: 17px; color: var(--eh-lacivert); }
   .og-bolme > summary .sol { font-size: 13px; font-weight: 600; }
   .og-alt-sekme { margin-top: 6px; }
+  /* 🖼 öğrenci fotoğrafları (yalnız öğretmen oturumuyla yüklenir); fareyle üstüne gelince büyür */
+  .og-kisi { display: inline-flex; align-items: center; gap: 10px; vertical-align: middle; }
+  .og-foto { flex: none; position: relative; display: inline-grid; place-items: center; width: 34px; height: 44px; border-radius: 9px; background: #e7ebf1 center / cover no-repeat;
+    color: #64748b; font-size: 12px; font-weight: 800; letter-spacing: .02em; box-shadow: inset 0 0 0 1px rgba(28,53,99,.10); }
+  .og-foto.dolu { box-shadow: 0 1px 3px rgba(15,23,42,.18); }
+  .og-foto.buyuk { width: 72px; height: 92px; border-radius: 16px; font-size: 24px; }
+  #og-foto-onizle { position: fixed; z-index: 50; width: 150px; height: 192px; border-radius: 16px; background: #e7ebf1 center / cover no-repeat; pointer-events: none;
+    box-shadow: 0 14px 36px rgba(15,23,42,.35), 0 0 0 3px #fff; opacity: 0; transform: scale(.92); transition: opacity .12s ease, transform .12s ease; }
+  #og-foto-onizle.acik { opacity: 1; transform: none; }
+  .cl-baslik h1:has(.og-foto) { display: flex; align-items: center; gap: 16px; }
+  @media (prefers-reduced-motion: reduce) { #og-foto-onizle { transition: none; } }
   .og-subeler > .sol { align-self: center; font-weight: 750; font-size: 14px; margin-right: 2px; } .og-subeler button .sol { font-weight: 650; font-size: 12.5px; color: var(--eh-soluk); }
   /* 🏫 Sınıf listesi: durum rozetleri, sınıf kartları, satır renkleri */
   .og-d { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 800; white-space: nowrap; background: #eef1f5; color: #475569; }
@@ -161,6 +172,6 @@
 </div>
 <div class="og-sekme-sar"><nav id="bolumler" class="og-sekmeler eh-cam" aria-label="Öğretmen bölümleri" hidden></nav></div>
 <main id="uygulama" class="cl-sayfa"><p class="cl-yukleniyor">Yükleniyor…</p></main>
-<script src="/ogretmen/ogretmen.js?v=26"></script>
+<script src="/ogretmen/ogretmen.js?v=27"></script>
 </body>
 </html>

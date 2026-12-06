@@ -13,6 +13,43 @@
     return fetch(API + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: ANON, Authorization: 'Bearer ' + ANON }, body: JSON.stringify(g || {}) })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then(function (t) { return t ? JSON.parse(t) : null; });
   }
+  // ---------- 🖼 öğrenci fotoğrafları (yalnız öğretmen oturumuyla; sunucuda araclar/foto_sema.sql, yükleme Erayhocam/araclar/foto_yukle.py) ----------
+  // Ad yazılan her yerde küçük fotoğraf (yoksa baş harfler); fareyle üstüne gelince büyür. Fotoğraflar sayfa açıkken bellekte durur, cihaza kaydedilmez.
+  var FOTO = null, fotoIstendi = false, fotoBekle = false;
+  function foto(no, ad, buyuk) {
+    var h = String(ad || '').trim().split(/\s+/), bas = ((h[0] || '').charAt(0) + (h.length > 1 ? h[h.length - 1].charAt(0) : '')).toLocaleUpperCase('tr');
+    return '<span class="og-foto' + (buyuk ? ' buyuk' : '') + '" data-fno="' + esc(noSade(no)) + '" aria-hidden="true">' + esc(bas) + '</span>';
+  }
+  function kisi(no, ad, ic) { return '<span class="og-kisi">' + foto(no, ad) + '<span>' + ic + '</span></span>'; }
+  function fotoDoldur() {
+    if (!FOTO) return;
+    document.querySelectorAll('.og-foto[data-fno]:not(.dolu):not(.yok)').forEach(function (el) {
+      var f = FOTO[el.dataset.fno];
+      if (f) { el.style.backgroundImage = 'url(data:image/jpeg;base64,' + f + ')'; el.textContent = ''; el.classList.add('dolu'); } else el.classList.add('yok');
+    });
+  }
+  function fotoYukle() {
+    if (FOTO || fotoIstendi || !token) return;
+    fotoIstendi = true;
+    rpc('ogretmen_fotolar', { p_token: token }).then(function (d) { if (d && token) { FOTO = d; fotoDoldur(); } }).catch(function () {}).then(function () { fotoIstendi = false; });
+  }
+  // fareyle fotoğrafın üstüne gelince yanında büyük hâli (tablo kutuları kaydırmalı olduğu için sayfanın üstünde ayrı öğe)
+  var $onizle = null;
+  document.addEventListener('mouseover', function (e) {
+    var el = e.target.closest && e.target.closest('.og-foto.dolu');
+    if (!el) { if ($onizle) $onizle.classList.remove('acik'); return; }
+    if (!$onizle) { $onizle = document.createElement('div'); $onizle.id = 'og-foto-onizle'; document.body.appendChild($onizle); }
+    var r = el.getBoundingClientRect(), x = r.right + 12, y = r.top + r.height / 2 - 96;
+    if (x + 150 > innerWidth - 8) x = r.left - 162;
+    $onizle.style.left = Math.max(8, x) + 'px'; $onizle.style.top = Math.min(Math.max(8, y), innerHeight - 200) + 'px';
+    $onizle.style.backgroundImage = el.style.backgroundImage; $onizle.classList.add('acik');
+  });
+  window.addEventListener('scroll', function () { if ($onizle) $onizle.classList.remove('acik'); }, { passive: true });
+  new MutationObserver(function () {
+    if ($onizle) $onizle.classList.remove('acik');
+    if (!FOTO || fotoBekle) return;
+    fotoBekle = true; requestAnimationFrame(function () { fotoBekle = false; fotoDoldur(); });
+  }).observe($app, { childList: true, subtree: true });
   function tarih(z) {
     if (!z) return '—';
     var d = new Date(z), simdi = new Date(), fark = (simdi - d) / 86400000;
@@ -30,11 +67,11 @@
     var c = t.kategoriler[+String(k.oge).replace('k', '')]; return c ? c.cat : k.oge;
   }
   function temaAdi(kod) { var t = TEMA[kod]; return t ? t.sinif + '. sınıf · T' + t.no + ' ' + t.title : kod; }
-  function oturumBitti() { token = null; try { sessionStorage.removeItem('eh-og-token'); } catch (e) {} girisGoster('Oturum süresi doldu; yeniden giriş yap.'); }
+  function oturumBitti() { token = null; FOTO = null; try { sessionStorage.removeItem('eh-og-token'); } catch (e) {} girisGoster('Oturum süresi doldu; yeniden giriş yap.'); }
   function menuCiz() {
     $menu.innerHTML = token ? '<a href="#" id="m-sifre" class="eh-gizle-dar">Şifre değiştir</a><a href="#" id="m-cik" class="eh-vurgu">Çıkış</a>' : '';
     if (!token) return;
-    document.getElementById('m-cik').onclick = function (e) { e.preventDefault(); rpc('ogretmen_cikis', { p_token: token }).catch(function () {}); token = null; try { sessionStorage.removeItem('eh-og-token'); } catch (x) {} menuCiz(); girisGoster(); };
+    document.getElementById('m-cik').onclick = function (e) { e.preventDefault(); rpc('ogretmen_cikis', { p_token: token }).catch(function () {}); token = null; FOTO = null; try { sessionStorage.removeItem('eh-og-token'); } catch (x) {} menuCiz(); girisGoster(); };
     document.getElementById('m-sifre').onclick = function (e) { e.preventDefault(); sifreGoster(); };
   }
 
@@ -81,7 +118,7 @@
     return Promise.all([fetch('/calisma/veri/temalar.json?v=2').then(function (r) { return r.json(); }), rpc('ogretmen_ozet', { p_token: token })]).then(function (r) {
       r[0].forEach(function (t) { TEMA[t.kod] = t; });
       if (r[1] === null) return oturumBitti();
-      OGRENCI = r[1]; yonlendir();
+      OGRENCI = r[1]; yonlendir(); fotoYukle();
     }).catch(function () { $app.innerHTML = '<p class="cl-yukleniyor">Yüklenemedi. Sayfayı yenile.</p>'; });
   }
 
@@ -105,7 +142,7 @@
       '</div>' +
       '<div class="og-kutu eh-cam"><table class="og-tablo"><thead><tr><th data-o="ad">Öğrenci</th><th>Sınıf</th><th data-o="son">Son çalışma</th><th>Bu hafta</th><th data-o="kayit">Toplam</th><th data-o="ort">Ort. başarı</th><th>Tema</th><th data-o="pdf" title="Kâğıt üzerinde çalışmak için PDF olarak kaydettiği çalışma kâğıdı sayısı">📄 PDF</th></tr></thead><tbody>' +
       l.map(function (o) {
-        return '<tr class="tik" data-no="' + esc(o.no) + '"><td><b>' + esc(o.ad) + '</b> <span class="sol">' + esc(o.no) + '</span></td><td>' + (esc(o.sinif) || '<span class="sol">—</span>') + '</td><td>' + tarih(o.son) + '</td>' +
+        return '<tr class="tik" data-no="' + esc(o.no) + '"><td>' + kisi(o.no, o.ad, '<b>' + esc(o.ad) + '</b> <span class="sol">' + esc(o.no) + '</span>') + '</td><td>' + (esc(o.sinif) || '<span class="sol">—</span>') + '</td><td>' + tarih(o.son) + '</td>' +
           '<td>' + (o.hafta || '') + '</td><td>' + (o.kayit || '') + '</td><td>' + (o.ort != null ? '%' + o.ort : '') + '</td><td>' + (o.tema_sayisi || '') + '</td><td>' + (o.pdf || '') + '</td></tr>';
       }).join('') + '</tbody></table></div>';
     $app.querySelectorAll('.og-filtre button[data-s]').forEach(function (b) { b.onclick = function () { sinifFiltre = b.dataset.s; liste(); }; });
@@ -178,7 +215,7 @@
       if (o.son_bos) n.push('<span class="cl-rozet">İngilizce bölümünü boş bıraktı</span>');
       if (o.son_net != null && o.onceki_net != null && o.son_net - o.onceki_net <= -2) n.push('<span class="cl-rozet">neti düştü: ' + sayi(o.onceki_net) + ' → ' + sayi(o.son_net) + '</span>');
       var netler = (o.liste || []).map(function (e) { return e.katildi ? sayi(e.net) : '<span class="sol">—</span>'; }).join(' · ');
-      return '<tr class="tik" data-i="' + i + '"><td><b>' + esc(o.ad) + '</b> <span class="sol">' + esc(o.no) + '</span></td><td>' + esc(o.sube) + '</td><td>' + n.join(' ') + '</td><td style="white-space:nowrap">' + netler + '</td></tr>' +
+      return '<tr class="tik" data-i="' + i + '"><td>' + kisi(o.no, o.ad, '<b>' + esc(o.ad) + '</b> <span class="sol">' + esc(o.no) + '</span>') + '</td><td>' + esc(o.sube) + '</td><td>' + n.join(' ') + '</td><td style="white-space:nowrap">' + netler + '</td></tr>' +
         '<tr class="og-ac" data-i="' + i + '" hidden><td colspan="4" style="background:rgba(255,255,255,.55)">' + (o.liste || []).map(function (e) {
           return '<div style="display:flex;justify-content:space-between;gap:10px;padding:3px 0"><span>' + esc(e.ad) + '</span><b>' + (e.katildi ? sayi(e.net) + ' net' : '<span class="sol">girmedi</span>') + '</b></div>';
         }).join('') + '</td></tr>';
@@ -294,7 +331,7 @@
         : k.durum === 'durduruldu' ? '<span class="cl-rozet">durduruldu</span> <button class="og-kucuk" data-devam="' + esc(k.no) + '">Devam ettir</button>'
         : '<span class="cl-rozet">kendisi bıraktı</span>';
       var son = (k.son || []).slice().reverse().map(function (s) { return '<span title="' + esc(lgsHafta(s.hafta)) + (s.bos ? ' · ' + s.bos + ' boş' : '') + '">' + s.dogru + '</span>'; }).join(' · ');
-      return '<tr class="tik" data-lgs="' + esc(k.no) + '"' + (k.durum === 'aktif' ? '' : ' style="opacity:.6"') + '><td><b>' + esc(k.ad || '—') + '</b> <span class="sol">' + esc(k.no) + '</span>' + (k.no === '9999' ? ' <span class="cl-rozet">🧪 deneme</span>' : '') + '</td>' +
+      return '<tr class="tik" data-lgs="' + esc(k.no) + '"' + (k.durum === 'aktif' ? '' : ' style="opacity:.6"') + '><td>' + kisi(k.no, k.ad, '<b>' + esc(k.ad || '—') + '</b> <span class="sol">' + esc(k.no) + '</span>' + (k.no === '9999' ? ' <span class="cl-rozet">🧪 deneme</span>' : '')) + '</td>' +
         '<td>' + esc(k.sube || '') + '</td><td style="white-space:nowrap">' + hareket + '</td><td><b>' + k.ogrendi + '</b><span class="sol">/' + KZ.length + '</span></td><td>' + (k.seri ? '🔥 ' + k.seri : '<span class="sol">—</span>') + '</td>' +
         '<td>' + (k.bu_hafta ? LGS_HAFTA[k.bu_hafta] : '<span class="sol">set yok</span>') + '</td><td style="white-space:nowrap">' + (son || '<span class="sol">—</span>') + '</td><td style="white-space:nowrap">' + durum + '</td></tr>';
     }).join('') + '</tbody></table>' : '<p class="sol">Henüz katılan yok. Katılımı açınca öğrenciler kendileri katılır.</p>';
@@ -415,7 +452,7 @@
 
       var durum = d.durum === 'aktif' ? 'katılıyor' : d.durum === 'durduruldu' ? 'durduruldu' : 'kendisi bıraktı';
       $app.innerHTML = '<nav class="cl-yol"><a href="#" id="geri">‹ LGS Yolculuğu</a></nav>' +
-        '<div class="cl-baslik"><h1>' + esc(o.ad || no) + '</h1><p>' + esc(d.sube || '') + ' · Okul no ' + esc(no) + ' · ' + durum + ' · ' + ogrendi + '/' + (d.harita || []).length + ' kazanım öğrenildi' + (d.seri ? ' · 🔥 ' + d.seri + ' hafta seri' : '') + '</p></div>' +
+        '<div class="cl-baslik"><h1>' + foto(no, o.ad, true) + '<span>' + esc(o.ad || no) + '</span></h1><p>' + esc(d.sube || '') + ' · Okul no ' + esc(no) + ' · ' + durum + ' · ' + ogrendi + '/' + (d.harita || []).length + ' kazanım öğrenildi' + (d.seri ? ' · 🔥 ' + d.seri + ' hafta seri' : '') + '</p></div>' +
         lgsKutu('🗺️ Kazanım haritası', '', haritaHtml) +
         (setler || '<div class="cl-panel eh-cam" style="margin-top:16px">Henüz set yok.</div>');
       document.getElementById('geri').onclick = function (e) { e.preventDefault(); geri('/lgs'); };
@@ -486,7 +523,7 @@
     return '<div class="og-kutu eh-cam"><table class="og-tablo"><thead><tr><th>Zaman</th>' + (adli ? '<th>Öğrenci</th>' : '') + '<th>Tema</th><th>Etkinlik</th><th>Bölüm</th><th>Sonuç</th>' + (adli ? '' : '<th>Yanlış cevaplar</th>') + '</tr></thead><tbody>' +
       kayitlar.map(function (k) {
         var p = k.toplam ? Math.round(100 * k.dogru / k.toplam) : 0;
-        return '<tr><td class="sol">' + tarih(k.zaman) + '</td>' + (adli ? '<td>' + esc(k.ad || k.no) + '</td>' : '') + '<td>' + esc(temaAdi(k.tema)) + '</td><td>' + esc(ETK[k.etkinlik] || k.etkinlik) + '</td>' +
+        return '<tr><td class="sol">' + tarih(k.zaman) + '</td>' + (adli ? '<td>' + kisi(k.no, k.ad, esc(k.ad || k.no)) + '</td>' : '') + '<td>' + esc(temaAdi(k.tema)) + '</td><td>' + esc(ETK[k.etkinlik] || k.etkinlik) + '</td>' +
           '<td>' + esc(ogeAdi(k)) + bolumDokum(k) + '</td><td>' + (k.etkinlik === 'pdf' ? '<span class="sol">indirdi (kâğıt üzerinde çalışmak için)</span>' : k.etkinlik === 'oyun' ? '<span class="sol">oyunu açtı</span>' :
           (k.etkinlik === 'kagit' ? '<span class="sol" style="font-size:12px">ilk denemede </span>' : '') +
           '<b>' + k.dogru + '/' + k.toplam + '</b> <span class="cl-rozet ' + (p >= 80 ? 'iyi' : p >= 50 ? 'orta' : '') + '">%' + p + '</span>' + kagitAyrinti(k)) + '</td>' +
@@ -500,7 +537,7 @@
     rpc('ogretmen_ogrenci', { p_token: token, p_no: no }).then(function (k) {
       if (k === null) return oturumBitti();
       $app.innerHTML = '<nav class="cl-yol"><a href="#" id="geri">‹ Alıştırma takibi</a></nav>' +
-        '<div class="cl-baslik"><h1>' + esc(o.ad) + '</h1><p>' + esc(o.sinif || '') + ' · Okul no ' + esc(no) + ' · ' + k.length + ' etkinlik</p></div>' + gozlemDugmeleri(no) +
+        '<div class="cl-baslik"><h1>' + foto(no, o.ad, true) + '<span>' + esc(o.ad) + '</span></h1><p>' + esc(o.sinif || '') + ' · Okul no ' + esc(no) + ' · ' + k.length + ' etkinlik</p></div>' + gozlemDugmeleri(no) +
         (k.some(function (x) { return x.etkinlik === 'kagit'; }) ? beceriOzeti(k) : '') +
         (k.length ? satirlar(k, false) : '<div class="cl-panel eh-cam" style="margin-top:16px">Bu öğrenci henüz giriş yapıp çalışmadı.</div>');
       document.getElementById('geri').onclick = function (e) { e.preventDefault(); geri('/alistirma'); };
@@ -636,7 +673,7 @@
         L.map(function (k) {
           var cips = (k.bolumler || []).slice(0, 4).map(function (b) { return '<span class="og-cip" title="' + esc(b.yol) + '">' + esc(sayfaAdi(b.yol)) + (b.n > 1 ? ' <b>' + b.n + '</b>' : '') + '</span>'; }).join('');
           var gor = GT.g === 'hepsi' ? ' ' + (k.gorunumler || []).map(gBadge).join(' ') : '';
-          return '<tr class="tik" data-gno="' + esc(k.no) + '"><td><b>' + esc(k.ad || '—') + '</b> <span class="sol">' + esc(k.no) + '</span>' + gor + '</td><td>' + (esc(k.sinif) || '<span class="sol">—</span>') + '</td>' +
+          return '<tr class="tik" data-gno="' + esc(k.no) + '"><td>' + kisi(k.no, k.ad, '<b>' + esc(k.ad || '—') + '</b> <span class="sol">' + esc(k.no) + '</span>' + gor) + '</td><td>' + (esc(k.sinif) || '<span class="sol">—</span>') + '</td>' +
             '<td style="white-space:nowrap">' + tarih(k.son) + '</td><td>' + k.gun + '</td><td>' + (k.giris || '<span class="sol">—</span>') + '</td><td><div class="og-cipler">' + cips + '</div></td>' +
             '<td class="og-gizle-dar">' + (CIHAZ_SIMGE[k.cihaz] || '') + '</td></tr>';
         }).join('') + '</tbody></table>' : '<p class="sol" style="padding:10px 12px">Bu sürede ' + (GT.sinif === 'hepsi' ? '' : esc(GT.sinif) + ' sınıfından ') + 'giriş yapan ' + kim + ' yok.</p>') + '</div>' +
@@ -645,7 +682,7 @@
           (bolumler.length ? bolumler.slice(0, 15).map(function (s) { return satirCubuk(s[0], s[1], bolumler[0][1], 'var(--eh-bronz)', s[1] + ' kişi'); }).join('') : '<p class="sol">Henüz veri yok.</p>') + '</div>' +
         (veliMi ? '<div class="og-kutu eh-cam" style="padding:16px 18px"><h3 style="margin:0 0 4px;color:var(--eh-lacivert)">Bu sürede hiç girmeyenler</h3><p class="sol" style="margin:0 0 6px;font-size:13px">Son ' + GT.gun + ' günde bu numarayla veli görünümünde giriş olmamış öğrenciler' + (GT.sinif === 'hepsi' ? '' : ' · ' + esc(GT.sinif)) + '</p>' +
           (girmeyen.length ? '<details><summary class="sol" style="cursor:pointer">' + girmeyen.length + ' öğrenciyi göster</summary>' + girmeyen.map(function (o) {
-            return '<div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-top:1px solid var(--eh-cizgi);font-size:14px"><span>' + esc(o.ad) + ' <span class="sol">' + esc(o.no) + '</span></span><span class="sol">' + esc(o.sinif) + '</span></div>';
+            return '<div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-top:1px solid var(--eh-cizgi);font-size:14px">' + kisi(o.no, o.ad, esc(o.ad) + ' <span class="sol">' + esc(o.no) + '</span>') + '<span class="sol">' + esc(o.sinif) + '</span></div>';
           }).join('') + '</details>' : '<p class="sol">Hepsi en az bir kez girmiş.</p>') + '</div>' : '') +
       '</div>';
     document.getElementById('gt-yenile').onclick = function () { GT_VERI = null; girisTakip(); };
@@ -686,7 +723,7 @@
           }).join('') + '</div>';
       }).join('');
       $app.innerHTML = '<nav class="cl-yol"><a href="#" id="geri">‹ Veli girişleri</a></nav>' +
-        '<div class="cl-baslik"><h1>' + esc(ad) + '</h1><p>' + esc(sinif) + (sinif ? ' · ' : '') + 'Okul no ' + esc(no) + ' · ' + veliGun + ' gün veli görünümünde giriş · ' +
+        '<div class="cl-baslik"><h1>' + foto(no, ad, true) + '<span>' + esc(ad) + '</span></h1><p>' + esc(sinif) + (sinif ? ' · ' : '') + 'Okul no ' + esc(no) + ' · ' + veliGun + ' gün veli görünümünde giriş · ' +
         'bu numarayla yapılan bütün girişler (veli ve öğrenci görünümü), en yeni önce</p></div>' + gozlemDugmeleri(no) +
         (gunHtml || '<div class="cl-panel eh-cam" style="margin-top:16px">Bu numarayla giriş kaydı yok.</div>');
       document.getElementById('geri').onclick = function (e) { e.preventDefault(); geri('/veli'); };
@@ -901,7 +938,7 @@
       : '<th>Durum</th><th>En son ne yaptı</th><th>Ne zaman</th><th class="og-gizle-dar">Bitirdiği hafta</th><th class="og-gizle-dar">Seri</th><th class="og-gizle-dar">Siteye son giriş</th>';
     var satirHtml = G.map(function (x) {
       var o = x.o, d = x.d, tik = bolum !== 'lgs' || o.lgs;
-      var ad = '<td><b>' + esc(o.ad) + '</b> <span class="sol">' + esc(noSade(o.no)) + '</span></td>';
+      var ad = '<td>' + kisi(o.no, o.ad, '<b>' + esc(o.ad) + '</b> <span class="sol">' + esc(noSade(o.no)) + '</span>') + '</td>';
       var ic = bolum === 'alistirma' ? '<td>' + stRozet(d) + '</td><td>' + d.ne + '</td><td>' + stZaman(o.cal_son && o.cal_son.zaman) + '</td><td class="og-gizle-dar">' + (o.cal_hafta || '<span class="sol">0</span>') + '</td>' +
           '<td class="og-gizle-dar">' + (o.cal_kayit || '<span class="sol">0</span>') + '</td><td class="og-gizle-dar">' + (o.cal_ort != null ? '%' + o.cal_ort : '') + '</td><td class="og-gizle-dar">' + stZaman(o.giris_son) + '</td>'
         : bolum === 'veli' ? '<td>' + stRozet(d) + '</td><td>' + stZaman(o.veli_son) + '</td><td class="og-gizle-dar">' + stZaman(o.ogr_son) + '</td><td>' + d.ne + '</td><td class="og-gizle-dar">' + (o.giris_gun || '<span class="sol">0</span>') + '</td>'
@@ -1066,7 +1103,7 @@
       var l = OGRENCI.filter(function (o) { return (GZ.sinif === 'hepsi' || o.sinif === GZ.sinif) && (!a || trKucuk(o.ad).indexOf(a) >= 0 || noSade(o.no).indexOf(noSade(a)) === 0); })
         .sort(function (x, y) { return String(x.sinif || '~').localeCompare(String(y.sinif || '~'), 'tr') || String(x.ad).localeCompare(String(y.ad), 'tr'); });
       document.getElementById('gz-liste').innerHTML = l.length ? l.map(function (o) {
-        return '<tr><td><b>' + esc(o.ad) + '</b> <span class="sol">' + esc(noSade(o.no)) + '</span></td><td>' + (esc(o.sinif) || '<span class="sol">—</span>') + '</td>' +
+        return '<tr><td>' + kisi(o.no, o.ad, '<b>' + esc(o.ad) + '</b> <span class="sol">' + esc(noSade(o.no)) + '</span>') + '</td><td>' + (esc(o.sinif) || '<span class="sol">—</span>') + '</td>' +
           '<td style="text-align:right"><button type="button" class="og-gz-ac" data-gozlem="' + g + '" data-no="' + esc(noSade(o.no)) + '">' + (veli ? '👨‍👩‍👧 Velisi olarak aç ↗' : '🎒 Öğrenci olarak aç ↗') + '</button></td></tr>';
       }).join('') : '<tr><td colspan="3" class="sol">Bu aramaya uyan öğrenci yok.</td></tr>';
     };
