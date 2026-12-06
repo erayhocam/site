@@ -147,6 +147,31 @@ def renk(hex_, a=0.22):
     return f"--renk:{hex_};--renk-zemin:rgba({r_},{g},{b},{a})"
 
 
+def sinav_sayfasi_var(kod):
+    f = os.path.join(SINAV_KOK, kod, "index.html")
+    return os.path.isfile(f) and open(f, encoding="utf-8").read(80).startswith("<!-- Otomatik üretildi: _araclar/sinav_sayfalari.js")
+
+
+def deneme_listesi():
+    """Sayfası üretilmiş Sınava Hazırlık denemeleri (sinav-hazirlik/veri.js sırasıyla): ad, kısa ad, temalar, sınıf, adres.
+    Arama dizinine ve /ingilizce/<sınıf>-sinif/ sayfalarındaki deneme bağlantılarına gider (06.12.2026: Google deneme
+    sayfalarına site içinden düz bağlantı bulamıyordu; /sinav/ listesi JavaScript ile ve yalnız seçili sınıf için çiziliyor)."""
+    vj = os.path.join(SINAV_KOK, "veri.js")
+    if not os.path.isfile(vj):
+        return []
+    metin = open(vj, encoding="utf-8").read()
+    DERS = {"ingilizce": "İngilizce", "secmeli": "Seçmeli İngilizce"}
+    l = []
+    for x in json.loads(metin[metin.index("["):metin.rindex("]") + 1]):
+        if not sinav_sayfasi_var(x["kod"]):
+            continue
+        ders, donem = DERS.get(x["ders"], "İngilizce"), x["donem"].replace(" Ortak Yazılı", " Yazılı")
+        l.append({"ad": f"{x['sinif']}. Sınıf {ders} {donem} — Deneme {x['deneme']}", "kisa": f"{ders} · Deneme {x['deneme']}",
+                  "donem": donem, "temalar": ", ".join(dict.fromkeys(q.get("tema_adi") for q in x["sorular"] if q.get("tema_adi"))),
+                  "sinif": x["sinif"], "adres": f"/sinav/{x['kod']}/"})
+    return l
+
+
 def dugme(href, metin, tur=""):
     return f'<a class="cl-dugme {tur}" href="{e(href)}">{metin}</a>'
 
@@ -435,8 +460,10 @@ def main():
             adresler.append((kyollar[i], "0.6")); say["konu"] += 1
 
     # sınıf sayfaları
+    denemeler = deneme_listesi()
     for s in siniflar:
         ts = [t for t in temalar if t["sinif"] == s]
+        ds = sorted((x for x in denemeler if x["sinif"] == s), key=lambda x: x["kisa"].startswith("Seçmeli"))   # önce İngilizce, sonra Seçmeli
         govde = (f'<div class="ig-bas eh-cam"><h1>{s}. Sınıf İngilizce</h1>'
                  f'<p>{s}. sınıf İngilizce temalarının dil bilgisi konu anlatımları. Bir tema seç.</p>' + ARAMA_KUTUSU
                  + '<div class="cl-dugmeler">' + dugme(f"/kelimeler/{s}-sinif/", "📖 Bu sınıfın kelime listeleri", "kucuk")
@@ -445,7 +472,13 @@ def main():
                  + "".join(f'<a class="cl-kart eh-cam ig-renkli" style="{renk(t["color"], 0.2)}" href="{e(tyol[t["kod"]])}">'
                            f'<span class="gr-kucuk">{t["no"]}. Tema</span><h2>{e(baslik_harf(t["title"]))}</h2>'
                            f'<p>{e(t["titleTr"])} · {t["kelime"]} kelime · {len(t.get("gramer", []))} dil bilgisi konusu</p></a>' for t in ts)
-                 + "</div>")
+                 + "</div>"
+                 + (f'<section class="ig-bolum" id="denemeler"><h2>✏️ {s}. sınıf yazılı deneme sınavları</h2>'
+                    '<p>Ortak yazılıya hazırlık için deneme sınavları: ekranda incele, yazdır ya da cevap anahtarıyla kontrol et.</p><div class="ig-izgara">'
+                    + "".join(f'<a class="ig-konu eh-cam" href="{e(x["adres"])}"><span style="font-size:22px">✏️</span>'
+                              f'<span><strong>{e(x["kisa"])}</strong><small>{e(x["donem"])}'
+                              + (f' · {e(x["temalar"])}' if x["temalar"] else "") + '</small></span></a>' for x in ds)
+                    + '</div></section>' if ds else ""))
         yaz(f"/ingilizce/{s}-sinif/", sayfa(
             f"/ingilizce/{s}-sinif/", f"{s}. Sınıf İngilizce Konu Anlatımları — Eray Hocam",
             kisalt(f"{s}. sınıf İngilizce: " + ", ".join(baslik_harf(t["title"]) for t in ts) + " temalarının dil bilgisi konu anlatımları ve kelime listeleri."),
@@ -508,20 +541,11 @@ def main():
     # 🔗 Sınava Hazırlık denemelerinin kendi sayfaları (/sinav/<kod>/; sinav-hazirlik/_araclar/sinav_sayfalari.js üretir)
     if os.path.isdir(SINAV_KOK):
         for d in sorted(os.listdir(SINAV_KOK)):
-            f = os.path.join(SINAV_KOK, d, "index.html")
-            if os.path.isfile(f) and open(f, encoding="utf-8").read(80).startswith("<!-- Otomatik üretildi: _araclar/sinav_sayfalari.js"):
+            if sinav_sayfasi_var(d):
                 adresler.append((f"/sinav/{d}/", "0.7"))
     # 🔍 aramaya deneme sınavları (yalnız sayfası üretilmiş olanlar)
-    vj = os.path.join(SINAV_KOK, "veri.js")
-    if os.path.isfile(vj):
-        metin = open(vj, encoding="utf-8").read()
-        DERS = {"ingilizce": "İngilizce", "secmeli": "Seçmeli İngilizce"}
-        for x in json.loads(metin[metin.index("["):metin.rindex("]") + 1]):
-            if (f"/sinav/{x['kod']}/", "0.7") not in adresler:
-                continue
-            temalar_ = list(dict.fromkeys(q.get("tema_adi") for q in x["sorular"] if q.get("tema_adi")))
-            arama["S"].append([f"{x['sinif']}. Sınıf {DERS.get(x['ders'], 'İngilizce')} {x['donem'].replace(' Ortak Yazılı', ' Yazılı')} — Deneme {x['deneme']}",
-                               ", ".join(temalar_), x["sinif"], f"/sinav/{x['kod']}/"])
+    for x in denemeler:
+        arama["S"].append([x["ad"], x["temalar"], x["sinif"], x["adres"]])
     # 🔍 arama dizini (denemeler eklendikten sonra yazılır)
     with open(os.path.join(CIKTI, "arama.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(arama, f, ensure_ascii=False, separators=(",", ":"))
