@@ -1046,12 +1046,25 @@
       var n = d && d.kisiler ? d.kisiler.length : 0, el = document.getElementById('st-alistirma');
       if (el && n) el.insertAdjacentHTML('beforeend', '<span><b>' + n + '</b> misafir son 7 günde</span>');
     }).catch(function () {});
-    rpc('lgs_ogretmen_ozet', { p_token: token, p_sinif: LGS_SINIF }).then(function (o) {
-      if (!o) return yaz('st-lgs', '');
-      var k = (o.katilimcilar || []).filter(function (x) { return x.no !== '9999' && x.durum === 'aktif'; });
-      var sonBitti = k.map(function (x) { return x.son_bitti; }).filter(Boolean).sort().pop();
-      yaz('st-lgs', '<span class="sol">' + LGS_SINIF + '. sınıf:</span>' + sayi(k.length, 'katılımcı') + sayi(k.filter(function (x) { return x.bu_hafta === 'bitti'; }).length, 'bu hafta bitirdi') +
-        (sonBitti ? '<span class="sol">son bitiren: ' + tarih(sonBitti) + '</span>' : ''));
+    // LGS kartı: bütün sınıfların toplamı (kullanıcı 06.12.2026: "tek sınıf yerine toplam, bugün şu kadar") + sınıf sınıf kısa döküm
+    Promise.all(LGS_SINIFLAR.map(function (n) {
+      return rpc('lgs_ogretmen_ozet', { p_token: token, p_sinif: n }).then(function (o) { return { n: n, o: o }; }, function () { return { n: n, o: undefined }; });
+    })).then(function (r) {
+      if (r.some(function (x) { return x.o === null; })) return yaz('st-lgs', '');
+      var bugunTarih = new Date().toDateString(), top = { k: 0, hafta: 0, bugun: 0 }, son = null, dokum = [];
+      r.forEach(function (x) {
+        var k = ((x.o && x.o.katilimcilar) || []).filter(function (y) { return y.no !== '9999' && y.durum === 'aktif'; });
+        var hafta = k.filter(function (y) { return y.bu_hafta === 'bitti'; }).length;
+        top.k += k.length; top.hafta += hafta;
+        k.forEach(function (y) {
+          if (!y.son_bitti) return;
+          if (new Date(y.son_bitti).toDateString() === bugunTarih) top.bugun++;
+          if (!son || y.son_bitti > son) son = y.son_bitti;
+        });
+        if (k.length) dokum.push(x.n + '. sınıf ' + hafta + '/' + k.length);
+      });
+      yaz('st-lgs', sayi(top.bugun, 'bugün bitirdi') + sayi(top.hafta, 'bu hafta bitirdi') + sayi(top.k, 'katılımcı') +
+        (dokum.length ? '<span class="sol">' + dokum.join(' · ') + '</span>' : '') + (son ? '<span class="sol">son bitiren: ' + tarih(son) + '</span>' : ''));
     }).catch(function () { yaz('st-lgs', ''); });
   }
 
