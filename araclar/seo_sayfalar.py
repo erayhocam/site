@@ -11,6 +11,11 @@
   /kelimeler/<N>-sinif/                         sınıfın temaları (her biri kelime sayısı ve 📄 PDF)
   /kelimeler/<N>-sinif/<tema>/                  temanın kelime listesi (kategori kategori) + 📄 PDF olarak kaydet / 🖨 Yazdır
   /kelimeler/pdf/<N>-sinif-<tema>.pdf           araclar/kelime_pdf.py üretir (Git'te; yazdırma düzeni = sayfanın @media print'i, sıkı 2 sütun)
+  /videolar/                                    🎬 Video Dersler (07.12.2026): seriler; araclar/videolar.json'dan
+  /videolar/<seri>/                             serinin videoları
+  /videolar/<seri>/<video>/                     izleme sayfası: video (YouTube, youtube-nocookie), bölümler, mini soru, metin;
+                                                VideoObject + Clip yapısal verisi, site haritasında video:video. Serinin "konular"ındaki
+                                                konu anlatımı sayfalarına da 🎬 video kartı konur.
 Kelime sayfaları değişince SONRA: python -I araclar/kelime_pdf.py (yalnız değişen PDF'leri yeniden üretir).
 Burası ÖĞRENME bölümü (konu anlatımı + kelime listesi, giriş yok). PRATİK /calisma/ ("Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar")
 uygulamasındadır; iki bölüm birbirini tekrar etmez, düğmelerle birbirine bağlanır.
@@ -25,9 +30,11 @@ CIKTI = os.path.join(KOK, "ingilizce")
 KCIKTI = os.path.join(KOK, "kelimeler")   # pdf/ alt klasörü silinmez (kelime_pdf.py'nin çıktısı)
 KELIME_PDF_SURUM = "2"   # kelime sayfasının yazdırma düzeni (seo_ek/ingilizce.css @media print) değişince artır → bütün kelime PDF'leri yeniden üretilir
 EK = os.path.join(KOK, "araclar", "seo_ek")
+VCIKTI = os.path.join(KOK, "videolar")   # 🎬 Video Dersler: sayfalar her seferinde yeniden kurulur, resim/ (küçük resimler) korunur
+VIDEO_VERI = os.path.join(KOK, "araclar", "videolar.json")   # "Ders Videolari" projesindeki araclar/site_veri.py üretir (resimlerle birlikte)
 SITE = "https://erayhocam.com"
-SURUM = "8"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
-ARAMA_SURUM = "3"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
+SURUM = "9"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
+ARAMA_SURUM = "4"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()
 
@@ -73,8 +80,8 @@ def kisalt(s, n=155):
     return s if len(s) <= n else s[: n - 1].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
 
 
-def sayfa(yol, baslik, aciklama, kirinti, govde, govde_sinif=""):
-    """yol: '/ingilizce/...' (sonu /). kirinti: [(ad, yol|None)] — Ana sayfa dahil."""
+def sayfa(yol, baslik, aciklama, kirinti, govde, govde_sinif="", ld_ek=(), resim=None):
+    """yol: '/ingilizce/...' (sonu /). kirinti: [(ad, yol|None)] — Ana sayfa dahil. ld_ek: ek JSON-LD nesneleri; resim: og:image (site içi yol)."""
     url = SITE + yol
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": ad, **({"item": SITE + y} if y else {})}
@@ -103,9 +110,10 @@ def sayfa(yol, baslik, aciklama, kirinti, govde, govde_sinif=""):
 <meta property="og:title" content="{e(baslik)}">
 <meta property="og:description" content="{e(aciklama)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/ortak/logo/icon-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{SITE}{resim or '/ortak/logo/icon-512.png'}">
+<meta name="twitter:card" content="{'summary_large_image' if resim else 'summary'}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+{"".join(ld_script(x) for x in ld_ek)}
 </head>
 <body class="eh-zemin{(" " + govde_sinif) if govde_sinif else ""}">
 <div class="eh-ust-sar">
@@ -186,7 +194,200 @@ def kart(ikon, baslik, icerik, etiket="h2"):
     return f'<section class="gr-kart eh-cam"><{etiket}><span>{ikon}</span>{baslik}</{etiket}>{icerik}</section>'
 
 
-def konu_govde(t, G, i, k, tyol, kyollar):
+def ld_script(x):
+    return '<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+
+
+# ---------------------------------------------------------------- 🎬 Video Dersler (07.12.2026)
+# Google bir videoyu yalnız videonun sayfanın ana içeriği olduğu "izleme sayfası"nda dizine ekler: her video kendi sayfasında,
+# oynatıcı gerçek <iframe> (tıklayınca yüklenen kapak değil; Google gömülü videoyu görsün), VideoObject + bölümler (Clip).
+# Bölüm bağlantıları ?t=<saniye>: ingilizce.js oynatıcıyı o saniyeden başlatır (Clip.url de aynı adresi gösterir).
+
+def sure_iso(sn):
+    d, s = divmod(int(sn), 60)
+    return f"PT{d}M{s}S" if d else f"PT{s}S"
+
+
+def sure_yazi(sn):
+    return f"{int(sn) // 60}:{int(sn) % 60:02d}"
+
+
+def video_yol(S, v=None):
+    return f"/videolar/{S['kod']}/" + (f"{v['slug']}/" if v else "")
+
+
+def video_resim(v):
+    return f"/videolar/resim/{v['slug']}.jpg"
+
+
+def video_h1(v):
+    return re.sub(r"\s+—\s+Video Ders \d+$", "", v["sayfa_basligi"])
+
+
+def video_ld(S, v, n):
+    yol = video_yol(S, v)
+    bol = v["bolumler"]
+    return {"@context": "https://schema.org", "@type": "VideoObject",
+            "name": video_h1(v), "description": v["aciklama"],
+            "thumbnailUrl": [SITE + video_resim(v)],
+            "uploadDate": v["tarih"] + "T12:00:00+03:00", "duration": sure_iso(v["sure"]),
+            "embedUrl": f"https://www.youtube.com/embed/{v['yt']}", "inLanguage": "tr",
+            "isFamilyFriendly": True, "learningResourceType": "Video ders",
+            "educationalLevel": "Ortaokul (5-8. sınıf)",
+            "transcript": " ".join(m[1] for m in v["metin"]),
+            "publisher": {"@type": "Organization", "name": "Eray Hocam", "url": SITE + "/",
+                          "logo": {"@type": "ImageObject", "url": SITE + "/ortak/logo/icon-512.png"}},
+            "hasPart": [{"@type": "Clip", "name": ad, "startOffset": t,
+                         "endOffset": bol[i + 1][0] if i + 1 < len(bol) else v["sure"],
+                         "url": f"{SITE}{yol}?t={t}"} for i, (t, ad) in enumerate(bol)]}
+
+
+def video_soru(q):
+    return (f'<div class="gr-soru"><div class="gr-sor">{md(q["q"])}</div><div class="gr-sec">'
+            + "".join(f'<button type="button" class="cl-secenek"{" data-d" if oi == q["a"] else ""}>{e(o)}</button>' for oi, o in enumerate(q["ops"]))
+            + f'</div><div class="gr-neden" hidden><span></span>{md(q.get("why", ""))}</div></div>')
+
+
+def video_kucuk(S, v, n, simdi=False):
+    """Seri listesindeki bir video: küçük resim, numara, ad, süre."""
+    return (f'<a class="vd-oge eh-cam" href="{e(video_yol(S, v))}"' + (' aria-current="page"' if simdi else "") + '>'
+            f'<span class="vd-kapak"><img src="{e(video_resim(v))}" alt="" width="320" height="180" loading="lazy">'
+            f'<span class="vd-sure">{sure_yazi(v["sure"])}</span></span>'
+            f'<span class="vd-oge-metin"><small>Ders {n}{" · izliyorsun" if simdi else ""}</small><strong>{e(v["kisa"])}</strong></span></a>')
+
+
+def video_konu_karti(S):
+    """Konu anlatımı sayfalarına konan 🎬 kart: serinin videoları."""
+    top = sum(v["sure"] for v in S["videolar"])
+    return kart("🎬", f'Video ders: {e(S["kisa"])}',
+                f'<p class="vd-not">Bu konuyu {len(S["videolar"])} kısa videoda izle (toplam {round(top / 60)} dakika). '
+                f'Her videonun sonunda bir mini soru var.</p><div class="vd-liste">'
+                + "".join(video_kucuk(S, v, n + 1) for n, v in enumerate(S["videolar"]))
+                + f'</div><div class="cl-dugmeler">{dugme(video_yol(S), "🎬 Serinin sayfası", "ikincil kucuk")}</div>')
+
+
+def video_ilgili(S, konular):
+    ks = [k for k in (konular.get(y) for y in S["konular"]) if k]
+    if not ks:
+        return ""
+    return kart("📘", "Konu anlatımı sayfaları",
+                '<p class="vd-not">Kurallar, örnek cümleler ve hızlı kontrol soruları; temalara göre:</p><div class="ig-izgara">'
+                + "".join(f'<a class="ig-konu eh-cam" href="{e(k["yol"])}"><span class="gr-no" style="--renk:{e(k["renk"])}">{k["sinif"]}</span>'
+                          f'<span><strong>{e(k["ad"])}</strong><small>{k["sinif"]}. Sınıf · {e(k["tema"])}</small></span></a>' for k in ks)
+                + "</div>")
+
+
+def video_govde(S, v, n, konular):
+    vs = S["videolar"]
+    yol = video_yol(S, v)
+    p = ['<article class="gr-ders vd-ders">']
+    p.append('<div class="gr-ust eh-cam">'
+             f'<span class="gr-kucuk">🎬 Video ders {n} / {len(vs)} · {e(S["kisa"])}</span>'
+             f'<h1>{e(video_h1(v))}</h1><p class="gr-giris">{e(v["aciklama"])}</p></div>')
+    p.append(f'<div class="vd-oynatici eh-cam"><div class="vd-cerceve">'
+             f'<iframe id="vd-yt" src="https://www.youtube-nocookie.com/embed/{e(v["yt"])}?rel=0" title="{e(video_h1(v))}" '
+             'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
+             'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
+             f'<p class="vd-bilgi"><span>⏱ {sure_yazi(v["sure"])}</span>'
+             f'<a href="https://www.youtube.com/watch?v={e(v["yt"])}&amp;list={e(S["liste"])}" target="_blank" rel="noopener">▶ YouTube\'da izle</a>'
+             f'<a href="https://www.youtube.com/playlist?list={e(S["liste"])}" target="_blank" rel="noopener">📃 Oynatma listesi</a></p></div>')
+    p.append(kart("📑", "Bölümler", '<ol class="vd-bolumler">' + "".join(
+        f'<li><a href="{e(yol)}?t={t}" data-t="{t}"><span class="vd-zaman">{sure_yazi(t)}</span>{e(ad)}</a></li>' for t, ad in v["bolumler"]) + "</ol>"))
+    p.append(kart("📌", "Bu derste", '<ul class="vd-maddeler">' + "".join(f"<li>{e(x)}</li>" for x in v["maddeler"]) + "</ul>"))
+    if v.get("sorular"):
+        p.append(kart("✅", "Kendini dene" if len(v["sorular"]) == 1 else f'Alıştırma: {len(v["sorular"])} soru',
+                      '<p class="vd-not">Videodaki ' + ("soru" if len(v["sorular"]) == 1 else "sorular") + '; cevabını seç, açıklaması açılır.</p>'
+                      + "".join(video_soru(q) for q in v["sorular"])))
+    p.append('<details class="gr-kart eh-cam vd-metin"><summary><span>📝</span>Videonun metni <small>(göster)</small></summary>'
+             + "".join(f'<p lang="en" class="vd-en">{e(x)}</p>' if d == "en" else f"<p>{e(x)}</p>" for d, x in v["metin"])
+             + "</details>")
+    p.append(video_ilgili(S, konular))
+    p.append(kart("🎬", f'{e(S["kisa"])} serisi', '<div class="vd-liste">'
+                  + "".join(video_kucuk(S, x, i + 1, x is v) for i, x in enumerate(vs)) + "</div>"))
+    i = n - 1
+    p.append('<div class="gr-gezin">'
+             + (dugme(video_yol(S, vs[i - 1]), f"← Ders {i}: {e(vs[i - 1]['kisa'])}", "ikincil") if i else dugme(video_yol(S), "← Serinin sayfası", "ikincil"))
+             + (dugme(video_yol(S, vs[i + 1]), f"Ders {i + 2}: {e(vs[i + 1]['kisa'])} →") if i + 1 < len(vs) else dugme("/videolar/", "Bütün video dersler"))
+             + "</div></article>")
+    return "\n".join(p)
+
+
+def seri_govde(S, konular):
+    top = sum(v["sure"] for v in S["videolar"])
+    p = ['<div class="ig-bas eh-cam">'
+         f'<span class="gr-kucuk">🎬 Video dersler · {len(S["videolar"])} video · toplam {round(top / 60)} dakika</span>'
+         f'<h1>{e(S["ad"])} Video Dersleri</h1><p>{e(S["aciklama"])} Her video 1-1,5 dakika; istediğin yerde durdurup tekrar izleyebilirsin.</p>'
+         '<div class="cl-dugmeler">'
+         + dugme(video_yol(S, S["videolar"][0]), "▶ 1. dersten başla", "petrol kucuk")
+         + f'<a class="cl-dugme ikincil kucuk" href="https://www.youtube.com/playlist?list={e(S["liste"])}" target="_blank" rel="noopener">📃 YouTube oynatma listesi</a>'
+         + "</div></div>",
+         '<section class="ig-bolum"><h2>Videolar</h2><div class="vd-liste vd-buyuk">'
+         + "".join(video_kucuk(S, v, n + 1) for n, v in enumerate(S["videolar"])) + "</div></section>"]
+    p.append(video_ilgili(S, konular))
+    return "\n".join(p)
+
+
+def videolar_govde(seriler):
+    return ('<div class="ig-bas eh-cam"><h1>🎬 Video Dersler</h1>'
+            '<p>İngilizce dil bilgisi konuları kısa videolarla: her video 1-1,5 dakika, sonunda bir mini soru. '
+            'Videolar Eray Hocam YouTube kanalında da var; sayfalarda bölümler, videonun metni ve soruların açıklamaları bulunur.</p>'
+            + ARAMA_KUTUSU
+            + '<div class="cl-dugmeler"><a class="cl-dugme ikincil kucuk" href="https://www.youtube.com/@ErayHocam" target="_blank" rel="noopener">▶ YouTube kanalı</a>'
+            + dugme("/ingilizce/", "📘 Konu anlatımları", "ikincil kucuk") + "</div></div>"
+            + "".join('<section class="ig-bolum"><h2>' + e(S["ad"]) + '</h2>'
+                      f'<p>{e(S["aciklama"])} <a href="{e(video_yol(S))}">Serinin sayfası →</a></p><div class="vd-liste vd-buyuk">'
+                      + "".join(video_kucuk(S, v, n + 1) for n, v in enumerate(S["videolar"])) + "</div></section>" for S in seriler))
+
+
+def video_site_haritasi(S, v):
+    """sitemap.xml'de izleme sayfasının <video:video> etiketi."""
+    x = lambda s: html.escape(str(s), quote=False)
+    return ("<video:video>"
+            f"<video:thumbnail_loc>{SITE}{video_resim(v)}</video:thumbnail_loc>"
+            f"<video:title>{x(video_h1(v))}</video:title>"
+            f"<video:description>{x(v['aciklama'])}</video:description>"
+            f"<video:player_loc>https://www.youtube.com/embed/{v['yt']}</video:player_loc>"
+            f"<video:duration>{int(v['sure'])}</video:duration>"
+            f"<video:publication_date>{v['tarih']}T12:00:00+03:00</video:publication_date>"
+            "</video:video>")
+
+
+def videolari_yaz(seriler, konular, adresler, arama, video_ek):
+    os.makedirs(VCIKTI, exist_ok=True)
+    for d in os.listdir(VCIKTI):
+        if d != "resim":
+            y = os.path.join(VCIKTI, d)
+            shutil.rmtree(y) if os.path.isdir(y) else os.remove(y)
+    say = 0
+    for S in seriler:
+        sy = video_yol(S)
+        kir = [("Ana sayfa", "/"), ("Video Dersler", "/videolar/"), (S["kisa"], sy)]
+        top = sum(v["sure"] for v in S["videolar"])
+        yaz(sy, sayfa(sy, f"{S['ad']} Video Dersleri — Eray Hocam",
+                      kisalt(f"{S['ad']}: {len(S['videolar'])} kısa video ders (toplam {round(top / 60)} dakika). " + S["aciklama"]),
+                      kir, seri_govde(S, konular), resim=video_resim(S["videolar"][0])))
+        adresler.append((sy, "0.7"))
+        for n, v in enumerate(S["videolar"], 1):
+            assert os.path.isfile(os.path.join(KOK, video_resim(v).strip("/"))), "küçük resim yok: " + video_resim(v)
+            yol = video_yol(S, v)
+            yaz(yol, sayfa(yol, f"{v['sayfa_basligi']} | Eray Hocam", kisalt(v["aciklama"]),
+                           kir + [(f"Ders {n}: {v['kisa']}", yol)], video_govde(S, v, n, konular),
+                           ld_ek=[video_ld(S, v, n)], resim=video_resim(v)))
+            adresler.append((yol, "0.7"))
+            video_ek[yol] = video_site_haritasi(S, v)
+            arama["V"].append([f"{S['kisa']} {n}: {v['kisa']}", f"{S['ad']} · video ders · {sure_yazi(v['sure'])}", yol,
+                               " ".join(v["maddeler"])])
+            say += 1
+    yaz("/videolar/", sayfa("/videolar/", "İngilizce Video Dersler — Eray Hocam",
+                            "İngilizce dil bilgisi konuları 1-1,5 dakikalık videolarla: Geniş Zaman (Simple Present Tense) ve daha fazlası. "
+                            "Bölümler, videonun metni ve mini sorular.",
+                            [("Ana sayfa", "/"), ("Video Dersler", "/videolar/")], videolar_govde(seriler),
+                            resim=video_resim(seriler[0]["videolar"][0]) if seriler else None))
+    adresler.append(("/videolar/", "0.8"))
+    return say
+
+
+def konu_govde(t, G, i, k, tyol, kyollar, ek=""):
     sinif, no = t["sinif"], t["no"]
     ad = baslik_harf(t["title"])
     ks = next((x for x in t.get("kagitlar", []) if k.get("ws") and x["id"] == f"gr{k['ws']}"), None)
@@ -200,6 +401,8 @@ def konu_govde(t, G, i, k, tyol, kyollar):
              + '<div class="cl-dugmeler">'
              + (dugme(f"/calisma/#/t/{t['kod']}/ks/{ks['id']}", "📝 Bu konunun çalışma kâğıdını çöz", "petrol kucuk") if ks else "")
              + "</div></div>")
+    if ek:
+        p.append(ek)   # 🎬 bu konunun video dersi
     if k.get("use"):
         p.append(kart("🎯", "Ne zaman kullanırız?", "".join(
             f'<div class="gr-kullan"><div class="gr-kbas">{md(u["tr"])}</div>' + (ornek(u["ex"][0], u["ex"][1]) if u.get("ex") else "") + "</div>"
@@ -388,7 +591,12 @@ def main():
     #    W kelimeler [İngilizce, Türkçe, tema sırası, kategori sırası]
     #    C çalışma kâğıtları [ad, etiket, tema sırası, tema kodu, kâğıt kimliği] → /calisma/#/t/<kod>/ks/<kimlik>
     #    S deneme sınavları [başlık, temalar, sınıf, adres] (sinav-hazirlik/veri.js; 05.12.2026)  → /ingilizce/arama.json, /ortak/arama.js okur
-    arama = {"T": [], "K": [], "W": [], "C": [], "S": []}
+    #    V video dersler [başlık, alt satır, adres, anahtar sözler] (07.12.2026)
+    arama = {"T": [], "K": [], "W": [], "C": [], "S": [], "V": []}
+    # 🎬 video dersler: konu adresi → seri (konu sayfasına video kartı), konu adresi → bilgi (izleme sayfasında "Konu anlatımı sayfaları")
+    seriler = json.load(open(VIDEO_VERI, encoding="utf-8")) if os.path.isfile(VIDEO_VERI) else []
+    konu_video = {y: S for S in seriler for y in S["konular"]}
+    konular = {}
 
     # Aynı sınıfta birden çok temada geçen konu adları (ör. 5. sınıf "There is / There are" iki temada):
     # bunların sayfa başlığına tema adı eklenir, yoksa Google aynı başlıklı iki sayfa görür (05.12.2026).
@@ -457,7 +665,9 @@ def main():
             yaz(kyollar[i], sayfa(
                 kyollar[i], f"{k['tr']}{f' ({ad})' if konu_sayisi[(sinif, k['tr'])] > 1 else ''} — {sinif}. Sınıf İngilizce Konu Anlatımı | Eray Hocam",
                 kisalt(k.get("intro") or f"{sinif}. sınıf İngilizce {k['tr']} konu anlatımı, örnek cümleler ve alıştırmalar."),
-                kir + [(k["tr"], kyollar[i])], konu_govde(t, G, i, k, tyol[kod], kyollar)))
+                kir + [(k["tr"], kyollar[i])],
+                konu_govde(t, G, i, k, tyol[kod], kyollar, video_konu_karti(konu_video[kyollar[i]]) if kyollar[i] in konu_video else "")))
+            konular[kyollar[i]] = {"yol": kyollar[i], "ad": k["tr"], "sinif": sinif, "tema": ad, "renk": t["color"]}
             adresler.append((kyollar[i], "0.6")); say["konu"] += 1
 
     # sınıf sayfaları
@@ -545,6 +755,11 @@ def main():
         for d in sorted(os.listdir(SINAV_KOK)):
             if sinav_sayfasi_var(d):
                 adresler.append((f"/sinav/{d}/", "0.7"))
+    # 🎬 video dersler
+    eksik = [y for y in konu_video if y not in konular]
+    assert not eksik, f"videolar.json'daki konu sayfası yok: {eksik}"
+    video_ek = {}
+    say["video"] = videolari_yaz(seriler, konular, adresler, arama, video_ek)
     # 🔍 aramaya deneme sınavları (yalnız sayfası üretilmiş olanlar)
     for x in denemeler:
         arama["S"].append([x["ad"], x["temalar"], x["sinif"], x["adres"]])
@@ -552,10 +767,10 @@ def main():
     with open(os.path.join(CIKTI, "arama.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(arama, f, ensure_ascii=False, separators=(",", ":"))
     # site haritası
-    satirlar = [f"  <url><loc>{SITE}{y}</loc><lastmod>{BUGUN}</lastmod><priority>{p}</priority></url>" for y, p in SABIT + adresler]
+    satirlar = [f"  <url><loc>{SITE}{y}</loc><lastmod>{BUGUN}</lastmod><priority>{p}</priority>{video_ek.get(y, '')}</url>" for y, p in SABIT + adresler]
     with open(os.path.join(KOK, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
-        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(satirlar) + "\n</urlset>\n")
-    print(f"tema {say['tema']}, konu {say['konu']}, kelime listesi {say['kelime']}, sınıf {len(siniflar)}; site haritasında {len(SABIT) + len(adresler)} adres")
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n' + "\n".join(satirlar) + "\n</urlset>\n")
+    print(f"tema {say['tema']}, konu {say['konu']}, kelime listesi {say['kelime']}, video {say['video']}, sınıf {len(siniflar)}; site haritasında {len(SABIT) + len(adresler)} adres")
 
 
 if __name__ == "__main__":

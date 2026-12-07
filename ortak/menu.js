@@ -12,6 +12,7 @@
     ['/', '🏠', 'Ana sayfa'],
     ['/ingilizce/', '📘', 'Konu Anlatımları'],
     ['/kelimeler/', '📖', 'Kelime Listeleri'],
+    ['/videolar/', '🎬', 'Video Dersler'],
     ['/calisma/', '📝', 'Alıştırmalar'],
     ['/sinav/', '✏️', 'Sınava Hazırlık'],
     ['/lgs/', '🧭', 'LGS Yolculuğu'],

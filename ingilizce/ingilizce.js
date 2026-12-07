@@ -1,4 +1,4 @@
-/* /ingilizce/ ve /kelimeler/ sayfaları: 🔊 sesli okuma, 🖨 yazdır ve "Hızlı kontrol" soruları (sonuç kaydedilmez). */
+/* /ingilizce/, /kelimeler/ ve /videolar/ sayfaları: 🔊 sesli okuma, 🖨 yazdır, "Hızlı kontrol" soruları (sonuç kaydedilmez) ve video bölümleri. */
 (function () {
   'use strict';
   var ses = null;
@@ -17,7 +17,25 @@
       speechSynthesis.speak(u);
     } catch (e) {}
   }
+  // 🎬 video izleme sayfası: bölüm bağlantıları (?t=saniye) oynatıcıyı o saniyeden başlatır; sayfa ?t= ile açılırsa da oradan başlar
+  var yt = document.getElementById('vd-yt');
+  function videoGit(t, oynat) {
+    if (!yt) return;
+    yt.src = yt.src.split('?')[0] + '?rel=0&start=' + t + (oynat ? '&autoplay=1' : '');
+  }
+  if (yt) {
+    var t0 = parseInt((location.search.match(/[?&]t=(\d+)/) || [])[1], 10);
+    if (t0 > 0) videoGit(t0, false);
+  }
   document.addEventListener('click', function (e) {
+    var vb = yt && e.target.closest('[data-t]');
+    if (vb) {
+      e.preventDefault();
+      videoGit(parseInt(vb.getAttribute('data-t'), 10) || 0, true);
+      try { history.replaceState(null, '', vb.getAttribute('href')); } catch (x) {}
+      yt.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
     if (e.target.closest('[data-yazdir]')) { window.print(); return; }   // 📖 kelime listesi: 🖨 Yazdır (sıkı düzen: ingilizce.css @media print)
     var b = e.target.closest('[data-soyle]');
     if (b) { soyle(b.getAttribute('data-soyle')); return; }

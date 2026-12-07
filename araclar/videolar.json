@@ -1,0 +1,560 @@
+[
+ {
+  "kod": "genis-zaman",
+  "ad": "Geniş Zaman (Simple Present Tense)",
+  "kisa": "Geniş Zaman",
+  "aciklama": "Simple Present Tense (Geniş Zaman) dört kısa videoda: olumlu cümleler ve -s takısı, olumsuz cümleler (don't / doesn't), soru cümleleri (Do / Does, kısa cevaplar, Wh- soruları) ve 5 soruluk alıştırma.",
+  "liste": "PLID4DQgQ95_w",
+  "konular": [
+   "/ingilizce/5-sinif/personal-life/genis-zaman-gunluk-rutinler/",
+   "/ingilizce/5-sinif/classroom-life/genis-zaman-ders-programi-ve-rutinler/",
+   "/ingilizce/5-sinif/life-in-the-neighbourhood-and-city/genis-zaman-mahallede-yasam/",
+   "/ingilizce/5-sinif/life-in-nature/hayvanlari-tanitmak-genis-zaman-ve-evet-hayir-sorulari/",
+   "/ingilizce/6-sinif/school-life/genis-zaman/",
+   "/ingilizce/7-sinif/sports/spor-rutinleri-genis-zaman-ve-siklik/",
+   "/ingilizce/7-sinif/television/tv-aliskanliklari-genis-zaman-ve-siklik/",
+   "/ingilizce/7-sinif/wild-animals/hayvanlar-hakkinda-bilgiler-genis-zaman-ve-siklik/",
+   "/ingilizce/8-sinif/teen-life/ergen-rutinleri-siklik-zarflari-rarely-seldom-dahil/"
+  ],
+  "videolar": [
+   {
+    "yt": "gDkPSP8C_Wo",
+    "tarih": "2026-12-07",
+    "slug": "1-olumlu-cumleler",
+    "kisa": "Olumlu cümleler ve -s takısı",
+    "baslik": "Simple Present Tense (Geniş Zaman) | -s Takısı Ne Zaman Gelir?",
+    "sayfa_basligi": "Geniş Zaman Olumlu Cümleler ve -s Takısı (Simple Present) — Video Ders 1",
+    "aciklama": "Geniş Zaman'ın olumlu cümleleri 1 dakikada: Özne + Fiil + Devamı formülü, he / she / it ile -s takısı ve -es alan fiiller. Sonda mini soru.",
+    "maddeler": [
+     "Formül: Özne + Fiil + Devamı",
+     "I / You / We / They → play",
+     "He / She / It → plays (fiil -s takısı alır)",
+     "-s, -sh, -ch, -x, -o ile biten fiiller -es alır: watch → watches"
+    ],
+    "sure": 73,
+    "bolumler": [
+     [
+      0,
+      "Giriş: alışkanlıklar ve Geniş Zaman"
+     ],
+     [
+      11,
+      "Formül: Özne + Fiil + Devamı"
+     ],
+     [
+      26,
+      "He / She / It ve -s takısı"
+     ],
+     [
+      45,
+      "Mini soru"
+     ],
+     [
+      62,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "My mother ___ coffee every morning.",
+      "ops": [
+       "drink",
+       "drinks"
+      ],
+      "a": 1,
+      "why": "My mother = she. Özne he / she / it olunca fiil -s takısı alır: drinks."
+     }
+    ],
+    "metin": [
+     [
+      "tr",
+      "Her sabah kaçta kalkarsın? Okula nasıl gidersin?"
+     ],
+     [
+      "tr",
+      "Her gün tekrar ettiğimiz işleri, alışkanlıkları anlatmak için İngilizcede bir zaman var:"
+     ],
+     [
+      "en",
+      "The Simple Present Tense!"
+     ],
+     [
+      "tr",
+      "Türkçede buna Geniş Zaman diyoruz."
+     ],
+     [
+      "tr",
+      "Formülü çok kolay: özne, fiil ve cümlenin geri kalanı."
+     ],
+     [
+      "en",
+      "I play football every day."
+     ],
+     [
+      "tr",
+      "Şimdi özneyi değiştirelim."
+     ],
+     [
+      "en",
+      "We play football. They play football."
+     ],
+     [
+      "tr",
+      "Ama dikkat... Burada küçük bir tuzak var."
+     ],
+     [
+      "tr",
+      "Özne he, she ya da it olursa, fiil bir -s takısı alır!"
+     ],
+     [
+      "en",
+      "She plays football every day."
+     ],
+     [
+      "tr",
+      "Fiil -s, -sh, -ch, -x ya da -o ile bitiyorsa -es gelir."
+     ],
+     [
+      "en",
+      "He watches TV."
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "My mother drinks coffee every morning."
+     ],
+     [
+      "tr",
+      "Evet! Annem = she. Fiil -s takısını alır."
+     ],
+     [
+      "tr",
+      "Geniş Zaman: her gün, her zaman, alışkanlıklar. Bir sonraki derste olumsuz cümlelerde görüşürüz!"
+     ]
+    ]
+   },
+   {
+    "yt": "zWYkmM1BTQE",
+    "tarih": "2026-12-07",
+    "slug": "2-olumsuz-cumleler",
+    "kisa": "Olumsuz cümleler: don't / doesn't",
+    "baslik": "Simple Present Tense 2: Olumsuz Cümleler | don't mu doesn't mu?",
+    "sayfa_basligi": "Geniş Zaman Olumsuz Cümleler: don't / doesn't (Simple Present) — Video Ders 2",
+    "aciklama": "Geniş Zaman'da olumsuz cümle: Özne + don't / doesn't + Fiil. He / she / it ile doesn't gelir ve fiil -s takısını kaybeder. Sonda mini soru.",
+    "maddeler": [
+     "Formül: Özne + don't / doesn't + Fiil + Devamı",
+     "I / You / We / They → don't: I don't play football.",
+     "He / She / It → doesn't: She doesn't play football.",
+     "En büyük tuzak: doesn't gelince fiil -s takısını kaybeder: She doesn't plays ✗ → She doesn't play ✓"
+    ],
+    "sure": 76,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      11,
+      "don't ile olumsuz cümle"
+     ],
+     [
+      27,
+      "doesn't ve en büyük tuzak"
+     ],
+     [
+      45,
+      "Mini soru"
+     ],
+     [
+      62,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "My father ___ coffee.",
+      "ops": [
+       "don't drink",
+       "doesn't drink",
+       "doesn't drinks"
+      ],
+      "a": 1,
+      "why": "My father = he → doesn't. doesn't'tan sonra fiil yalın kalır: drink."
+     }
+    ],
+    "metin": [
+     [
+      "tr",
+      "Geçen derste Geniş Zaman'ın olumlu cümlelerini öğrendik."
+     ],
+     [
+      "en",
+      "I play football every day."
+     ],
+     [
+      "tr",
+      "Peki ya futbol oynamıyorsan? Bu cümleyi nasıl olumsuz yaparız?"
+     ],
+     [
+      "tr",
+      "Çok kolay: özne ile fiilin arasına don't koyarız. Don't = do not."
+     ],
+     [
+      "en",
+      "I don't play football."
+     ],
+     [
+      "tr",
+      "I, you, we ve they ile hep don't kullanırız."
+     ],
+     [
+      "en",
+      "We don't watch TV. They don't eat meat."
+     ],
+     [
+      "tr",
+      "Peki he, she ve it ne olacak?"
+     ],
+     [
+      "tr",
+      "Onlar için doesn't geliyor! Doesn't = does not."
+     ],
+     [
+      "en",
+      "She doesn't play football."
+     ],
+     [
+      "tr",
+      "Ve en büyük tuzak: doesn't gelince fiildeki -s takısı kaybolur. Fiil yalın kalır."
+     ],
+     [
+      "en",
+      "He doesn't watch TV."
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "My father doesn't drink coffee."
+     ],
+     [
+      "tr",
+      "Evet! Babam = he. O yüzden doesn't, fiil de yalın: drink."
+     ],
+     [
+      "tr",
+      "Özetle: I, you, we, they → don't; he, she, it → doesn't. Bir sonraki derste soru cümlelerinde görüşürüz!"
+     ]
+    ]
+   },
+   {
+    "yt": "qXUugXAhmZk",
+    "tarih": "2026-12-07",
+    "slug": "3-soru-cumleleri",
+    "kisa": "Soru cümleleri: Do / Does, Wh-",
+    "baslik": "Simple Present Tense 3: Soru Cümleleri | Do mu Does mu? Wh- Soruları",
+    "sayfa_basligi": "Geniş Zaman Soru Cümleleri: Do / Does ve Wh- Soruları (Simple Present) — Video Ders 3",
+    "aciklama": "Geniş Zaman'da soru: Do / Does + Özne + Fiil? Kısa cevaplar (Yes, I do / No, she doesn't) ve Wh- soruları (Where do you live?). Sonda mini soru.",
+    "maddeler": [
+     "Formül: Do / Does + Özne + Fiil + Devamı?",
+     "I / You / We / They → Do: Do you play football?",
+     "He / She / It → Does: Does she play football?",
+     "Kısa cevaplar: Yes, I do. / No, I don't. · Yes, she does. / No, she doesn't.",
+     "Does gelince fiil yalın kalır: Does she play?",
+     "Wh- soruları: Soru kelimesi + do / does + özne + fiil → Where do you live? What time does he get up?"
+    ],
+    "sure": 82,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      8,
+      "Do ile soru ve kısa cevap"
+     ],
+     [
+      20,
+      "He / She / It: Does ile soru"
+     ],
+     [
+      34,
+      "Wh- soruları"
+     ],
+     [
+      51,
+      "Mini soru"
+     ],
+     [
+      66,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "___ your brother like pizza?",
+      "ops": [
+       "Do",
+       "Does",
+       "Is"
+      ],
+      "a": 1,
+      "why": "Your brother (erkek kardeşin) = he → Does. Fiil yalın kalır: like."
+     }
+    ],
+    "metin": [
+     [
+      "tr",
+      "Olumlu ve olumsuz cümleleri öğrendik. Şimdi sıra soru sormakta!"
+     ],
+     [
+      "tr",
+      "Mesela arkadaşına futbol oynayıp oynamadığını nasıl sorarsın?"
+     ],
+     [
+      "tr",
+      "Çok kolay: Do, cümlenin en başına geçer."
+     ],
+     [
+      "en",
+      "Do you play football?"
+     ],
+     [
+      "tr",
+      "Cevap verirken de kısa cevap kullanırız:"
+     ],
+     [
+      "en",
+      "Yes, I do. No, I don't."
+     ],
+     [
+      "tr",
+      "Peki he, she ve it ile ne oluyordu? Hatırladın mı?"
+     ],
+     [
+      "tr",
+      "Evet! Onlar için does kullanırız. Ve fiil yine yalın kalır."
+     ],
+     [
+      "en",
+      "Does she play football?"
+     ],
+     [
+      "en",
+      "Yes, she does. No, she doesn't."
+     ],
+     [
+      "tr",
+      "Peki daha fazla bilgi istersek? O zaman en başa bir soru kelimesi gelir: what, where, when..."
+     ],
+     [
+      "tr",
+      "Formül şöyle: soru kelimesi + do / does + özne + fiil."
+     ],
+     [
+      "en",
+      "Where do you live?"
+     ],
+     [
+      "en",
+      "What time does he get up?"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "Does your brother like pizza?"
+     ],
+     [
+      "tr",
+      "Evet! Erkek kardeşin = he. O yüzden does."
+     ],
+     [
+      "tr",
+      "Özetle: I, you, we, they → do; he, she, it → does. Fiil her zaman yalın. Bir sonraki derste alıştırmalarla pekiştireceğiz!"
+     ]
+    ]
+   },
+   {
+    "yt": "kaSSpwS7Hmk",
+    "tarih": "2026-12-07",
+    "slug": "4-alistirma-ve-cozum",
+    "kisa": "5 soruluk alıştırma ve çözüm",
+    "baslik": "Simple Present Tense 4: Alıştırma ve Çözüm | 5 Soruda Geniş Zaman",
+    "sayfa_basligi": "Geniş Zaman Alıştırma ve Çözüm: 5 Soru (Simple Present) — Video Ders 4",
+    "aciklama": "Geniş Zaman'ı 5 soruda test et: -s / -es, don't / doesn't, fiilin yalın hali, Do / Does ile soru ve kısa cevap, Wh- soruları. Çözümleriyle.",
+    "maddeler": [
+     "Olumlu cümle: -s / -es takısı (goes)",
+     "Olumsuz cümle: don't / doesn't",
+     "Tuzak: doesn't'tan sonra fiil yalın (watch)",
+     "Soru ve kısa cevap: Do they play…? Yes, they do.",
+     "Wh- sorusu: Where does your father work?"
+    ],
+    "sure": 83,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      11,
+      "1. soru: -s / -es"
+     ],
+     [
+      25,
+      "2. soru: don't / doesn't"
+     ],
+     [
+      35,
+      "3. soru: tuzak"
+     ],
+     [
+      48,
+      "4. soru: Do / Does ve kısa cevap"
+     ],
+     [
+      60,
+      "5. soru: Wh- sorusu"
+     ],
+     [
+      72,
+      "Cevap anahtarı"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "My sister ___ to school by bus.",
+      "ops": [
+       "go",
+       "goes",
+       "going"
+      ],
+      "a": 1,
+      "why": "Kız kardeşim = she. Go, -o ile bittiği için -es alır: goes."
+     },
+     {
+      "q": "Tom ___ like fish.",
+      "ops": [
+       "don't",
+       "doesn't",
+       "isn't"
+      ],
+      "a": 1,
+      "why": "Tom = he. O yüzden doesn't."
+     },
+     {
+      "q": "She doesn't ___ TV at night.",
+      "ops": [
+       "watch",
+       "watches",
+       "watching"
+      ],
+      "a": 0,
+      "why": "Doesn't varsa fiil yalın kalır: watch."
+     },
+     {
+      "q": "___ they play basketball? Yes, they ___.",
+      "ops": [
+       "Does / does",
+       "Do / do",
+       "Do / don't"
+      ],
+      "a": 1,
+      "why": "They ile do kullanırız. Kısa cevapta da do gelir."
+     },
+     {
+      "q": "Where ___ your father work?",
+      "ops": [
+       "do",
+       "does",
+       "is"
+      ],
+      "a": 1,
+      "why": "Baban = he. O yüzden does, fiil de yalın: work."
+     }
+    ],
+    "metin": [
+     [
+      "tr",
+      "Geniş Zaman'da olumlu, olumsuz ve soru cümlelerini öğrendik. Şimdi sıra alıştırmada!"
+     ],
+     [
+      "tr",
+      "Beş soru var. Her soruda üç saniyen olacak; istersen videoyu durdurup düşün!"
+     ],
+     [
+      "tr",
+      "Birinci soru!"
+     ],
+     [
+      "en",
+      "My sister goes to school by bus."
+     ],
+     [
+      "tr",
+      "Kız kardeşim = she. Go, -o ile bittiği için -es alır: goes."
+     ],
+     [
+      "tr",
+      "İkinci soru!"
+     ],
+     [
+      "en",
+      "Tom doesn't like fish."
+     ],
+     [
+      "tr",
+      "Tom = he. O yüzden doesn't."
+     ],
+     [
+      "tr",
+      "Üçüncü soru... Burada bir tuzak var!"
+     ],
+     [
+      "en",
+      "She doesn't watch TV at night."
+     ],
+     [
+      "tr",
+      "Doesn't varsa fiil yalın kalır: watch."
+     ],
+     [
+      "tr",
+      "Dördüncü soru!"
+     ],
+     [
+      "en",
+      "Do they play basketball? Yes, they do."
+     ],
+     [
+      "tr",
+      "They ile do kullanırız. Kısa cevapta da do gelir."
+     ],
+     [
+      "tr",
+      "Ve son soru!"
+     ],
+     [
+      "en",
+      "Where does your father work?"
+     ],
+     [
+      "tr",
+      "Baban = he. O yüzden does, fiil de yalın: work."
+     ],
+     [
+      "tr",
+      "Tebrikler! Kaç tanesini doğru yaptın? Yorumlara yaz! Geniş Zaman konusu burada bitti; yeni konularda görüşürüz!"
+     ]
+    ]
+   }
+  ]
+ }
+]
