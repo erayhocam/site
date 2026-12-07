@@ -26,6 +26,13 @@ PROFIL = r"D:\DevCache\chrome-kagit-pdf"   # C dolmasın
 SURUM = "6"   # yazdırma düzeni değişince artır (hepsi yeniden üretilir)
 ANAHTAR = '<div class="wpage"><div class="key">'
 YAZI = [("Drag the correct word under each picture.", "Write the correct word under each picture.")]
+# Worksheet 5–8 (yeni tarz, "Focus: New style"): ekrana özgü yönergeler kâğıda uygun yazılır; motordaki gibi border-box
+YENI_YAZI = [(r"Tap or circle it\.", "Circle it."), (r"Tap or write ", "Write "),
+             (r"Tap the picture \(or write the numbers on it\)\.", "Write the numbers on the picture."),
+             (r"Put the sentences in the empty (bubbles|messages)\.", r"Write the correct letters in the empty \1."),   # kutudaki cümleler baskıda A, B, C… harfli
+             (r"Put the cards in the correct group\.", "Write the words in the correct group."),
+             (r"Read and put the ", "Read and write the ")]
+YENI_CSS = "\n.ws *, .ws *::before, .ws *::after { box-sizing: border-box; }\n"
 EK_CSS = """
 @page { size: A4; margin: 10mm 0 9mm; }
 html, body { margin: 0; padding: 0; background: #fff; }
@@ -86,10 +93,15 @@ def sayfa(W):
         html = html[:i]
     for a, b in YAZI:
         html = html.replace(a, b)
+    yeni = 'class="wfocus">Focus: New style' in html
+    if yeni:
+        import re
+        for a, b in YENI_YAZI:
+            html = re.sub(a, b, html)
     html = html.replace(*ROZET, 1)
     html = resim_gom(html)
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>' + W.get("baslik", "") + "</title>"
-            '<link rel="stylesheet" href="/calisma/fonts/fonts.css"><style>' + W["css"] + EK_CSS + "</style></head>"
+            '<link rel="stylesheet" href="/calisma/fonts/fonts.css"><style>' + W["css"] + EK_CSS + (YENI_CSS if yeni else "") + "</style></head>"
             '<body><div class="ws">' + html + "</div></body></html>")
 
 

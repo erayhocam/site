@@ -49,13 +49,38 @@ def temizle(html, tema_kod, resimler):
     html = re.sub(r"BARTIN", "ANKARA", html)
     html = re.sub(r"Bart[ıi]n", "Ankara", html)
     html = re.sub(r"E-Ray", "Eray Hocam", html)
+    html = re.sub(r"\bŞahin\b", "Doğan", html)   # kâğıtlardaki kurgusal soyadı (Ali Şahin, Zehra Şahin): sitede öğretmenin soyadı geçmez
 
     def resim(m):
         yol = m.group(1)
         resimler.add(yol)
-        return f'src="/calisma/veri/{tema_kod}/img/{os.path.basename(yol)}"'
+        return f'src="/calisma/veri/{tema_kod}/img/{hedef_ad(yol)}"'
     html = re.sub(r'src="(medya/[^"]+)"', resim, html)
     return html
+
+
+def hedef_ad(yol):
+    """Sitedeki resim adı. PNG'ler JPG'ye çevrilir (07.12.2026: Worksheet 5–8 ~1.400 PNG getirdi, ~370 MB; JPG ile depo şişmez)."""
+    ad = os.path.basename(yol)
+    return re.sub(r"\.png$", ".jpg", ad, flags=re.I)
+
+
+def resim_kopyala(kay, hedef):
+    """JPG/diğerleri olduğu gibi kopyalanır; PNG en çok 800 px'e küçültülüp JPG (kalite 80) yapılır. Saydam yer beyaz olur."""
+    if not kay.lower().endswith(".png"):
+        shutil.copy2(kay, hedef)
+        return
+    from PIL import Image
+    im = Image.open(kay)
+    if im.mode in ("RGBA", "LA", "P"):
+        im = im.convert("RGBA")
+        zemin = Image.new("RGB", im.size, (255, 255, 255))
+        zemin.paste(im, mask=im.split()[-1])
+        im = zemin
+    elif im.mode != "RGB":
+        im = im.convert("RGB")
+    im.thumbnail((800, 800), Image.LANCZOS)
+    im.save(hedef, "JPEG", quality=80, optimize=True, progressive=True)
 
 
 def main():
@@ -67,8 +92,12 @@ def main():
         kod = f"{sinif}-{T['no']}"
         tdir = os.path.join(KAYNAK, T["path"].replace("/", os.sep))
         hdir = os.path.join(HEDEF, kod)
+        oyun = os.path.join(hdir, "oyunlar.js")   # oyun_aktar.py'nin dosyası: silinmesin
+        oyun_icerik = open(oyun, "rb").read() if os.path.exists(oyun) else None
         shutil.rmtree(hdir, ignore_errors=True)
         os.makedirs(os.path.join(hdir, "ks"))
+        if oyun_icerik is not None:
+            open(oyun, "wb").write(oyun_icerik)
 
         vocab = js(os.path.join(tdir, "data.js"))["THEME"]["vocab"]
         vocab = [{"cat": c["cat"], "tr": c.get("tr", ""), "icon": c.get("icon", ""),
@@ -88,7 +117,7 @@ def main():
                     k = {a: t.get(a) for a in ("group", "en", "tr", "intro", "use", "form", "rules", "examples", "mistakes", "tip", "quick", "ws") if t.get(a) is not None}
                     imgs = []
                     for src in ([t["img"]] if isinstance(t.get("img"), str) else (t.get("img") or [])):
-                        resimler.add(src); imgs.append(f"/calisma/veri/{kod}/img/{os.path.basename(src)}")
+                        resimler.add(src); imgs.append(f"/calisma/veri/{kod}/img/{hedef_ad(src)}")
                     if imgs:
                         k["img"] = imgs
                     konular.append(k)
@@ -123,10 +152,12 @@ def main():
                 kagitlar.append({"id": kid, "tur": tur, "baslik": f"{ad} {n}", "alt": alt})
         if resimler:
             os.makedirs(os.path.join(hdir, "img"))
+        adlar = {}
         for r in sorted(resimler):
+            assert adlar.setdefault(hedef_ad(r), r) == r, f"{kod}: iki resim aynı ada düşüyor: {adlar[hedef_ad(r)]} / {r}"
             kay = os.path.join(tdir, r.replace("/", os.sep))
             if os.path.exists(kay):
-                shutil.copy2(kay, os.path.join(hdir, "img", os.path.basename(r)))
+                resim_kopyala(kay, os.path.join(hdir, "img", hedef_ad(r)))
                 toplam_resim += 1
             else:
                 print("  eksik resim:", kod, r)
