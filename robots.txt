@@ -5,4 +5,35 @@ Disallow: /veli/rest/
 Disallow: /calisma/oyun/
 Disallow: /lgs/
 
+# Yapay zekâ eğitimi için siteyi toplayan botlar: hiçbir sayfaya girmesin (08.12.2026).
+# Google ve Bing aramasını etkilemez (Googlebot, Bingbot yukarıdaki kuralla gelir).
+# Google-Extended ve Applebot-Extended yalnız "yapay zekâ eğitiminde kullanma" işaretidir.
+# Uymayanlar sunucuda da engelli: araclar/nginx.conf.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: PerplexityBot
+User-agent: Bytespider
+User-agent: Meta-ExternalAgent
+User-agent: FacebookBot
+User-agent: Amazonbot
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: Diffbot
+User-agent: ImagesiftBot
+User-agent: Omgilibot
+User-agent: Omgili
+User-agent: Timpibot
+User-agent: AI2Bot
+User-agent: Ai2Bot-Dolma
+User-agent: YouBot
+User-agent: Kangaroo Bot
+User-agent: PanguBot
+User-agent: img2dataset
+Disallow: /
+
 Sitemap: https://erayhocam.com/sitemap.xml
