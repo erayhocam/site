@@ -14,6 +14,24 @@
 
   // ---------------- yardımcılar ----------------
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // Test sorularında (soru metni ve seçenekler) cevabı ele veren parantezleri gizler; kelime kartı ve listelerde parantezler kalır.
+  // Gizlenen: rakam ("fifty (50)", "first (1st)", "yüz (100)", "(13–19 yaş)"; yüzdeler "(%100)" kalır),
+  // karşı dildeki kelimenin kendisi ("ağ (web)", "(I'm afraid)", "kano (kayak)") ya da baş harfleri ("dünya çapında ağ (www)").
+  function ipucusuz(s, karsi) {
+    var harf = /[a-zçğıöşüâîû]{3,}/g;
+    var k = String(karsi || '').toLowerCase().replace(/\(.*?\)/g, ' ');
+    var kel = k.match(harf) || [];
+    var bas = (k.match(/[a-zçğıöşüâîû]+/g) || []).map(function (x) { return x[0]; }).join('');
+    var asil = String(s == null ? '' : s);
+    var r = asil.replace(/\s*\(([^)]*)\)/g, function (m, ic) {
+      var l = ic.toLowerCase(), harfler = l.replace(/[^a-zçğıöşüâîû]/g, '');
+      if (/\d/.test(l) && l.indexOf('%') < 0) return '';
+      if ((l.match(harf) || []).some(function (x) { return kel.indexOf(x) >= 0; })) return '';
+      if (harfler.length >= 2 && harfler === bas) return '';
+      return m;
+    }).trim();
+    return r || asil;   // bütünü parantez olan öğe boş kalmasın
+  }
   function karistir(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function oku(k, v) { try { var x = localStorage.getItem(k); return x ? JSON.parse(x) : v; } catch (e) { return v; } }
   function yaz(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -407,20 +425,21 @@
       function secenekler(w) {
         var alan = etk === 'en-tr' ? 1 : 0;
         var havuz = (K.kelimeler.length >= 6 ? K.kelimeler : K.havuz).filter(function (x) { return x[alan] !== w[alan] && x[0] !== w[0]; });
-        var goruldu = {}; goruldu[w[alan].toLowerCase()] = 1;
+        var anah = function (x) { return ipucusuz(x[alan], w[1 - alan]).toLowerCase(); };   // seçenekler ekranda göründükleri biçimle ayrı olmalı
+        var goruldu = {}; goruldu[anah(w)] = 1;
         var sec = [w];
-        karistir(havuz).some(function (x) { var k = x[alan].toLowerCase(); if (!goruldu[k]) { goruldu[k] = 1; sec.push(x); } return sec.length >= 4; });
+        karistir(havuz).some(function (x) { var k = anah(x); if (!goruldu[k]) { goruldu[k] = 1; sec.push(x); } return sec.length >= 4; });
         return karistir(sec);
       }
       function soru() {
         if (i >= sorular.length) return bitir();
         var w = sorular[i], ops = secenekler(w), alan = etk === 'en-tr' ? 1 : 0;
-        var ust = etk === 'en-tr' ? '<div class="yonerge">Bu kelimenin Türkçesi hangisi?</div><div class="metin">' + esc(w[0]) + '</div><button class="cl-ses" id="dinle-k" aria-label="Dinle" style="margin:10px auto 0">🔊</button>'
-          : etk === 'tr-en' ? '<div class="yonerge">Bu kelimenin İngilizcesi hangisi?</div><div class="metin">' + esc(w[1]) + '</div>'
+        var ust = etk === 'en-tr' ? '<div class="yonerge">Bu kelimenin Türkçesi hangisi?</div><div class="metin">' + esc(ipucusuz(w[0], w[1])) + '</div><button class="cl-ses" id="dinle-k" aria-label="Dinle" style="margin:10px auto 0">🔊</button>'
+          : etk === 'tr-en' ? '<div class="yonerge">Bu kelimenin İngilizcesi hangisi?</div><div class="metin">' + esc(ipucusuz(w[1], w[0])) + '</div>'
           : '<div class="yonerge">Dinle ve duyduğun kelimeyi seç</div><button class="cl-ses buyuk-ses" id="dinle-k" aria-label="Yeniden dinle">🔊</button>';
         $app.querySelector('.cl-oyun').innerHTML = ilerlemeCubugu(i, sorular.length, dogru) +
           '<div class="cl-soru">' + ust + '</div><div class="cl-secenekler">' + ops.map(function (o, j) {
-            return '<button class="cl-secenek" data-j="' + j + '">' + esc(o[alan]) + '</button>';
+            return '<button class="cl-secenek" data-j="' + j + '">' + esc(ipucusuz(o[alan], w[1 - alan])) + '</button>';
           }).join('') + '</div>';
         var d = document.getElementById('dinle-k'); if (d) d.onclick = function () { soyle(w[0]); };
         if (etk === 'dinle') setTimeout(function () { soyle(w[0]); }, 250);
@@ -461,8 +480,8 @@
         if (i >= sorular.length) return sonucGoster(kod, ki, 'yaz', K, dogru, sorular.length, yanlislar, (Date.now() - bas) / 1000);
         var w = sorular[i], ilk = w[0].trim()[0] || '';
         $app.querySelector('.cl-oyun').innerHTML = ilerlemeCubugu(i, sorular.length, dogru) +
-          '<div class="cl-soru"><div class="yonerge">İngilizcesini yaz</div><div class="metin">' + esc(w[1]) + '</div>' +
-          '<div class="yonerge" style="margin-top:8px">İpucu: “' + esc(ilk) + '” ile başlıyor · ' + w[0].replace(/\s+/g, ' ').trim().length + ' harf</div></div>' +
+          '<div class="cl-soru"><div class="yonerge">İngilizcesini yaz</div><div class="metin">' + esc(ipucusuz(w[1], w[0])) + '</div>' +
+          '<div class="yonerge" style="margin-top:8px">İpucu: “' + esc(ilk) + '” ile başlıyor · ' + w[0].replace(/\(.*?\)/g, '').replace(/\s+/g, ' ').trim().length + ' harf</div></div>' +
           '<form class="cl-yaz" id="yaz-f" autocomplete="off"><input id="yaz-i" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Cevabın">' +
           '<button class="cl-dugme" type="submit">Kontrol</button></form><div class="cl-cevap" id="yaz-c"></div>' +
           '<div class="cl-dugmeler" style="justify-content:center"><button class="cl-dugme ikincil kucuk" id="yaz-bil">Bilmiyorum, göster</button></div>';
@@ -492,7 +511,7 @@
         if (i >= kartlar.length) return sonucGoster(kod, ki, 'kart', K, bilinen, kartlar.length, tekrar, (Date.now() - bas) / 1000);
         var w = kartlar[i];
         $app.querySelector('.cl-oyun').innerHTML = ilerlemeCubugu(i, kartlar.length, bilinen) +
-          '<div class="cl-flash" id="fl"><div class="cl-flash-ic"><div class="cl-flash-yuz eh-cam"><div>' + esc(w[0]) + '<small>Anlamını görmek için dokun</small></div></div>' +
+          '<div class="cl-flash" id="fl"><div class="cl-flash-ic"><div class="cl-flash-yuz eh-cam"><div>' + esc(ipucusuz(w[0], w[1])) + '<small>Anlamını görmek için dokun</small></div></div>' +
           '<div class="cl-flash-yuz arka eh-cam"><div>' + esc(w[1]) + '<small>' + esc(w[0]) + '</small></div></div></div></div>' +
           '<div class="cl-dugmeler" style="justify-content:center"><button class="cl-ses" id="fl-s" aria-label="Dinle">🔊</button>' +
           '<button class="cl-dugme ikincil" id="fl-h">Tekrar çalışayım</button><button class="cl-dugme petrol" id="fl-e">Biliyorum ✓</button></div>' +
@@ -1340,17 +1359,17 @@
         }).filter(function (x) { return x.anlam; });
         var i = 0, dogru = 0, sonuclar = [];
         function secenekler(x) {
-          var gor = {}, sec = [x.anlam]; gor[x.anlam.toLowerCase()] = 1;
-          karistir((havuz[x.tema] || []).concat(hepsi)).some(function (w) { var a = w[1], k = String(a).toLowerCase(); if (a && !gor[k] && w[0] !== x.kelime) { gor[k] = 1; sec.push(a); } return sec.length >= 4; });
+          var gor = {}, sec = [x.anlam]; gor[ipucusuz(x.anlam, x.kelime).toLowerCase()] = 1;
+          karistir((havuz[x.tema] || []).concat(hepsi)).some(function (w) { var a = w[1], k = ipucusuz(a, x.kelime).toLowerCase(); if (a && !gor[k] && w[0] !== x.kelime) { gor[k] = 1; sec.push(a); } return sec.length >= 4; });
           return karistir(sec);
         }
         function soru() {
           if (i >= sorular.length) return bitir();
           var x = sorular[i], ops = secenekler(x);
           $app.querySelector('.cl-oyun').innerHTML = ilerlemeCubugu(i, sorular.length, dogru) +
-            '<div class="cl-soru"><div class="yonerge">Bu kelimenin Türkçesi hangisi? <span style="opacity:.7">· ' + TK_AD[x.kutu] + '</span></div><div class="metin">' + esc(x.kelime) + '</div>' +
+            '<div class="cl-soru"><div class="yonerge">Bu kelimenin Türkçesi hangisi? <span style="opacity:.7">· ' + TK_AD[x.kutu] + '</span></div><div class="metin">' + esc(ipucusuz(x.kelime, x.anlam)) + '</div>' +
             '<button class="cl-ses" id="dinle-k" aria-label="Dinle" style="margin:10px auto 0">🔊</button></div><div class="cl-secenekler">' +
-            ops.map(function (o, j) { return '<button class="cl-secenek" data-j="' + j + '">' + esc(o) + '</button>'; }).join('') + '</div>';
+            ops.map(function (o, j) { return '<button class="cl-secenek" data-j="' + j + '">' + esc(ipucusuz(o, x.kelime)) + '</button>'; }).join('') + '</div>';
           document.getElementById('dinle-k').onclick = function () { soyle(x.kelime); };
           setTimeout(function () { soyle(x.kelime); }, 250);
           $app.querySelectorAll('.cl-secenek').forEach(function (b) {
