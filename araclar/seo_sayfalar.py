@@ -33,7 +33,7 @@ EK = os.path.join(KOK, "araclar", "seo_ek")
 VCIKTI = os.path.join(KOK, "videolar")   # 🎬 Video Dersler: sayfalar her seferinde yeniden kurulur, resim/ (küçük resimler) korunur
 VIDEO_VERI = os.path.join(KOK, "araclar", "videolar.json")   # "Ders Videolari" projesindeki araclar/site_veri.py üretir (resimlerle birlikte)
 SITE = "https://erayhocam.com"
-SURUM = "9"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
+SURUM = "10"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
 ARAMA_SURUM = "4"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()
@@ -217,7 +217,12 @@ def video_yol(S, v=None):
 
 
 def video_resim(v):
-    return f"/videolar/resim/{v['slug']}.jpg"
+    return f"/videolar/resim/{v.get('resim', v['slug'])}.jpg"
+
+
+# Gömülü oynatıcı: arayüz Türkçe (hl=tr) olunca YouTube Türkçe videoda altyazıyı kendiliğinden açmaz; cc_load_policy=0.
+# enablejsapi=1: ingilizce.js oynatıcı hazır olunca / ilk oynatmada altyazı modülünü kapatır (tahtalarda altyazı çıkıyordu, 08.12.2026).
+YT_PARAM = "rel=0&hl=tr&cc_lang_pref=tr&cc_load_policy=0&iv_load_policy=3&playsinline=1&enablejsapi=1"
 
 
 def video_h1(v):
@@ -285,7 +290,7 @@ def video_govde(S, v, n, konular):
              f'<span class="gr-kucuk">🎬 Video ders {n} / {len(vs)} · {e(S["kisa"])}</span>'
              f'<h1>{e(video_h1(v))}</h1><p class="gr-giris">{e(v["aciklama"])}</p></div>')
     p.append(f'<div class="vd-oynatici eh-cam"><div class="vd-cerceve">'
-             f'<iframe id="vd-yt" src="https://www.youtube-nocookie.com/embed/{e(v["yt"])}?rel=0" title="{e(video_h1(v))}" '
+             f'<iframe id="vd-yt" src="https://www.youtube-nocookie.com/embed/{e(v["yt"])}?{e(YT_PARAM)}" title="{e(video_h1(v))}" '
              'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
              'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
              f'<p class="vd-bilgi"><span>⏱ {sure_yazi(v["sure"])}</span>'

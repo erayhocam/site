@@ -278,7 +278,7 @@
       <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span>
       <span class="yeni-etiket">YENİ</span>
       <h3>Video Dersler</h3>
-      <p>Konuları 1-1,5 dakikalık videolarla öğren; her videonun sonunda bir mini soru. İlk seri: Geniş Zaman.</p>
+      <p>Konuları 1-1,5 dakikalık videolarla öğren; her videonun sonunda bir mini soru. Seriler: Geniş Zaman, Şimdiki Zaman.</p>
       <span class="git">Videoları izle <span aria-hidden="true">→</span></span>
     </a>
     <a class="kart buyuk eh-cam yesil" href="/calisma/">
@@ -448,7 +448,7 @@
         var odev = ['', 'mor', 'kamera', 'Ödev Gönder', 'Ödevinin fotoğrafını çek, gönder; öğretmenin incelesin.', 'Ödev gönder', '/sinav/odev/'];
         var sonuc = ['', 'petrol', 'grafik', 'Sınav sonuçlarım', 'Sınav sonucun, konu analizin ve dönem raporun.', 'Sonuçlarıma bak', '/veli/'];
         var hazirlik = ['one-cikan', 'bronz', 'sinav', 'Sınava Hazırlık', (sinifYazi ? sinifYazi.charAt(0).toUpperCase() + sinifYazi.slice(1) + ' ' : '') + 'yazılı formatında sorular ve cevap anahtarları. Yeni: 1. Dönem 2. Yazılı senaryo sınavları.', 'Sorulara git', '/sinav/', '', 'YENİ · 2. YAZILI'];
-        var video = ['buyuk', 'petrol', 'video', 'Video dersler', 'Konuları 1-1,5 dakikalık videolarla öğren; her videonun sonunda bir mini soru. İlk seri: Geniş Zaman.', 'Videoları izle', '/videolar/', '', 'YENİ'];
+        var video = ['buyuk', 'petrol', 'video', 'Video dersler', 'Konuları 1-1,5 dakikalık videolarla öğren; her videonun sonunda bir mini soru. Seriler: Geniş Zaman, Şimdiki Zaman.', 'Videoları izle', '/videolar/', '', 'YENİ'];
         if (lgsVar) {   // satırlar: LGS+sonuç · konu+kelime · alıştırma+hazırlık · video+ödev
           L.push(['buyuk', 'bronz', 'pusula', 'LGS Yolculuğu', 'Her hafta sana özel sorular; bilmediğin kazanımlar tekrar gelir, öğrendiklerin ara ara yoklanır.', 'Yolculuğuna git', '/lgs/', 'lgs-durum'], sonuc, konu, kelime, calisma, hazirlik, video, odev);
         } else {   // Ödev Gönder hep en sonda (İletişim'in hemen üstünde; az kullanılır)

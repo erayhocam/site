@@ -19,11 +19,29 @@
   }
   // 🎬 video izleme sayfası: bölüm bağlantıları (?t=saniye) oynatıcıyı o saniyeden başlatır; sayfa ?t= ile açılırsa da oradan başlar
   var yt = document.getElementById('vd-yt');
+  var ytParam = yt ? (yt.src.split('?')[1] || 'rel=0') : '';   // hl=tr, cc_load_policy=0, enablejsapi=1 (seo_sayfalar.YT_PARAM)
   function videoGit(t, oynat) {
     if (!yt) return;
-    yt.src = yt.src.split('?')[0] + '?rel=0&start=' + t + (oynat ? '&autoplay=1' : '');
+    yt.src = yt.src.split('?')[0] + '?' + ytParam + '&start=' + t + (oynat ? '&autoplay=1' : '');
   }
+  // Altyazı varsayılan kapalı: oynatıcı hazır olunca ve videonun ilk oynatılışında altyazı modülü kaldırılır
+  // (izleyici CC düğmesiyle yine açabilir; ilk oynatmadan sonra dokunulmaz).
+  var ytOynadi = false;
+  function ytKomut(f, a) { try { yt.contentWindow.postMessage(JSON.stringify({ event: 'command', func: f, args: a || [] }), '*'); } catch (x) {} }
+  function altyaziKapat() { ytKomut('unloadModule', ['captions']); ytKomut('unloadModule', ['cc']); }
   if (yt) {
+    yt.addEventListener('load', function () {
+      ytOynadi = false;
+      try { yt.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'vd-yt', channel: 'widget' }), '*'); } catch (x) {}
+      altyaziKapat(); setTimeout(altyaziKapat, 1200);
+    });
+    window.addEventListener('message', function (m) {
+      if (m.source !== yt.contentWindow || typeof m.data !== 'string') return;
+      var d; try { d = JSON.parse(m.data); } catch (x) { return; }
+      var durum = d.event === 'onStateChange' ? d.info : (d.event === 'infoDelivery' && d.info ? d.info.playerState : null);
+      if (d.event === 'onReady') altyaziKapat();
+      if (durum === 1 && !ytOynadi) { ytOynadi = true; altyaziKapat(); setTimeout(altyaziKapat, 800); }
+    });
     var t0 = parseInt((location.search.match(/[?&]t=(\d+)/) || [])[1], 10);
     if (t0 > 0) videoGit(t0, false);
   }

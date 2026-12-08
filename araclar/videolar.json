@@ -65,6 +65,7 @@
       "why": "My mother = she. Özne he / she / it olunca fiil -s takısı alır: drinks."
      }
     ],
+    "resim": "1-olumlu-cumleler",
     "metin": [
      [
       "tr",
@@ -185,6 +186,7 @@
       "why": "My father = he → doesn't. doesn't'tan sonra fiil yalın kalır: drink."
      }
     ],
+    "resim": "2-olumsuz-cumleler",
     "metin": [
      [
       "tr",
@@ -307,6 +309,7 @@
       "why": "Your brother (erkek kardeşin) = he → Does. Fiil yalın kalır: like."
      }
     ],
+    "resim": "3-soru-cumleleri",
     "metin": [
      [
       "tr",
@@ -480,6 +483,7 @@
       "why": "Baban = he. O yüzden does, fiil de yalın: work."
      }
     ],
+    "resim": "4-alistirma-ve-cozum",
     "metin": [
      [
       "tr",
@@ -552,6 +556,578 @@
      [
       "tr",
       "Tebrikler! Kaç tanesini doğru yaptın? Yorumlara yaz! Geniş Zaman konusu burada bitti; yeni konularda görüşürüz!"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "kod": "simdiki-zaman",
+  "ad": "Şimdiki Zaman (Present Continuous Tense)",
+  "kisa": "Şimdiki Zaman",
+  "aciklama": "Present Continuous Tense (Şimdiki Zaman) dört kısa videoda: olumlu cümleler ve -ing yazımı, olumsuz cümleler (isn't / aren't), soru cümleleri (Am / Is / Are, kısa cevaplar, Wh- soruları) ve 5 soruluk alıştırma.",
+  "liste": "PLWkE0U8TRikw",
+  "konular": [
+   "/ingilizce/5-sinif/family-life/simdiki-zaman-am-is-are-ing/",
+   "/ingilizce/5-sinif/family-life/simdiki-zamanla-soru-sorma/",
+   "/ingilizce/5-sinif/family-life/genis-zaman-mi-simdiki-zaman-mi/",
+   "/ingilizce/6-sinif/classroom-life/simdiki-zaman-present-continuous/",
+   "/ingilizce/6-sinif/classroom-life/genis-zaman-ve-simdiki-zaman-karsilastirmasi/",
+   "/ingilizce/6-sinif/school-life/simdiki-zaman-resim-anlatirken/",
+   "/ingilizce/7-sinif/sports/simdi-ve-planlar-present-continuous/",
+   "/ingilizce/8-sinif/science/bu-aralar-neler-oluyor-present-continuous-currently-nowadays/"
+  ],
+  "videolar": [
+   {
+    "yt": "Ma0WYxZbw6M",
+    "tarih": "2026-12-08",
+    "slug": "1-olumlu-cumleler",
+    "kisa": "Olumlu cümleler ve -ing yazımı",
+    "baslik": "Present Continuous Tense (Şimdiki Zaman) | am / is / are + -ing",
+    "sayfa_basligi": "Şimdiki Zaman Olumlu Cümleler ve -ing Yazımı (Present Continuous) — Video Ders 1",
+    "aciklama": "Şimdiki Zaman'ın olumlu cümleleri: Özne + am / is / are + Fiil-ing formülü, kısaltmalar ve -ing eklerken iki tuzak (dance → dancing, swim → swimming). Sonda mini soru.",
+    "maddeler": [
+     "Formül: Özne + am / is / are + Fiil-ing + Devamı",
+     "I → am · He / She / It → is · You / We / They → are",
+     "Kısaltmalar: I'm, she's, they're",
+     "Okunmayan -e düşer: write → writing, dance → dancing",
+     "Tek heceli ve sessiz-sesli-sessiz harfle biten fiilde son harf iki kez yazılır: swim → swimming, run → running",
+     "İpuçları: now, at the moment, Look!, Listen!"
+    ],
+    "sure": 99,
+    "bolumler": [
+     [
+      0,
+      "Giriş: şu an olan işler"
+     ],
+     [
+      10,
+      "Formül: am / is / are + fiil-ing"
+     ],
+     [
+      45,
+      "-ing eklerken iki tuzak"
+     ],
+     [
+      70,
+      "Mini soru"
+     ],
+     [
+      86,
+      "İpuçları: now, at the moment, Look!"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "Look! The children ___ running in the park.",
+      "ops": [
+       "is",
+       "are",
+       "am"
+      ],
+      "a": 1,
+      "why": "Children (çocuklar) = they. O yüzden are."
+     }
+    ],
+    "resim": "simdiki-zaman-1-olumlu-cumleler",
+    "metin": [
+     [
+      "tr",
+      "Şu an ne yapıyorsun? Evet, şu an, tam bu saniyede!"
+     ],
+     [
+      "tr",
+      "Tam şu anda olan işleri anlatmak için İngilizcede bir zaman var:"
+     ],
+     [
+      "en",
+      "The Present Continuous Tense!"
+     ],
+     [
+      "tr",
+      "Türkçede buna Şimdiki Zaman diyoruz. Hani şu -yor eki: okuyorum, oynuyorum."
+     ],
+     [
+      "tr",
+      "Formülü şöyle: özne, am, is ya da are, sonra fiil ve fiilin sonuna -ing takısı."
+     ],
+     [
+      "en",
+      "I am watching TV now."
+     ],
+     [
+      "tr",
+      "Hangi özneyle hangisi? I ile am; he, she, it ile is; you, we ve they ile are."
+     ],
+     [
+      "en",
+      "She is reading a book. They are playing football."
+     ],
+     [
+      "tr",
+      "Konuşurken kısaltırız da: I'm, she's, they're."
+     ],
+     [
+      "tr",
+      "Ama dikkat... -ing takısını eklerken iki küçük tuzak var."
+     ],
+     [
+      "tr",
+      "1) Fiil okunmayan bir -e ile bitiyorsa, o -e düşer."
+     ],
+     [
+      "en",
+      "write → writing, dance → dancing"
+     ],
+     [
+      "tr",
+      "2) Tek heceli ve sessiz, sesli, sessiz harfle biten fiillerde son harf iki kez yazılır."
+     ],
+     [
+      "en",
+      "swim → swimming, run → running"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "Look! The children are running in the park."
+     ],
+     [
+      "tr",
+      "Evet! Çocuklar = they. O yüzden are."
+     ],
+     [
+      "tr",
+      "Şimdiki Zaman'ın ipuçlarını unutma:"
+     ],
+     [
+      "en",
+      "now, at the moment, Look!, Listen!"
+     ],
+     [
+      "tr",
+      "Bir sonraki derste olumsuz cümlelerde görüşürüz!"
+     ]
+    ]
+   },
+   {
+    "yt": "xlDublRMTLs",
+    "tarih": "2026-12-08",
+    "slug": "2-olumsuz-cumleler",
+    "kisa": "Olumsuz cümleler: isn't / aren't",
+    "baslik": "Present Continuous Tense 2: Olumsuz Cümleler | isn't mi aren't mi?",
+    "sayfa_basligi": "Şimdiki Zaman Olumsuz Cümleler: isn't / aren't (Present Continuous) — Video Ders 2",
+    "aciklama": "Şimdiki Zaman'da olumsuz cümle: am / is / are'dan sonra not. isn't, aren't kısaltmaları; am not kısalmaz. Fiil -ing takısını hep korur. Sonda mini soru.",
+    "maddeler": [
+     "Formül: Özne + am / is / are + not + Fiil-ing + Devamı",
+     "Kısaltmalar: is not → isn't · are not → aren't",
+     "am not kısalmaz: I'm not sleeping.",
+     "Geniş Zaman'daki gibi doesn't yok; fiil -ing takısını hep korur",
+     "Özet: I am not, he isn't, they aren't"
+    ],
+    "sure": 77,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      11,
+      "not ile olumsuz cümle"
+     ],
+     [
+      28,
+      "am not ve Geniş Zaman'dan farkı"
+     ],
+     [
+      44,
+      "Mini soru"
+     ],
+     [
+      63,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "My brother ___ doing his homework now.",
+      "ops": [
+       "isn't",
+       "aren't",
+       "doesn't"
+      ],
+      "a": 0,
+      "why": "My brother (erkek kardeşim) = he → isn't. Cümlede now var, bu Şimdiki Zaman; doesn't olmaz."
+     }
+    ],
+    "resim": "simdiki-zaman-2-olumsuz-cumleler",
+    "metin": [
+     [
+      "tr",
+      "Geçen derste Şimdiki Zaman'ın olumlu cümlelerini öğrendik."
+     ],
+     [
+      "en",
+      "I am watching TV now."
+     ],
+     [
+      "tr",
+      "Peki ya şu an televizyon izlemiyorsan? Bu cümleyi nasıl olumsuz yaparız?"
+     ],
+     [
+      "tr",
+      "Çok kolay: am, is ya da are'dan sonra not koyarız."
+     ],
+     [
+      "en",
+      "I am not watching TV."
+     ],
+     [
+      "tr",
+      "Konuşurken kısaltırız: is not, isn't olur; are not, aren't olur."
+     ],
+     [
+      "en",
+      "He isn't sleeping. They aren't playing football."
+     ],
+     [
+      "tr",
+      "Ama dikkat... am not böyle kısalmaz. Sadece şöyle deriz:"
+     ],
+     [
+      "en",
+      "I'm not sleeping."
+     ],
+     [
+      "tr",
+      "Bir de şunu hatırla: Geniş Zaman'da doesn't gelince -s takısı kayboluyordu. Burada öyle değil! Olumsuzda da -ing takısı hep kalır."
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "My brother isn't doing his homework now."
+     ],
+     [
+      "tr",
+      "Evet! Erkek kardeşim = he. O yüzden isn't. Doesn't değil, çünkü cümlede now var, bu Şimdiki Zaman!"
+     ],
+     [
+      "tr",
+      "Özetle:"
+     ],
+     [
+      "en",
+      "I am not, he isn't, they aren't."
+     ],
+     [
+      "tr",
+      "Fiil hep -ing takısını alır. Bir sonraki derste soru cümlelerinde görüşürüz!"
+     ]
+    ]
+   },
+   {
+    "yt": "QLan5xv2B-k",
+    "tarih": "2026-12-08",
+    "slug": "3-soru-cumleleri",
+    "kisa": "Soru cümleleri: Am / Is / Are, Wh-",
+    "baslik": "Present Continuous Tense 3: Soru Cümleleri | Am, Is, Are ve Wh- Soruları",
+    "sayfa_basligi": "Şimdiki Zaman Soru Cümleleri: Am / Is / Are ve Wh- Soruları (Present Continuous) — Video Ders 3",
+    "aciklama": "Şimdiki Zaman'da soru: am / is / are cümlenin başına geçer. Kısa cevaplar (Yes, I am / No, she isn't), kısaltma tuzağı ve Wh- soruları (What are you doing?). Sonda mini soru.",
+    "maddeler": [
+     "Formül: Am / Is / Are + Özne + Fiil-ing + Devamı?",
+     "Are you studying now? → Yes, I am. / No, I'm not.",
+     "Soruda you varsa, cevapta I olur",
+     "Olumlu kısa cevapta kısaltma yok: Yes, I'm ✗ → Yes, I am ✓",
+     "Wh- soruları: Soru kelimesi + am / is / are + özne + fiil-ing → What are you doing? Where is he going?"
+    ],
+    "sure": 84,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      9,
+      "Am / Is / Are başa geçer, kısa cevap"
+     ],
+     [
+      26,
+      "Tuzak: Yes, I am (kısaltma yok)"
+     ],
+     [
+      38,
+      "Wh- soruları"
+     ],
+     [
+      56,
+      "Mini soru"
+     ],
+     [
+      70,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "What ___ your mother cooking?",
+      "ops": [
+       "is",
+       "are",
+       "does"
+      ],
+      "a": 0,
+      "why": "Your mother (annen) = she → is."
+     }
+    ],
+    "resim": "simdiki-zaman-3-soru-cumleleri",
+    "metin": [
+     [
+      "tr",
+      "Olumlu ve olumsuz cümleleri öğrendik. Şimdi sıra soru sormakta!"
+     ],
+     [
+      "tr",
+      "Mesela arkadaşına şu an ders çalışıp çalışmadığını nasıl sorarsın?"
+     ],
+     [
+      "tr",
+      "Çok kolay: am, is ya da are cümlenin en başına geçer."
+     ],
+     [
+      "en",
+      "Are you studying now?"
+     ],
+     [
+      "tr",
+      "Kısa cevapta da yine bunları kullanırız. Ama dikkat: soruda you varsa, cevapta I olur!"
+     ],
+     [
+      "en",
+      "Yes, I am. No, I'm not."
+     ],
+     [
+      "tr",
+      "Bir tuzak daha var: olumlu kısa cevapta kısaltma yapılmaz! Yani şöyle deriz:"
+     ],
+     [
+      "en",
+      "Yes, I am."
+     ],
+     [
+      "en",
+      "Is she sleeping? Yes, she is. No, she isn't."
+     ],
+     [
+      "tr",
+      "Peki daha fazla bilgi istersek? O zaman en başa bir soru kelimesi gelir: what, where, why..."
+     ],
+     [
+      "tr",
+      "Formül şöyle: soru kelimesi, am, is ya da are, özne ve fiil, -ing takısıyla."
+     ],
+     [
+      "en",
+      "What are you doing?"
+     ],
+     [
+      "en",
+      "Where is he going?"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "What is your mother cooking?"
+     ],
+     [
+      "tr",
+      "Evet! Annen = she. O yüzden is."
+     ],
+     [
+      "tr",
+      "Özetle: am, is ya da are en başa geçer; fiil yine -ing takısını alır. Bir sonraki derste alıştırmalarla pekiştireceğiz!"
+     ]
+    ]
+   },
+   {
+    "yt": "TLVDilrtWhQ",
+    "tarih": "2026-12-08",
+    "slug": "4-alistirma-ve-cozum",
+    "kisa": "5 soruluk alıştırma ve çözüm",
+    "baslik": "Present Continuous Tense 4: Alıştırma ve Çözüm | 5 Soruda Şimdiki Zaman",
+    "sayfa_basligi": "Şimdiki Zaman Alıştırma ve Çözüm: 5 Soru (Present Continuous) — Video Ders 4",
+    "aciklama": "Şimdiki Zaman'ı 5 soruda test et: -ing yazımı, am / is / are, isn't tuzağı, soru ve kısa cevap, Geniş Zaman mı Şimdiki Zaman mı? Çözümleriyle.",
+    "maddeler": [
+     "-ing yazımı: swim → swimming (son harf ikilenir)",
+     "We ile are: We are watching…",
+     "Tuzak: -ing + şu an → isn't (doesn't değil)",
+     "Soru ve kısa cevap: Are you listening…? Yes, I am.",
+     "usually → Geniş Zaman · now → Şimdiki Zaman"
+    ],
+    "sure": 101,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      11,
+      "1. soru: -ing yazımı (swimming)"
+     ],
+     [
+      30,
+      "2. soru: am / is / are"
+     ],
+     [
+      41,
+      "3. soru: tuzak (isn't / doesn't)"
+     ],
+     [
+      58,
+      "4. soru: soru ve kısa cevap"
+     ],
+     [
+      71,
+      "5. soru: Geniş mi, Şimdiki mi?"
+     ],
+     [
+      89,
+      "Cevap anahtarı"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "Look! Ali ___ in the sea.",
+      "ops": [
+       "swims",
+       "is swimming",
+       "is swiming"
+      ],
+      "a": 1,
+      "why": "Look! = Bak! → şu an oluyor: Şimdiki Zaman. Fiil tek heceli ve sessiz, sesli, sessiz harfle bitiyor; o yüzden son harf iki kez yazılır."
+     },
+     {
+      "q": "We ___ watching a film now.",
+      "ops": [
+       "is",
+       "am",
+       "are"
+      ],
+      "a": 2,
+      "why": "We ile her zaman are kullanırız."
+     },
+     {
+      "q": "My father ___ working at the moment.",
+      "ops": [
+       "doesn't",
+       "isn't",
+       "aren't"
+      ],
+      "a": 1,
+      "why": "Babam = he. Fiil -ing takısı almış ve cümle şu anı anlatıyor; o yüzden doesn't olmaz."
+     },
+     {
+      "q": "___ you listening to music? Yes, I ___.",
+      "ops": [
+       "Are / am",
+       "Is / is",
+       "Are / are"
+      ],
+      "a": 0,
+      "why": "Soruda you varsa, cevapta I olur."
+     },
+     {
+      "q": "I usually drink tea, but now I ___ coffee.",
+      "ops": [
+       "drink",
+       "am drinking",
+       "drinks"
+      ],
+      "a": 1,
+      "why": "Cümlenin ilk yarısı genelde olanı anlatıyor: Geniş Zaman. İkinci yarısı ise şu anı anlatıyor: Şimdiki Zaman."
+     }
+    ],
+    "resim": "simdiki-zaman-4-alistirma-ve-cozum",
+    "metin": [
+     [
+      "tr",
+      "Şimdiki Zaman'da olumlu, olumsuz ve soru cümlelerini öğrendik. Şimdi sıra alıştırmada!"
+     ],
+     [
+      "tr",
+      "Beş soru var. Her soruda üç saniyen olacak; istersen videoyu durdurup düşün!"
+     ],
+     [
+      "tr",
+      "Birinci soru!"
+     ],
+     [
+      "en",
+      "Look! Ali is swimming in the sea."
+     ],
+     [
+      "tr",
+      "Look! = Bak! → şu an oluyor: Şimdiki Zaman. Fiil tek heceli ve sessiz, sesli, sessiz harfle bitiyor; o yüzden son harf iki kez yazılır."
+     ],
+     [
+      "tr",
+      "İkinci soru!"
+     ],
+     [
+      "en",
+      "We are watching a film now."
+     ],
+     [
+      "tr",
+      "We ile her zaman are kullanırız."
+     ],
+     [
+      "tr",
+      "Üçüncü soru... Burada bir tuzak var!"
+     ],
+     [
+      "en",
+      "My father isn't working at the moment."
+     ],
+     [
+      "tr",
+      "Babam = he. Fiil -ing takısı almış ve cümle şu anı anlatıyor; o yüzden doesn't olmaz."
+     ],
+     [
+      "tr",
+      "Dördüncü soru!"
+     ],
+     [
+      "en",
+      "Are you listening to music? Yes, I am."
+     ],
+     [
+      "tr",
+      "Soruda you varsa, cevapta I olur."
+     ],
+     [
+      "tr",
+      "Ve son soru! Bu biraz zor."
+     ],
+     [
+      "en",
+      "I usually drink tea, but now I am drinking coffee."
+     ],
+     [
+      "tr",
+      "Cümlenin ilk yarısı genelde olanı anlatıyor: Geniş Zaman. İkinci yarısı ise şu anı anlatıyor: Şimdiki Zaman."
+     ],
+     [
+      "tr",
+      "Tebrikler! Kaç tanesini doğru yaptın? Yorumlara yaz! Şimdiki Zaman konusu burada bitti; yeni konularda görüşürüz!"
      ]
     ]
    }
