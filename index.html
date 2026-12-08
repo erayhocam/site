@@ -124,9 +124,6 @@
   /* ---- karşılama: Öğrenci / Veli / Misafir (perde değil: altındaki içerik sayfada durur, Google görür) ---- */
   .karsilama { max-width: 760px; margin: 22px auto 18px; padding: 22px; text-align: left; }
   .karsilama h2 { margin: 0 0 14px; font-size: 18px; color: var(--eh-lacivert); text-align: center; }
-  .okul-satir { grid-column: 1/-1; margin: 0 0 6px; text-align: center; font-size: 13px; font-weight: 700; color: var(--eh-petrol-koyu); }
-  .okul-ad { white-space: nowrap; }
-  @media (max-width: 560px) { .okul-ayrac { display: none; } .okul-ad { display: block; } }
   .secenekler { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .secenek { font: inherit; text-align: left; cursor: pointer; border: 1px solid var(--eh-cizgi); border-radius: 18px; padding: 16px 18px;
              display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,.75); color: var(--eh-yazi);
@@ -214,8 +211,7 @@
     </aside>
     <div class="karsilama eh-cam" id="karsilama">
       <div class="secenekler" id="secenekler">
-        <h2 style="grid-column:1/-1;margin-bottom:2px">Nasıl girmek istersin?</h2>
-        <p class="okul-satir"><span class="okul-ad">Bartın Merkez İmam Hatip Ortaokulu</span><span class="okul-ayrac"> · </span><span class="okul-ad">İngilizce kazanım ve ilerleme takibi</span></p>
+        <h2 style="grid-column:1/-1">Nasıl girmek istersin?</h2>
         <button type="button" class="secenek mavi" data-rol="ogrenci"><img class="s-ikon" src="/ortak/simge/giris-ogrenci.webp?v=2" alt="" width="72" height="72"><span><b>Öğrenci Girişi</b><small>Okul numaran ve PIN'inle gir.</small></span></button>
         <button type="button" class="secenek turuncu" data-rol="veli"><img class="s-ikon" src="/ortak/simge/giris-veli.webp?v=2" alt="" width="72" height="72"><span><b>Veli Girişi</b><small>Öğrenci numarası ve PIN kodunuzla girin.</small></span></button>
         <button type="button" class="secenek misafir" data-rol="misafir"><b>Misafir olarak devam et</b><small>giriş yapmadan gez</small></button>
