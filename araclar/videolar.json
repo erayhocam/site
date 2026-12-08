@@ -1132,5 +1132,954 @@
     ]
    }
   ]
+ },
+ {
+  "kod": "gecmis-zaman",
+  "ad": "Geçmiş Zaman (Past Simple Tense)",
+  "kisa": "Geçmiş Zaman",
+  "aciklama": "Past Simple Tense (Geçmiş Zaman) altı kısa videoda: was / were, düzenli fiiller (-ed kuralları), gruplarla 45 düzensiz fiil, olumlu ve olumsuz cümleler (didn't), soru cümleleri (Did, Wh-) ve 5 soruluk alıştırma.",
+  "liste": "PLP6DgOwllWuA",
+  "konular": [
+   "/ingilizce/6-sinif/life-in-the-neighbourhood-and-city/gecmis-zaman-was-were/",
+   "/ingilizce/6-sinif/life-in-the-neighbourhood-and-city/gecmis-zaman-ed-ve-did/",
+   "/ingilizce/6-sinif/life-in-nature-and-global-problems/gecmis-zaman-duzensiz-fiiller/",
+   "/ingilizce/6-sinif/life-in-the-world-and-culture/gecmis-zaman-simple-past-olumlu-cumle/",
+   "/ingilizce/6-sinif/life-in-the-world-and-culture/gecmis-zaman-olumsuz-ve-soru-did-didnt/",
+   "/ingilizce/7-sinif/biographies/biyografi-sorulari-wh-did/",
+   "/ingilizce/7-sinif/television/gecmis-zaman-dun-ne-izledin/",
+   "/ingilizce/8-sinif/science/dun-ve-bugun-simple-past-present-continuous/"
+  ],
+  "videolar": [
+   {
+    "yt": "wx_4iQUG1lQ",
+    "tarih": "2026-12-08",
+    "slug": "1-was-were",
+    "kisa": "was / were (isim cümleleri)",
+    "baslik": "Past Simple Tense (Geçmiş Zaman) 1: was / were | İsim Cümlelerinde Geçmiş Zaman",
+    "sayfa_basligi": "Geçmiş Zaman was / were: İsim Cümlelerinde Geçmiş Zaman (Past Simple) — Video Ders 1",
+    "aciklama": "Fiilsiz (isim) cümlelerde Geçmiş Zaman: am / is → was, are → were. You ile hep were, olumsuz wasn't / weren't, sorular ve geçmiş zaman ifadeleri. Sonda mini soru.",
+    "maddeler": [
+     "am / is → was · are → were",
+     "I, he, she, it → was · you, we, they → were",
+     "Tek kişiyle konuşurken bile you ile were: You were late yesterday.",
+     "Olumsuz: I wasn't hungry. They weren't at school.",
+     "Soru: Were you at home last night? Yes, I was. / No, I wasn't.",
+     "İpuçları: yesterday, last night, last week, two days ago, in 2020"
+    ],
+    "sure": 118,
+    "bolumler": [
+     [
+      0,
+      "Giriş: isim cümleleri"
+     ],
+     [
+      24,
+      "am / is → was, are → were"
+     ],
+     [
+      42,
+      "Dikkat: you ile hep were"
+     ],
+     [
+      49,
+      "Olumsuz: wasn't / weren't"
+     ],
+     [
+      57,
+      "Soru ve kısa cevap"
+     ],
+     [
+      69,
+      "Geçmiş zaman ifadeleri"
+     ],
+     [
+      86,
+      "Mini soru"
+     ],
+     [
+      106,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "My friends ___ at the cinema last Saturday.",
+      "ops": [
+       "was",
+       "were",
+       "are"
+      ],
+      "a": 1,
+      "why": "My friends = they → were. Last Saturday (geçen cumartesi) geçmiş olduğu için are olmaz."
+     }
+    ],
+    "resim": "gecmis-zaman-1-was-were",
+    "metin": [
+     [
+      "tr",
+      "Yeni serimize hoş geldin! Bu seride Geçmiş Zaman'ı öğreneceğiz."
+     ],
+     [
+      "tr",
+      "İlk derste fiil olmayan cümlelerle başlıyoruz, yani isim cümleleriyle: evdeydim, yorgundu, mutluyduk gibi."
+     ],
+     [
+      "tr",
+      "Şimdiki zamanda şöyle diyorduk:"
+     ],
+     [
+      "en",
+      "I am at school now."
+     ],
+     [
+      "tr",
+      "Peki dün neredeydin? Geçmişten bahsederken am, is ve are değişir."
+     ],
+     [
+      "tr",
+      "am ve is → was olur. are → were olur."
+     ],
+     [
+      "en",
+      "I was at home yesterday. She was tired."
+     ],
+     [
+      "en",
+      "We were at the park. They were happy."
+     ],
+     [
+      "tr",
+      "Yani I, he, she, it → was; you, we, they → were."
+     ],
+     [
+      "tr",
+      "Dikkat! Tek bir kişiyle konuşurken bile you ile hep were gelir."
+     ],
+     [
+      "en",
+      "You were late yesterday."
+     ],
+     [
+      "tr",
+      "Olumsuz yapmak için yine not ekleriz. Konuşurken kısaltırız:"
+     ],
+     [
+      "en",
+      "I wasn't hungry. They weren't at school."
+     ],
+     [
+      "tr",
+      "Soru sorarken was ya da were cümlenin en başına geçer. Kısa cevapta da yine bunları kullanırız."
+     ],
+     [
+      "en",
+      "Were you at home last night? Yes, I was. No, I wasn't."
+     ],
+     [
+      "tr",
+      "Cümlenin geçmişte olduğunu nasıl anlarız? Şu ifadelere dikkat et:"
+     ],
+     [
+      "en",
+      "yesterday"
+     ],
+     [
+      "tr",
+      "dün"
+     ],
+     [
+      "en",
+      "last night"
+     ],
+     [
+      "tr",
+      "dün gece"
+     ],
+     [
+      "en",
+      "last week"
+     ],
+     [
+      "tr",
+      "geçen hafta"
+     ],
+     [
+      "en",
+      "two days ago"
+     ],
+     [
+      "tr",
+      "iki gün önce"
+     ],
+     [
+      "en",
+      "in 2020"
+     ],
+     [
+      "tr",
+      "2020'de"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "My friends were at the cinema last Saturday."
+     ],
+     [
+      "tr",
+      "Evet! My friends = they → were. are değil, çünkü last Saturday = geçen cumartesi → geçmiş!"
+     ],
+     [
+      "tr",
+      "Özetle: am / is → was, are → were. Bir sonraki derste fiillerin geçmiş hâllerini öğreneceğiz!"
+     ]
+    ]
+   },
+   {
+    "yt": "lKdZbiZgXQs",
+    "tarih": "2026-12-08",
+    "slug": "2-duzenli-fiiller",
+    "kisa": "Düzenli fiiller: -ed kuralları",
+    "baslik": "Past Simple Tense 2: Düzenli Fiiller | -ed Takısının 4 Kuralı",
+    "sayfa_basligi": "Geçmiş Zaman Düzenli Fiiller: -ed Takısının 4 Kuralı (Past Simple) — Video Ders 2",
+    "aciklama": "Düzenli fiillerin 2. hâli: -ed, -d, -ied ve son harfin ikilenmesi. 2. hâl bütün öznelerle aynıdır. Sonda mini soru.",
+    "maddeler": [
+     "Kural 1: play → played, watch → watched, visit → visited",
+     "Kural 2: -e ile bitiyorsa sadece -d: live → lived, dance → danced",
+     "Kural 3: sessiz harf + y → -ied: study → studied, cry → cried (play → played: y'den önce sesli harf)",
+     "Kural 4: tek heceli ve sessiz-sesli-sessiz harfle biten fiilde son harf iki kez yazılır: stop → stopped, plan → planned",
+     "2. hâl bütün öznelerle aynı: I played. She played. They played."
+    ],
+    "sure": 114,
+    "bolumler": [
+     [
+      0,
+      "Giriş: fiilin 2. hâli"
+     ],
+     [
+      14,
+      "Kural 1: -ed"
+     ],
+     [
+      24,
+      "Kural 2: -e ile biten fiiller (-d)"
+     ],
+     [
+      35,
+      "Kural 3: sessiz harf + y → -ied"
+     ],
+     [
+      59,
+      "Kural 4: son harf ikilenir"
+     ],
+     [
+      71,
+      "Bütün öznelerle aynı"
+     ],
+     [
+      82,
+      "Mini soru"
+     ],
+     [
+      101,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "Yesterday we ___ for the English exam.",
+      "ops": [
+       "studyed",
+       "studied",
+       "studed"
+      ],
+      "a": 1,
+      "why": "study sessiz harf + y ile bitiyor: y, i'ye dönüşür, sonra -ed eklenir → studied."
+     }
+    ],
+    "resim": "gecmis-zaman-2-duzenli-fiiller",
+    "metin": [
+     [
+      "tr",
+      "Geçen derste was ve were'ü öğrendik. Peki “dün oynadım, dün izledim” nasıl denir?"
+     ],
+     [
+      "tr",
+      "Bunun için fiilin 2. hâlini kullanırız. Fiillerin çoğu düzenlidir: sonlarına -ed takısı alırlar."
+     ],
+     [
+      "tr",
+      "1. kural: fiilin sonuna -ed eklenir."
+     ],
+     [
+      "en",
+      "play → played · watch → watched · visit → visited"
+     ],
+     [
+      "tr",
+      "2. kural: fiil -e harfiyle bitiyorsa sadece -d eklenir."
+     ],
+     [
+      "en",
+      "live → lived · dance → danced · like → liked"
+     ],
+     [
+      "tr",
+      "3. kural: fiil sessiz harf + y ile bitiyorsa y → i olur, sonra -ed eklenir (-ied)."
+     ],
+     [
+      "en",
+      "study → studied · cry → cried · carry → carried"
+     ],
+     [
+      "tr",
+      "Ama y'den önce sesli harf varsa y değişmez:"
+     ],
+     [
+      "en",
+      "play → played · enjoy → enjoyed"
+     ],
+     [
+      "tr",
+      "4. kural: fiil tek heceli ve sessiz-sesli-sessiz harfle bitiyorsa son harf iki kez yazılır."
+     ],
+     [
+      "en",
+      "stop → stopped · plan → planned"
+     ],
+     [
+      "tr",
+      "Güzel haber: 2. hâl bütün öznelerle aynıdır! Ne -s takısı var, ne de am / is / are."
+     ],
+     [
+      "en",
+      "I played. She played. They played."
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Hangisi doğru yazılmış?"
+     ],
+     [
+      "en",
+      "Yesterday we studied for the English exam."
+     ],
+     [
+      "tr",
+      "Evet! study → sessiz harf + y ile bitiyor → y, i'ye dönüşür, sonra -ed: studied."
+     ],
+     [
+      "tr",
+      "Özetle: çoğu fiil -ed takısı alır; 4 kurala dikkat. Ama bazı fiiller hiç kurala uymaz. Onlar bir sonraki derste!"
+     ]
+    ]
+   },
+   {
+    "yt": "pGzZypz6W9M",
+    "tarih": "2026-12-08",
+    "slug": "3-duzensiz-fiiller",
+    "kisa": "Düzensiz fiiller: gruplarla 45 fiil",
+    "baslik": "Past Simple Tense 3: Düzensiz Fiiller | Gruplarla 45 Fiil",
+    "sayfa_basligi": "Geçmiş Zaman Düzensiz Fiiller: Gruplarla 45 Fiil (Past Simple) — Video Ders 3",
+    "aciklama": "-ed takısı almayan düzensiz fiiller 6 grupta ve hiçbir gruba uymayan 20 temel fiil: toplam 45 fiil. Sonda mini soru ve tüm liste.",
+    "maddeler": [
+     "Hiç değişmeyenler: put, cut, hit",
+     "-ought / -aught: buy → bought, think → thought, teach → taught",
+     "i → a: drink → drank, swim → swam, sing → sang",
+     "-ew: know → knew, fly → flew, draw → drew",
+     "d → t: build → built, send → sent, spend → spent",
+     "ee → e (+t): sleep → slept, feel → felt, meet → met",
+     "Gruba uymayanlar: go → went, see → saw, eat → ate, have → had, do → did …"
+    ],
+    "sure": 159,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      14,
+      "1. grup: hiç değişmeyenler"
+     ],
+     [
+      23,
+      "2. grup: -ought / -aught"
+     ],
+     [
+      36,
+      "3. grup: i → a"
+     ],
+     [
+      49,
+      "4. grup: -ew"
+     ],
+     [
+      62,
+      "5. grup: d → t"
+     ],
+     [
+      72,
+      "6. grup: ee → e (+t)"
+     ],
+     [
+      87,
+      "Gruba uymayan 20 fiil"
+     ],
+     [
+      128,
+      "Mini soru"
+     ],
+     [
+      146,
+      "45 fiilin listesi"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "Last summer we ___ to Antalya.",
+      "ops": [
+       "goed",
+       "went",
+       "goes"
+      ],
+      "a": 1,
+      "why": "go düzensiz bir fiil; 2. hâli went. -ed eklenmez."
+     }
+    ],
+    "resim": "gecmis-zaman-3-duzensiz-fiiller",
+    "metin": [
+     [
+      "tr",
+      "Geçen derste düzenli fiilleri öğrendik. Ama çok kullanılan bazı fiiller -ed takısı almaz; 2. hâlleri tamamen değişir."
+     ],
+     [
+      "tr",
+      "Bunlara düzensiz fiiller denir. Ezberlemek gerekir, ama gruplarla çok daha kolay!"
+     ],
+     [
+      "tr",
+      "1. grup: hiç değişmeyenler"
+     ],
+     [
+      "en",
+      "put → put · cut → cut · hit → hit"
+     ],
+     [
+      "tr",
+      "2. grup: sonu -ought / -aught olanlar"
+     ],
+     [
+      "en",
+      "buy → bought · bring → brought · think → thought · teach → taught · catch → caught"
+     ],
+     [
+      "tr",
+      "3. grup: i → a"
+     ],
+     [
+      "en",
+      "drink → drank · swim → swam · sing → sang · begin → began · sit → sat"
+     ],
+     [
+      "tr",
+      "4. grup: sonu -ew olanlar"
+     ],
+     [
+      "en",
+      "know → knew · grow → grew · fly → flew · throw → threw · draw → drew"
+     ],
+     [
+      "tr",
+      "5. grup: sondaki d → t"
+     ],
+     [
+      "en",
+      "build → built · send → sent · spend → spent"
+     ],
+     [
+      "tr",
+      "6. grup: ee → e. Çoğunun sonuna da bir t harfi eklenir."
+     ],
+     [
+      "en",
+      "sleep → slept · feel → felt · keep → kept · meet → met"
+     ],
+     [
+      "tr",
+      "Ve en önemlileri: her gün kullandığımız, hiçbir gruba uymayan fiiller!"
+     ],
+     [
+      "en",
+      "go → went · see → saw · eat → ate · have → had · do → did"
+     ],
+     [
+      "en",
+      "make → made · take → took · get → got · come → came · give → gave"
+     ],
+     [
+      "en",
+      "write → wrote · ride → rode · find → found · say → said · tell → told"
+     ],
+     [
+      "en",
+      "win → won · lose → lost · become → became · run → ran · wear → wore"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "Last summer we went to Antalya."
+     ],
+     [
+      "tr",
+      "Evet! go düzensiz bir fiil; 2. hâli went. Yani go fiiline -ed eklenmez!"
+     ],
+     [
+      "tr",
+      "Videoyu son ekranda durdur, listeyi tekrar et. Bir sonraki derste bu fiillerle cümle kuracağız!"
+     ]
+    ]
+   },
+   {
+    "yt": "Z76le3n202c",
+    "tarih": "2026-12-08",
+    "slug": "4-olumlu-olumsuz",
+    "kisa": "Olumlu ve olumsuz cümleler: didn't",
+    "baslik": "Past Simple Tense 4: Olumlu ve Olumsuz Cümleler | didn't + Yalın Fiil",
+    "sayfa_basligi": "Geçmiş Zaman Olumlu ve Olumsuz Cümleler: didn't + Yalın Fiil (Past Simple) — Video Ders 4",
+    "aciklama": "Fiil cümlelerinde Geçmiş Zaman: olumluda fiilin 2. hâli, olumsuzda didn't + yalın fiil. She didn't went tuzağı. Sonda mini soru.",
+    "maddeler": [
+     "Olumlu: Özne + Fiilin 2. hâli + Devamı → I watched a film last night.",
+     "Özne ne olursa olsun fiil aynı kalır",
+     "Olumsuz: did not = didn't → I didn't watch TV.",
+     "didn't'ten sonra fiil yalın: She didn't go ✓ (didn't went ✗)"
+    ],
+    "sure": 70,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      4,
+      "Olumlu: fiilin 2. hâli"
+     ],
+     [
+      17,
+      "Olumsuz: didn't + yalın fiil"
+     ],
+     [
+      31,
+      "Tuzak: didn't went ✗"
+     ],
+     [
+      41,
+      "Mini soru"
+     ],
+     [
+      58,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "Tom ___ his homework yesterday.",
+      "ops": [
+       "didn't do",
+       "didn't did",
+       "doesn't do"
+      ],
+      "a": 0,
+      "why": "yesterday (dün) → geçmiş. didn't + yalın fiil: didn't do."
+     }
+    ],
+    "resim": "gecmis-zaman-4-olumlu-olumsuz",
+    "metin": [
+     [
+      "tr",
+      "Fiillerin 2. hâllerini öğrendik. Şimdi onlarla cümle kuralım!"
+     ],
+     [
+      "tr",
+      "Olumlu cümle: ÖZNE + FİİLİN 2. HÂLİ + DEVAMI"
+     ],
+     [
+      "en",
+      "I watched a film last night."
+     ],
+     [
+      "en",
+      "My father went to Ankara two days ago."
+     ],
+     [
+      "tr",
+      "Özne ne olursa olsun fiil aynı kalır."
+     ],
+     [
+      "tr",
+      "Olumsuz yapmak için fiilden önce şunu getiririz:"
+     ],
+     [
+      "en",
+      "did not = didn't"
+     ],
+     [
+      "tr",
+      "Ve en önemli kural: didn't'ten sonra fiil yalın hâline döner!"
+     ],
+     [
+      "en",
+      "I didn't watch TV. She didn't go to school."
+     ],
+     [
+      "tr",
+      "Yani şu cümle yanlış:"
+     ],
+     [
+      "en",
+      "She didn't went to school. ✗"
+     ],
+     [
+      "tr",
+      "Çünkü geçmiş anlamını zaten did taşıyor. Fiil bir daha geçmiş olmaz."
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "Tom didn't do his homework yesterday."
+     ],
+     [
+      "tr",
+      "Evet! yesterday = dün → geçmiş. didn't + yalın fiil: didn't do."
+     ],
+     [
+      "tr",
+      "Özetle: olumlu → fiilin 2. hâli, olumsuz → didn't + yalın fiil. Bir sonraki derste soru cümlelerinde görüşürüz!"
+     ]
+    ]
+   },
+   {
+    "yt": "4fiRygjysnA",
+    "tarih": "2026-12-08",
+    "slug": "5-soru-cumleleri",
+    "kisa": "Soru cümleleri: Did, Wh-",
+    "baslik": "Past Simple Tense 5: Soru Cümleleri | Did ve Wh- Soruları",
+    "sayfa_basligi": "Geçmiş Zaman Soru Cümleleri: Did ve Wh- Soruları (Past Simple) — Video Ders 5",
+    "aciklama": "Geçmiş Zaman'da soru: Did başa geçer, fiil yalın kalır. Kısa cevaplar, Wh- soruları ve was mı did mi ayrımı. Sonda mini soru.",
+    "maddeler": [
+     "Formül: Did + Özne + Yalın fiil + Devamı?",
+     "Did you watch a film yesterday? → Yes, I did. / No, I didn't.",
+     "Soruda da fiil yalın kalır; geçmiş anlamını did taşır",
+     "Wh- soruları: What did you eat for breakfast? Where did they go last summer?",
+     "Fiil yoksa was / were, fiil varsa did: Were you tired? Did you sleep well?"
+    ],
+    "sure": 86,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      9,
+      "Did + özne + yalın fiil, kısa cevap"
+     ],
+     [
+      27,
+      "Dikkat: soruda fiil yalın"
+     ],
+     [
+      32,
+      "Wh- soruları"
+     ],
+     [
+      49,
+      "was mı, did mi?"
+     ],
+     [
+      59,
+      "Mini soru"
+     ],
+     [
+      76,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "___ your brother play football last weekend?",
+      "ops": [
+       "Was",
+       "Did",
+       "Does"
+      ],
+      "a": 1,
+      "why": "Cümlede fiil var (play) ve last weekend geçmiş: Did."
+     }
+    ],
+    "resim": "gecmis-zaman-5-soru-cumleleri",
+    "metin": [
+     [
+      "tr",
+      "Olumlu ve olumsuz cümleleri öğrendik. Şimdi sıra soru sormakta!"
+     ],
+     [
+      "tr",
+      "Mesela arkadaşına dün film izleyip izlemediğini nasıl sorarsın?"
+     ],
+     [
+      "tr",
+      "Çok kolay: cümlenin en başına Did gelir, fiil yine yalın hâlde kalır."
+     ],
+     [
+      "en",
+      "Did you watch a film yesterday?"
+     ],
+     [
+      "tr",
+      "Kısa cevapta da did kullanırız:"
+     ],
+     [
+      "en",
+      "Yes, I did. No, I didn't."
+     ],
+     [
+      "en",
+      "Did she go to the party? Yes, she did. No, she didn't."
+     ],
+     [
+      "tr",
+      "Dikkat: soruda da fiil yalın hâlde kalır; çünkü geçmiş anlamını did taşıyor."
+     ],
+     [
+      "tr",
+      "Daha fazla bilgi istersek en başa bir soru kelimesi gelir:"
+     ],
+     [
+      "en",
+      "What · Where · When · Why …"
+     ],
+     [
+      "tr",
+      "SORU KELİMESİ + DID + ÖZNE + YALIN FİİL"
+     ],
+     [
+      "en",
+      "What did you eat for breakfast?"
+     ],
+     [
+      "en",
+      "Where did they go last summer?"
+     ],
+     [
+      "tr",
+      "Peki was mı, did mi? Cümlede fiil yoksa was / were; fiil varsa did."
+     ],
+     [
+      "en",
+      "Were you tired? Did you sleep well?"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "Did your brother play football last weekend?"
+     ],
+     [
+      "tr",
+      "Evet! Cümlede fiil var (play) + last weekend → geçmiş: Did."
+     ],
+     [
+      "tr",
+      "Özetle: Did en başa geçer, fiil yalın kalır. Bir sonraki derste alıştırmalarla pekiştireceğiz!"
+     ]
+    ]
+   },
+   {
+    "yt": "Qd80go2xrf4",
+    "tarih": "2026-12-08",
+    "slug": "6-alistirma-ve-cozum",
+    "kisa": "5 soruluk alıştırma ve çözüm",
+    "baslik": "Past Simple Tense 6: Alıştırma ve Çözüm | 5 Soruda Geçmiş Zaman",
+    "sayfa_basligi": "Geçmiş Zaman Alıştırma ve Çözüm: 5 Soru (Past Simple) — Video Ders 6",
+    "aciklama": "Geçmiş Zaman'ı 5 soruda test et: was / were, düzenli fiil yazımı, düzensiz fiil, didn't tuzağı, was mı did mi? Çözümleriyle.",
+    "maddeler": [
+     "I → was · my parents = they → were",
+     "live -e ile bitiyor → sadece -d: lived",
+     "see düzensiz: saw (seed ✗)",
+     "Tuzak: didn't + yalın fiil → didn't eat",
+     "Fiil varsa did: Did you go…? Yes, I did."
+    ],
+    "sure": 102,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      14,
+      "1. soru: was / were"
+     ],
+     [
+      29,
+      "2. soru: düzenli fiil (lived)"
+     ],
+     [
+      44,
+      "3. soru: düzensiz fiil (saw)"
+     ],
+     [
+      59,
+      "4. soru: tuzak (didn't eat)"
+     ],
+     [
+      72,
+      "5. soru: was mı, did mi?"
+     ],
+     [
+      88,
+      "Cevap anahtarı"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "I ___ at home yesterday, but my parents ___ at work.",
+      "ops": [
+       "was / were",
+       "were / was",
+       "was / was"
+      ],
+      "a": 0,
+      "why": "I → was. my parents = they → were."
+     },
+     {
+      "q": "Last year my brother ___ in London.",
+      "ops": [
+       "liveed",
+       "lived",
+       "lives"
+      ],
+      "a": 1,
+      "why": "Geçen yıl → geçmiş. live -e ile bitiyor → sadece -d eklenir: lived."
+     },
+     {
+      "q": "Yesterday I ___ a beautiful bird in the garden.",
+      "ops": [
+       "seed",
+       "see",
+       "saw"
+      ],
+      "a": 2,
+      "why": "see düzensiz bir fiil: -ed takısı almaz, 2. hâli tamamen değişir → saw."
+     },
+     {
+      "q": "Elif ___ her breakfast this morning.",
+      "ops": [
+       "didn't eat",
+       "didn't ate",
+       "wasn't eat"
+      ],
+      "a": 0,
+      "why": "Tuzak! didn't + yalın fiil → didn't eat (didn't ate ✗)"
+     },
+     {
+      "q": "___ you go to the cinema last night? Yes, I ___.",
+      "ops": [
+       "Did / did",
+       "Were / was",
+       "Did / was"
+      ],
+      "a": 0,
+      "why": "Cümlede fiil var (go) → was değil, Did. Kısa cevapta da did: Yes, I did."
+     }
+    ],
+    "resim": "gecmis-zaman-6-alistirma-ve-cozum",
+    "metin": [
+     [
+      "tr",
+      "Geçmiş Zaman'da was / were, fiillerin 2. hâli, olumsuz ve soru cümlelerini öğrendik. Şimdi sıra alıştırmada!"
+     ],
+     [
+      "tr",
+      "Beş soru var. Her soruda üç saniyen olacak; istersen videoyu durdurup düşün!"
+     ],
+     [
+      "tr",
+      "Birinci soru!"
+     ],
+     [
+      "en",
+      "I was at home yesterday, but my parents were at work."
+     ],
+     [
+      "tr",
+      "I → was. my parents = they → were."
+     ],
+     [
+      "tr",
+      "İkinci soru!"
+     ],
+     [
+      "en",
+      "Last year my brother lived in London."
+     ],
+     [
+      "tr",
+      "Geçen yıl → geçmiş. live -e ile bitiyor → sadece -d eklenir: lived."
+     ],
+     [
+      "tr",
+      "Üçüncü soru!"
+     ],
+     [
+      "en",
+      "Yesterday I saw a beautiful bird in the garden."
+     ],
+     [
+      "tr",
+      "see düzensiz bir fiil: -ed takısı almaz, 2. hâli tamamen değişir → saw."
+     ],
+     [
+      "tr",
+      "Dördüncü soru!"
+     ],
+     [
+      "en",
+      "Elif didn't eat her breakfast this morning."
+     ],
+     [
+      "tr",
+      "Tuzak! didn't + yalın fiil → didn't eat (didn't ate ✗)"
+     ],
+     [
+      "tr",
+      "Beşinci soru!"
+     ],
+     [
+      "en",
+      "Did you go to the cinema last night? Yes, I did."
+     ],
+     [
+      "tr",
+      "Cümlede fiil var (go) → was değil, Did. Kısa cevapta da did: Yes, I did."
+     ],
+     [
+      "tr",
+      "Kaç doğru yaptın? Yanlışın varsa o dersi bir kez daha izle."
+     ],
+     [
+      "tr",
+      "Geçmiş Zaman serisi burada bitti. Bir sonraki seride görüşmek üzere!"
+     ]
+    ]
+   }
+  ]
  }
 ]
