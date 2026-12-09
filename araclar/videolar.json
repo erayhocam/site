@@ -2081,5 +2081,842 @@
     ]
    }
   ]
+ },
+ {
+  "kod": "gelecek-zaman",
+  "ad": "Gelecek Zaman (Future Tense: will ve be going to)",
+  "kisa": "Gelecek Zaman",
+  "aciklama": "Future Tense (Gelecek Zaman) beş kısa videoda: will (tahmin, söz, anlık karar), olumsuz ve soru cümleleri (won't, Will …?), be going to (planlar ve kanıta dayalı tahmin), will mi be going to mu ve 5 soruluk alıştırma. Örnek cümlelerin Türkçesi ekranda.",
+  "liste": "PLRPttMXoLYZ4",
+  "konular": [
+   "/ingilizce/5-sinif/life-in-the-universe-and-future/gelecek-will/",
+   "/ingilizce/5-sinif/life-in-the-universe-and-future/gelecek-planlari-be-going-to/",
+   "/ingilizce/5-sinif/life-in-the-universe-and-future/be-going-to-olumsuz-ve-soru/",
+   "/ingilizce/5-sinif/life-in-the-universe-and-future/gelecek-zaman-ifadeleri/",
+   "/ingilizce/6-sinif/life-in-the-universe-and-future/gelecek-zaman-will-tahminler/",
+   "/ingilizce/6-sinif/life-in-the-universe-and-future/be-going-to-planlar-niyetler-ve-kanita-dayali-tahmin/",
+   "/ingilizce/6-sinif/life-in-the-universe-and-future/will-mi-be-going-to-mu/",
+   "/ingilizce/6-sinif/school-life/gelecek-soz-ve-anlik-karar/",
+   "/ingilizce/7-sinif/dreams/gelecek-tahminleri-will-wont/",
+   "/ingilizce/7-sinif/dreams/hayal-plan-tahmin-want-to-be-going-to-will/",
+   "/ingilizce/8-sinif/on-the-phone/konusma-aninda-karar-will/",
+   "/ingilizce/8-sinif/tourism/gezi-planlari-present-continuous-will-be-going-to/"
+  ],
+  "videolar": [
+   {
+    "yt": "d0VBrDai99Q",
+    "tarih": "2026-12-09",
+    "slug": "1-will",
+    "kisa": "will: tahmin, söz, anlık karar",
+    "baslik": "Future Tense (Gelecek Zaman) 1: will | Tahmin, Söz ve Anlık Karar",
+    "sayfa_basligi": "Gelecek Zaman will: Tahmin, Söz ve Anlık Karar (Future Tense) — Video Ders 1",
+    "aciklama": "will ile Gelecek Zaman: Özne + will + yalın fiil formülü, 'll kısaltması, will'in 3 kullanımı (tahmin, söz, anlık karar) ve gelecek zaman ifadeleri. Sonda mini soru.",
+    "maddeler": [
+     "Formül: Özne + will + Yalın fiil + Devamı → I will visit my grandma tomorrow.",
+     "will bütün öznelerle aynıdır",
+     "Kısaltma: I'll, you'll, he'll, she'll, we'll, they'll",
+     "Tahmin: I think robots will help us in the future.",
+     "Söz: I'll help you with your homework.",
+     "Anlık karar: The phone is ringing. I'll answer it!",
+     "İpuçları: tonight, tomorrow, soon, next week, in 2050"
+    ],
+    "sure": 114,
+    "bolumler": [
+     [
+      0,
+      "Giriş: geleceği anlatmanın iki yolu"
+     ],
+     [
+      16,
+      "Formül: Özne + will + yalın fiil"
+     ],
+     [
+      31,
+      "Kısaltma: 'll"
+     ],
+     [
+      43,
+      "3 kullanım: tahmin, söz, anlık karar"
+     ],
+     [
+      65,
+      "Gelecek zaman ifadeleri"
+     ],
+     [
+      81,
+      "Mini soru"
+     ],
+     [
+      101,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "I think it ___ rain tomorrow.",
+      "ops": [
+       "will to",
+       "will",
+       "was"
+      ],
+      "a": 1,
+      "why": "tomorrow (yarın) → gelecek; was geçmiş zaman. will'den sonra to gelmez: will + yalın fiil → will rain."
+     }
+    ],
+    "resim": "gelecek-zaman-1-will",
+    "metin": [
+     [
+      "tr",
+      "Yeni serimize hoş geldin! Bu seride Gelecek Zaman'ı öğreneceğiz: yarın, gelecek hafta, hatta yıllar sonra olacak şeyleri."
+     ],
+     [
+      "tr",
+      "İngilizcede geleceği anlatmanın iki temel yolu var: will ve be going to. İlk derste will ile başlıyoruz."
+     ],
+     [
+      "tr",
+      "ÖZNE + will + YALIN FİİL + DEVAMI"
+     ],
+     [
+      "en",
+      "I will visit my grandma tomorrow."
+     ],
+     [
+      "en",
+      "She will visit her grandma tomorrow."
+     ],
+     [
+      "tr",
+      "Güzel haber: will bütün öznelerle aynıdır!"
+     ],
+     [
+      "tr",
+      "Konuşurken kısaltırız: will = 'll"
+     ],
+     [
+      "en",
+      "I'll · you'll · he'll · she'll · we'll · they'll"
+     ],
+     [
+      "tr",
+      "Peki will'i ne zaman kullanırız? Üç durumda."
+     ],
+     [
+      "tr",
+      "1. Tahmin ve düşünce:"
+     ],
+     [
+      "en",
+      "I think robots will help us in the future."
+     ],
+     [
+      "tr",
+      "2. Söz:"
+     ],
+     [
+      "en",
+      "I'll help you with your homework."
+     ],
+     [
+      "tr",
+      "3. Anlık karar:"
+     ],
+     [
+      "en",
+      "The phone is ringing. I'll answer it!"
+     ],
+     [
+      "tr",
+      "Gelecekten bahsettiğimizi şu ifadelerden anlarız:"
+     ],
+     [
+      "en",
+      "tonight"
+     ],
+     [
+      "tr",
+      "bu gece"
+     ],
+     [
+      "en",
+      "tomorrow"
+     ],
+     [
+      "tr",
+      "yarın"
+     ],
+     [
+      "en",
+      "soon"
+     ],
+     [
+      "tr",
+      "yakında"
+     ],
+     [
+      "en",
+      "next week"
+     ],
+     [
+      "tr",
+      "gelecek hafta"
+     ],
+     [
+      "en",
+      "in 2050"
+     ],
+     [
+      "tr",
+      "2050'de"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "I think it will rain tomorrow."
+     ],
+     [
+      "tr",
+      "Evet! tomorrow → gelecek (was = geçmiş). will to ✗ → will + yalın fiil: will rain."
+     ],
+     [
+      "tr",
+      "Özetle: ÖZNE + will + yalın fiil → tahmin, söz, anlık karar. Sırada: olumsuz ve soru cümleleri!"
+     ]
+    ]
+   },
+   {
+    "yt": "sC-UqwmhF_0",
+    "tarih": "2026-12-09",
+    "slug": "2-wont-ve-will-sorulari",
+    "kisa": "Olumsuz ve soru: won't, Will …?",
+    "baslik": "Future Tense 2: won't ve Will …? | Olumsuz ve Soru Cümleleri",
+    "sayfa_basligi": "Gelecek Zaman Olumsuz ve Soru Cümleleri: won't ve Will …? (Future Tense) — Video Ders 2",
+    "aciklama": "will ile olumsuz (won't = will not) ve soru cümleleri (Will …?), kısa cevaplar, Wh- soruları ve I think so / I hope so / I hope not. Sonda mini soru.",
+    "maddeler": [
+     "Olumsuz: will not = won't → I won't be late.",
+     "won't ≠ want (want = istemek)",
+     "Soru: Will + Özne + Yalın fiil? → Will you come to my party?",
+     "Kısa cevap: Yes, I will. / No, I won't. (Yes, I'll ✗)",
+     "Wh-: What will you do tomorrow? Where will people live in the future?",
+     "Cevaplar: I think so. · I hope so. · I hope not."
+    ],
+    "sure": 102,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      6,
+      "Olumsuz: won't"
+     ],
+     [
+      19,
+      "Karıştırma: won't ≠ want"
+     ],
+     [
+      29,
+      "Soru ve kısa cevap"
+     ],
+     [
+      48,
+      "Wh- soruları"
+     ],
+     [
+      57,
+      "I think so · I hope so · I hope not"
+     ],
+     [
+      69,
+      "Mini soru"
+     ],
+     [
+      88,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "___ your sister come to the party? No, she ___.",
+      "ops": [
+       "Will / will",
+       "Will / don't",
+       "Will / won't"
+      ],
+      "a": 2,
+      "why": "Soruda Will başa geçer; olumsuz kısa cevap No, she won't olur."
+     }
+    ],
+    "resim": "gelecek-zaman-2-wont-ve-will-sorulari",
+    "metin": [
+     [
+      "tr",
+      "Geçen derste will ile olumlu cümleler kurduk. Şimdi sıra olumsuz ve soru cümlelerinde!"
+     ],
+     [
+      "tr",
+      "Olumsuz: will + not. Konuşurken tek kelime olur:"
+     ],
+     [
+      "en",
+      "will not = won't"
+     ],
+     [
+      "en",
+      "I won't be late. They won't forget your birthday."
+     ],
+     [
+      "tr",
+      "Karıştırma!"
+     ],
+     [
+      "en",
+      "won't ≠ want"
+     ],
+     [
+      "tr",
+      "won't = will not · want = istemek"
+     ],
+     [
+      "tr",
+      "Soru: Will + ÖZNE + YALIN FİİL + DEVAMI?"
+     ],
+     [
+      "en",
+      "Will you come to my party?"
+     ],
+     [
+      "tr",
+      "Kısa cevapta da yine will kullanırız:"
+     ],
+     [
+      "en",
+      "Yes, I will. No, I won't."
+     ],
+     [
+      "tr",
+      "Dikkat! Olumlu kısa cevapta kısaltma yok: Yes, I'll ✗ → Yes, I will ✓"
+     ],
+     [
+      "tr",
+      "SORU KELİMESİ + will + ÖZNE + YALIN FİİL?"
+     ],
+     [
+      "en",
+      "What will you do tomorrow?"
+     ],
+     [
+      "en",
+      "Where will people live in the future?"
+     ],
+     [
+      "tr",
+      "Tahminlere cevap verirken şu kalıpları da çok kullanırız:"
+     ],
+     [
+      "en",
+      "I think so."
+     ],
+     [
+      "tr",
+      "Bence öyle."
+     ],
+     [
+      "en",
+      "I hope so."
+     ],
+     [
+      "tr",
+      "Umarım öyle."
+     ],
+     [
+      "en",
+      "I hope not."
+     ],
+     [
+      "tr",
+      "Umarım öyle değil."
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluklara hangileri gelmeli?"
+     ],
+     [
+      "en",
+      "Will your sister come to the party? No, she won't."
+     ],
+     [
+      "tr",
+      "Evet! Soru → Will başa geçer. Olumsuz kısa cevap → No, she won't."
+     ],
+     [
+      "tr",
+      "Özetle: olumsuz → won't (will not), soru → Will …? Sırada: be going to!"
+     ]
+    ]
+   },
+   {
+    "yt": "MPqD_MJJjI8",
+    "tarih": "2026-12-09",
+    "slug": "3-be-going-to",
+    "kisa": "be going to: planlar ve kanıt",
+    "baslik": "Future Tense 3: be going to | Planlar ve Kanıta Dayalı Tahmin",
+    "sayfa_basligi": "Gelecek Zaman be going to: Planlar ve Kanıta Dayalı Tahmin (Future Tense) — Video Ders 3",
+    "aciklama": "be going to: am / is / are + going to + yalın fiil, kısaltmalar, olumsuz ve soru cümleleri; önceden yapılan planlar ve kanıta dayalı tahmin. Sonda mini soru.",
+    "maddeler": [
+     "Formül: Özne + am / is / are + going to + Yalın fiil",
+     "I → am · he, she, it → is · you, we, they → are",
+     "Plan: I am going to visit Kapadokya this summer.",
+     "Olumsuz: I'm not going to play. He isn't going to come.",
+     "Soru: Are you going to study tonight? Yes, I am. / No, I'm not.",
+     "Kanıta dayalı tahmin: Look at those clouds! It's going to rain."
+    ],
+    "sure": 115,
+    "bolumler": [
+     [
+      0,
+      "Giriş: be going to"
+     ],
+     [
+      9,
+      "Formül: am / is / are + going to"
+     ],
+     [
+      34,
+      "Kısaltmalar"
+     ],
+     [
+      41,
+      "Olumsuz"
+     ],
+     [
+      52,
+      "Soru ve kısa cevap"
+     ],
+     [
+      65,
+      "Kanıta dayalı tahmin"
+     ],
+     [
+      79,
+      "Mini soru"
+     ],
+     [
+      99,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "Look at those dark clouds! It ___ rain.",
+      "ops": [
+       "are going to",
+       "is going to",
+       "going to"
+      ],
+      "a": 1,
+      "why": "It ile is kullanılır. going to tek başına kullanılmaz; önünde am / is / are olmalı."
+     }
+    ],
+    "resim": "gelecek-zaman-3-be-going-to",
+    "metin": [
+     [
+      "tr",
+      "Will'i öğrendik. Şimdi geleceği anlatmanın ikinci yolu: be going to."
+     ],
+     [
+      "tr",
+      "be going to → önceden karar verilmiş planlar"
+     ],
+     [
+      "tr",
+      "ÖZNE + am / is / are + going to + YALIN FİİL + DEVAMI"
+     ],
+     [
+      "tr",
+      "I → am · He / She / It → is · You / We / They → are"
+     ],
+     [
+      "en",
+      "I am going to visit Kapadokya this summer."
+     ],
+     [
+      "en",
+      "My father is going to buy a new car."
+     ],
+     [
+      "en",
+      "We are going to watch a film tonight."
+     ],
+     [
+      "tr",
+      "Konuşurken yine kısaltırız:"
+     ],
+     [
+      "en",
+      "I'm going to · she's going to · they're going to"
+     ],
+     [
+      "tr",
+      "Olumsuz: am / is / are + not + going to"
+     ],
+     [
+      "en",
+      "I'm not going to play. He isn't going to come. They aren't going to swim."
+     ],
+     [
+      "tr",
+      "Soru: Am / Is / Are + ÖZNE + going to + YALIN FİİL?"
+     ],
+     [
+      "en",
+      "Are you going to study tonight? Yes, I am. No, I'm not."
+     ],
+     [
+      "tr",
+      "2. kullanım: kanıta dayalı tahmin (şu an görüyoruz)"
+     ],
+     [
+      "en",
+      "Look at those clouds! It's going to rain."
+     ],
+     [
+      "tr",
+      "Bulutları görüyoruz → kanıt → be going to"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "Look at those dark clouds! It is going to rain."
+     ],
+     [
+      "tr",
+      "Evet! It → is going to. going to tek başına ✗ → önünde am / is / are olmalı."
+     ],
+     [
+      "tr",
+      "Özetle: am / is / are + going to + yalın fiil → plan, kanıta dayalı tahmin. Sırada: will mi, be going to mu?"
+     ]
+    ]
+   },
+   {
+    "yt": "zeehDXof5ag",
+    "tarih": "2026-12-09",
+    "slug": "4-will-mi-be-going-to-mu",
+    "kisa": "will mi, be going to mu? (3 ipucu)",
+    "baslik": "Future Tense 4: will mi, be going to mu? | 3 İpucuyla Farkı",
+    "sayfa_basligi": "will mi be going to mu? 3 İpucuyla Farkı (Future Tense) — Video Ders 4",
+    "aciklama": "will ile be going to arasındaki fark 3 ipucuyla: karar ne zaman verildi, tahminde kanıt var mı, söz ve teklif. Sonda mini soru.",
+    "maddeler": [
+     "Önceden karar → be going to: I bought some paint. I'm going to paint my room.",
+     "Konuşma anında karar → will: Oh, it's dark. I'll turn on the light.",
+     "Kanıt var → be going to: Be careful! You're going to fall!",
+     "Sadece fikir → will: I think our team will win the match. (I think, I hope, maybe → genelde will)",
+     "Söz ve teklif → will: Don't worry. I'll help you."
+    ],
+    "sure": 97,
+    "bolumler": [
+     [
+      0,
+      "Giriş: 3 ipucu"
+     ],
+     [
+      8,
+      "1. ipucu: karar ne zaman verildi?"
+     ],
+     [
+      25,
+      "2. ipucu: tahmin"
+     ],
+     [
+      50,
+      "3. ipucu: söz ve teklif"
+     ],
+     [
+      58,
+      "Özet kartları"
+     ],
+     [
+      66,
+      "Mini soru"
+     ],
+     [
+      84,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "A: We don't have any milk. B: Oh, really? I ___ buy some.",
+      "ops": [
+       "am going to",
+       "is going to",
+       "will"
+      ],
+      "a": 2,
+      "why": "Süt olmadığını şimdi öğrendi; kararı konuşma anında verdi → will."
+     }
+    ],
+    "resim": "gelecek-zaman-4-will-mi-be-going-to-mu",
+    "metin": [
+     [
+      "tr",
+      "İkisi de gelecek zaman: will ve be going to. Peki hangisini ne zaman kullanırız? Üç ipucu var!"
+     ],
+     [
+      "tr",
+      "1. ipucu: Karar ne zaman verildi? Önceden → be going to"
+     ],
+     [
+      "en",
+      "I bought some paint. I'm going to paint my room."
+     ],
+     [
+      "tr",
+      "Konuşma anında → will"
+     ],
+     [
+      "en",
+      "Oh, it's dark. I'll turn on the light."
+     ],
+     [
+      "tr",
+      "2. ipucu: Tahmin. Kanıt var → be going to"
+     ],
+     [
+      "en",
+      "Be careful! You're going to fall!"
+     ],
+     [
+      "tr",
+      "Sadece fikir / düşünce → will"
+     ],
+     [
+      "en",
+      "I think our team will win the match."
+     ],
+     [
+      "tr",
+      "Bence, umarım, belki → genelde will"
+     ],
+     [
+      "en",
+      "I think · I hope · maybe"
+     ],
+     [
+      "tr",
+      "3. ipucu: Söz ve teklif → will"
+     ],
+     [
+      "en",
+      "Don't worry. I'll help you."
+     ],
+     [
+      "tr",
+      "be going to → plan, kanıt · will → fikir, anlık karar, söz"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "A: We don't have any milk.  B: Oh, really? I will buy some."
+     ],
+     [
+      "tr",
+      "Evet! Süt olmadığını şimdi öğrendi → anlık karar → will."
+     ],
+     [
+      "tr",
+      "Özetle: plan / kanıt → be going to · anlık karar / fikir / söz → will. Sırada: alıştırma!"
+     ]
+    ]
+   },
+   {
+    "yt": "1fUbMlhzyNo",
+    "tarih": "2026-12-09",
+    "slug": "5-alistirma-ve-cozum",
+    "kisa": "5 soruluk alıştırma ve çözüm",
+    "baslik": "Future Tense 5: Alıştırma ve Çözüm | 5 Soruda Gelecek Zaman",
+    "sayfa_basligi": "Gelecek Zaman Alıştırma ve Çözüm: 5 Soru (Future Tense) — Video Ders 5",
+    "aciklama": "Gelecek Zaman'ı 5 soruda test et: will + yalın fiil, won't, am / is / are going to, soru ve kısa cevap tuzağı, will mi be going to mu? Çözümleriyle.",
+    "maddeler": [
+     "will + yalın fiil: will live (will to ✗)",
+     "won't = will not (want = istemek)",
+     "my parents = they → are going to",
+     "going to sorusu Are ile; kısa cevap Yes, I am.",
+     "Kanıt var → be going to: You are going to fall!"
+    ],
+    "sure": 107,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      14,
+      "1. soru: will + yalın fiil"
+     ],
+     [
+      30,
+      "2. soru: won't"
+     ],
+     [
+      48,
+      "3. soru: are going to"
+     ],
+     [
+      61,
+      "4. soru: tuzak (Are … ? Yes, I am.)"
+     ],
+     [
+      78,
+      "5. soru: will mi, be going to mu?"
+     ],
+     [
+      93,
+      "Cevap anahtarı"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "In the future, people ___ on Mars.",
+      "ops": [
+       "will to live",
+       "will live",
+       "lived"
+      ],
+      "a": 1,
+      "why": "In the future → will + yalın fiil: will live (will to live ✗ · lived = geçmiş)"
+     },
+     {
+      "q": "Don't worry. I ___ tell anyone your secret.",
+      "ops": [
+       "want",
+       "don't will",
+       "won't"
+      ],
+      "a": 2,
+      "why": "won't = will not. want = istemek · don't will diye bir yapı yok."
+     },
+     {
+      "q": "My parents ___ going to visit Antalya next summer.",
+      "ops": [
+       "are",
+       "is",
+       "am"
+      ],
+      "a": 0,
+      "why": "My parents = they → are going to."
+     },
+     {
+      "q": "___ you going to play football tomorrow? Yes, I ___.",
+      "ops": [
+       "Will / am",
+       "Are / will",
+       "Are / am"
+      ],
+      "a": 2,
+      "why": "Tuzak! going to sorusu → Are …? Kısa cevap → Yes, I am. (will ✗)"
+     },
+     {
+      "q": "Be careful! You ___ fall!",
+      "ops": [
+       "will to",
+       "are going to",
+       "won't"
+      ],
+      "a": 1,
+      "why": "Kanıt var (tehlikeyi görüyoruz) → be going to: You are going to fall!"
+     }
+    ],
+    "resim": "gelecek-zaman-5-alistirma-ve-cozum",
+    "metin": [
+     [
+      "tr",
+      "Gelecek Zaman'da will, olumsuz ve soru cümleleri, be going to ve ikisinin farkını öğrendik. Şimdi sıra alıştırmada!"
+     ],
+     [
+      "tr",
+      "Beş soru var. Her soruda üç saniyen olacak; istersen videoyu durdurup düşün!"
+     ],
+     [
+      "tr",
+      "Birinci soru!"
+     ],
+     [
+      "en",
+      "In the future, people will live on Mars."
+     ],
+     [
+      "tr",
+      "In the future → will + yalın fiil: will live (will to live ✗ · lived = geçmiş)"
+     ],
+     [
+      "tr",
+      "İkinci soru!"
+     ],
+     [
+      "en",
+      "Don't worry. I won't tell anyone your secret."
+     ],
+     [
+      "tr",
+      "won't = will not. want = istemek · don't will diye bir yapı yok."
+     ],
+     [
+      "tr",
+      "Üçüncü soru!"
+     ],
+     [
+      "en",
+      "My parents are going to visit Antalya next summer."
+     ],
+     [
+      "tr",
+      "My parents = they → are going to."
+     ],
+     [
+      "tr",
+      "Dördüncü soru!"
+     ],
+     [
+      "en",
+      "Are you going to play football tomorrow? Yes, I am."
+     ],
+     [
+      "tr",
+      "Tuzak! going to sorusu → Are …? Kısa cevap → Yes, I am. (will ✗)"
+     ],
+     [
+      "tr",
+      "Beşinci soru!"
+     ],
+     [
+      "en",
+      "Be careful! You are going to fall!"
+     ],
+     [
+      "tr",
+      "Kanıt var (tehlikeyi görüyoruz) → be going to: You are going to fall!"
+     ],
+     [
+      "tr",
+      "Kaç doğru yaptın? Yanlışın varsa o dersi bir kez daha izle."
+     ],
+     [
+      "tr",
+      "Gelecek Zaman serisi burada bitti. Bir sonraki seride görüşmek üzere!"
+     ]
+    ]
+   }
+  ]
  }
 ]
