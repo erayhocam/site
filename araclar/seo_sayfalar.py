@@ -33,6 +33,12 @@ EK = os.path.join(KOK, "araclar", "seo_ek")
 VCIKTI = os.path.join(KOK, "videolar")   # 🎬 Video Dersler: sayfalar her seferinde yeniden kurulur, resim/ (küçük resimler) korunur
 VIDEO_VERI = os.path.join(KOK, "araclar", "videolar.json")   # "Ders Videolari" projesindeki araclar/site_veri.py üretir (resimlerle birlikte)
 SITE = "https://erayhocam.com"
+# 🖼 Paylaşım görseli (09.12.2026): WhatsApp/sosyal medyada bağlantı önizlemesi. Kaynak araclar/paylasim_gorseli.png,
+# JPG'ye çeviren araclar/paylasim_gorseli.ps1. Görsel değişince ?v= artır (WhatsApp eski önizlemeyi önbellekte tutar);
+# aynı satırlar elle yazılan sayfalarda da var: index.html, calisma/, sinav-hazirlik index.html (+ deneme sayfaları), veli-portal index.html.
+PAYLASIM_GORSELI = "/ortak/paylasim.jpg?v=1"
+PAYLASIM_OLCU = ('<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+                 '<meta property="og:image:alt" content="Eray Hocam · 5–8. sınıf İngilizce">\n')
 SURUM = "10"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
 ARAMA_SURUM = "4"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
@@ -110,8 +116,8 @@ def sayfa(yol, baslik, aciklama, kirinti, govde, govde_sinif="", ld_ek=(), resim
 <meta property="og:title" content="{e(baslik)}">
 <meta property="og:description" content="{e(aciklama)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}{resim or '/ortak/logo/icon-512.png'}">
-<meta name="twitter:card" content="{'summary_large_image' if resim else 'summary'}">
+<meta property="og:image" content="{SITE}{resim or PAYLASIM_GORSELI}">
+{'' if resim else PAYLASIM_OLCU}<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {"".join(ld_script(x) for x in ld_ek)}
 </head>
