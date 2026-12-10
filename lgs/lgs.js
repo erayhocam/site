@@ -240,8 +240,10 @@
       if (!r) { girisGoster('Oturumun sona ermiş; yeniden giriş yap.'); return; }
       if (r.bitti) { location.hash = '#/sonuc/' + r.id; return; }
       if (r.hata) { location.hash = '#/'; return; }
-      S = { id: r.id, sorular: r.sorular, bitis: Date.now() + r.kalan_sn * 1000, simdi: 0, sure: {}, bekleyen: {}, gosterim: Date.now(), bitiyor: false };
-      r.sorular.forEach(function (q) { S.sure[q.sira] = q.sure_sn || 0; });
+      S = { id: r.id, sorular: r.sorular, bitis: Date.now() + r.kalan_sn * 1000, simdi: 0, sure: {}, bekleyen: {}, gosterim: Date.now(), bitiyor: false,
+            cikis: {}, disari: {}, uzak: null };
+      r.sorular.forEach(function (q) { S.sure[q.sira] = q.sure_sn || 0; S.cikis[q.sira] = q.cikis || 0; S.disari[q.sira] = q.disari_sn || 0; });
+      if (document.hidden || !document.hasFocus()) uzaklas();
       var ilkBos = r.sorular.filter(function (q) { return !q.isaret; })[0];
       S.simdi = ilkBos ? r.sorular.indexOf(ilkBos) : 0;
       sinavCiz();
@@ -250,7 +252,27 @@
     }).catch(hataGoster);
   }
   function sureTopla() { if (!S) return; var q = S.sorular[S.simdi], t = Date.now(); S.sure[q.sira] = (S.sure[q.sira] || 0) + (t - S.gosterim) / 1000; S.gosterim = t; }
-  function sureler() { var o = {}; Object.keys(S.sure).forEach(function (k) { o[k] = Math.round(S.sure[k]); }); return o; }
+  function sureler() {
+    var o = {};
+    Object.keys(S.sure).forEach(function (k) { o[k] = Math.round(S.sure[k]); });
+    Object.keys(S.cikis).forEach(function (k) { if (S.cikis[k]) o['c' + k] = S.cikis[k]; });
+    Object.keys(S.disari).forEach(function (k) { var d = S.disari[k] + (S.uzak && S.uzak.sira == k ? (Date.now() - S.uzak.t) / 1000 : 0); if (d >= 1) o['d' + k] = Math.round(d); });
+    return o;
+  }
+  // Sınav izi: soru ekrandayken sekmeden/uygulamadan çıkma (sayı ve süre). Öğrenciye gösterilmez; yalnız öğretmen görür.
+  function uzaklas() {
+    if (!S || S.bitiyor || S.uzak) return;
+    var k = S.sorular[S.simdi].sira;
+    S.uzak = { sira: k, t: Date.now() }; S.cikis[k] = (S.cikis[k] || 0) + 1;
+    gonder(null);
+  }
+  function don() {
+    if (!S || !S.uzak) return;
+    S.disari[S.uzak.sira] = (S.disari[S.uzak.sira] || 0) + (Date.now() - S.uzak.t) / 1000; S.uzak = null;
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) uzaklas(); else if (document.hasFocus()) don(); });
+  window.addEventListener('blur', uzaklas);
+  window.addEventListener('focus', don);
   function gonder(sira) {   // işaret(ler)i ve süreleri sunucuya yazar; başarısızsa sonra yeniden dener
     if (!S || S.bitiyor) return Promise.resolve();
     sureTopla();
@@ -310,7 +332,8 @@
       ciz('<p class="cl-yukleniyor">' + (sureDoldu ? 'Süre doldu; sınavın teslim ediliyor…' : 'Sınavın teslim ediliyor…') + '</p>');
       // önce bekleyen işaretler, sonra bitir
       var isler = Object.keys(S.bekleyen);
-      isler.reduce(function (p, k) { return p.then(function () { return rpc('lgs_isaretle', { p_token: oturum().token, p_sira: +k, p_harf: S.bekleyen[k], p_sureler: null }).catch(function () {}); }); }, Promise.resolve())
+      isler.reduce(function (p, k) { return p.then(function () { var h = S.bekleyen[k]; if (h === undefined) return;   // bu arada başka gönderimle yazıldıysa
+        return rpc('lgs_isaretle', { p_token: oturum().token, p_sira: +k, p_harf: h, p_sureler: null }).catch(function () {}); }); }, Promise.resolve())
         .then(function () { return rpc('lgs_bitir', { p_token: oturum().token, p_sureler: sureler() }); })
         .then(function (r) { S = null; sonucCiz(r); history.replaceState(null, '', '#/sonuc/' + r.id); })
         .catch(function () { S.bitiyor = false; ciz('<div class="cl-panel eh-cam lg-kart"><h2>Teslim edilemedi</h2><p>İnternet bağlantını kontrol et. Süre dolduysa sınavın sunucuda kendiliğinden teslim edilir; cevapların kaybolmaz.</p><div class="cl-dugmeler"><button class="cl-dugme" onclick="location.reload()">Yeniden dene</button></div></div>'); });

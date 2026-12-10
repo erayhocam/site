@@ -100,6 +100,10 @@ create table if not exists public.lgs_cevap (
   primary key (set_id, sira)
 );
 create index if not exists lgs_cevap_soru on public.lgs_cevap (soru_id);
+-- Sınav izi (yalnız öğretmen görür): soru ekrandayken sekmeden/uygulamadan çıkma sayısı, dışarıda geçen süre, işaret değiştirme sayısı
+alter table public.lgs_cevap add column if not exists cikis smallint not null default 0;
+alter table public.lgs_cevap add column if not exists disari_sn int not null default 0;
+alter table public.lgs_cevap add column if not exists degisim smallint not null default 0;
 
 create table if not exists public.lgs_saat (     -- yalnız deneme öğrencisi: ileri sarılmış saat
   ogrenci_no  text primary key,
@@ -418,11 +422,13 @@ begin
     'id', s.id, 'kalan_sn', greatest(0, extract(epoch from s.basladi + make_interval(mins => a.sure_dk) - public._lgs_simdi(o.no)))::int,
     'sure_dk', a.sure_dk,
     'sorular', (select json_agg(json_build_object('sira', c.sira, 'kazanim_ad', q.kazanim_ad, 'isaret', c.isaret, 'sure_sn', c.sure_sn,
+                                                  'cikis', c.cikis, 'disari_sn', c.disari_sn,
                                                   'html', case when c.karisik then q.k_html else q.html end) order by c.sira)
                   from public.lgs_cevap c join public.lgs_soru q on q.id = c.soru_id where c.set_id = s.id));
 end $$;
 
 -- İşaretleme (p_harf '' = işareti kaldır) ve soru başına süreler {"sıra": saniye, …} (toplam, üzerine yazılır)
+-- p_sureler'de ayrıca "c<sıra>": sekmeden çıkış sayısı, "d<sıra>": dışarıda geçen saniye (toplam; eski istemci göndermez)
 create or replace function public.lgs_isaretle(p_token text, p_sira int, p_harf text, p_sureler jsonb default null) returns json
 language plpgsql volatile security definer set search_path = public as $$
 declare o record; a public.lgs_ayar; s public.lgs_set; v_kalan int;
@@ -435,12 +441,19 @@ begin
   perform public._lgs_kapat(s.id);
   if exists (select 1 from public.lgs_set where id = s.id and bitti is not null) then return json_build_object('bitti', true); end if;
   if p_sira is not null and coalesce(p_harf, '') ~ '^[ABCD]?$' then
-    update public.lgs_cevap set isaret = nullif(p_harf, '') where set_id = s.id and sira = p_sira;
+    update public.lgs_cevap set degisim = degisim + case when isaret is not null and isaret is distinct from nullif(p_harf, '') then 1 else 0 end,
+           isaret = nullif(p_harf, '') where set_id = s.id and sira = p_sira;
   end if;
   if jsonb_typeof(p_sureler) = 'object' then
     update public.lgs_cevap c set sure_sn = greatest(c.sure_sn, least((x.value #>> '{}')::numeric, 3600)::int)
       from jsonb_each(p_sureler) x
      where c.set_id = s.id and x.key ~ '^[0-9]{1,2}$' and c.sira = x.key::int and jsonb_typeof(x.value) = 'number';
+    update public.lgs_cevap c set cikis = greatest(c.cikis, least((x.value #>> '{}')::numeric, 999)::int)
+      from jsonb_each(p_sureler) x
+     where c.set_id = s.id and x.key ~ '^c[0-9]{1,2}$' and c.sira = substr(x.key, 2)::int and jsonb_typeof(x.value) = 'number';
+    update public.lgs_cevap c set disari_sn = greatest(c.disari_sn, least((x.value #>> '{}')::numeric, 3600)::int)
+      from jsonb_each(p_sureler) x
+     where c.set_id = s.id and x.key ~ '^d[0-9]{1,2}$' and c.sira = substr(x.key, 2)::int and jsonb_typeof(x.value) = 'number';
   end if;
   v_kalan := greatest(0, extract(epoch from s.basladi + make_interval(mins => a.sure_dk) - public._lgs_simdi(o.no)))::int;
   return json_build_object('kalan_sn', v_kalan);
@@ -541,8 +554,19 @@ begin
                  (select max(z.bitti) from public.lgs_set z where z.ogrenci_no = k.ogrenci_no) as son_bitti,
                  (select case when z.bitti is not null then 'bitti' when z.basladi is not null then 'basladi' else 'hazir' end
                     from public.lgs_set z where z.ogrenci_no = k.ogrenci_no and z.hafta = public._lgs_haftasi(public._lgs_simdi(k.ogrenci_no))) as bu_hafta,
-                 (select json_agg(json_build_object('hafta', z.hafta, 'dogru', z.dogru, 'bos', z.bos, 'sure_sn', z.sure_sn) order by z.hafta desc)
-                    from (select * from public.lgs_set z where z.ogrenci_no = k.ogrenci_no and z.bitti is not null order by z.hafta desc limit 6) z) as son
+                 -- şüphe işaretleri için set başına iz: hızlı cevaplar (<8 sn), çok hızlı doğrular (<5 sn ya da okuma sorusunda <8 sn),
+                 -- sekmeden çıkış, şık değiştirme, "yeniden çöz" (yapti / atladi / null = gerek yok ya da yapmadı)
+                 (select json_agg(json_build_object('hafta', z.hafta, 'dogru', z.dogru, 'bos', z.bos, 'sure_sn', z.sure_sn,
+                         'isaretli', i.isaretli, 'hizli', i.hizli, 'hizli_dogru', i.hizli_dogru, 'cikis', i.cikis, 'disari_sn', i.disari_sn, 'degisim', i.degisim,
+                         'yeniden', case when z.yeniden_bitti is null or coalesce(z.yanlis, 0) + coalesce(z.bos, 0) = 0 then null
+                                         when i.ikinci > 0 then 'yapti' else 'atladi' end) order by z.hafta desc)
+                    from (select * from public.lgs_set z where z.ogrenci_no = k.ogrenci_no and z.bitti is not null order by z.hafta desc limit 6) z,
+                         lateral (select count(*) filter (where c.isaret is not null) as isaretli,
+                                         count(*) filter (where c.isaret is not null and c.sure_sn < 8) as hizli,
+                                         count(*) filter (where c.dogru and (c.sure_sn < 5 or (c.sure_sn < 8 and c.kazanim ~ '\.R[0-9]$'))) as hizli_dogru,
+                                         coalesce(sum(c.cikis), 0) as cikis, coalesce(sum(c.disari_sn), 0) as disari_sn, coalesce(sum(c.degisim), 0) as degisim,
+                                         count(*) filter (where c.ikinci is not null) as ikinci
+                                    from public.lgs_cevap c where c.set_id = z.id) i) as son
             from k left join lateral (select "Ad Soyad" from public."Sonuçlar" where ltrim("Öğrenci No", '0') = k.ogrenci_no limit 1) s on true) x),
       'kazanimlar', (select coalesce(json_agg(y order by y.tema, y.kazanim), '[]'::json) from (
           select q.kazanim, q.ad, q.tema,
@@ -565,8 +589,10 @@ begin
     'harita', public._lgs_harita(v_no, k.sinif),
     'setler', (select coalesce(json_agg(json_build_object(
         'id', z.id, 'hafta', z.hafta, 'ilk', z.ilk, 'basladi', z.basladi, 'bitti', z.bitti, 'dogru', z.dogru, 'yanlis', z.yanlis, 'bos', z.bos, 'sure_sn', z.sure_sn,
+        'yeniden_bitti', z.yeniden_bitti,
         'sorular', (select json_agg(json_build_object('sira', c.sira, 'soru', c.soru_id, 'kazanim', c.kazanim, 'neden', c.neden, 'karisik', c.karisik,
-                                                       'isaret', c.isaret, 'dogru', c.dogru, 'sure_sn', c.sure_sn, 'ikinci', c.ikinci, 'ikinci_dogru', c.ikinci_dogru) order by c.sira)
+                                                       'isaret', c.isaret, 'dogru', c.dogru, 'sure_sn', c.sure_sn, 'ikinci', c.ikinci, 'ikinci_dogru', c.ikinci_dogru,
+                                                       'cikis', c.cikis, 'disari_sn', c.disari_sn, 'degisim', c.degisim) order by c.sira)
                       from public.lgs_cevap c where c.set_id = z.id)) order by z.hafta desc), '[]'::json)
                  from public.lgs_set z where z.ogrenci_no = v_no));
 end $$;

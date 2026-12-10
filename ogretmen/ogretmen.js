@@ -277,6 +277,30 @@
       return '<button data-lsube="' + esc(s) + '" title="' + esc(s) + ' sınıf listesi: ' + (kat[s] || 0) + ' katılımcı / ' + sayi[s] + ' öğrenci">' + esc(s) + ' <span class="sol">' + (kat[s] || 0) + '/' + sayi[s] + '</span></button>';
     }).join('') + '</div>';
   }
+  // Şüphe işaretleri (yalnız öğretmen görür). s: bir haftanın izi (lgs_ogretmen_ozet 'son'), onceki: önceki haftaların doğru sayıları
+  var LGS_ESIK = { hizliSn: 8, hizliOran: 0.3, sallamaDogru: 6, sicrama: 8, cikis: 5 };
+  function lgsIsaretler(s, onceki) {
+    var L = [], n = s.isaretli || 0, oran = n ? (s.hizli || 0) / n : 0;
+    var hizli = n >= 5 && oran >= LGS_ESIK.hizliOran;
+    var salla = hizli && s.dogru <= LGS_ESIK.sallamaDogru;   // sallamada şansla tutan hızlı doğrular ❓ sayılmaz
+    if (salla) L.push(['🎲', 'Sallama: ' + s.hizli + '/' + n + ' cevap ' + LGS_ESIK.hizliSn + ' sn\'den kısa ve doğrular şans düzeyinde']);
+    else if (hizli) L.push(['⚡', 'Çok hızlı: ' + s.hizli + '/' + n + ' cevap ' + LGS_ESIK.hizliSn + ' sn\'den kısa']);
+    var ort = onceki.length ? onceki.reduce(function (a, b) { return a + b; }, 0) / onceki.length : null;
+    if (salla) {} else if ((s.hizli_dogru || 0) >= 2) L.push(['❓', 'Beklenmedik: ' + s.hizli_dogru + ' soru okunamayacak kadar kısa sürede (5 sn altı, okuma sorusunda 8 sn altı) doğru']);
+    else if (ort != null && s.dogru - ort >= LGS_ESIK.sicrama && (s.hizli || 0) >= 3) L.push(['❓', 'Beklenmedik sıçrama: önceki haftalarda ortalama ' + Math.round(ort) + ' doğru, bu hafta ' + s.dogru + ', üstelik ' + s.hizli + ' hızlı cevap']);
+    if ((s.cikis || 0) >= LGS_ESIK.cikis) L.push(['👁', 'Sınavda ' + s.cikis + ' kez sekmeden/uygulamadan çıktı, dışarıda ' + lgsSure(s.disari_sn) + (s.degisim ? ' · ' + s.degisim + ' kez şık değiştirdi' : '')]);
+    if (s.yeniden === 'atladi') L.push(['🔁', '"Yanlışlarını yeniden çöz"ü açtı ama hiçbir soruya cevap vermeden geçti']);
+    return L;
+  }
+  function lgsIz(s) {   // öğrenci ayrıntısındaki setten, katılımcı tablosundaki 'son' biçiminde iz
+    var Q = (s.sorular || []).filter(function (q) { return q.isaret; }), y = s.yanlis + s.bos;
+    var t = function (f) { return Q.filter(f).length; }, top = function (a) { return (s.sorular || []).reduce(function (p, q) { return p + (q[a] || 0); }, 0); };
+    return { dogru: s.dogru, isaretli: Q.length, hizli: t(function (q) { return q.sure_sn < 8; }),
+      hizli_dogru: t(function (q) { return q.dogru && (q.sure_sn < 5 || (q.sure_sn < 8 && /\.R[0-9]$/.test(q.kazanim))); }),
+      cikis: top('cikis'), disari_sn: top('disari_sn'), degisim: top('degisim'),
+      yeniden: !s.yeniden_bitti || !y ? null : (s.sorular || []).some(function (q) { return q.ikinci; }) ? 'yapti' : 'atladi' };
+  }
+  function lgsIsaretHtml(L) { return L.map(function (x) { return '<span title="' + esc(x[1]) + '" style="cursor:help">' + x[0] + '</span>'; }).join(''); }
   function lgsHata() { alert('Kaydedilemedi. Bağlantını kontrol edip yeniden dene.'); }
 
   function lgs(yenile) {
@@ -316,7 +340,7 @@
         .sort(function (x, y) { return new Date(y[1]) - new Date(x[1]); })[0] || ['', null];
       k.hareket = h[1]; k.hareketAd = h[0]; return k;
     });
-    var oncekiBakis = lgsBakis(), yeniSay = 0;
+    var oncekiBakis = lgsBakis(), yeniSay = 0, supheSay = 0;
     kat.sort(function (x, y) {
       return (x.no === '9999') - (y.no === '9999') || (lgsKatSira === 'son' ? String(y.hareket || '').localeCompare(String(x.hareket || '')) : 0) ||
         String(x.sube || '').localeCompare(String(y.sube || ''), 'tr') || String(x.ad || '').localeCompare(String(y.ad || ''), 'tr');
@@ -331,10 +355,13 @@
       var durum = k.durum === 'aktif' ? '<button class="og-kucuk" data-durdur="' + esc(k.no) + '">Durdur</button>'
         : k.durum === 'durduruldu' ? '<span class="cl-rozet">durduruldu</span> <button class="og-kucuk" data-devam="' + esc(k.no) + '">Devam ettir</button>'
         : '<span class="cl-rozet">kendisi bıraktı</span>';
+      var gecmis = [];
       var son = (k.son || []).slice().reverse().map(function (s) {
         var doldu = s.sure_sn != null && s.sure_sn >= (a.sure_dk || 30) * 60;
-        return '<span title="' + esc(lgsHafta(s.hafta)) + (s.bos ? ' · ' + s.bos + ' boş' : '') + (s.sure_sn != null ? ' · ' + lgsSure(s.sure_sn) + (doldu ? ' (süre doldu)' : '') : '') + '" style="display:inline-flex;align-items:center;gap:6px;margin-right:14px"><b>' + s.dogru + '</b>' +
-          (s.sure_sn != null ? '<span style="font-size:11.5px;line-height:1;padding:3px 7px;border-radius:999px;' + (doldu ? 'background:#fef3c7;color:#92400e' : 'background:#e8edf5;color:#475569') + '">' + (doldu ? '⏱ ' : '') + lgsDk(s.sure_sn) + '</span>' : '') + '</span>'; }).join('');
+        var isa = lgsIsaretler(s, gecmis); gecmis.push(s.dogru);
+        if (isa.length) supheSay++;
+        return '<span style="display:inline-flex;align-items:center;gap:6px;margin-right:14px"><span title="' + esc(lgsHafta(s.hafta)) + (s.bos ? ' · ' + s.bos + ' boş' : '') + (s.sure_sn != null ? ' · ' + lgsSure(s.sure_sn) + (doldu ? ' (süre doldu)' : '') : '') + '" style="display:inline-flex;align-items:center;gap:6px"><b>' + s.dogru + '</b>' +
+          (s.sure_sn != null ? '<span style="font-size:11.5px;line-height:1;padding:3px 7px;border-radius:999px;' + (doldu ? 'background:#fef3c7;color:#92400e' : 'background:#e8edf5;color:#475569') + '">' + (doldu ? '⏱ ' : '') + lgsDk(s.sure_sn) + '</span>' : '') + '</span>' + lgsIsaretHtml(isa) + '</span>'; }).join('');
       return '<tr class="tik" data-lgs="' + esc(k.no) + '"' + (k.durum === 'aktif' ? '' : ' style="opacity:.6"') + '><td>' + kisi(k.no, k.ad, '<b>' + esc(k.ad || '—') + '</b> <span class="sol">' + esc(k.no) + '</span>' + (k.no === '9999' ? ' <span class="cl-rozet">🧪 deneme</span>' : '')) + '</td>' +
         '<td>' + esc(k.sube || '') + '</td><td style="white-space:nowrap">' + hareket + '</td><td><b>' + k.ogrendi + '</b><span class="sol">/' + KZ.length + '</span></td><td>' + (k.seri ? '🔥 ' + k.seri : '<span class="sol">—</span>') + '</td>' +
         '<td>' + (k.bu_hafta ? LGS_HAFTA[k.bu_hafta] : '<span class="sol">set yok</span>') + '</td><td style="white-space:nowrap">' + (son || '<span class="sol">—</span>') + '</td><td style="white-space:nowrap">' + durum + '</td></tr>';
@@ -362,7 +389,9 @@
       lgsSubeler(gercek) +
       '<div class="og-filtre"><button id="lgs-deneme">🧪 ' + LGS_SINIF + '. sınıf deneme öğrencisi olarak aç</button><button id="lgs-yenile">↻ Yenile</button><button id="lgs-ayar-git">⚙️ Ayarlar ve temalar</button></div>' +
       lgsKutu('👥 Katılımcılar', (yeniSay ? '<b style="color:#166534">' + yeniSay + ' öğrencide son bakışından beri hareket var (yeşil "yeni").</b> ' : '') +
-        'Satıra dokun, öğrencinin haftalarını ve kazanım haritasını gör. Durdurulan öğrenciye yeni set gelmez; geçmişi silinmez.', katHtml) +
+        'Satıra dokun, öğrencinin haftalarını ve kazanım haritasını gör. Durdurulan öğrenciye yeni set gelmez; geçmişi silinmez.' +
+        '<br><span style="font-size:12.5px">Dikkat işaretleri (üzerine gel, nedenini yazar): 🎲 sallama · ⚡ çok hızlı · ❓ okunamayacak hızda doğru ya da beklenmedik sıçrama · 👁 sınavda sekmeden çıktı · 🔁 yeniden çözü atladı. ' +
+        'Kanıt değil, bakılacak yer: sınıfta 2-3 soruyu sözlü sorarak doğrula.' + (supheSay ? ' <b>' + supheSay + ' haftada işaret var.</b>' : '') + '</span>', katHtml) +
       lgsKutu('🎯 Kazanımlar', '"Öğrenen": iki farklı haftada üst üste doğru yapan katılımcı sayısı. "Doğru": bitmiş setlerdeki bütün cevapların doğru yüzdesi.', kzHtml) +
       // ⚙️ katılım/süre ve tema aç-kapa en altta, kapalı bölmede (açık/kapalı hâli sekmede hatırlanır: tema değişince sayfa yeniden çizilir)
       '<details id="lgs-ayarlar" class="og-kutu eh-cam og-bolme"' + (lgsAyarAcik() ? ' open' : '') + '><summary>⚙️ Ayarlar ve temalar <span class="sol">· katılım ' + (a.katilima_acik ? 'açık' : 'kapalı') +
@@ -447,10 +476,14 @@
           var sonuc = !s.bitti ? '<span class="sol">—</span>' : q.isaret == null ? '<span class="cl-rozet">boş</span>' : q.dogru ? '<b style="color:#16a34a">✓</b>' : '<b style="color:#e11d48">✗</b>';
           var ikinci = q.ikinci ? (q.ikinci_dogru ? '<span style="color:#16a34a">✓ ' + esc(q.ikinci) + '</span>' : '<span style="color:#e11d48">✗ ' + esc(q.ikinci) + '</span>') : '';
           return '<tr><td class="sol">' + q.sira + '</td><td>' + esc(ad[q.kazanim] || q.kazanim) + '<div class="sol" style="font-size:12px">' + esc(q.soru) + (q.karisik ? ' · şıkları karışık' : '') + '</div>' + (function (g) { return g ? '<div class="og-geri" title="Bu soru ' + esc(lgsHafta(g.tarih)) + ' haftasında da sorulmuştu">↺ ' + g.hafta + '. haftada görmüştü' + (g.sonuc ? ' (' + g.sonuc + ')' : '') + '</div>' : ''; })(once[s.id + '|' + q.sira]) + '</td>' +
-            '<td class="sol">' + esc(LGS_NEDEN[q.neden] || q.neden) + '</td><td>' + (q.isaret ? '<b>' + esc(q.isaret) + '</b>' : '') + '</td><td>' + sonuc + '</td><td class="sol">' + (q.sure_sn ? lgsSure(q.sure_sn) : '') + '</td><td>' + ikinci + '</td></tr>';
+            '<td class="sol">' + esc(LGS_NEDEN[q.neden] || q.neden) + '</td><td>' + (q.isaret ? '<b>' + esc(q.isaret) + '</b>' : '') + '</td><td>' + sonuc + '</td><td class="sol">' + (q.sure_sn ? '<span' + (q.isaret && q.sure_sn < LGS_ESIK.hizliSn ? ' style="color:#b45309;font-weight:600" title="Çok kısa"' : '') + '>' + lgsSure(q.sure_sn) + '</span>' : '') +
+              (q.cikis ? '<div style="font-size:12px;color:#b45309" title="Bu soru ekrandayken sekmeden/uygulamadan çıktı">👁 ' + q.cikis + ' kez · ' + lgsSure(q.disari_sn) + '</div>' : '') +
+              (q.degisim ? '<div style="font-size:12px" class="sol" title="İşaretini değiştirdi ya da kaldırdı">↔ ' + q.degisim + ' değişim</div>' : '') + '</td><td>' + ikinci + '</td></tr>';
         }).join('');
         return '<div class="og-kutu eh-cam" style="padding:14px 18px"><div class="og-set-bas" data-set="' + i + '" style="cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline">' +
-          '<h3 style="margin:0;color:var(--eh-lacivert)">' + haftaNo[s.id] + '. hafta · ' + lgsHafta(s.hafta) + (s.ilk ? ' <span class="cl-rozet">ilk hafta</span>' : '') + '</h3>' + bas + '<span class="sol" style="margin-left:auto;font-size:13px">' + (i ? 'aç ▾' : 'kapat ▴') + '</span></div>' +
+          '<h3 style="margin:0;color:var(--eh-lacivert)">' + haftaNo[s.id] + '. hafta · ' + lgsHafta(s.hafta) + (s.ilk ? ' <span class="cl-rozet">ilk hafta</span>' : '') + '</h3>' + bas + (function () {
+            var L = s.bitti ? lgsIsaretler(lgsIz(s), (d.setler || []).filter(function (x) { return x.bitti && x.hafta < s.hafta; }).map(function (x) { return x.dogru; })) : [];
+            return L.length ? '<span style="font-size:13px">' + L.map(function (x) { return x[0] + ' ' + esc(x[1]); }).join(' · ') + '</span>' : ''; })() + '<span class="sol" style="margin-left:auto;font-size:13px">' + (i ? 'aç ▾' : 'kapat ▴') + '</span></div>' +
           '<div class="og-set" data-set="' + i + '"' + (i ? ' hidden' : '') + ' style="overflow-x:auto"><table class="og-tablo" style="margin-top:8px"><thead><tr><th>#</th><th>Kazanım · soru</th><th>Neden geldi</th><th>Cevabı</th><th>Sonuç</th><th>Süre</th><th>İkinci deneme</th></tr></thead><tbody>' + sorular + '</tbody></table></div></div>';
       }).join('');
 
