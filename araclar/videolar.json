@@ -2918,5 +2918,1141 @@
     ]
    }
   ]
+ },
+ {
+  "kod": "modallar",
+  "ad": "Modallar (Modal Verbs: can, should, must, have to, may)",
+  "kisa": "Modallar",
+  "aciklama": "Modal Verbs (Modallar) altı kısa videoda: can (yetenek, izin, rica), should (tavsiye), must ve mustn't (kurallar ve yasaklar), have to / has to (mustn't mı, don't have to mu?), may (kibar izin ve olasılık) ve 5 soruluk alıştırma. Örnek cümlelerin Türkçesi ekranda.",
+  "liste": "PLYeZ80wxG2O4",
+  "konular": [
+   "/ingilizce/5-sinif/life-in-nature/yetenek-can-cant/",
+   "/ingilizce/5-sinif/school-life/yapabilirim-yapamam-can/",
+   "/ingilizce/5-sinif/classroom-life/rica-ve-izin-can-may/",
+   "/ingilizce/5-sinif/life-in-the-world/izin-istemek-can-i-may-i/",
+   "/ingilizce/5-sinif/personal-life/tavsiye-should/",
+   "/ingilizce/5-sinif/classroom-life/sinif-kurallari-emir-cumleleri-ve-must/",
+   "/ingilizce/5-sinif/life-in-nature/zorunluluk-must/",
+   "/ingilizce/5-sinif/school-life/yasaklar-mustnt-cant/",
+   "/ingilizce/6-sinif/school-life/yetenek-izin-ve-rica/",
+   "/ingilizce/6-sinif/personal-life/tavsiye-ve-asirilik-should-too/",
+   "/ingilizce/6-sinif/classroom-life/zorunluluk-have-to-has-to/",
+   "/ingilizce/6-sinif/life-in-nature-and-global-problems/zorunluluk-must-ve-have-to/",
+   "/ingilizce/6-sinif/life-in-nature-and-global-problems/yasak-mi-gereksiz-mi-mustnt-dont-have-to/",
+   "/ingilizce/6-sinif/life-in-the-universe-and-future/olasilik-might-may-ebilir/",
+   "/ingilizce/7-sinif/wild-animals/oneriler-should-shouldnt/",
+   "/ingilizce/7-sinif/environment/zorunluluk-ve-oneri-must-have-to-should/",
+   "/ingilizce/8-sinif/chores/yasak-mi-gerek-yok-mu-mustnt-dont-have-to/",
+   "/ingilizce/8-sinif/chores/ev-islerinde-zorunluluk-have-to-has-to-must/",
+   "/ingilizce/8-sinif/natural-forces/olasilik-may-might-can/"
+  ],
+  "videolar": [
+   {
+    "yt": "tAWK3oEMoXw",
+    "tarih": "2026-12-10",
+    "slug": "1-can",
+    "kisa": "can: yetenek, izin, rica",
+    "baslik": "Modal Verbs (Modallar) 1: can | Yetenek, İzin ve Rica",
+    "sayfa_basligi": "can: Yetenek, İzin ve Rica (Modal Verbs) — Video Ders 1",
+    "aciklama": "can ile yetenek, izin ve rica: Özne + can + yalın fiil, olumsuz can't, Can …? soruları ve kısa cevaplar, Can I …? ile izin, Can you …? ile rica. Sonda mini soru.",
+    "maddeler": [
+     "Modallar: can, should, must, have to, may → hepsinden sonra yalın fiil",
+     "Formül: Özne + can + Yalın fiil → I can swim. My brother can play the guitar.",
+     "Olumsuz: cannot = can't → Penguins can't fly.",
+     "Soru: Can you speak English? Yes, I can. / No, I can't.",
+     "İzin: Can I open the window? Yes, you can. / Sorry, you can't.",
+     "Rica: Can you help me, please?"
+    ],
+    "sure": 107,
+    "bolumler": [
+     [
+      0,
+      "Giriş: beş modal"
+     ],
+     [
+      22,
+      "Formül: Özne + can + yalın fiil"
+     ],
+     [
+      35,
+      "Olumsuz: can't"
+     ],
+     [
+      43,
+      "Soru ve kısa cevap"
+     ],
+     [
+      54,
+      "İzin istemek: Can I …?"
+     ],
+     [
+      70,
+      "Rica: Can you …?"
+     ],
+     [
+      78,
+      "Mini soru"
+     ],
+     [
+      94,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "Fish ___ walk, but they can swim.",
+      "ops": [
+       "can",
+       "should",
+       "can't"
+      ],
+      "a": 2,
+      "why": "Balıklar yürüyemez → olumsuz → can't."
+     }
+    ],
+    "resim": "modallar-1-can",
+    "metin": [
+     [
+      "tr",
+      "Yeni serimize hoş geldin! Bu seride beş önemli yapı öğreneceğiz:"
+     ],
+     [
+      "en",
+      "can · should · must · have to · may"
+     ],
+     [
+      "tr",
+      "Ortak kural: can / should / must / have to / may + YALIN FİİL"
+     ],
+     [
+      "tr",
+      "can → 1. yapabilmek (yetenek)  2. izin ve rica"
+     ],
+     [
+      "tr",
+      "ÖZNE + can + YALIN FİİL + DEVAMI"
+     ],
+     [
+      "en",
+      "I can swim."
+     ],
+     [
+      "en",
+      "My brother can play the guitar."
+     ],
+     [
+      "tr",
+      "can bütün öznelerle aynı: I can · she can · they can"
+     ],
+     [
+      "tr",
+      "Olumsuz: cannot = can't"
+     ],
+     [
+      "en",
+      "Penguins can't fly. I can't ride a bike."
+     ],
+     [
+      "tr",
+      "Soru: Can + ÖZNE + YALIN FİİL?"
+     ],
+     [
+      "en",
+      "Can you speak English? Yes, I can. No, I can't."
+     ],
+     [
+      "tr",
+      "2. anlam: İzin istemek → Can I …?"
+     ],
+     [
+      "en",
+      "Can I open the window?"
+     ],
+     [
+      "tr",
+      "Cevap verirken şöyle deriz:"
+     ],
+     [
+      "en",
+      "Yes, you can. · Of course. · Sorry, you can't open it."
+     ],
+     [
+      "tr",
+      "Rica: Can you …?"
+     ],
+     [
+      "en",
+      "Can you help me, please?"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "Fish can't walk, but they can swim."
+     ],
+     [
+      "tr",
+      "Evet! Yürüyemez → olumsuz → can't."
+     ],
+     [
+      "tr",
+      "Özetle: can + yalın fiil → yetenek · izin (Can I …?) · rica (Can you …?). Sırada:"
+     ],
+     [
+      "en",
+      "should!"
+     ]
+    ]
+   },
+   {
+    "yt": "99_sWFWzAnI",
+    "tarih": "2026-12-10",
+    "slug": "2-should",
+    "kisa": "should: tavsiye",
+    "baslik": "Modal Verbs 2: should | Tavsiye Verme",
+    "sayfa_basligi": "should ile Tavsiye Verme (Modal Verbs) — Video Ders 2",
+    "aciklama": "should ile tavsiye: Özne + should + yalın fiil, olumsuz shouldn't, Should …? soruları, What should I do? ve I think you should ile yumuşak tavsiye. Sonda mini soru.",
+    "maddeler": [
+     "Formül: Özne + should + Yalın fiil → You should see a doctor.",
+     "should bütün öznelerle aynıdır",
+     "Olumsuz: should not = shouldn't → You shouldn't eat too much sugar.",
+     "Soru: Should I wear a coat? Yes, you should.",
+     "Wh-: I have a headache. What should I do?",
+     "Yumuşak tavsiye: I think you should take a break."
+    ],
+    "sure": 90,
+    "bolumler": [
+     [
+      0,
+      "Giriş: tavsiye"
+     ],
+     [
+      13,
+      "Formül: Özne + should + yalın fiil"
+     ],
+     [
+      25,
+      "Olumsuz: shouldn't"
+     ],
+     [
+      34,
+      "Soru: Should …? What should …?"
+     ],
+     [
+      49,
+      "Yumuşak tavsiye: I think you should"
+     ],
+     [
+      58,
+      "Mini soru"
+     ],
+     [
+      75,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "I'm very tired. — You ___ go to bed early.",
+      "ops": [
+       "should",
+       "shouldn't",
+       "can't"
+      ],
+      "a": 0,
+      "why": "Çok yorgun → erken yatması iyi olur → tavsiye → should."
+     }
+    ],
+    "resim": "modallar-2-should",
+    "metin": [
+     [
+      "tr",
+      "Arkadaşın hasta, yorgun ya da üzgün. Ona ne söylersin? Tavsiye verirken:"
+     ],
+     [
+      "en",
+      "should"
+     ],
+     [
+      "tr",
+      "should → tavsiye (-meli, -malı)"
+     ],
+     [
+      "tr",
+      "ÖZNE + should + YALIN FİİL + DEVAMI"
+     ],
+     [
+      "en",
+      "should"
+     ],
+     [
+      "tr",
+      "→ YALIN FİİL. Bütün öznelerle aynı: I should · she should · they should"
+     ],
+     [
+      "en",
+      "You should see a doctor."
+     ],
+     [
+      "en",
+      "She should drink more water."
+     ],
+     [
+      "tr",
+      "Olumsuz:"
+     ],
+     [
+      "en",
+      "should not = shouldn't"
+     ],
+     [
+      "en",
+      "You shouldn't eat too much sugar."
+     ],
+     [
+      "tr",
+      "Soru: Should + ÖZNE + YALIN FİİL?"
+     ],
+     [
+      "en",
+      "should"
+     ],
+     [
+      "tr",
+      "should en başa geçer"
+     ],
+     [
+      "en",
+      "Should I wear a coat? Yes, you should."
+     ],
+     [
+      "tr",
+      "SORU KELİMESİ + should + ÖZNE + YALIN FİİL?"
+     ],
+     [
+      "en",
+      "I have a headache. What should I do?"
+     ],
+     [
+      "tr",
+      "Daha yumuşak: I think + should"
+     ],
+     [
+      "en",
+      "I think you should take a break."
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "I'm very tired. — You should go to bed early."
+     ],
+     [
+      "tr",
+      "Evet! Çok yorgun → erken yatması iyi olur → tavsiye → should."
+     ],
+     [
+      "tr",
+      "Özetle: should + yalın fiil → tavsiye"
+     ],
+     [
+      "en",
+      "should"
+     ],
+     [
+      "tr",
+      "shouldn't → yapmasan iyi olur. Sırada:"
+     ],
+     [
+      "en",
+      "must!"
+     ]
+    ]
+   },
+   {
+    "yt": "FvRs1Tw1Gcg",
+    "tarih": "2026-12-10",
+    "slug": "3-must-ve-mustnt",
+    "kisa": "must ve mustn't: kurallar ve yasaklar",
+    "baslik": "Modal Verbs 3: must ve mustn't | Kurallar ve Yasaklar",
+    "sayfa_basligi": "must ve mustn't: Kurallar ve Yasaklar (Modal Verbs) — Video Ders 3",
+    "aciklama": "must ile kurallar ve zorunluluklar, mustn't ile yasaklar; trafik levhalarıyla yasak cümleleri ve should ile must arasındaki fark. Sonda mini soru.",
+    "maddeler": [
+     "Formül: Özne + must + Yalın fiil → We must listen to our teacher.",
+     "You must stop at a red light.",
+     "Olumsuz: must not = mustn't → yasak: You mustn't run in the corridor.",
+     "Levha: No swimming! You mustn't swim here.",
+     "should = tavsiye (yaparsan iyi olur) · must = kural (mutlaka yapmalısın)"
+    ],
+    "sure": 83,
+    "bolumler": [
+     [
+      0,
+      "Giriş: kurallar"
+     ],
+     [
+      12,
+      "Formül: Özne + must + yalın fiil"
+     ],
+     [
+      25,
+      "Olumsuz: mustn't = yasak"
+     ],
+     [
+      37,
+      "Levhalarda yasaklar"
+     ],
+     [
+      45,
+      "should mı, must mı?"
+     ],
+     [
+      54,
+      "Mini soru"
+     ],
+     [
+      69,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "You ___ use your phone in the exam. It's a rule!",
+      "ops": [
+       "should",
+       "mustn't",
+       "can"
+      ],
+      "a": 1,
+      "why": "Bu bir kural ve bir yasak → mustn't."
+     }
+    ],
+    "resim": "modallar-3-must-ve-mustnt",
+    "metin": [
+     [
+      "tr",
+      "Okulda, trafikte, kütüphanede kurallar vardır. Kurallar ve zorunluluklar için:"
+     ],
+     [
+      "en",
+      "must"
+     ],
+     [
+      "tr",
+      "must → kural, zorunluluk (-meli, -mek zorunda)"
+     ],
+     [
+      "tr",
+      "ÖZNE + must + YALIN FİİL + DEVAMI"
+     ],
+     [
+      "en",
+      "must"
+     ],
+     [
+      "tr",
+      "→ YALIN FİİL. Bütün öznelerle aynı: I must · he must · they must"
+     ],
+     [
+      "en",
+      "We must listen to our teacher."
+     ],
+     [
+      "en",
+      "You must stop at a red light."
+     ],
+     [
+      "tr",
+      "Olumsuz:"
+     ],
+     [
+      "en",
+      "must not = mustn't"
+     ],
+     [
+      "tr",
+      "mustn't → YASAK!"
+     ],
+     [
+      "en",
+      "You mustn't run in the corridor. You mustn't eat in the library."
+     ],
+     [
+      "tr",
+      "Levhalarda:"
+     ],
+     [
+      "en",
+      "No swimming! You mustn't swim here."
+     ],
+     [
+      "tr",
+      "should mı, must mı?"
+     ],
+     [
+      "en",
+      "should"
+     ],
+     [
+      "tr",
+      "should → tavsiye (yaparsan iyi olur)"
+     ],
+     [
+      "en",
+      "must"
+     ],
+     [
+      "tr",
+      "must → kural (mutlaka yapmalısın!)"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "You mustn't use your phone in the exam. It's a rule!"
+     ],
+     [
+      "tr",
+      "Evet! Kural + yasak →"
+     ],
+     [
+      "en",
+      "mustn't"
+     ],
+     [
+      "tr",
+      "Özetle:"
+     ],
+     [
+      "en",
+      "must"
+     ],
+     [
+      "tr",
+      "must + yalın fiil → kural, zorunluluk"
+     ],
+     [
+      "en",
+      "mustn't"
+     ],
+     [
+      "tr",
+      "mustn't → yasak. Sırada:"
+     ],
+     [
+      "en",
+      "have to!"
+     ]
+    ]
+   },
+   {
+    "yt": "LtelRsYFKcw",
+    "tarih": "2026-12-10",
+    "slug": "4-have-to-has-to",
+    "kisa": "have to / has to: mustn't mı, don't have to mu?",
+    "baslik": "Modal Verbs 4: have to / has to | mustn't mı, don't have to mu?",
+    "sayfa_basligi": "have to / has to ve don't have to (Modal Verbs) — Video Ders 4",
+    "aciklama": "have to / has to ile zorunluluk: özneye göre değişim, Do / Does … have to? soruları, doesn't have to ve en önemli tuzak: mustn't (yasak) ile don't have to (gerek yok) farkı. Sonda mini soru.",
+    "maddeler": [
+     "I / You / We / They → have to · He / She / It → has to",
+     "I have to do my homework. My mother has to work on Saturdays.",
+     "Soru: Do you have to clean your room? Does she have to wear a uniform?",
+     "has to yalnız olumluda: She has to study. She doesn't have to cook.",
+     "mustn't = YASAK · don't have to = GEREK YOK"
+    ],
+    "sure": 106,
+    "bolumler": [
+     [
+      0,
+      "Giriş: have to ≈ must"
+     ],
+     [
+      9,
+      "have to / has to"
+     ],
+     [
+      26,
+      "Soru ve olumsuz: Do / Does"
+     ],
+     [
+      51,
+      "Tuzak: mustn't ≠ don't have to"
+     ],
+     [
+      72,
+      "Mini soru"
+     ],
+     [
+      90,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "It's a holiday tomorrow. We ___ go to school.",
+      "ops": [
+       "don't have to",
+       "mustn't",
+       "has to"
+      ],
+      "a": 0,
+      "why": "Tatil günü okula gitmek yasak değil, sadece gerek yok → don't have to. We ile has to kullanılmaz."
+     }
+    ],
+    "resim": "modallar-4-have-to-has-to",
+    "metin": [
+     [
+      "tr",
+      "Zorunluluğu anlatmanın bir yolu daha:"
+     ],
+     [
+      "en",
+      "have to"
+     ],
+     [
+      "tr",
+      "have to → zorunluluk (-mek zorunda)"
+     ],
+     [
+      "en",
+      "must"
+     ],
+     [
+      "tr",
+      "≈ must · bir şeyi yapmak zorunda olmak"
+     ],
+     [
+      "tr",
+      "Dikkat: özneye göre değişir!"
+     ],
+     [
+      "en",
+      "I / You / We / They → have to · He / She / It → has to"
+     ],
+     [
+      "en",
+      "I have to do my homework."
+     ],
+     [
+      "en",
+      "My mother has to work on Saturdays."
+     ],
+     [
+      "tr",
+      "have to / has to + YALIN FİİL"
+     ],
+     [
+      "tr",
+      "Soru:"
+     ],
+     [
+      "en",
+      "Do / Does + ÖZNE + have to + YALIN FİİL?"
+     ],
+     [
+      "en",
+      "Do you have to clean your room? Yes, I do."
+     ],
+     [
+      "en",
+      "Does she have to wear a uniform? No, she doesn't."
+     ],
+     [
+      "tr",
+      "Dikkat!"
+     ],
+     [
+      "en",
+      "has to"
+     ],
+     [
+      "tr",
+      "olumlu: has to · soru: Does … have to? · olumsuz: doesn't have to"
+     ],
+     [
+      "en",
+      "have to"
+     ],
+     [
+      "en",
+      "She has to study. She doesn't have to cook."
+     ],
+     [
+      "tr",
+      "Tuzak! Olumsuzda anlam değişir:"
+     ],
+     [
+      "en",
+      "You mustn't touch it!"
+     ],
+     [
+      "en",
+      "mustn't"
+     ],
+     [
+      "tr",
+      "mustn't → YASAK (yapmamalısın)"
+     ],
+     [
+      "en",
+      "Tomorrow is Sunday. I don't have to get up early."
+     ],
+     [
+      "en",
+      "don't have to"
+     ],
+     [
+      "tr",
+      "don't have to → GEREK YOK (zorunda değilsin)"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "It's a holiday tomorrow. We don't have to go to school."
+     ],
+     [
+      "tr",
+      "Evet! Tatil → okula gitmek yasak değil, gerek yok →"
+     ],
+     [
+      "en",
+      "don't have to"
+     ],
+     [
+      "tr",
+      "Özetle:"
+     ],
+     [
+      "en",
+      "have to / has to"
+     ],
+     [
+      "tr",
+      "→ zorunluluk. Olumsuzda dikkat:"
+     ],
+     [
+      "en",
+      "mustn't"
+     ],
+     [
+      "tr",
+      "mustn't = yasak"
+     ],
+     [
+      "en",
+      "don't have to"
+     ],
+     [
+      "tr",
+      "don't have to = gerek yok. Sırada:"
+     ],
+     [
+      "en",
+      "may!"
+     ]
+    ]
+   },
+   {
+    "yt": "yzgFfYPXOT8",
+    "tarih": "2026-12-10",
+    "slug": "5-may",
+    "kisa": "may: kibar izin ve olasılık",
+    "baslik": "Modal Verbs 5: may | Kibar İzin ve Olasılık",
+    "sayfa_basligi": "may: Kibar İzin ve Olasılık (Modal Verbs) — Video Ders 5",
+    "aciklama": "may'in iki anlamı: May I …? ile kibar izin istemek ve olasılık (-ebilir); olumsuz may not. Sonda mini soru.",
+    "maddeler": [
+     "May I …? = Can I …? (daha kibar)",
+     "May I borrow your pen, please? May I come in?",
+     "Cevap: Of course. / Yes, you may. / No, you can't come in.",
+     "Olasılık: Take an umbrella. It may rain. He may be ill.",
+     "Olumsuz: may not (kısaltılmaz) → I may not come to the party."
+    ],
+    "sure": 73,
+    "bolumler": [
+     [
+      0,
+      "Giriş: may'in iki anlamı"
+     ],
+     [
+      6,
+      "Kibar izin: May I …?"
+     ],
+     [
+      27,
+      "Olasılık: may (-ebilir)"
+     ],
+     [
+      40,
+      "Olumsuz: may not"
+     ],
+     [
+      47,
+      "Mini soru"
+     ],
+     [
+      62,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "A: ___ I use your phone, please?  B: Of course.",
+      "ops": [
+       "Must",
+       "Should",
+       "May"
+      ],
+      "a": 2,
+      "why": "Kibarca izin istiyoruz → May I …? must ve should izin istemek için kullanılmaz."
+     }
+    ],
+    "resim": "modallar-5-may",
+    "metin": [
+     [
+      "tr",
+      "Bu dersin kelimesi:"
+     ],
+     [
+      "en",
+      "may"
+     ],
+     [
+      "tr",
+      "may → 1. kibar izin  2. olasılık (-ebilir)"
+     ],
+     [
+      "tr",
+      "İlk derste:"
+     ],
+     [
+      "en",
+      "Can I …?"
+     ],
+     [
+      "tr",
+      "May I …? = Can I …? (daha kibar)"
+     ],
+     [
+      "en",
+      "May I …?"
+     ],
+     [
+      "tr",
+      "öğretmenimize, büyüklerimize 🙂"
+     ],
+     [
+      "en",
+      "May I borrow your pen, please?"
+     ],
+     [
+      "en",
+      "May I come in?"
+     ],
+     [
+      "tr",
+      "Cevap verirken şöyle deriz:"
+     ],
+     [
+      "en",
+      "Of course. · Yes, you may. · No, you can't come in."
+     ],
+     [
+      "tr",
+      "2. anlam: Olasılık → olabilir, belki (emin değiliz)"
+     ],
+     [
+      "en",
+      "Take an umbrella. It may rain."
+     ],
+     [
+      "en",
+      "He isn't at school today. He may be ill."
+     ],
+     [
+      "tr",
+      "Olumsuz:"
+     ],
+     [
+      "en",
+      "may not"
+     ],
+     [
+      "tr",
+      "may not → kısaltılmaz!"
+     ],
+     [
+      "en",
+      "I may not come to the party."
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "A: May I use your phone, please?  B: Of course."
+     ],
+     [
+      "tr",
+      "Evet! Kibar izin →"
+     ],
+     [
+      "en",
+      "May I …?"
+     ],
+     [
+      "tr",
+      "Özetle:"
+     ],
+     [
+      "en",
+      "May I …?"
+     ],
+     [
+      "tr",
+      "May I …? → kibar izin"
+     ],
+     [
+      "en",
+      "may"
+     ],
+     [
+      "tr",
+      "may → olasılık (olabilir). Sırada: alıştırma!"
+     ]
+    ]
+   },
+   {
+    "yt": "C6lBByN33RQ",
+    "tarih": "2026-12-10",
+    "slug": "6-alistirma-ve-cozum",
+    "kisa": "5 soruluk alıştırma ve çözüm",
+    "baslik": "Modal Verbs 6: Alıştırma ve Çözüm | 5 Soruda Modallar",
+    "sayfa_basligi": "Modallar Alıştırma ve Çözüm: 5 Soru (Modal Verbs) — Video Ders 6",
+    "aciklama": "Modalları 5 soruda test et: can't, should, has to, mustn't mı don't have to mu tuzağı ve may. Çözümleriyle.",
+    "maddeler": [
+     "İki yaşında → okuyamaz → can't",
+     "Dişi ağrıyor → tavsiye → should",
+     "He → has to (have to ✗)",
+     "Hastane → yasak → mustn't (don't have to = gerek yok)",
+     "Emin değil → olasılık → may"
+    ],
+    "sure": 106,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      13,
+      "1. soru: can / can't"
+     ],
+     [
+      26,
+      "2. soru: should"
+     ],
+     [
+      41,
+      "3. soru: has to"
+     ],
+     [
+      59,
+      "4. soru: tuzak (mustn't)"
+     ],
+     [
+      78,
+      "5. soru: may"
+     ],
+     [
+      93,
+      "Cevap anahtarı"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "My little brother is two. He ___ read.",
+      "ops": [
+       "can",
+       "can't",
+       "should"
+      ],
+      "a": 1,
+      "why": "İki yaşında bir çocuk henüz okuyamaz → olumsuz → can't."
+     },
+     {
+      "q": "You have a toothache. You ___ go to the dentist.",
+      "ops": [
+       "should",
+       "shouldn't",
+       "mustn't"
+      ],
+      "a": 0,
+      "why": "Dişi ağrıyana tavsiye veriyoruz → should. shouldn't ve mustn't anlamı tersine çevirir (gitmemeli)."
+     },
+     {
+      "q": "My father starts work at 7. He ___ get up at 6 every day.",
+      "ops": [
+       "have to",
+       "doesn't have to",
+       "has to"
+      ],
+      "a": 2,
+      "why": "İşe 7'de başlıyor → 6'da kalkmak zorunda. Özne He → has to (He have to ✗)."
+     },
+     {
+      "q": "This is a hospital. You ___ make noise.",
+      "ops": [
+       "mustn't",
+       "don't have to",
+       "must"
+      ],
+      "a": 0,
+      "why": "Tuzak! Hastanede gürültü yapmak yasak → mustn't. don't have to = gerek yok; burada anlam tutmaz."
+     },
+     {
+      "q": "I'm not sure. I ___ go to the cinema tomorrow.",
+      "ops": [
+       "must",
+       "may",
+       "have to"
+      ],
+      "a": 1,
+      "why": "Emin değil → bir olasılık → may. must ve have to zorunluluk anlatır."
+     }
+    ],
+    "resim": "modallar-6-alistirma-ve-cozum",
+    "metin": [
+     [
+      "tr",
+      "Bu seride beş yapı öğrendik:"
+     ],
+     [
+      "en",
+      "can · should · must · have to · may"
+     ],
+     [
+      "tr",
+      "Şimdi sıra alıştırmada!"
+     ],
+     [
+      "tr",
+      "Beş soru var. Her soruda üç saniyen olacak; istersen videoyu durdurup düşün!"
+     ],
+     [
+      "tr",
+      "Birinci soru!"
+     ],
+     [
+      "en",
+      "My little brother is two. He can't read."
+     ],
+     [
+      "tr",
+      "İki yaşında → henüz okuyamaz → olumsuz →"
+     ],
+     [
+      "en",
+      "can't"
+     ],
+     [
+      "tr",
+      "İkinci soru!"
+     ],
+     [
+      "en",
+      "You have a toothache. You should go to the dentist."
+     ],
+     [
+      "tr",
+      "Dişi ağrıyor → tavsiye →"
+     ],
+     [
+      "en",
+      "should"
+     ],
+     [
+      "tr",
+      "shouldn't / mustn't → gitmemeli (anlam ters ✗)"
+     ],
+     [
+      "tr",
+      "Üçüncü soru!"
+     ],
+     [
+      "en",
+      "My father starts work at 7. He has to get up at 6 every day."
+     ],
+     [
+      "tr",
+      "İşe 7'de başlıyor → kalkmak zorunda → özne He →"
+     ],
+     [
+      "en",
+      "He → has to"
+     ],
+     [
+      "tr",
+      "Dördüncü soru!"
+     ],
+     [
+      "en",
+      "This is a hospital. You mustn't make noise."
+     ],
+     [
+      "tr",
+      "Tuzak! Hastane → yasak →"
+     ],
+     [
+      "en",
+      "mustn't"
+     ],
+     [
+      "en",
+      "don't have to"
+     ],
+     [
+      "tr",
+      "don't have to = gerek yok ✗"
+     ],
+     [
+      "tr",
+      "Beşinci soru!"
+     ],
+     [
+      "en",
+      "I'm not sure. I may go to the cinema tomorrow."
+     ],
+     [
+      "tr",
+      "Emin değil → olasılık →"
+     ],
+     [
+      "en",
+      "may"
+     ],
+     [
+      "tr",
+      "must / have to = zorunluluk ✗"
+     ],
+     [
+      "tr",
+      "Kaç doğru yaptın? Yanlışın varsa o dersi bir kez daha izle."
+     ],
+     [
+      "tr",
+      "Modallar serisi burada bitti. Bir sonraki seride görüşmek üzere!"
+     ]
+    ]
+   }
+  ]
  }
 ]
