@@ -398,6 +398,59 @@ def videolari_yaz(seriler, konular, adresler, arama, video_ek):
     return say
 
 
+# 🔎 Arama başlıkları (11.12.2026, Search Console verisine göre): insanlar "have to konu anlatımı",
+#    "will ile ilgili cümleler" diye arıyor; konu adı ve aranan söz başlığın başında dursun.
+_INGILIZCE = re.compile(r"^(?:[a-z'’]|-(?:ing|ed|er|est|ly)\b|There\b|Present\b|Passive\b|Past\b|It's\b|I\b|I'|Whose\b|How\b|Why\b|What\b|Where\b|Who\b)")
+_EK_AYRAC = re.compile(r"\s*\((?:\d+|tekrar|resim anlatırken|Giriş)\)")
+_EK_SIL = re.compile(r"\s*\((?:…[^)]*|[^)]*\?)\)")   # "(… için / … mek için)", "(Have you ever been to …?)"
+
+
+def konu_baslik(k, sinif, tema=None):
+    """<title>: 'Konu adı Konu Anlatımı — 5. Sınıf İngilizce'; arama sonucunda ~60 harf görünür, site adı yalnız sığarsa eklenir."""
+    ad = k["tr"].strip()
+    ara = " " if re.search(r"[0-9A-Za-zçğıöşüÇĞİÖŞÜ)]$", ad) else " · "
+    b = f"{ad}{ara}Konu Anlatımı — {sinif}. Sınıf İngilizce{f', {tema}' if tema else ''}"
+    return b + (" | Eray Hocam" if len(b) <= 48 else "")
+
+
+def yapi_adi(k):
+    """'Örnek cümleler' başlığına girecek kısa yapı adı ('will', 'have to / has to', 'Geniş Zaman'); uygun değilse None."""
+    if k.get("kisa"):
+        return k["kisa"]
+    ad = _EK_AYRAC.sub("", _EK_SIL.sub("", k["tr"])).replace("…", "").strip()
+
+    def ingilizce(x):
+        parca = [y.strip() for y in x.split("·") if y.strip()]
+        return ", ".join(parca) if parca and len(parca) <= 3 and all(_INGILIZCE.match(y) for y in parca) else None
+
+    if ":" in ad:
+        once, sonra = (x.strip() for x in ad.split(":", 1))
+        if "?" in once:
+            return None
+        ad = (None if "?" in sonra else ingilizce(sonra)) or once
+    elif "?" in ad:
+        return None
+    elif "·" in ad:
+        ad = ingilizce(ad) or ad.split("·")[0]
+    ad = re.sub(r"\s{2,}", " ", ad).strip(" ·,")
+    return ad if 2 <= len(ad) <= 45 else None
+
+
+def konu_aciklama(k, sinif, videolu=False):
+    """meta description: giriş 'Kitapta …' diye başlıyorsa arama sonucunda bir şey anlatmaz; içeriği sayan cümle yazılır."""
+    giris = k.get("intro") or ""
+    if giris and not giris.startswith("Kitap"):
+        return kisalt(giris)
+    parca = [m for a, m in (("use", "ne zaman kullanılır"), ("form", "nasıl kurulur"), ("examples", "örnek cümleler"),
+                            ("mistakes", "sık yapılan hatalar")) if k.get(a)]
+    liste = (", ".join(parca[:-1]) + " ve " + parca[-1]) if len(parca) > 1 else (parca[0] if parca else "konu anlatımı")
+    ad = _EK_AYRAC.sub("", _EK_SIL.sub("", k["tr"])).replace(" …", "").strip()
+    if ":" in ad:   # "Tavsiye: should" → "Tavsiye (should)": cümlede iki tane iki nokta olmasın
+        once, sonra = (x.strip() for x in ad.split(":", 1))
+        ad = f"{once} ({sonra})"
+    return kisalt(f"{ad}: {liste}. {sinif}. sınıf İngilizce{', videolu' if videolu else ''} konu anlatımı.")
+
+
 def konu_govde(t, G, i, k, tyol, kyollar, ek=""):
     sinif, no = t["sinif"], t["no"]
     ad = baslik_harf(t["title"])
@@ -425,7 +478,8 @@ def konu_govde(t, G, i, k, tyol, kyollar, ek=""):
     if k.get("rules"):
         p.append(kart("📏", "Kurallar", '<ol class="gr-kurallar">' + "".join(f"<li>{md(x)}</li>" for x in k["rules"]) + "</ol>"))
     if k.get("examples"):
-        p.append(kart("💬", "Örnek cümleler", "".join(ornek(x[0], x[1]) for x in k["examples"])))
+        ya = yapi_adi(k)
+        p.append(kart("💬", f"{ya} ile ilgili örnek cümleler" if ya else "Örnek cümleler", "".join(ornek(x[0], x[1]) for x in k["examples"])))
     if k.get("mistakes"):
         p.append(kart("⚠️", "Dikkat! Sık yapılan hatalar", "".join(
             f'<div class="gr-hata"><span class="gr-yanlis">✗ {e(m[0])}</span><span class="gr-dogru">✓ {md(m[1])}</span>'
@@ -674,8 +728,8 @@ def main():
         t["_ksay"] = kelime_say
         for i, k in enumerate(G["topics"]):
             yaz(kyollar[i], sayfa(
-                kyollar[i], f"{k['tr']}{f' ({ad})' if konu_sayisi[(sinif, k['tr'])] > 1 else ''} — {sinif}. Sınıf İngilizce Konu Anlatımı | Eray Hocam",
-                kisalt(k.get("intro") or f"{sinif}. sınıf İngilizce {k['tr']} konu anlatımı, örnek cümleler ve alıştırmalar."),
+                kyollar[i], konu_baslik(k, sinif, ad if konu_sayisi[(sinif, k['tr'])] > 1 else None),
+                konu_aciklama(k, sinif, kyollar[i] in konu_video),
                 kir + [(k["tr"], kyollar[i])],
                 konu_govde(t, G, i, k, tyol[kod], kyollar, video_konu_karti(konu_video[kyollar[i]]) if kyollar[i] in konu_video else "")))
             konular[kyollar[i]] = {"yol": kyollar[i], "ad": k["tr"], "sinif": sinif, "tema": ad, "renk": t["color"]}
@@ -704,7 +758,8 @@ def main():
                     + '</div></section>' if ds else ""))
         yaz(f"/ingilizce/{s}-sinif/", sayfa(
             f"/ingilizce/{s}-sinif/", f"{s}. Sınıf İngilizce Konu Anlatımları — Eray Hocam",
-            kisalt(f"{s}. sınıf İngilizce: " + ", ".join(baslik_harf(t["title"]) for t in ts) + " temalarının dil bilgisi konu anlatımları ve kelime listeleri."),
+            kisalt(f"{s}. sınıf İngilizce konu anlatımları: {len(ts)} tema, {sum(len(t.get('gramer', [])) for t in ts)} dil bilgisi konusu. "
+                   "Her konuda kurallar, örnek cümleler, sık yapılan hatalar ve hızlı kontrol soruları; kelime listeleri ve çalışma kâğıtlarıyla."),
             [("Ana sayfa", "/"), ("İngilizce", "/ingilizce/"), (f"{s}. Sınıf", f"/ingilizce/{s}-sinif/")], govde))
         adresler.append((f"/ingilizce/{s}-sinif/", "0.8"))
 

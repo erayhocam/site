@@ -164,7 +164,7 @@
   // Girişten sonra: başka sayfadan (ör. /ingilizce/) belirli bir etkinliğe gelindiyse oraya devam et
   function girisSonrasi() { if (/^#\/(t|s)\/./.test(location.hash)) yonlendir(); else location.hash = '#/s'; }
   function girisGoster() {
-    ciz('<div class="cl-baslik"><h1>Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</h1><p>Sınıfını ve temanı seç; kelime alıştırmaları yap, etkileşimli çalışma kâğıtlarını çöz ve oyunlarla tekrar et. Konu anlatımları için <a href="/ingilizce/">Konu Anlatımları</a>, kelimelerin listesi için <a href="/kelimeler/">Kelime Listeleri</a> bölümüne bak.</p></div>' +
+    ciz('<div class="cl-baslik"><h1>Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</h1><p>5, 6, 7 ve 8. sınıf İngilizce çalışma kâğıtları (worksheet), dil bilgisi çalışma yaprakları ve çalışma kitabı alıştırmaları: ekranda çöz ya da PDF olarak yazdır. Her temada kelime alıştırmaları ve oyunlar da var.</p><p>Sınıfını ve temanı seç; kelime alıştırmaları yap, etkileşimli çalışma kâğıtlarını çöz ve oyunlarla tekrar et. Konu anlatımları için <a href="/ingilizce/">Konu Anlatımları</a>, kelimelerin listesi için <a href="/kelimeler/">Kelime Listeleri</a> bölümüne bak.</p></div>' +
       '<div class="cl-giris">' +
       '<form class="cl-panel eh-cam" id="ogr-form" novalidate><h2>Öğrenci girişi</h2>' +
       '<p>Okul numaran ve PIN kodunla gir; neye çalıştığını ve sonuçlarını öğretmenin görebilsin.</p>' +
