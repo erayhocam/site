@@ -264,7 +264,7 @@ def video_kucuk(S, v, n, simdi=False):
     return (f'<a class="vd-oge eh-cam" href="{e(video_yol(S, v))}"' + (' aria-current="page"' if simdi else "") + '>'
             f'<span class="vd-kapak"><img src="{e(video_resim(v))}" alt="" width="320" height="180" loading="lazy">'
             f'<span class="vd-sure">{sure_yazi(v["sure"])}</span></span>'
-            f'<span class="vd-oge-metin"><small>Ders {n}{" · izliyorsun" if simdi else ""}</small><strong>{e(v["kisa"])}</strong></span></a>')
+            f'<span class="vd-oge-metin"><small>{e(S.get("oge_kisa", "Ders"))} {n}{" · izliyorsun" if simdi else ""}</small><strong>{e(v["kisa"])}</strong></span></a>')
 
 
 def video_konu_karti(S):
@@ -293,15 +293,21 @@ def video_govde(S, v, n, konular):
     yol = video_yol(S, v)
     p = ['<article class="gr-ders vd-ders">']
     p.append('<div class="gr-ust eh-cam">'
-             f'<span class="gr-kucuk">🎬 Video ders {n} / {len(vs)} · {e(S["kisa"])}</span>'
+             f'<span class="gr-kucuk">🎬 {e(S.get("oge", "Video ders"))} {n} / {len(vs)} · {e(S["kisa"])}</span>'
              f'<h1>{e(video_h1(v))}</h1><p class="gr-giris">{e(v["aciklama"])}</p></div>')
+    if v.get("sinav"):   # yazılı çözüm videosu: önce sınavı çözmeye yönlendir (11.12.2026)
+        p.append(kart("📄", "Önce sınavı kendin çöz",
+                      '<p class="vd-not">Bu video bir hazırlık sınavını soru soru çözüyor. Önce sınavı aç, cevaplarını yaz ve puanına bak; '
+                      'sonra çözümü izle, yanlış yaptığın soruya bölümlerden atla.</p><div class="cl-dugmeler">'
+                      + dugme(v["sinav"], "📄 Sınavı aç ve çöz", "petrol kucuk") + "</div>"))
     p.append(f'<div class="vd-oynatici eh-cam"><div class="vd-cerceve">'
              f'<iframe id="vd-yt" src="https://www.youtube-nocookie.com/embed/{e(v["yt"])}?{e(YT_PARAM)}" title="{e(video_h1(v))}" '
              'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
              'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
              f'<p class="vd-bilgi"><span>⏱ {sure_yazi(v["sure"])}</span>'
              f'<a href="https://www.youtube.com/watch?v={e(v["yt"])}&amp;list={e(S["liste"])}" target="_blank" rel="noopener">▶ YouTube\'da izle</a>'
-             f'<a href="https://www.youtube.com/playlist?list={e(S["liste"])}" target="_blank" rel="noopener">📃 Oynatma listesi</a></p></div>')
+             f'<a href="https://www.youtube.com/playlist?list={e(S["liste"])}" target="_blank" rel="noopener">📃 Oynatma listesi</a>'
+             + (f'<a href="{e(v["sinav"])}">📄 Sınavı aç</a>' if v.get("sinav") else "") + '</p></div>')
     p.append(kart("📑", "Bölümler", '<ol class="vd-bolumler">' + "".join(
         f'<li><a href="{e(yol)}?t={t}" data-t="{t}"><span class="vd-zaman">{sure_yazi(t)}</span>{e(ad)}</a></li>' for t, ad in v["bolumler"]) + "</ol>"))
     p.append(kart("📌", "Bu derste", '<ul class="vd-maddeler">' + "".join(f"<li>{e(x)}</li>" for x in v["maddeler"]) + "</ul>"))
@@ -316,9 +322,10 @@ def video_govde(S, v, n, konular):
     p.append(kart("🎬", f'{e(S["kisa"])} serisi', '<div class="vd-liste">'
                   + "".join(video_kucuk(S, x, i + 1, x is v) for i, x in enumerate(vs)) + "</div>"))
     i = n - 1
+    og = S.get("oge_kisa", "Ders")
     p.append('<div class="gr-gezin">'
-             + (dugme(video_yol(S, vs[i - 1]), f"← Ders {i}: {e(vs[i - 1]['kisa'])}", "ikincil") if i else dugme(video_yol(S), "← Serinin sayfası", "ikincil"))
-             + (dugme(video_yol(S, vs[i + 1]), f"Ders {i + 2}: {e(vs[i + 1]['kisa'])} →") if i + 1 < len(vs) else dugme("/videolar/", "Bütün video dersler"))
+             + (dugme(video_yol(S, vs[i - 1]), f"← {og} {i}: {e(vs[i - 1]['kisa'])}", "ikincil") if i else dugme(video_yol(S), "← Serinin sayfası", "ikincil"))
+             + (dugme(video_yol(S, vs[i + 1]), f"{og} {i + 2}: {e(vs[i + 1]['kisa'])} →") if i + 1 < len(vs) else dugme("/videolar/", "Bütün video dersler"))
              + "</div></article>")
     return "\n".join(p)
 
@@ -327,9 +334,10 @@ def seri_govde(S, konular):
     top = sum(v["sure"] for v in S["videolar"])
     p = ['<div class="ig-bas eh-cam">'
          f'<span class="gr-kucuk">🎬 Video dersler · {len(S["videolar"])} video · toplam {round(top / 60)} dakika</span>'
-         f'<h1>{e(S["ad"])} Video Dersleri</h1><p>{e(S["aciklama"])} Her video 1-1,5 dakika; istediğin yerde durdurup tekrar izleyebilirsin.</p>'
+         f'<h1>{e(S["ad"])}{"" if S.get("seri_not") else " Video Dersleri"}</h1><p>{e(S["aciklama"])} '
+         f'{e(S.get("seri_not", "Her video 1-1,5 dakika; istediğin yerde durdurup tekrar izleyebilirsin."))}</p>'
          '<div class="cl-dugmeler">'
-         + dugme(video_yol(S, S["videolar"][0]), "▶ 1. dersten başla", "petrol kucuk")
+         + dugme(video_yol(S, S["videolar"][0]), S.get("basla", "▶ 1. dersten başla"), "petrol kucuk")
          + f'<a class="cl-dugme ikincil kucuk" href="https://www.youtube.com/playlist?list={e(S["liste"])}" target="_blank" rel="noopener">📃 YouTube oynatma listesi</a>'
          + "</div></div>",
          '<section class="ig-bolum"><h2>Videolar</h2><div class="vd-liste vd-buyuk">'
@@ -340,8 +348,8 @@ def seri_govde(S, konular):
 
 def videolar_govde(seriler):
     return ('<div class="ig-bas eh-cam"><h1>🎬 Video Dersler</h1>'
-            '<p>İngilizce dil bilgisi konuları kısa videolarla: her video 1-1,5 dakika, sonunda bir mini soru. '
-            'Videolar Eray Hocam YouTube kanalında da var; sayfalarda bölümler, videonun metni ve soruların açıklamaları bulunur.</p>'
+            '<p>İngilizce dil bilgisi konuları kısa videolarla (1-1,5 dakika, sonunda bir mini soru) ve yazılı hazırlık sınavlarının '
+            'soru soru çözümleri. Videolar Eray Hocam YouTube kanalında da var; sayfalarda bölümler, videonun metni ve soruların açıklamaları bulunur.</p>'
             + ARAMA_KUTUSU
             + '<div class="cl-dugmeler"><a class="cl-dugme ikincil kucuk" href="https://www.youtube.com/@ErayHocam" target="_blank" rel="noopener">▶ YouTube kanalı</a>'
             + dugme("/ingilizce/", "📘 Konu anlatımları", "ikincil kucuk") + "</div></div>"
@@ -374,15 +382,15 @@ def videolari_yaz(seriler, konular, adresler, arama, video_ek):
         sy = video_yol(S)
         kir = [("Ana sayfa", "/"), ("Video Dersler", "/videolar/"), (S["kisa"], sy)]
         top = sum(v["sure"] for v in S["videolar"])
-        yaz(sy, sayfa(sy, f"{S['ad']} Video Dersleri — Eray Hocam",
-                      kisalt(f"{S['ad']}: {len(S['videolar'])} kısa video ders (toplam {round(top / 60)} dakika). " + S["aciklama"]),
+        yaz(sy, sayfa(sy, S.get("seri_baslik", f"{S['ad']} Video Dersleri — Eray Hocam"),
+                      kisalt(f"{S['ad']}: {len(S['videolar'])} {'çözüm videosu' if S.get('seri_not') else 'kısa video ders'} (toplam {round(top / 60)} dakika). " + S["aciklama"]),
                       kir, seri_govde(S, konular), resim=video_resim(S["videolar"][0])))
         adresler.append((sy, "0.7"))
         for n, v in enumerate(S["videolar"], 1):
             assert os.path.isfile(os.path.join(KOK, video_resim(v).strip("/"))), "küçük resim yok: " + video_resim(v)
             yol = video_yol(S, v)
             yaz(yol, sayfa(yol, f"{v['sayfa_basligi']} | Eray Hocam", kisalt(v["aciklama"]),
-                           kir + [(f"Ders {n}: {v['kisa']}", yol)], video_govde(S, v, n, konular),
+                           kir + [(f"{S.get('oge_kisa', 'Ders')} {n}: {v['kisa']}", yol)], video_govde(S, v, n, konular),
                            ld_ek=[video_ld(S, v, n)], resim=video_resim(v)))
             adresler.append((yol, "0.7"))
             video_ek[yol] = video_site_haritasi(S, v)
@@ -390,8 +398,8 @@ def videolari_yaz(seriler, konular, adresler, arama, video_ek):
                                " ".join(v["maddeler"])])
             say += 1
     yaz("/videolar/", sayfa("/videolar/", "İngilizce Video Dersler — Eray Hocam",
-                            "İngilizce dil bilgisi konuları 1-1,5 dakikalık videolarla: Geniş Zaman (Simple Present Tense) ve daha fazlası. "
-                            "Bölümler, videonun metni ve mini sorular.",
+                            "İngilizce dil bilgisi konuları 1-1,5 dakikalık videolarla (Geniş Zaman, Şimdiki Zaman, Geçmiş Zaman, Gelecek Zaman, Modallar) "
+                            "ve yazılı hazırlık sınavlarının soru soru çözümleri. Bölümler, videonun metni ve mini sorular.",
                             [("Ana sayfa", "/"), ("Video Dersler", "/videolar/")], videolar_govde(seriler),
                             resim=video_resim(seriler[0]["videolar"][0]) if seriler else None))
     adresler.append(("/videolar/", "0.8"))

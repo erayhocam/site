@@ -145,6 +145,10 @@
                  box-shadow: 0 6px 16px var(--renk-zemin), inset 0 0 0 1px rgba(255,255,255,.9); }
   .simge .ikon svg { width: 30px; height: 30px; }
   .simge .nokta { position: absolute; top: 2px; right: calc(50% - 38px); font-size: 9.5px; font-weight: 900; letter-spacing: .04em; color: #fff; background: #c4541f; padding: 2px 6px; border-radius: 999px; }
+  /* 🎬 yazılı haftaları işareti (11.12.2026): Sınava Hazırlık'ta videolu çözümler var; yazılılar bitince .video'yu ve "VİDEOLU ÇÖZÜM" yazılarını kaldır */
+  .simge .nokta.video { background: #d93025; }
+  .duyuru .d-video { display: inline-block; margin-top: 6px; font-weight: 800; font-size: 15px; color: #b3261e; text-decoration: none; }
+  .duyuru .d-video:hover { text-decoration: underline; }
   .eh-girisli .simgeler { display: none; }   /* girişliyken kişisel kartlar zaten aynı bölümleri gösteriyor */
   @media (max-width: 860px) { .simgeler { grid-template-columns: repeat(4, 1fr); row-gap: 14px; } }
   @media (max-width: 580px) {
@@ -224,7 +228,7 @@
       <a class="simge turkuaz" href="/kelimeler/"><span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>Kelimeler</a>
       <a class="simge petrol" href="/videolar/"><span class="nokta">YENİ</span><span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span>Videolar</a>
       <a class="simge yesil" href="/calisma/"><span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>Alıştırma<br>ve Oyunlar</a>
-      <a class="simge bronz" href="/sinav/"><span class="nokta">YENİ</span><span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h6"/></svg></span>Sınava<br>Hazırlık</a>
+      <a class="simge bronz" href="/sinav/"><span class="nokta video">🎬 YENİ</span><span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h6"/></svg></span>Sınava<br>Hazırlık</a>
       <a class="simge bronz" href="/lgs/"><span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg></span>LGS</a>
       <a class="simge petrol" href="/veli/"><span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Veli<br>Portalı</a>
       <a class="simge mor" href="/sinav/odev/"><span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>Ödev<br>Gönder</a>
@@ -261,7 +265,7 @@
     <aside class="duyuru" id="duyuru-y2" aria-label="Yeni: 1. Dönem 2. Yazılı hazırlık soruları">
       <span class="d-ikon" aria-hidden="true">📝</span>
       <div class="d-ust"><span class="d-yeni">YENİ</span><h2>1. Dönem 2. Yazılı hazırlık soruları yayında</h2></div>
-      <p>5–8. sınıf İngilizce: MEB senaryolarının her biri için ayrı sınav, görselli sorular ve cevap anahtarı. Sınav tarihi açıklanmadı; şimdiden hepsine çalış, okulunun senaryosu belli olunca yalnız onu çöz.</p>
+      <p>5–8. sınıf İngilizce: MEB senaryolarının her biri için ayrı sınav, görselli sorular ve cevap anahtarı. Sınav tarihi açıklanmadı; şimdiden hepsine çalış, okulunun senaryosu belli olunca yalnız onu çöz.<br><a class="d-video" href="/videolar/yazili-hazirlik/">🎬 Yeni: videolu çözümler. Önce çöz, sonra izle →</a></p>
       <nav class="d-siniflar" aria-label="Sınıfını seç">
         <a href="/sinav/#/5/ingilizce" data-sinif="5">5. Sınıf<small>5 senaryo</small></a>
         <a href="/sinav/#/6/ingilizce" data-sinif="6">6. Sınıf<small>5 senaryo</small></a>
@@ -325,9 +329,9 @@
     </a>
     <a class="kart eh-cam bronz one-cikan" href="/sinav/">
       <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h6"/></svg></span>
-      <span class="yeni-etiket">YENİ · 2. YAZILI</span>
+      <span class="yeni-etiket">🎬 YENİ · VİDEOLU ÇÖZÜM</span>
       <h3>Sınava Hazırlık</h3>
-      <p>5–8. sınıf yazılı formatında sorular ve cevap anahtarları. Yeni: 1. Dönem 2. Yazılı senaryo sınavları.</p>
+      <p>5–8. sınıf yazılı formatında sorular ve cevap anahtarları. Yeni: 1. Dönem 2. Yazılı senaryo sınavları ve videolu çözümleri.</p>
       <span class="git">Sorulara git <span aria-hidden="true">→</span></span>
     </a>
     <a class="kart eh-cam bronz" href="/lgs/">
@@ -481,7 +485,7 @@
         var calisma = ['buyuk', 'yesil', 'kalem', 'Çalışma kâğıtları, alıştırmalar ve oyunlar', (sinifYazi ? sinifYazi + ' temalarında ' : '') + 'kelime alıştırmaları yap, çalışma kâğıtlarını çöz, oyunlarla tekrar et.', 'Alıştırmaya başla', calismaAdres, 'calisma-durum'];
         var odev = ['', 'mor', 'kamera', 'Ödev Gönder', 'Ödevinin fotoğrafını çek, gönder; öğretmenin incelesin.', 'Ödev gönder', '/sinav/odev/'];
         var sonuc = ['', 'petrol', 'grafik', 'Sınav sonuçlarım', 'Sınav sonucun, konu analizin ve dönem raporun.', 'Sonuçlarıma bak', '/veli/'];
-        var hazirlik = ['one-cikan', 'bronz', 'sinav', 'Sınava Hazırlık', (sinifYazi ? sinifYazi.charAt(0).toUpperCase() + sinifYazi.slice(1) + ' ' : '') + 'yazılı formatında sorular ve cevap anahtarları. Yeni: 1. Dönem 2. Yazılı senaryo sınavları.', 'Sorulara git', '/sinav/', '', 'YENİ · 2. YAZILI'];
+        var hazirlik = ['one-cikan', 'bronz', 'sinav', 'Sınava Hazırlık', (sinifYazi ? sinifYazi.charAt(0).toUpperCase() + sinifYazi.slice(1) + ' ' : '') + 'yazılı formatında sorular ve cevap anahtarları. Yeni: 1. Dönem 2. Yazılı senaryo sınavları ve videolu çözümleri.', 'Sorulara git', '/sinav/', '', '🎬 YENİ · VİDEOLU ÇÖZÜM'];
         var video = ['buyuk', 'petrol', 'video', 'Video dersler', 'Konuları 1-1,5 dakikalık videolarla öğren; her videonun sonunda bir mini soru. Seriler: Geniş Zaman, Şimdiki Zaman.', 'Videoları izle', '/videolar/', '', 'YENİ'];
         if (lgsVar) {   // satırlar: LGS+sonuç · konu+kelime · alıştırma+hazırlık · video+ödev
           L.push(['buyuk', 'bronz', 'pusula', 'LGS Yolculuğu', 'Her hafta sana özel sorular; bilmediğin kazanımlar tekrar gelir, öğrendiklerin ara ara yoklanır.', 'Yolculuğuna git', '/lgs/', 'lgs-durum'], sonuc, konu, kelime, calisma, hazirlik, video, odev);

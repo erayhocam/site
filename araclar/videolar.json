@@ -1,5 +1,1568 @@
 [
  {
+  "kod": "yazili-hazirlik",
+  "ad": "Yazılıya Hazırlık (İngilizce Ortak Yazılı Soru Çözümleri)",
+  "kisa": "Yazılıya Hazırlık",
+  "aciklama": "1. Dönem 2. Ortak Yazılı hazırlık sınavlarının soru soru çözümleri, 5-8. sınıf. Önce sınavı kendin çöz, sonra videoda her sorunun çözüm yolunu izle; yanlış yaptığın soruya bölümlerden atlayabilirsin.",
+  "liste": "PLCIv6-95Aopc",
+  "konular": [],
+  "oge": "Çözüm videosu",
+  "oge_kisa": "Video",
+  "seri_baslik": "İngilizce Yazılı Soruları ve Video Çözümleri (Yazılıya Hazırlık) — Eray Hocam",
+  "seri_not": "Her video bir senaryo sınavını baştan sona çözer (yaklaşık 14 dakika); bölümlerden istediğin soruya atla.",
+  "basla": "▶ İlk videodan başla",
+  "videolar": [
+   {
+    "yt": "Zklqt9uOgZM",
+    "tarih": "2026-12-11",
+    "slug": "5-sinif-senaryo-1",
+    "kisa": "5. sınıf · Senaryo 1",
+    "baslik": "5. Sınıf İngilizce 1. Dönem 2. Yazılı | Senaryo 1 Soru Soru Çözüm",
+    "sayfa_basligi": "5. Sınıf İngilizce 1. Dönem 2. Yazılı Senaryo 1: Soru Soru Çözüm",
+    "aciklama": "5. sınıf İngilizce 1. dönem 2. ortak yazılı hazırlık sınavı, Senaryo 1: okuma, hata bulma, e-posta yazma, yanlış bilgiyi düzeltme ve hızlı okuma sorularının soru soru çözümü.",
+    "maddeler": [
+     "1. soru · Okuma (Defne's Club): How many / Who / Where / What sorusunun cevabını metinde bul",
+     "2. soru · Hatayı bul, düzelt: yalnız yanlış kelimeyi değiştir, cümlenin tamamını yaz",
+     "3. soru · E-posta yazma (Hana): kutudaki her soruya tam cümleyle cevap ver",
+     "4. soru · Yanlış bilgiyi düzelt (Burak's Project): metindeki doğru bilgiyle tam cümle yaz",
+     "5. soru · Hızlı okuma (Zehra, Kaan): hair ve wear sözcüklerini tara, tuzaklara dikkat"
+    ],
+    "sinav": "/sinav/5-y2s1/",
+    "sure": 831,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      37,
+      "1. Soru · Okuma (Defne's Club)"
+     ],
+     [
+      259,
+      "2. Soru · Hatayı bul, düzelt"
+     ],
+     [
+      411,
+      "3. Soru · E-posta yazma (Hana)"
+     ],
+     [
+      539,
+      "4. Soru · Yanlış bilgiyi düzelt (Burak's Project)"
+     ],
+     [
+      692,
+      "5. Soru · Hızlı okuma (Zehra, Kaan)"
+     ],
+     [
+      792,
+      "Özet"
+     ]
+    ],
+    "sorular": [],
+    "resim": "yazili-5-sinif-senaryo-1",
+    "metin": [
+     [
+      "tr",
+      "5. Sınıf · 1. Dönem 2. Yazılı · Senaryo 1 — soru soru çözüm"
+     ],
+     [
+      "tr",
+      "5. ve 6. sınıf: sorular MEB havuzundan · yalnız 2 soru öğretmenden"
+     ],
+     [
+      "tr",
+      "Aynı sorular çıkmaz → önemli olan SORU TİPİNİ çözme yolu"
+     ],
+     [
+      "tr",
+      "5 soru · 100 puan · ⏸ Önce sen çöz, sonra izle"
+     ],
+     [
+      "tr",
+      "1. Soru · Okuma · 22 puan"
+     ],
+     [
+      "en",
+      "Read the text and answer the questions."
+     ],
+     [
+      "tr",
+      "Bu soru ne istiyor? Metni oku → soruları cevapla. Anahtar: SORU SÖZCÜĞÜ"
+     ],
+     [
+      "en",
+      "How many, who, where, what."
+     ],
+     [
+      "tr",
+      "Soru sözcüğü → ne arıyoruz? → metinde o cümleyi bul"
+     ],
+     [
+      "en",
+      "Hi! I'm Defne."
+     ],
+     [
+      "en",
+      "I'm from Türkiye."
+     ],
+     [
+      "en",
+      "I'm a student at a lower secondary school."
+     ],
+     [
+      "en",
+      "I'm in the drama club with my best friend, Arda."
+     ],
+     [
+      "en",
+      "Our club teacher is Ms Aksoy."
+     ],
+     [
+      "en",
+      "She is very kind."
+     ],
+     [
+      "en",
+      "We are planning a show for 23 April National Sovereignty and Children's Day."
+     ],
+     [
+      "en",
+      "There are three characters in our show: a cook, a doctor and a coach."
+     ],
+     [
+      "en",
+      "The show is in the conference hall."
+     ],
+     [
+      "en",
+      "Come and watch our show!"
+     ],
+     [
+      "tr",
+      "⏸ Videoyu durdur, önce sen çöz!"
+     ],
+     [
+      "en",
+      "a) How many characters are there in the show?"
+     ],
+     [
+      "tr",
+      "How many = kaç → KAÇ karakter?"
+     ],
+     [
+      "en",
+      "There are three characters in our show: a cook, a doctor and a coach."
+     ],
+     [
+      "tr",
+      "Cevap:"
+     ],
+     [
+      "en",
+      "Three."
+     ],
+     [
+      "tr",
+      "a cook, a doctor and a coach ✗ → soru KAÇ diyor → Three ✓"
+     ],
+     [
+      "en",
+      "b) Who is in the drama club with Defne?"
+     ],
+     [
+      "tr",
+      "Who = kişi → KİM?"
+     ],
+     [
+      "en",
+      "I'm in the drama club with my best friend, Arda."
+     ],
+     [
+      "tr",
+      "Cevap:"
+     ],
+     [
+      "en",
+      "Arda."
+     ],
+     [
+      "tr",
+      "Arda ✓ · Arda is in the drama club with Defne ✓"
+     ],
+     [
+      "en",
+      "c) Where is the show?"
+     ],
+     [
+      "tr",
+      "Where = yer → NEREDE?"
+     ],
+     [
+      "en",
+      "The show is in the conference hall."
+     ],
+     [
+      "tr",
+      "Cevap:"
+     ],
+     [
+      "en",
+      "In the conference hall."
+     ],
+     [
+      "tr",
+      "a lower secondary school ✗ (Defne'nin okulu) → in the conference hall ✓"
+     ],
+     [
+      "en",
+      "d) Who is Ms Aksoy?"
+     ],
+     [
+      "tr",
+      "Who is …? → görevi ne?"
+     ],
+     [
+      "en",
+      "Our club teacher is Ms Aksoy."
+     ],
+     [
+      "tr",
+      "club teacher → drama club teacher"
+     ],
+     [
+      "en",
+      "She is the drama club teacher."
+     ],
+     [
+      "tr",
+      "Hemen sonraki cümleye dikkat:"
+     ],
+     [
+      "en",
+      "She is very kind."
+     ],
+     [
+      "tr",
+      "She is very kind ✗ (nasıl biri?) → She is the drama club teacher ✓"
+     ],
+     [
+      "en",
+      "e) What is the national day in the text?"
+     ],
+     [
+      "tr",
+      "What = ne → hangi milli bayram?"
+     ],
+     [
+      "en",
+      "We are planning a show for 23 April National Sovereignty and Children's Day."
+     ],
+     [
+      "tr",
+      "Cevap:"
+     ],
+     [
+      "en",
+      "23 April National Sovereignty and Children's Day."
+     ],
+     [
+      "tr",
+      "23 April ✓ · National Sovereignty and Children's Day ✓"
+     ],
+     [
+      "tr",
+      "Puan: doğru bilgi → tam · belirgin dil hatası → yarım · kısa cevap = güvenli"
+     ],
+     [
+      "tr",
+      "2. Soru · Hatayı bul, düzelt · 22 puan"
+     ],
+     [
+      "en",
+      "One word in each sentence is wrong. Write the correct sentence."
+     ],
+     [
+      "tr",
+      "Bu soru ne istiyor? 1 yanlış kelime → bul → cümlenin TAMAMINI doğru yaz"
+     ],
+     [
+      "en",
+      "I is from Türkiye."
+     ],
+     [
+      "tr",
+      "I + is ✗ → I + am ✓"
+     ],
+     [
+      "en",
+      "I am from Türkiye."
+     ],
+     [
+      "tr",
+      "Kontrol: is / are · a / an · fiilin biçimi · you / your · ⏸ Videoyu durdur, önce sen düzelt!"
+     ],
+     [
+      "en",
+      "a) Arda and Defne is in the drama club."
+     ],
+     [
+      "tr",
+      "Arda and Defne = they → is ✗"
+     ],
+     [
+      "en",
+      "are."
+     ],
+     [
+      "tr",
+      "Doğru cümle:"
+     ],
+     [
+      "en",
+      "Arda and Defne are in the drama club."
+     ],
+     [
+      "en",
+      "b) Mr Kaya is a English teacher."
+     ],
+     [
+      "tr",
+      "English → ünlü ses (e) → a ✗"
+     ],
+     [
+      "en",
+      "an."
+     ],
+     [
+      "tr",
+      "Doğru cümle:"
+     ],
+     [
+      "en",
+      "Mr Kaya is an English teacher."
+     ],
+     [
+      "en",
+      "c) Do you like play volleyball?"
+     ],
+     [
+      "tr",
+      "Do you like + fiil-ing"
+     ],
+     [
+      "en",
+      "playing."
+     ],
+     [
+      "tr",
+      "Doğru cümle:"
+     ],
+     [
+      "en",
+      "Do you like playing volleyball?"
+     ],
+     [
+      "en",
+      "d) Who is you English teacher?"
+     ],
+     [
+      "tr",
+      "you = sen · your = senin"
+     ],
+     [
+      "en",
+      "your."
+     ],
+     [
+      "tr",
+      "Doğru cümle:"
+     ],
+     [
+      "en",
+      "Who is your English teacher?"
+     ],
+     [
+      "tr",
+      "Who are you English teacher? ✗ → hata yerinde kaldı"
+     ],
+     [
+      "en",
+      "e) Don't shouts in the library."
+     ],
+     [
+      "tr",
+      "Don't + yalın fiil → shouts ✗"
+     ],
+     [
+      "en",
+      "shout."
+     ],
+     [
+      "tr",
+      "Doğru cümle:"
+     ],
+     [
+      "en",
+      "Don't shout in the library."
+     ],
+     [
+      "tr",
+      "Hatayı bul → yalnız onu değiştir → cümlenin TAMAMINI yaz"
+     ],
+     [
+      "tr",
+      "3. Soru · E-posta yazma · 22 puan"
+     ],
+     [
+      "en",
+      "Write an e-mail to Hana. Answer the questions in the box."
+     ],
+     [
+      "tr",
+      "Önce durumu okuyalım:"
+     ],
+     [
+      "en",
+      "Hana is a student from Japan."
+     ],
+     [
+      "en",
+      "She wants to know about you and your school."
+     ],
+     [
+      "tr",
+      "Bu soru ne istiyor? Kutudaki 5 soru → 5 satır · cevap herkese göre değişir"
+     ],
+     [
+      "tr",
+      "Tek kelime → yarım puan · TAM CÜMLE yaz · ⏸ Videoyu durdur, önce sen yaz!"
+     ],
+     [
+      "en",
+      "What is your name?"
+     ],
+     [
+      "tr",
+      "Dear Hana, + My name is …"
+     ],
+     [
+      "en",
+      "Dear Hana, my name is Ece."
+     ],
+     [
+      "tr",
+      "Ece. ✗ (tek kelime → yarım puan) · My name is Ece. ✓"
+     ],
+     [
+      "en",
+      "Where are you from?"
+     ],
+     [
+      "tr",
+      "Ülkemizi soruyor. Cevap:"
+     ],
+     [
+      "en",
+      "I'm from Türkiye."
+     ],
+     [
+      "en",
+      "What is your favourite school club?"
+     ],
+     [
+      "tr",
+      "Sorudaki kelimeler → cevabın kalıbı"
+     ],
+     [
+      "en",
+      "My favourite school club is the art club."
+     ],
+     [
+      "en",
+      "Do you like reading books?"
+     ],
+     [
+      "tr",
+      "Yes, I do. / No, I don't. + bir cümle"
+     ],
+     [
+      "en",
+      "Yes, I do. I like reading books in my free time."
+     ],
+     [
+      "tr",
+      "Yes. ✗ (tek kelime → yarım puan)"
+     ],
+     [
+      "en",
+      "What rules do you have in your school?"
+     ],
+     [
+      "tr",
+      "Kural: You mustn't … · You can't … · Don't …"
+     ],
+     [
+      "en",
+      "You mustn't run in the classroom."
+     ],
+     [
+      "tr",
+      "Don't shout in the library. ✓"
+     ],
+     [
+      "tr",
+      "4. Soru · Yanlış bilgiyi düzelt · 17 puan"
+     ],
+     [
+      "en",
+      "Read the text. The sentences are false. Write the correct sentences."
+     ],
+     [
+      "tr",
+      "Bu soru ne istiyor? Bilgi yanlış → metinle karşılaştır → doğru bilgiyle yeniden yaz"
+     ],
+     [
+      "en",
+      "Hi! I'm Burak."
+     ],
+     [
+      "en",
+      "I'm in class 5D."
+     ],
+     [
+      "en",
+      "Today, we have a Science project."
+     ],
+     [
+      "en",
+      "The Science lesson starts at quarter past ten."
+     ],
+     [
+      "en",
+      "Our Science teacher is Ms Tekin."
+     ],
+     [
+      "en",
+      "We need glue, scissors and coloured pencils for the project."
+     ],
+     [
+      "en",
+      "After the lesson, we put our project on the wall."
+     ],
+     [
+      "tr",
+      "⏸ Videoyu durdur, önce sen düzelt!"
+     ],
+     [
+      "en",
+      "a) The Science lesson starts at half past ten."
+     ],
+     [
+      "tr",
+      "Saat bilgisini metinde arayalım:"
+     ],
+     [
+      "en",
+      "The Science lesson starts at quarter past ten."
+     ],
+     [
+      "tr",
+      "half past ten = 10.30 ✗ · quarter past ten = 10.15 ✓"
+     ],
+     [
+      "en",
+      "The Science lesson starts at quarter past ten."
+     ],
+     [
+      "tr",
+      "False. ✗ · No. ✗ (0 puan) → doğru bilgiyle TAM cümle"
+     ],
+     [
+      "en",
+      "b) After the lesson, the students put the project on the board."
+     ],
+     [
+      "tr",
+      "Projeyi nereye astıklarına bakalım:"
+     ],
+     [
+      "en",
+      "After the lesson, we put our project on the wall."
+     ],
+     [
+      "tr",
+      "board = tahta ✗ · wall = duvar ✓"
+     ],
+     [
+      "en",
+      "After the lesson, the students put the project on the wall."
+     ],
+     [
+      "en",
+      "c) Burak is in class 5A."
+     ],
+     [
+      "tr",
+      "Metnin ikinci cümlesine bakıyoruz:"
+     ],
+     [
+      "en",
+      "I'm in class 5D."
+     ],
+     [
+      "tr",
+      "Cevap:"
+     ],
+     [
+      "en",
+      "Burak is in class 5D."
+     ],
+     [
+      "tr",
+      "Metin: I'm in class 5D · Cevap: Burak is in class 5D"
+     ],
+     [
+      "en",
+      "d) Ms Tekin is the Maths teacher."
+     ],
+     [
+      "tr",
+      "Tekin Hanım'ın adını metinde buluyoruz:"
+     ],
+     [
+      "en",
+      "Our Science teacher is Ms Tekin."
+     ],
+     [
+      "tr",
+      "Maths ✗ · Science ✓"
+     ],
+     [
+      "en",
+      "Ms Tekin is the Science teacher."
+     ],
+     [
+      "tr",
+      "Yanlış bilgiyi bul → metindekiyle değiştir → tam cümle"
+     ],
+     [
+      "tr",
+      "5. Soru · Hızlı okuma · 17 puan"
+     ],
+     [
+      "en",
+      "Read the texts quickly. Write in the boxes."
+     ],
+     [
+      "tr",
+      "Bu soru ne istiyor? Metnin tamamını okuma · yalnız aradığın sözcüğü TARA"
+     ],
+     [
+      "en",
+      "Hair, wear."
+     ],
+     [
+      "tr",
+      "Göz gezdirme · giysi → wear'den sonra · ⏸ Videoyu durdur, önce sen doldur!"
+     ],
+     [
+      "tr",
+      "Zehra → hair?"
+     ],
+     [
+      "en",
+      "I have got long, wavy hair."
+     ],
+     [
+      "tr",
+      "Bir numaralı kutu:"
+     ],
+     [
+      "en",
+      "long, wavy hair"
+     ],
+     [
+      "tr",
+      "Dikkat: metinde bir saç daha geçiyor:"
+     ],
+     [
+      "en",
+      "My best friend has got short hair."
+     ],
+     [
+      "tr",
+      "short hair ✗ (arkadaşının saçı)"
+     ],
+     [
+      "tr",
+      "Zehra → wear?"
+     ],
+     [
+      "en",
+      "I usually wear a long skirt and a jumper."
+     ],
+     [
+      "tr",
+      "İki numaralı kutu:"
+     ],
+     [
+      "en",
+      "a long skirt and a jumper"
+     ],
+     [
+      "tr",
+      "Kaan → hair?"
+     ],
+     [
+      "en",
+      "I have got short, curly hair."
+     ],
+     [
+      "tr",
+      "Üç numaralı kutu:"
+     ],
+     [
+      "en",
+      "short, curly hair"
+     ],
+     [
+      "tr",
+      "Kaan → wear?"
+     ],
+     [
+      "en",
+      "I always wear jeans and a T-shirt."
+     ],
+     [
+      "tr",
+      "Dört numaralı kutu:"
+     ],
+     [
+      "en",
+      "jeans and a T-shirt"
+     ],
+     [
+      "tr",
+      "Kaan'ın metninde bir giysi daha geçiyor:"
+     ],
+     [
+      "en",
+      "I never wear shorts."
+     ],
+     [
+      "tr",
+      "shorts ✗ (never = asla) · yazım hatası puan kırmaz"
+     ],
+     [
+      "tr",
+      "Özet: 5 soru tipi, 5 çözüm yolu"
+     ],
+     [
+      "tr",
+      "1) Soru sözcüğü → cümleyi bul · 2) Yanlış kelimeyi bul → tam cümle"
+     ],
+     [
+      "tr",
+      "3) Tek kelime değil, tam cümle · 4) Metindeki doğru bilgi · 5) Aradığın sözcüğü tara"
+     ],
+     [
+      "tr",
+      "erayhocam.com → Sınava Hazırlık · Diğer senaryolarda görüşmek üzere!"
+     ]
+    ]
+   },
+   {
+    "yt": "e2gt-5TvOG8",
+    "tarih": "2026-12-11",
+    "slug": "6-sinif-senaryo-1",
+    "kisa": "6. sınıf · Senaryo 1",
+    "baslik": "6. Sınıf İngilizce 1. Dönem 2. Yazılı | Senaryo 1 Soru Soru Çözüm",
+    "sayfa_basligi": "6. Sınıf İngilizce 1. Dönem 2. Yazılı Senaryo 1: Soru Soru Çözüm",
+    "aciklama": "6. sınıf İngilizce 1. dönem 2. ortak yazılı hazırlık sınavı, Senaryo 1: okuma, sıklık zarfları, şimdiki zaman, örneğe bakarak yazma ve hızlı okuma sorularının soru soru çözümü.",
+    "maddeler": [
+     "1. soru · Okuma (Simge's Week): soru sözcüğüne bak, metinde o cümleyi bul",
+     "2. soru · Sıklık zarfları (Recep's Week): işaretleri say → always / usually / sometimes / never + fiil-s",
+     "3. soru · Şimdi ne yapıyorlar? (A Lesson in the Garden): her zamanki iş ✗, şu anki iş (-ing) ✓",
+     "4. soru · Örneğe bakarak yazma (Serkan): örnek metni kalıp olarak kullan",
+     "5. soru · Hızlı okuma (Leyla, Melis, Tarık): yalnız aradığın sözcüğü tara"
+    ],
+    "sinav": "/sinav/6-y2s1/",
+    "sure": 848,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      37,
+      "1. Soru · Okuma (Simge's Week)"
+     ],
+     [
+      237,
+      "2. Soru · Sıklık zarfları (Recep's Week)"
+     ],
+     [
+      383,
+      "3. Soru · Şimdiki zaman (A Lesson in the Garden)"
+     ],
+     [
+      572,
+      "4. Soru · Örneğe bakarak yazma (Serkan)"
+     ],
+     [
+      709,
+      "5. Soru · Hızlı okuma (Leyla, Melis, Tarık)"
+     ],
+     [
+      808,
+      "Özet"
+     ]
+    ],
+    "sorular": [],
+    "resim": "yazili-6-sinif-senaryo-1",
+    "metin": [
+     [
+      "tr",
+      "6. Sınıf · 1. Dönem 2. Yazılı · Senaryo 1 — soru soru çözüm"
+     ],
+     [
+      "tr",
+      "5. ve 6. sınıf: sorular MEB havuzundan · yalnız 2 soru öğretmenden"
+     ],
+     [
+      "tr",
+      "Aynı sorular çıkmaz → önemli olan SORU TİPİNİ çözme yolu"
+     ],
+     [
+      "tr",
+      "5 soru · 100 puan · ⏸ Önce sen çöz, sonra izle"
+     ],
+     [
+      "tr",
+      "1. Soru · Okuma · 24 puan"
+     ],
+     [
+      "en",
+      "Read the text and answer the questions."
+     ],
+     [
+      "tr",
+      "Bu soru ne istiyor? Metni oku → soruları cevapla. Anahtar: SORU SÖZCÜĞÜ"
+     ],
+     [
+      "en",
+      "Where, who, when, what."
+     ],
+     [
+      "tr",
+      "Soru sözcüğü → ne arıyoruz? → metinde o cümleyi bul"
+     ],
+     [
+      "en",
+      "Hi, I'm Simge. I am the leader of class 6B."
+     ],
+     [
+      "en",
+      "Every morning, I greet our teacher at the door."
+     ],
+     [
+      "en",
+      "Then I give the instructions to my classmates."
+     ],
+     [
+      "en",
+      "On Mondays, there is an assembly in the school garden."
+     ],
+     [
+      "en",
+      "Our headmaster, Mr Yavuz, gives a speech and we sing the National Anthem."
+     ],
+     [
+      "en",
+      "On Thursdays, I volunteer in the library after the lessons."
+     ],
+     [
+      "en",
+      "I help the students with the books."
+     ],
+     [
+      "tr",
+      "⏸ Videoyu durdur, önce sen çöz!"
+     ],
+     [
+      "en",
+      "a) What do the students sing at the assembly?"
+     ],
+     [
+      "tr",
+      "What = ne → törende NE söylüyorlar?"
+     ],
+     [
+      "en",
+      "… we sing the National Anthem."
+     ],
+     [
+      "tr",
+      "Bulduk. Cevap:"
+     ],
+     [
+      "en",
+      "The National Anthem."
+     ],
+     [
+      "tr",
+      "Kısa cevap ✓ · Tam cümle ✓"
+     ],
+     [
+      "en",
+      "b) Where is the assembly?"
+     ],
+     [
+      "tr",
+      "Where = yer → tören NEREDE?"
+     ],
+     [
+      "en",
+      "On Mondays, there is an assembly in the school garden."
+     ],
+     [
+      "tr",
+      "Gün ✗ · Yer ✓"
+     ],
+     [
+      "en",
+      "In the school garden."
+     ],
+     [
+      "en",
+      "c) What does Simge do in the library?"
+     ],
+     [
+      "tr",
+      "What … do? = ne YAPIYOR?"
+     ],
+     [
+      "en",
+      "I help the students with the books."
+     ],
+     [
+      "tr",
+      "I help → She helps"
+     ],
+     [
+      "en",
+      "She helps the students with the books."
+     ],
+     [
+      "tr",
+      "Puan: doğru bilgi → tam puan"
+     ],
+     [
+      "en",
+      "d) Who gives a speech at the assembly?"
+     ],
+     [
+      "tr",
+      "Who = kişi → KİM konuşuyor?"
+     ],
+     [
+      "en",
+      "Our headmaster, Mr Yavuz, gives a speech …"
+     ],
+     [
+      "tr",
+      "Cevap:"
+     ],
+     [
+      "en",
+      "Mr Yavuz."
+     ],
+     [
+      "tr",
+      "Mr Yavuz ✓ · The headmaster ✓"
+     ],
+     [
+      "en",
+      "e) When does Simge volunteer in the library?"
+     ],
+     [
+      "tr",
+      "When = zaman → NE ZAMAN?"
+     ],
+     [
+      "en",
+      "On Thursdays, I volunteer in the library after the lessons."
+     ],
+     [
+      "tr",
+      "Cevap:"
+     ],
+     [
+      "en",
+      "On Thursdays."
+     ],
+     [
+      "tr",
+      "On Mondays ✗ (o, törenin günü) → sorudaki fiilin geçtiği cümleye bak"
+     ],
+     [
+      "tr",
+      "2. Soru · Sıklık zarfları · 19 puan"
+     ],
+     [
+      "en",
+      "Look at Recep's week. Write sentences. Use always, usually, sometimes or never."
+     ],
+     [
+      "tr",
+      "Bu soru ne istiyor? İşaretleri say → sıklık zarfını seç → cümle yaz"
+     ],
+     [
+      "en",
+      "always,"
+     ],
+     [
+      "tr",
+      "Dört gün:"
+     ],
+     [
+      "en",
+      "usually,"
+     ],
+     [
+      "tr",
+      "Bir ya da iki gün:"
+     ],
+     [
+      "en",
+      "sometimes,"
+     ],
+     [
+      "tr",
+      "Hiç işaret yoksa:"
+     ],
+     [
+      "en",
+      "never."
+     ],
+     [
+      "tr",
+      "Cümlenin kalıbı örnekte var:"
+     ],
+     [
+      "en",
+      "Recep never takes the bus."
+     ],
+     [
+      "tr",
+      "Recep + ZARF + fiil-s"
+     ],
+     [
+      "tr",
+      "⚠ Soruların sırası ≠ tablonun sırası · ⏸ Videoyu durdur, önce sen yaz!"
+     ],
+     [
+      "en",
+      "a) walk to school"
+     ],
+     [
+      "tr",
+      "✓ ✓ – ✓ ✓ → 4 gün"
+     ],
+     [
+      "en",
+      "usually."
+     ],
+     [
+      "tr",
+      "Cevap:"
+     ],
+     [
+      "en",
+      "Recep usually walks to school."
+     ],
+     [
+      "tr",
+      "4 gün → always ✗"
+     ],
+     [
+      "tr",
+      "Recep walks usually ✗ → Recep usually walks ✓"
+     ],
+     [
+      "en",
+      "b) greet his teacher at the door"
+     ],
+     [
+      "tr",
+      "✓ ✓ ✓ ✓ ✓ → 5 gün"
+     ],
+     [
+      "en",
+      "always."
+     ],
+     [
+      "tr",
+      "Cevap:"
+     ],
+     [
+      "en",
+      "Recep always greets his teacher at the door."
+     ],
+     [
+      "tr",
+      "Recep always greet ✗ (-s eksik → yarım puan)"
+     ],
+     [
+      "en",
+      "c) play chess at break time"
+     ],
+     [
+      "tr",
+      "– ✓ – – ✓ → 2 gün"
+     ],
+     [
+      "en",
+      "sometimes."
+     ],
+     [
+      "tr",
+      "Cevap:"
+     ],
+     [
+      "en",
+      "Recep sometimes plays chess at break time."
+     ],
+     [
+      "en",
+      "d) eat lunch in the canteen"
+     ],
+     [
+      "tr",
+      "✓ ✓ ✓ ✓ ✓ → always"
+     ],
+     [
+      "en",
+      "Recep always eats lunch in the canteen."
+     ],
+     [
+      "tr",
+      "Say → seç → ZARF + fiil-s"
+     ],
+     [
+      "tr",
+      "3. Soru · Okuma: şimdi ne yapıyorlar? · 19 puan"
+     ],
+     [
+      "en",
+      "Read the text. What are the students doing now? Complete the table."
+     ],
+     [
+      "tr",
+      "Bu soru ne istiyor? Her zamanki iş ✗ · ŞU ANKİ iş ✓"
+     ],
+     [
+      "tr",
+      "Metinde iki çeşit cümle var. Her zamanki iş geniş zamanla anlatılır; ipuçları:"
+     ],
+     [
+      "en",
+      "usually, normally."
+     ],
+     [
+      "tr",
+      "Şu anki iş ise şimdiki zamanla, yani İng takılı fiille anlatılır; ipuçları:"
+     ],
+     [
+      "en",
+      "now, today."
+     ],
+     [
+      "tr",
+      "Şimdi metni okuyalım."
+     ],
+     [
+      "en",
+      "It is Tuesday afternoon."
+     ],
+     [
+      "en",
+      "Class 6A usually has the Science lesson in the lab, but today the students are in the school garden."
+     ],
+     [
+      "en",
+      "They are doing a project about plants."
+     ],
+     [
+      "en",
+      "Ahmet usually draws pictures in the lessons, but now he is taking photos of the flowers."
+     ],
+     [
+      "en",
+      "Yasemin is counting the trees."
+     ],
+     [
+      "en",
+      "Lina normally reads silently, but today she is reading the names of the plants aloud."
+     ],
+     [
+      "en",
+      "Güneş is writing notes in her notebook."
+     ],
+     [
+      "en",
+      "Their teacher, Mr Alkan, is helping the groups."
+     ],
+     [
+      "tr",
+      "Örnek: Yasemin → counting the trees · ⏸ Videoyu durdur, önce sen dene!"
+     ],
+     [
+      "tr",
+      "1. Ahmet"
+     ],
+     [
+      "tr",
+      "Ahmet'in cümlesi: iki parça"
+     ],
+     [
+      "en",
+      "Ahmet usually draws pictures in the lessons,"
+     ],
+     [
+      "tr",
+      "usually → her zamanki iş"
+     ],
+     [
+      "en",
+      "but now he is taking photos of the flowers."
+     ],
+     [
+      "tr",
+      "now + is …-ing → şu anki iş ✓"
+     ],
+     [
+      "en",
+      "taking photos of the flowers"
+     ],
+     [
+      "tr",
+      "draws pictures ✗ (her zamanki iş → 0 puan)"
+     ],
+     [
+      "tr",
+      "2. Lina"
+     ],
+     [
+      "tr",
+      "Lina'nın cümlesi de aynı yapıda. Birinci parça:"
+     ],
+     [
+      "en",
+      "Lina normally reads silently,"
+     ],
+     [
+      "tr",
+      "normally → her zamanki iş"
+     ],
+     [
+      "en",
+      "but today she is reading the names of the plants aloud."
+     ],
+     [
+      "tr",
+      "Cevap:"
+     ],
+     [
+      "en",
+      "reading the names of the plants aloud"
+     ],
+     [
+      "tr",
+      "reads silently ✗ (her zamanki iş → 0 puan)"
+     ],
+     [
+      "tr",
+      "3. Güneş"
+     ],
+     [
+      "tr",
+      "Güneş'in cümlesi tek parça, doğrudan şu anki işi anlatıyor:"
+     ],
+     [
+      "en",
+      "Güneş is writing notes in her notebook."
+     ],
+     [
+      "tr",
+      "Cevap:"
+     ],
+     [
+      "en",
+      "writing notes in her notebook"
+     ],
+     [
+      "tr",
+      "4. Mr Alkan"
+     ],
+     [
+      "tr",
+      "Metnin son cümlesine bakıyoruz:"
+     ],
+     [
+      "en",
+      "Their teacher, Mr Alkan, is helping the groups."
+     ],
+     [
+      "tr",
+      "Cevap:"
+     ],
+     [
+      "en",
+      "helping the groups"
+     ],
+     [
+      "tr",
+      "helping the groups ✓ · He is helping the groups ✓"
+     ],
+     [
+      "tr",
+      "4. Soru · Örneğe bakarak yazma · 19 puan"
+     ],
+     [
+      "en",
+      "Read the example. Look at the card. Write Serkan's text."
+     ],
+     [
+      "tr",
+      "Bu soru ne istiyor? Örnek = KALIP · her cümle ↔ karttaki bir satır"
+     ],
+     [
+      "en",
+      "Hi, I'm Naz."
+     ],
+     [
+      "en",
+      "I study at home after dinner."
+     ],
+     [
+      "en",
+      "Firstly, I review my notes."
+     ],
+     [
+      "en",
+      "Then, I repeat the new words."
+     ],
+     [
+      "en",
+      "I never study late."
+     ],
+     [
+      "tr",
+      "Kart: Where · When · Firstly · Then · Never · ⏸ Videoyu durdur, önce sen yaz!"
+     ],
+     [
+      "en",
+      "a) Hi, I'm Serkan. …"
+     ],
+     [
+      "tr",
+      "Örnekte ikinci cümle, Naz'ın nerede ve ne zaman ders çalıştığını söylüyor:"
+     ],
+     [
+      "en",
+      "I study at home after dinner."
+     ],
+     [
+      "tr",
+      "at home → in the library · after dinner → after school"
+     ],
+     [
+      "en",
+      "I study in the library after school."
+     ],
+     [
+      "en",
+      "b) Firstly, …"
+     ],
+     [
+      "tr",
+      "Kartta ilk olarak satırına bakıyoruz:"
+     ],
+     [
+      "en",
+      "revise my lessons"
+     ],
+     [
+      "tr",
+      "Firstly, I + fiil …"
+     ],
+     [
+      "en",
+      "I revise my lessons."
+     ],
+     [
+      "tr",
+      "I revises ✗ (yarım puan) → I revise ✓"
+     ],
+     [
+      "en",
+      "c) Then, …"
+     ],
+     [
+      "tr",
+      "Then, I + karttaki bilgi"
+     ],
+     [
+      "en",
+      "I do research online."
+     ],
+     [
+      "tr",
+      "d) I …"
+     ],
+     [
+      "tr",
+      "Son satır asla satırı. Örnekteki son cümle:"
+     ],
+     [
+      "en",
+      "I never study late."
+     ],
+     [
+      "tr",
+      "I + never + fiil"
+     ],
+     [
+      "en",
+      "never study alone."
+     ],
+     [
+      "tr",
+      "never study ✓ · study never ✗"
+     ],
+     [
+      "tr",
+      "5. Soru · Hızlı okuma · 19 puan"
+     ],
+     [
+      "en",
+      "Read the texts quickly. Complete the table."
+     ],
+     [
+      "tr",
+      "Bu soru ne istiyor? Metnin tamamını okuma · yalnız aradığın sözcüğü TARA"
+     ],
+     [
+      "en",
+      "Hair, favourite."
+     ],
+     [
+      "tr",
+      "Göz gezdirme · Örnek: Leyla → long, curly · bracelet · ⏸ Videoyu durdur, önce sen doldur!"
+     ],
+     [
+      "tr",
+      "Melis → hair?"
+     ],
+     [
+      "en",
+      "I have got short, black hair."
+     ],
+     [
+      "tr",
+      "Bir numaralı kutu:"
+     ],
+     [
+      "en",
+      "short, black"
+     ],
+     [
+      "tr",
+      "Melis → favourite?"
+     ],
+     [
+      "en",
+      "My favourite thing is my small purse."
+     ],
+     [
+      "tr",
+      "İki numaralı kutu:"
+     ],
+     [
+      "en",
+      "purse"
+     ],
+     [
+      "tr",
+      "Aradaki cümleler atlandı → zaman kazandık"
+     ],
+     [
+      "tr",
+      "Tarık → hair?"
+     ],
+     [
+      "en",
+      "I have got short, wavy hair."
+     ],
+     [
+      "tr",
+      "Üç numaralı kutu:"
+     ],
+     [
+      "en",
+      "short, wavy"
+     ],
+     [
+      "tr",
+      "Tarık → favourite?"
+     ],
+     [
+      "en",
+      "My favourite things are my white trainers."
+     ],
+     [
+      "tr",
+      "Dört numaralı kutu:"
+     ],
+     [
+      "en",
+      "trainers"
+     ],
+     [
+      "tr",
+      "Yani beyaz spor ayakkabıları. Dikkat: Tarık'ın metninde sporu sevdiği de yazıyor:"
+     ],
+     [
+      "en",
+      "I love sports."
+     ],
+     [
+      "tr",
+      "sports ✗ (eşya değil) → trainers ✓"
+     ],
+     [
+      "tr",
+      "Özet: 5 soru tipi, 5 çözüm yolu"
+     ],
+     [
+      "tr",
+      "1) Soru sözcüğü → cümleyi bul · 2) İşaretleri say → ZARF + fiil-s"
+     ],
+     [
+      "tr",
+      "3) Şu anki iş (-ing) · 4) Örnek = kalıp · 5) Aradığın sözcüğü tara"
+     ],
+     [
+      "tr",
+      "erayhocam.com → Sınava Hazırlık · Diğer senaryolarda görüşmek üzere!"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "kod": "genis-zaman",
   "ad": "Geniş Zaman (Simple Present Tense)",
   "kisa": "Geniş Zaman",
