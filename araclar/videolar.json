@@ -6647,5 +6647,736 @@
     ]
    }
   ]
+ },
+ {
+  "kod": "siklik-zarflari",
+  "ad": "Sıklık Zarfları (Adverbs of Frequency)",
+  "kisa": "Sıklık Zarfları",
+  "aciklama": "Sıklık zarfları dört kısa videoda: always, usually, normally, often, sometimes, rarely, seldom, never; zarfın cümledeki yeri (fiilden önce, am / is / are'dan sonra); How often …? sorusu ve cevapları (once, twice, three times) ve 5 soruluk alıştırma. Örnek cümlelerin Türkçesi ekranda.",
+  "liste": "PLF8TCFFUSi-s",
+  "konular": [
+   "/ingilizce/5-sinif/personal-life/siklik-zarflari-ve-how-often/",
+   "/ingilizce/6-sinif/school-life/siklik-zarflari-ne-siklikla/",
+   "/ingilizce/6-sinif/classroom-life/siklik-zarflari-kelime-sirasi-ve-how-often/",
+   "/ingilizce/7-sinif/appearance-and-personality/kisiligi-davranisla-anlatmak-siklik-zarflari/",
+   "/ingilizce/8-sinif/teen-life/ergen-rutinleri-siklik-zarflari-rarely-seldom-dahil/"
+  ],
+  "videolar": [
+   {
+    "yt": "VVmKx-u9iO4",
+    "tarih": "2026-12-12",
+    "slug": "1-always-usually-often-sometimes-never",
+    "kisa": "always, usually, often, sometimes, never",
+    "baslik": "Adverbs of Frequency (Sıklık Zarfları) 1: always, usually, often, sometimes, never",
+    "sayfa_basligi": "Sıklık Zarfları: always, usually, normally, often, sometimes, rarely, never — Video Ders 1",
+    "aciklama": "Sıklık zarfları ve anlamları yüzdeleriyle: always (%100), usually = normally, often, sometimes, rarely = seldom, never (%0). Haftalık takvimle, formül Özne + zarf + fiil. Sonda mini soru.",
+    "maddeler": [
+     "I walk to school. → I always walk to school.",
+     "always %100 · usually = normally · often · sometimes",
+     "rarely = seldom (nadiren) · never %0 (asla)",
+     "Formül: Özne + SIKLIK ZARFI + Fiil + devamı",
+     "I normally get up at seven. My dad rarely watches TV."
+    ],
+    "sure": 98,
+    "bolumler": [
+     [
+      0,
+      "Giriş: ne sıklıkla?"
+     ],
+     [
+      16,
+      "Zarflar ve yüzdeleri"
+     ],
+     [
+      52,
+      "Formül: ÖZNE + ZARF + FİİL"
+     ],
+     [
+      69,
+      "Mini soru"
+     ],
+     [
+      86,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "I ___ brush my teeth before bed. Every night!",
+      "ops": [
+       "never",
+       "always",
+       "sometimes"
+      ],
+      "a": 1,
+      "why": "Her gece yapıyor → %100 → always."
+     }
+    ],
+    "resim": "siklik-1-always-usually-often-sometimes-never",
+    "metin": [
+     [
+      "tr",
+      "Yeni seri: SIKLIK ZARFLARI"
+     ],
+     [
+      "tr",
+      "Önce sade bir cümle:"
+     ],
+     [
+      "en",
+      "I walk to school."
+     ],
+     [
+      "tr",
+      "Ne sıklıkla? → fiilin önüne tek bir kelime"
+     ],
+     [
+      "en",
+      "I always walk to school."
+     ],
+     [
+      "tr",
+      "%100 · her zaman"
+     ],
+     [
+      "en",
+      "always"
+     ],
+     [
+      "tr",
+      "Genellikle:"
+     ],
+     [
+      "en",
+      "usually"
+     ],
+     [
+      "tr",
+      "genellikle (aynı anlam)"
+     ],
+     [
+      "en",
+      "usually = normally"
+     ],
+     [
+      "tr",
+      "Sık sık:"
+     ],
+     [
+      "en",
+      "often"
+     ],
+     [
+      "tr",
+      "Bazen:"
+     ],
+     [
+      "en",
+      "sometimes"
+     ],
+     [
+      "tr",
+      "nadiren"
+     ],
+     [
+      "en",
+      "rarely = seldom"
+     ],
+     [
+      "tr",
+      "%0 · asla"
+     ],
+     [
+      "en",
+      "never"
+     ],
+     [
+      "tr",
+      "Hepsini sırayla söyleyelim:"
+     ],
+     [
+      "en",
+      "always → usually = normally → often → sometimes → rarely → never"
+     ],
+     [
+      "tr",
+      "ÖZNE + SIKLIK ZARFI + FİİL + DEVAMI"
+     ],
+     [
+      "en",
+      "I normally get up at seven."
+     ],
+     [
+      "en",
+      "We often play football after school."
+     ],
+     [
+      "en",
+      "My sister sometimes reads comics."
+     ],
+     [
+      "en",
+      "My dad rarely watches TV."
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "I always brush my teeth before bed. Every night!"
+     ],
+     [
+      "tr",
+      "Evet! Her gece → %100 →"
+     ],
+     [
+      "en",
+      "always."
+     ],
+     [
+      "tr",
+      "Özetle: ÖZNE + SIKLIK ZARFI + FİİL. Sırada: zarfın cümledeki yeri"
+     ]
+    ]
+   },
+   {
+    "yt": "3hf6Ni1CSdQ",
+    "tarih": "2026-12-12",
+    "slug": "2-cumledeki-yeri",
+    "kisa": "zarfın cümledeki yeri",
+    "baslik": "Sıklık Zarfları 2: Cümledeki Yeri | He usually plays · She is always late",
+    "sayfa_basligi": "Sıklık Zarflarının Cümledeki Yeri: fiilden önce, am / is / are'dan sonra — Video Ders 2",
+    "aciklama": "Sıklık zarfı nereye gelir? Fiil varsa fiilden önce (He usually plays), am / is / are varsa onlardan sonra (She is always late); never cümleye olumsuzluğu kendisi verir. Sonda mini soru.",
+    "maddeler": [
+     "Fiil varsa: ZARF + FİİL → He usually plays football.",
+     "am / is / are varsa: am / is / are + ZARF → She is always late.",
+     "My father is usually at home on Sundays.",
+     "never = asla → cümle olumlu: I never eat fish."
+    ],
+    "sure": 86,
+    "bolumler": [
+     [
+      0,
+      "Giriş: zarf nereye gelir?"
+     ],
+     [
+      13,
+      "Kural 1: ZARF + FİİL"
+     ],
+     [
+      26,
+      "Kural 2: am / is / are + ZARF"
+     ],
+     [
+      44,
+      "never: cümle olumlu"
+     ],
+     [
+      54,
+      "Mini soru"
+     ],
+     [
+      71,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "My brother ___ hungry after school.",
+      "ops": [
+       "is always",
+       "always is",
+       "always"
+      ],
+      "a": 0,
+      "why": "Cümlede is var → zarf is'ten sonra gelir → is always."
+     }
+    ],
+    "resim": "siklik-2-cumledeki-yeri",
+    "metin": [
+     [
+      "tr",
+      "Geçen derste sıklık zarflarını öğrendik:"
+     ],
+     [
+      "en",
+      "always, usually, normally, often, sometimes, rarely, never"
+     ],
+     [
+      "tr",
+      "Zarf cümlenin neresine gelir?"
+     ],
+     [
+      "tr",
+      "1) ZARF + FİİL"
+     ],
+     [
+      "en",
+      "He plays football."
+     ],
+     [
+      "tr",
+      "Zarf, fiilin hemen önüne girer:"
+     ],
+     [
+      "en",
+      "He usually plays football."
+     ],
+     [
+      "tr",
+      "2) am / is / are + ZARF"
+     ],
+     [
+      "en",
+      "am / is / are"
+     ],
+     [
+      "tr",
+      "varsa, zarf onlardan sonra gelir. Sade cümle:"
+     ],
+     [
+      "en",
+      "She is late."
+     ],
+     [
+      "tr",
+      "Zarf, onlardan hemen sonra girer:"
+     ],
+     [
+      "en",
+      "She is always late."
+     ],
+     [
+      "en",
+      "My father is usually at home on Sundays."
+     ],
+     [
+      "tr",
+      "never = asla → cümle olumlu kurulur"
+     ],
+     [
+      "en",
+      "I never eat fish."
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "My brother is always hungry after school."
+     ],
+     [
+      "tr",
+      "Evet! is var → is + ZARF →"
+     ],
+     [
+      "en",
+      "is"
+     ],
+     [
+      "tr",
+      "var; zarf ondan sonra gelir:"
+     ],
+     [
+      "en",
+      "is always"
+     ],
+     [
+      "tr",
+      "Özetle: ZARF + FİİL · am / is / are + ZARF. Sırada:"
+     ],
+     [
+      "en",
+      "How often?"
+     ]
+    ]
+   },
+   {
+    "yt": "8cpA21aLl0I",
+    "tarih": "2026-12-12",
+    "slug": "3-how-often",
+    "kisa": "How often …? ve cevapları",
+    "baslik": "Sıklık Zarfları 3: How often …? | once a week, twice a month, three times",
+    "sayfa_basligi": "How often …? Sıklık Sorma ve Cevaplar: once, twice, three times — Video Ders 3",
+    "aciklama": "How often + do / does + özne + fiil …? sorusu adım adım; cevapta sıklık zarfı ya da every day, once a week, twice a month, three times a year. Sonda mini soru.",
+    "maddeler": [
+     "Formül: How often + do / does + Özne + Fiil …?",
+     "How often do you play basketball? How often does she go swimming?",
+     "Cevap 1: I sometimes play basketball.",
+     "Cevap 2: every day · once a week · twice a month · three times a year",
+     "Kaç kez ifadesi cümlenin sonuna gelir: I go swimming twice a week."
+    ],
+    "sure": 84,
+    "bolumler": [
+     [
+      0,
+      "Giriş: How often?"
+     ],
+     [
+      5,
+      "Soruyu adım adım kurmak"
+     ],
+     [
+      22,
+      "Cevaplar: zarf ya da kaç kez"
+     ],
+     [
+      50,
+      "Mini soru"
+     ],
+     [
+      72,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "A: How ___ do you visit your grandparents?  B: Once a month.",
+      "ops": [
+       "many",
+       "much",
+       "often"
+      ],
+      "a": 2,
+      "why": "Cevap ayda bir kez → sıklık soruluyor → How often. How much = ne kadar, How many = kaç tane."
+     }
+    ],
+    "resim": "siklik-3-how-often",
+    "metin": [
+     [
+      "tr",
+      "Bir işi ne sıklıkla yaptığını sormak için şu kalıbı kullanırız:"
+     ],
+     [
+      "en",
+      "How often?"
+     ],
+     [
+      "tr",
+      "Soru adım adım"
+     ],
+     [
+      "en",
+      "You play basketball."
+     ],
+     [
+      "tr",
+      "How often + do / does + ÖZNE + FİİL?"
+     ],
+     [
+      "en",
+      "How often do you play basketball?"
+     ],
+     [
+      "tr",
+      "he / she / it → does"
+     ],
+     [
+      "en",
+      "How often does she go swimming?"
+     ],
+     [
+      "tr",
+      "Cevap 1: sıklık zarfı"
+     ],
+     [
+      "en",
+      "I sometimes play basketball."
+     ],
+     [
+      "tr",
+      "Cevap 2: kaç kez?"
+     ],
+     [
+      "en",
+      "every day"
+     ],
+     [
+      "tr",
+      "Haftada bir kez:"
+     ],
+     [
+      "en",
+      "once a week"
+     ],
+     [
+      "tr",
+      "Ayda iki kez:"
+     ],
+     [
+      "en",
+      "twice a month"
+     ],
+     [
+      "tr",
+      "3 ve fazlası → SAYI + times"
+     ],
+     [
+      "en",
+      "three times a year"
+     ],
+     [
+      "tr",
+      "kaç kez → cümlenin sonunda"
+     ],
+     [
+      "en",
+      "I go swimming twice a week."
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "How often do you visit your grandparents? Once a month."
+     ],
+     [
+      "tr",
+      "Evet! Ayda bir kez → sıklık →"
+     ],
+     [
+      "en",
+      "often"
+     ],
+     [
+      "tr",
+      "How much = ne kadar · How many = kaç tane ✗"
+     ],
+     [
+      "tr",
+      "Özetle: How often …? → zarf ya da once / twice / SAYI + times. Sırada: alıştırma!"
+     ]
+    ]
+   },
+   {
+    "yt": "UwGe4FmklbI",
+    "tarih": "2026-12-12",
+    "slug": "4-alistirma-ve-cozum",
+    "kisa": "5 soruluk alıştırma ve çözüm",
+    "baslik": "Adverbs of Frequency: Alıştırma ve Çözüm | 5 Soruda Sıklık Zarfları",
+    "sayfa_basligi": "Sıklık Zarfları Alıştırma ve Çözüm: 5 Soru — Video Ders 4",
+    "aciklama": "Sıklık zarflarını 5 soruda test et: hangi zarf, is always, often go, How often ve three times. Çözümleriyle.",
+    "maddeler": [
+     "Vejetaryen → et yemez → never",
+     "is var → is always",
+     "Fiil var → often go",
+     "Every Saturday → How often?",
+     "Üç kez → three times"
+    ],
+    "sure": 111,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      16,
+      "1. soru: hangi zarf?"
+     ],
+     [
+      35,
+      "2. soru: is + zarf"
+     ],
+     [
+      48,
+      "3. soru: zarf + fiil"
+     ],
+     [
+      65,
+      "4. soru: How often?"
+     ],
+     [
+      83,
+      "5. soru: kaç kez?"
+     ],
+     [
+      97,
+      "Cevap anahtarı"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "Sara ___ eats meat. She is a vegetarian.",
+      "ops": [
+       "always",
+       "usually",
+       "never"
+      ],
+      "a": 2,
+      "why": "Vejetaryen → et yemez → %0 → never. never olumsuzluğu kendisi verir, cümle olumlu kalır."
+     },
+     {
+      "q": "Our teacher ___ kind to us.",
+      "ops": [
+       "is always",
+       "always is",
+       "always"
+      ],
+      "a": 0,
+      "why": "Cümlede is var → zarf is'ten sonra → is always."
+     },
+     {
+      "q": "We ___ to the cinema on Fridays.",
+      "ops": [
+       "go often",
+       "often go",
+       "often"
+      ],
+      "a": 1,
+      "why": "Fiil var → zarf fiilden önce → often go."
+     },
+     {
+      "q": "A: How ___ do you clean your room?  B: Every Saturday.",
+      "ops": [
+       "much",
+       "often",
+       "many"
+      ],
+      "a": 1,
+      "why": "Cevap her cumartesi → sıklık → How often. How much = ne kadar, How many = kaç tane."
+     },
+     {
+      "q": "I go to the gym three ___ a week.",
+      "ops": [
+       "times",
+       "time",
+       "twice"
+      ],
+      "a": 0,
+      "why": "Üç kez → SAYI + times (çoğul). twice = iki kez."
+     }
+    ],
+    "resim": "siklik-4-alistirma-ve-cozum",
+    "metin": [
+     [
+      "tr",
+      "Bu seride sıklık zarflarını ve sıklık sorusunu öğrendik:"
+     ],
+     [
+      "en",
+      "always, usually, sometimes, never, How often?"
+     ],
+     [
+      "tr",
+      "Şimdi sıra alıştırmada!"
+     ],
+     [
+      "tr",
+      "Beş soru var. Her soruda üç saniyen olacak; istersen videoyu durdurup düşün!"
+     ],
+     [
+      "tr",
+      "Birinci soru!"
+     ],
+     [
+      "en",
+      "Sara never eats meat. She is a vegetarian."
+     ],
+     [
+      "tr",
+      "vejetaryen → et yemez → %0 →"
+     ],
+     [
+      "en",
+      "never."
+     ],
+     [
+      "tr",
+      "never eats ✓ (cümle olumlu)"
+     ],
+     [
+      "tr",
+      "İkinci soru!"
+     ],
+     [
+      "en",
+      "Our teacher is always kind to us."
+     ],
+     [
+      "tr",
+      "is var → is + ZARF →"
+     ],
+     [
+      "en",
+      "is"
+     ],
+     [
+      "tr",
+      "var; zarf ondan sonra gelir:"
+     ],
+     [
+      "en",
+      "is always"
+     ],
+     [
+      "tr",
+      "Üçüncü soru!"
+     ],
+     [
+      "en",
+      "We often go to the cinema on Fridays."
+     ],
+     [
+      "tr",
+      "fiil var → ZARF + FİİL →"
+     ],
+     [
+      "en",
+      "often go"
+     ],
+     [
+      "tr",
+      "go often ✗"
+     ],
+     [
+      "tr",
+      "Dördüncü soru!"
+     ],
+     [
+      "en",
+      "How often do you clean your room? Every Saturday."
+     ],
+     [
+      "tr",
+      "her cumartesi → sıklık →"
+     ],
+     [
+      "en",
+      "How often?"
+     ],
+     [
+      "tr",
+      "How much = ne kadar · How many = kaç tane ✗"
+     ],
+     [
+      "tr",
+      "Beşinci soru!"
+     ],
+     [
+      "en",
+      "I go to the gym three times a week."
+     ],
+     [
+      "tr",
+      "üç kez → SAYI + times →"
+     ],
+     [
+      "en",
+      "three times."
+     ],
+     [
+      "tr",
+      "Kaç doğru yaptın? Yanlışın varsa o dersi bir kez daha izle."
+     ],
+     [
+      "tr",
+      "Sıklık zarfları serisi burada bitti. Bir sonraki seride görüşmek üzere!"
+     ]
+    ]
+   }
+  ]
  }
 ]
