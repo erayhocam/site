@@ -44,6 +44,12 @@ do $$ begin
   end if;
 end $$;
 
+-- Ad düzeltme: "ZEYNEP" → "Zeynep", "IŞIL" → "Işıl", "İREM" → "İrem" (Türkçe büyük/küçük harf)
+create or replace function public._ad_duzgun(p text) returns text language sql immutable as $$
+  select case when coalesce(p, '') = '' then '' else
+    upper(replace(replace(left(p, 1), 'i', 'İ'), 'ı', 'I')) || lower(replace(replace(substr(p, 2), 'I', 'ı'), 'İ', 'i')) end;
+$$;
+
 -- ---------- öğretmen ----------
 -- Gönder: p_nolar okul numaraları; metindeki {ad} her öğrencinin adıyla değişir. Dönen: gönderilen sayı (null = oturum yok).
 create or replace function public.ogretmen_mesaj_gonder(p_token text, p_nolar text[], p_metin text, p_tur text default null) returns int
@@ -55,7 +61,7 @@ begin
   if p_metin = '' or length(p_metin) > 600 or coalesce(array_length(p_nolar, 1), 0) = 0 or array_length(p_nolar, 1) > 400 then return 0; end if;
   delete from public.ogrenci_mesaj where gonderildi < now() - interval '120 days';
   insert into public.ogrenci_mesaj (ogrenci_no, metin, tur)
-  select s.no, replace(p_metin, '{ad}', coalesce(nullif(split_part(trim(s.ad), ' ', 1), ''), '')), left(nullif(trim(coalesce(p_tur, '')), ''), 30)
+  select s.no, replace(p_metin, '{ad}', public._ad_duzgun(split_part(trim(s.ad), ' ', 1))), left(nullif(trim(coalesce(p_tur, '')), ''), 30)
     from (select distinct on (ltrim(o."Öğrenci No", '0')) ltrim(o."Öğrenci No", '0') as no, o."Ad Soyad" as ad
             from public."Sonuçlar" o
            where ltrim(o."Öğrenci No", '0') in (select ltrim(trim(x), '0') from unnest(p_nolar) x)) s;
@@ -150,6 +156,7 @@ begin
   return found;
 end $$;
 
+revoke all on function public._ad_duzgun(text) from public, anon;
 revoke all on function public.ogretmen_mesaj_gonder(text, text[], text, text) from public;
 revoke all on function public.ogretmen_mesajlar(text, int) from public;
 revoke all on function public.ogretmen_mesaj_sil(text, bigint) from public;

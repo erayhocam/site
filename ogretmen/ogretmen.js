@@ -1043,6 +1043,7 @@
     $s.innerHTML = '<button type="button" data-bolum="/" class="ev' + (etkin === '/' ? ' on' : '') + '"' + (etkin === '/' ? ' aria-current="page"' : '') + ' title="Öğretmen paneli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>Panel</span></button>' +
       BOLUMLER.map(function (b) { return dugme(b); }).join('') + '<span class="ayrac" aria-hidden="true"></span>' + AYRINTILAR.map(function (b) { return dugme(b, true); }).join('');
     $s.hidden = false;
+    $s.classList.remove('dar'); if ($s.scrollWidth > $s.clientWidth + 1) $s.classList.add('dar');   // sığmıyorsa sıkıştır; yine sığmazsa kaydırılır
     var on = $s.querySelector('.on'); if (on && $s.scrollWidth > $s.clientWidth) $s.scrollLeft = Math.max(0, on.offsetLeft - 40);   // dar ekranda açık bölüm görünsün
     $s.querySelectorAll('[data-bolum]').forEach(function (b) { b.onclick = function () { bolumAc(b.dataset.bolum); }; });
   }
@@ -1408,6 +1409,7 @@
     if (geriDondu && KAYDIR[r] != null) { var y = KAYDIR[r]; setTimeout(function () { window.scrollTo(0, y); }, 0); }
   }
   window.addEventListener('popstate', function () { yonlendir(true); });
+  window.addEventListener('resize', function () { var $s = document.getElementById('bolumler'); if ($s && !$s.hidden) { $s.classList.remove('dar'); if ($s.scrollWidth > $s.clientWidth + 1) $s.classList.add('dar'); } });
 
   menuCiz();
   if (token) ana(); else girisGoster();
