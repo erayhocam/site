@@ -1,6 +1,6 @@
 -- 📈 Alıştırmalar · İlerlemem (erayhocam.com/calisma/#/ilerleme). Veli veritabanında çalışır; yeniden çalıştırılabilir.
 --   docker exec -i <veli-db> psql -U postgres -d veli -v ON_ERROR_STOP=1 < ilerleme_sema.sql
--- Öğrenci yalnız kendi oturumuyla (ogrenci_giris belirteci) kendi çalıştığı günleri görür: son 35 gün, Türkiye saatiyle.
+-- Öğrenci yalnız kendi oturumuyla (ogrenci_giris belirteci) kendi çalıştığı günleri görür (bütün günler; takvim son 35 günü gösterir), Türkiye saatiyle.
 -- (Tema/etkinlik bazında en iyi puanlar zaten ogrenci_ilerleme ile geliyor.)
 
 create or replace function public.ogrenci_gunler(p_token text) returns json
@@ -13,7 +13,7 @@ begin
     'gunler', coalesce((select json_agg(x order by x.gun) from (
         select (zaman at time zone 'Europe/Istanbul')::date as gun, count(*) as n
           from public.calisma_kayit
-         where ogrenci_no = v_no and zaman > now() - interval '36 days'
+         where ogrenci_no = v_no   -- 13.12.2026: bütün günler (🏅 seri rozetleri); takvim yalnız son 5 haftayı çizer
          group by 1) x), '[]'::json),
     'ilk', (select min(zaman) from public.calisma_kayit where ogrenci_no = v_no));
 end $$;

@@ -567,8 +567,9 @@ def tema_govde(t, K, G, kyollar, onceki, sonraki):
              f'<a href="{e(kelime_yol(t))}">kelime listesi</a> ({kelime_say} kelime ve kalıp, Türkçe anlamlarıyla), çalışma kâğıtları ve oyunlar.</p>'
              '<div class="cl-dugmeler">'
              + dugme(kelime_yol(t), "📖 Kelime listesi", "kucuk")
+             + dugme(ozet_yol(t), "📄 Tema özeti (tek sayfa)", "petrol kucuk")
              + dugme(f"/calisma/#/t/{kod}/kelime", "🔤 Kelime alıştırmaları", "ikincil kucuk")
-             + dugme(f"/calisma/#/t/{kod}/kagit", "📝 Çalışma kâğıtları", "petrol kucuk")
+             + dugme(f"/calisma/#/t/{kod}/kagit", "📝 Çalışma kâğıtları", "ikincil kucuk")
              + dugme(f"/calisma/#/t/{kod}/oyun", "🎮 Oyunlar", "ikincil kucuk")
              + "</div></div>")
     # dil bilgisi
@@ -641,6 +642,148 @@ def pdf_bag(t, metin="📄 PDF"):
     ad = f'Eray Hocam - {t["sinif"]}. Sınıf {baslik_harf(t["title"])} Kelimeleri.pdf'
     return (f'<a class="ig-ks-pdf" href="/kelimeler/pdf/{kelime_pdf_ad(t)}.pdf?v={t["_kozet"]}" download="{e(ad)}" '
             f'aria-label="{e(baslik_harf(t["title"]))} kelimeleri — PDF indir">{metin}</a>')
+
+
+# 📄 Tema özeti (13.12.2026): her tema için tek sayfalık tekrar kâğıdı. İçerik gramer.json ve kelime.json'dan kendiliğinden
+#    gelir (hedef konular: kalıp, kural, örnek · temaya özgü kelimeler · sık yapılan hatalar · 4 soruluk mini test).
+#    Sayfa /ingilizce/<sınıf>-sinif/<tema>/ozet/, PDF'i /ozetler/<sınıf>-sinif-<tema>.pdf (araclar/ozet_pdf.py basar).
+#    PDF bağlantısında ?v= yok: nginx PDF'leri no-cache verir (tarayıcı her seferinde sorar), ek koyunca Google kopya sayıyordu.
+OZET_GENEL = {"Nouns", "Verbs", "Adjectives", "Adverbs & Others", "Phrases", "Task Words", "Useful Expressions", "Blogs & E-mails"}
+OZET_KELIME = 25
+
+
+def ozet_yol(t):
+    return f"/ingilizce/{t['sinif']}-sinif/{slug(t['title'])}/ozet/"
+
+
+def ozet_pdf_ad(t):
+    return f"{t['sinif']}-sinif-{slug(t['title'])}"
+
+
+def ozet_pdf_bag(t, metin="📄 PDF olarak kaydet", tur="petrol kucuk"):
+    ad = f'Eray Hocam - {t["sinif"]}. Sınıf {baslik_harf(t["title"])} Konu Özeti.pdf'
+    return f'<a class="cl-dugme {tur}" href="/ozetler/{ozet_pdf_ad(t)}.pdf" download="{e(ad)}">{metin}</a>'
+
+
+def _anah(w):
+    return w.lower().replace("’", "'").strip()
+
+
+def ozet_kelimeler(K):
+    """Temaya özgü kelime gruplarından, her grup KENDİ İÇİNDE BİR ARADA ve sırasıyla: [(grup, [kelimeler])].
+    Toplam en çok OZET_KELIME kelime; yer gruplara büyüklükleriyle orantılı (her gruba en az 3) paylaştırılır.
+    (13.12.2026: önce gruplardan sırayla birer kelime alınıyordu, sayılarla iyelik sıfatları karışıyordu.)"""
+    ozel = [c for c in K if c["cat"] not in OZET_GENEL] or [c for c in K if c["cat"] == "Useful Expressions"]
+    ozel = [c for c in ozel if c["words"]][:4]
+    toplam = sum(len(c["words"]) for c in ozel) or 1
+    yer = OZET_KELIME - len(ozel)   # grup başlıkları da birer satır: kelime + başlık en çok OZET_KELIME (tek sayfa)
+    pay = [max(3, round(yer * len(c["words"]) / toplam)) for c in ozel]
+    while sum(pay) > yer and max(pay) > 3:
+        pay[pay.index(max(pay))] -= 1
+    gruplar, goruldu = [], set()
+    for c, n in zip(ozel, pay):
+        l = []
+        for w in c["words"]:
+            if len(l) >= n:
+                break
+            if _anah(w[0]) not in goruldu:
+                goruldu.add(_anah(w[0])); l.append(w)
+        if l:
+            gruplar.append((c, l))
+    kalan = OZET_KELIME - sum(len(l) + 1 for _, l in gruplar) - 1   # yeni grubun başlığı da yer kaplar
+    if kalan >= 3:   # az kelimeli temalar: kalıp ifadelerle tamamla (ayrı grup olarak)
+        for c in K:
+            if c["cat"] in ("Useful Expressions", "Phrases") and all(c is not g for g, _ in gruplar):
+                l = [w for w in c["words"] if _anah(w[0]) not in goruldu][:kalan]
+                if l:
+                    gruplar.append((c, l)); kalan -= len(l) + 1
+                if kalan < 3:
+                    break
+    return gruplar
+
+
+def ozet_test(t, hedef):
+    """Mini test: konulardan sırayla 4 soru. Doğru seçeneğin yeri sıralara dengeli ve desensiz dağılır
+    (hep a ya da a-b-a-b olmasın; kullanıcı kuralı 09.12.2026). Tema koduyla belirlenir, her üretimde aynı çıkar."""
+    import random
+    havuz, j = [], 0
+    while len(havuz) < 4 and any(j < len(k.get("quick", [])) for k in hedef):
+        for k in hedef:
+            if j < len(k.get("quick", [])) and len(havuz) < 4:
+                havuz.append(k["quick"][j])
+        j += 1
+    r = random.Random("ozet-" + t["kod"])
+    while True:
+        sira = [0, 1, 2, r.randrange(3)]
+        r.shuffle(sira)
+        if not (sira[0] == sira[2] and sira[1] == sira[3]) and len(set(sira)) == 3:
+            break
+    sorular = []
+    for q, hedef_yer in zip(havuz, sira):
+        ops = list(q["ops"]); dogru = ops.pop(q["a"])
+        yer = min(hedef_yer, len(ops))
+        ops.insert(yer, dogru)
+        sorular.append((q["q"], ops, yer))
+    return sorular
+
+
+def ozet_govde(t, K, G, kyollar, onceki, sonraki):
+    sinif, no = t["sinif"], t["no"]
+    ad = baslik_harf(t["title"])
+    hedef = [(i, k) for i, k in enumerate(G["topics"]) if k["group"] == "hedef"]
+    diger = [(i, k) for i, k in enumerate(G["topics"]) if k["group"] != "hedef"]
+    kural_say = 3 if len(hedef) <= 3 else 2 if len(hedef) <= 5 else 1   # tek sayfayı doldursun, taşmasın (ozet_pdf.py denetler)
+    ornek_say = 2 if len(hedef) <= 3 else 1
+    p = ['<div class="ig-bas eh-cam oz-bas">'
+         f'<span class="gr-kucuk">{sinif}. Sınıf İngilizce · {no}. Tema · Konu özeti</span>'
+         '<span class="oz-rozet">erayhocam.com</span>'
+         f'<h1>{e(ad)} Konu Özeti <small>({e(t["titleTr"])})</small></h1>'
+         '<p class="oz-tanit">Temanın dil bilgisi konuları, önemli kelimeleri, sık yapılan hatalar ve 4 soruluk mini test tek sayfada. '
+         'Sınavdan önce tekrar etmek için yazdır ya da PDF olarak kaydet.</p>'
+         '<div class="cl-dugmeler">' + ozet_pdf_bag(t)
+         + '<button class="cl-dugme ikincil kucuk" type="button" data-yazdir>🖨 Yazdır</button>'
+         + dugme(ozet_yol(t)[:-len("ozet/")], "📘 Konu anlatımı", "ikincil kucuk")
+         + dugme(kelime_yol(t), "📖 Kelime listesi", "ikincil kucuk")
+         + "</div></div>"]
+    p.append('<div class="oz-kagit eh-cam"><section class="oz-gramer" aria-label="Dil bilgisi">')
+    for n, (i, k) in enumerate(hedef, 1):
+        p.append(f'<div class="oz-konu"><h2><span class="oz-no" style="--renk:{e(t["color"])}">{n}</span>'
+                 f'<a href="{e(kyollar[i])}">{e(k["tr"])}</a></h2>'
+                 + (f'<p class="oz-kalip">{md(k["en"])}</p>' if k.get("en") else "")
+                 + "<ul>" + "".join(f"<li>{md(x)}</li>" for x in k.get("rules", [])[:kural_say]) + "</ul>"
+                 + "".join(f'<p class="oz-ornek"><span lang="en">{md(x[0])}</span> <span class="oz-tr">{md(x[1])}</span></p>'
+                           for x in k.get("examples", [])[:ornek_say] if len(x) > 1)
+                 + "</div>")
+    if diger:
+        p.append('<p class="oz-diger"><b>Bu temada ayrıca:</b> ' + " · ".join(
+            f'<a href="{e(kyollar[i])}">{e(duz(k["tr"]))}</a>' + (" (tekrar)" if k["group"] == "tekrar" else "") for i, k in diger) + "</p>")
+    p.append('</section><div class="oz-alt">')
+    # kelimeler
+    W = ozet_kelimeler(K)
+    p.append('<section class="oz-kutu oz-kelime"><h2>🔤 Önemli kelimeler</h2><table><tbody>'
+             + "".join(f'<tr class="oz-grup"><th colspan="2"><span class="oz-ikon">{e(c.get("icon", ""))} </span>{e(c["cat"])} <small>{e(c["tr"])}</small></th></tr>'
+                       + "".join(f'<tr><td lang="en">{e(w[0])}</td><td>{e(w[1])}</td></tr>' for w in l) for c, l in W)
+             + f'</tbody></table><p class="oz-dip">Bütün liste: {sum(len(c["words"]) for c in K)} kelime · <a href="{e(kelime_yol(t))}">kelime listesi</a></p></section>')
+    # hatalar
+    H = [(k["mistakes"][0]) for _, k in hedef if k.get("mistakes")][:6]
+    p.append('<section class="oz-kutu oz-hata"><h2>⚠️ Sık yapılan hatalar</h2><ul>'
+             + "".join(f'<li><s lang="en">{e(duz(m[0]))}</s> <span lang="en">✓ {md(m[1])}</span>'
+                       + (f'<small>{md(m[2])}</small>' if len(m) > 2 and m[2] else "") + "</li>" for m in H)
+             + "</ul></section>")
+    # mini test
+    S = ozet_test(t, [k for _, k in hedef])
+    harf = "abcd"
+    p.append('<section class="oz-kutu oz-test"><h2>✅ Mini test</h2><ol>'
+             + "".join(f'<li><span lang="en">{md(q)}</span><span class="oz-sec">'
+                       + "".join(f'<span><b>{harf[j]})</b> <span lang="en">{md(o)}</span></span>' for j, o in enumerate(ops)) + "</span></li>"
+                       for q, ops, _ in S)
+             + '</ol><p class="oz-cevap" aria-label="Cevaplar">Cevaplar: ' + " · ".join(f"{n}-{harf[y]}" for n, (_, _, y) in enumerate(S, 1)) + "</p></section>")
+    p.append("</div></div>")
+    p.append('<div class="gr-gezin">'
+             + (dugme(onceki[1], f"← {onceki[0]['no']}. tema özeti", "ikincil") if onceki else "<span></span>")
+             + (dugme(sonraki[1], f"{sonraki[0]['no']}. tema özeti →") if sonraki else dugme(f"/ingilizce/{sinif}-sinif/", f"{sinif}. sınıf temaları"))
+             + "</div>")
+    return "\n".join(p)
 
 
 def kelime_govde(t, K, onceki, sonraki, konu_yol):
@@ -780,6 +923,18 @@ def main():
             [("Ana sayfa", "/"), ("Kelime Listeleri", "/kelimeler/"), (f"{sinif}. Sınıf", f"/kelimeler/{sinif}-sinif/"), (f"{t['no']}. Tema: {ad}", ky)],
             kelime_govde(t, K, konceki, ksonraki, tyol[kod]), "kl-sayfa"))
         adresler.append((ky, "0.7")); say["kelime"] += 1
+        # 📄 tema özeti (tek sayfa)
+        oy = ozet_yol(t)
+        assert oy not in kyollar, "konu adresi özet adresiyle çakışıyor"
+        yaz(oy, sayfa(
+            oy, f"{sinif}. Sınıf İngilizce {t['no']}. Tema {ad} Konu Özeti (PDF) — Eray Hocam",
+            kisalt(f"{sinif}. sınıf İngilizce {t['no']}. tema {ad} ({t['titleTr']}) konu özeti: dil bilgisi kuralları, önemli kelimeler, "
+                   "sık yapılan hatalar ve mini test tek sayfada. PDF olarak kaydet ya da yazdır."),
+            kir + [("Konu özeti", oy)],
+            ozet_govde(t, K, G, kyollar, (ayni[j - 1], ozet_yol(ayni[j - 1])) if j else None,
+                       (ayni[j + 1], ozet_yol(ayni[j + 1])) if j + 1 < len(ayni) else None), "oz-sayfa"))
+        adresler.append((oy, "0.6")); say["ozet"] = say.get("ozet", 0) + 1
+        yollar[kod]["oz"] = oy
         t["_ksay"] = kelime_say
         for i, k in enumerate(G["topics"]):
             yaz(kyollar[i], sayfa(

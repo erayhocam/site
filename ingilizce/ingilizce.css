@@ -97,6 +97,83 @@
   .kl-sayfa .ig-kelimeler td:last-child { color: #2f3a48; }
 }
 
+/* 📄 Tema özeti (/ingilizce/<sınıf>-sinif/<tema>/ozet/) — 13.12.2026. Yazdırma ve PDF (araclar/ozet_pdf.py) tek A4 sayfa:
+   değişince python -I araclar/ozet_pdf.py çalıştır (sayfa sayısını denetler). */
+.oz-bas h1 small { font-weight: 600; color: var(--eh-soluk); font-size: .62em; }
+.oz-rozet { display: none; }
+.oz-kagit { margin-top: 14px; padding: 20px 22px; }
+.oz-gramer { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px 24px; }
+.oz-konu h2 { display: flex; gap: 8px; align-items: center; margin: 0 0 4px; font-size: 17px; line-height: 1.3; }
+.oz-konu h2 a { color: var(--eh-lacivert); text-decoration: none; }
+.oz-konu h2 a:hover { text-decoration: underline; }
+.oz-no { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--renk, #3d8aa6); color: #fff; font-size: 13px; font-weight: 800; }
+.oz-kalip { margin: 0 0 4px; font-size: 14.5px; font-weight: 700; color: var(--eh-petrol-koyu); }
+.oz-konu ul { margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.5; color: var(--eh-yazi); }
+.oz-ornek { margin: 5px 0 0; padding: 5px 9px; border-left: 3px solid var(--eh-bronz, #d39a55); border-radius: 0 8px 8px 0; background: rgba(211,154,85,.08); font-size: 14.5px; line-height: 1.45; }
+.oz-tr { display: block; color: var(--eh-soluk); font-size: 13.5px; }
+.oz-diger { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--eh-soluk); }
+.oz-diger a { color: var(--eh-petrol-koyu); font-weight: 700; text-decoration: none; }
+.oz-alt { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 20px; }
+.oz-kutu { padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.62); box-shadow: inset 0 0 0 1px rgba(28,53,99,.1); }
+.oz-kutu h2 { margin: 0 0 8px; font-size: 16px; color: var(--eh-lacivert); }
+.oz-kelime table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.oz-kelime td { padding: 2px 4px; border-top: 1px solid rgba(28,53,99,.08); vertical-align: top; }
+.oz-kelime td:first-child { color: var(--eh-lacivert); font-weight: 650; }
+.oz-kelime .oz-grup th { padding: 7px 4px 3px; text-align: left; font-size: 13px; color: var(--eh-petrol-koyu); border: 0; }
+.oz-kelime .oz-grup:first-child th { padding-top: 0; }
+.oz-kelime .oz-grup small { font-weight: 600; color: var(--eh-soluk); }
+.oz-kelime .oz-grup + tr td { border-top: 0; }
+.oz-dip { margin: 6px 0 0; font-size: 12.5px; color: var(--eh-soluk); }
+.oz-dip a { color: var(--eh-petrol-koyu); }
+.oz-hata ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 14px; line-height: 1.4; }
+.oz-hata s { color: #c0392b; text-decoration-thickness: 1.5px; }
+.oz-hata small { display: block; color: var(--eh-soluk); font-size: 12.5px; }
+.oz-test ol { margin: 0; padding-left: 20px; display: grid; gap: 9px; font-size: 14px; line-height: 1.4; }
+.oz-sec { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 3px; }
+.oz-cevap { margin: 10px 0 0; transform: rotate(180deg); text-align: right; font-size: 12px; color: var(--eh-soluk); }
+@page ozet { size: A4; margin: 8mm 8mm 9mm;
+  @bottom-center { content: "erayhocam.com  ·  Eray Hocam İngilizce konu özetleri"; font: 600 7.5pt Arial, sans-serif; color: #6b7a90; } }
+@media print {
+  body.oz-sayfa { page: ozet; background: #fff !important; color: #1b2430; }
+  .oz-sayfa * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .oz-sayfa .eh-ust-sar, .oz-sayfa .cl-yol, .oz-sayfa .eh-alt, .oz-sayfa .cl-dugmeler, .oz-sayfa .gr-gezin, .oz-sayfa .oz-tanit,
+  .oz-sayfa .oz-dip, .oz-sayfa .eh-arama-yer { display: none !important; }
+  .oz-sayfa .ig-sayfa { max-width: none; padding: 0; margin: 0; }
+  .oz-sayfa .eh-cam { background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    border: 0 !important; border-radius: 0 !important; }
+  .oz-sayfa .oz-bas { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2mm 3mm; padding: 0 0 1.4mm !important; margin: 0 0 2.2mm !important;
+    border-bottom: 1.2pt solid #1c3563 !important; }
+  .oz-sayfa .oz-bas h1 { order: 1; margin: 0; font-size: 15pt; line-height: 1.15; letter-spacing: 0; color: #1c3563; }
+  .oz-sayfa .oz-bas .gr-kucuk { order: 2; font-size: 8pt; color: #5b6878; }
+  .oz-sayfa .oz-rozet { display: inline-block; order: 3; margin-left: auto; align-self: center; font: 800 8pt/1 Arial, sans-serif; color: #fff;
+    background: #3d8aa6; padding: 1.2mm 2.4mm; border-radius: 99px; }
+  .oz-sayfa .oz-kagit { margin: 0; padding: 0 !important; }
+  .oz-sayfa .oz-gramer { display: block; columns: 2; column-gap: 5mm; column-rule: .5pt solid #d5dbe3; }
+  .oz-sayfa .oz-konu { break-inside: avoid; margin: 0 0 2.8mm; }
+  .oz-sayfa .oz-konu h2 { gap: 1.4mm; margin: 0 0 .7mm; font-size: 10.4pt; }
+  .oz-sayfa .oz-no { width: 4.6mm; height: 4.6mm; font-size: 7.6pt; }
+  .oz-sayfa .oz-kalip { margin: 0 0 .6mm; font-size: 9pt; }
+  .oz-sayfa .oz-konu ul { padding-left: 3.8mm; font-size: 9pt; line-height: 1.34; }
+  .oz-sayfa .oz-ornek { margin: .9mm 0 0; padding: .7mm 1.8mm; font-size: 9pt; line-height: 1.3; border-left-width: 1.2pt; }
+  .oz-sayfa .oz-tr { font-size: 8.3pt; }
+  .oz-sayfa .oz-diger { font-size: 8.4pt; break-inside: avoid; }
+  .oz-sayfa .oz-diger a { color: inherit; font-weight: 600; }
+  .oz-sayfa .oz-konu h2 a { color: #1c3563; }
+  .oz-sayfa .oz-alt { grid-template-columns: 1.2fr 1fr 1fr; gap: 2.6mm; margin-top: 2.6mm; break-inside: avoid; }
+  .oz-sayfa .oz-kutu { padding: 1.6mm 2mm; border-radius: 1.6mm; background: #f6f8fa !important; box-shadow: inset 0 0 0 .5pt #d5dbe3; }
+  .oz-sayfa .oz-kutu h2 { margin: 0 0 1.2mm; font-size: 10pt; }
+  .oz-sayfa .oz-kelime table { font-size: 8.4pt; line-height: 1.24; }
+  .oz-sayfa .oz-kelime td { padding: .2mm .8mm; border-top: .4pt solid #e3e8ee; }
+  .oz-sayfa .oz-kelime .oz-grup th { padding: 1.2mm .8mm .3mm; font-size: 8.2pt; }
+  .oz-sayfa .oz-kelime .oz-grup:first-child th { padding-top: 0; }
+  .oz-sayfa .oz-ikon { display: none; }   /* renkli emoji yazı tipi PDF'e gömülüp dosyayı büyütmesin */
+  .oz-sayfa .oz-hata ul { gap: 1.4mm; font-size: 8.6pt; line-height: 1.3; }
+  .oz-sayfa .oz-hata small { font-size: 7.9pt; }
+  .oz-sayfa .oz-test ol { gap: 1.8mm; padding-left: 4.2mm; font-size: 8.6pt; line-height: 1.3; }
+  .oz-sayfa .oz-sec { gap: .3mm 3mm; margin-top: .4mm; }
+  .oz-sayfa .oz-cevap { margin-top: 2mm; font-size: 7.6pt; }
+}
+
 /* 🎬 Video Dersler (/videolar/, konu sayfalarındaki video kartı) — 07.12.2026 */
 .vd-oynatici { margin-top: 14px; padding: 10px; }
 .vd-cerceve { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0f1f3d; }

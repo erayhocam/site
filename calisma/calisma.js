@@ -102,11 +102,38 @@
     ilerleme[k] = { en_iyi: Math.max(e.en_iyi || 0, p), kez: (e.kez || 0) + 1 };
     if (!oturum || oturum.tur === 'misafir') {
       yaz('eh-cl-misafir', ilerleme);
+      var mg = oku('eh-cl-misafir-gun', []), bg = bugunTr();   // 🏅 seri ve rozetler için çalışılan günler (yalnız bu cihazda)
+      if (mg.indexOf(bg) < 0) { mg.push(bg); yaz('eh-cl-misafir-gun', mg.slice(-400)); }
+      setTimeout(rozetDenetle, 900);
       if (oturum && window.EHOturum && EHOturum.misafirKaydet) EHOturum.misafirKaydet(tema, etk, oge, dogru, yanlis, toplam, sure);   // öğretmen: misafir analizi
       return Promise.resolve(true);
     }
     return rpc('calisma_kaydet', { p_token: oturum.token, p_tema: tema, p_etkinlik: etk, p_oge: oge, p_dogru: dogru, p_yanlis: yanlis,
-      p_toplam: toplam, p_sure: Math.round(sure || 0), p_ayrinti: ayrinti || null }).catch(function () { return false; });
+      p_toplam: toplam, p_sure: Math.round(sure || 0), p_ayrinti: ayrinti || null }).then(function (ok) {
+        if (ok) { if (gunOnbellek && gunOnbellek.indexOf(bugunTr()) < 0) gunOnbellek.push(bugunTr()); setTimeout(rozetDenetle, 900); }
+        return ok;
+      }).catch(function () { return false; });
+  }
+  // ---------------- 🏅 seri ve rozetler (/ortak/rozet.js; 13.12.2026) ----------------
+  var gunOnbellek = null;   // girişli öğrencinin çalıştığı günler (ogrenci_gunler)
+  function bugunTr() { try { return new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' }); } catch (e) { return new Date().toISOString().slice(0, 10); } }
+  function rozetAnahtar() { return oturum && oturum.tur === 'ogrenci' ? 'o-' + (oturum.ad || '') + '-' + (oturum.sinif || '') : 'misafir'; }
+  function calisilanGunler() {
+    if (!oturum) return Promise.resolve([]);
+    if (oturum.tur === 'misafir') return Promise.resolve(oku('eh-cl-misafir-gun', []));
+    if (gunOnbellek) return Promise.resolve(gunOnbellek);
+    return rpc('ogrenci_gunler', { p_token: oturum.token }).then(function (G) {
+      gunOnbellek = G && G.gunler ? G.gunler.map(function (g) { return g.gun; }) : [];
+      return gunOnbellek;
+    }).catch(function () { return []; });
+  }
+  function rozetDenetle() {   // kayıttan sonra: yeni rozet kazanıldıysa kısa bildirim (veli görünümünde değil)
+    if (!window.EHRozet || !oturum || veliGor()) return;
+    Promise.all([temalar(), calisilanGunler()]).then(function (r) {
+      var l = EHRozet.hesapla({ ilerleme: ilerleme, temalar: r[0], gunler: r[1] }), y = EHRozet.yeniler(rozetAnahtar(), l);
+      if (y.ilk) EHRozet.tost('🏅', 'Rozetlerin hazır: ' + y.sayi + ' rozet kazandın!', 'Hepsini İlerlemem sayfasında gör →');
+      else if (y.yeni.length) EHRozet.tost(y.yeni[0].ikon, 'Yeni rozet: ' + y.yeni[0].ad + (y.yeni.length > 1 ? ' (+' + (y.yeni.length - 1) + ')' : ''), y.yeni[0].aciklama);
+    }).catch(function () {});
   }
   function misafirAdi() { return (window.EHOturum && EHOturum.misafirAd && EHOturum.misafirAd()) || ''; }
   function enIyi(tema, etk, oge) { var x = ilerleme[ilerlemeAnahtar(tema, etk, oge)]; return x ? x.en_iyi : null; }
@@ -116,7 +143,7 @@
   }
   function oturumKapat(sessiz) {
     if (oturum && oturum.tur === 'ogrenci') rpc('ogrenci_cikis', { p_token: oturum.token }).catch(function () {});
-    oturum = null; sil('eh-cl-oturum'); ilerleme = {};
+    oturum = null; sil('eh-cl-oturum'); ilerleme = {}; gunOnbellek = null;
     if (window.EHOturum && EHOturum.misafirMi && EHOturum.misafirMi()) EHOturum.misafir(false);   // "Giriş yap": ana sayfadaki misafir seçimi de biter
     ortakBildir(); menuCiz();
     if (!sessiz) location.hash = '#/';
@@ -241,7 +268,8 @@
       sekme = sekme === 'kagit' || sekme === 'oyun' ? sekme : 'kelime';
       var ust = yol([['Sınıflar', '#/s'], [t.sinif + '. Sınıf', '#/s/' + t.sinif], ['Tema ' + t.no]]) +
         '<div class="cl-baslik"><h1>' + esc(t.title) + '</h1><p>' + esc(t.titleTr) + ' · ' + t.sinif + '. Sınıf, Tema ' + t.no + '</p>' +
-        (Y ? '<a class="cl-konu-bag" href="' + esc(Y.tema) + '">📘 Konu anlatımı →</a>' + (Y.k ? ' <a class="cl-konu-bag" href="' + esc(Y.k) + '">📖 Kelime listesi →</a>' : '') : '') + '</div>' +
+        (Y ? '<a class="cl-konu-bag" href="' + esc(Y.tema) + '">📘 Konu anlatımı →</a>' + (Y.k ? ' <a class="cl-konu-bag" href="' + esc(Y.k) + '">📖 Kelime listesi →</a>' : '') +
+          (Y.oz ? ' <a class="cl-konu-bag" href="' + esc(Y.oz) + '">📄 Tema özeti (tek sayfa) →</a>' : '') : '') + '</div>' +
         '<div class="cl-sekme eh-cam"><a href="#/t/' + kod + '" class="' + (sekme === 'kelime' ? 'on' : '') + '">🔤 Kelime Alıştırmaları</a>' +
         '<a href="#/t/' + kod + '/kagit" class="' + (sekme === 'kagit' ? 'on' : '') + '">📝 Çalışma Kâğıtları</a>' +
         '<a href="#/t/' + kod + '/oyun" class="' + (sekme === 'oyun' ? 'on' : '') + '">🎮 Oyunlar</a></div>';
@@ -1435,8 +1463,8 @@
         var haftaGun = (bugun.getUTCDay() + 6) % 7, h = 0;   // pazartesi = 0
         for (var i = 0; i <= haftaGun; i++) { if (gunSay[gunStr(new Date(bugun.getTime() - i * 864e5))]) h++; }
         buHafta = h + ' gün';
-        var s = 0, bas = gunSay[gunStr(bugun)] ? 0 : 1;   // bugün çalışmadıysa seri dünden sayılır
-        while (gunSay[gunStr(new Date(bugun.getTime() - (bas + s) * 864e5))]) s++;
+        gunOnbellek = G.gunler.map(function (g) { return g.gun; });
+        var s = window.EHRozet ? EHRozet.seri(gunOnbellek, G.bugun).simdi : 0;   // bugün çalışmadıysa dünden; hafta sonu boş geçerse bozulmaz
         seri = s ? '🔥 ' + s + ' gün' : '0 gün';
         // son 4 hafta + bu hafta: pazartesiden başlayan satırlar
         var ilk = new Date(bugun.getTime() - (haftaGun + 28) * 864e5);
@@ -1453,6 +1481,16 @@
         (ogr ? '<div class="eh-cam"><b>' + buHafta + '</b><span>bu hafta ' + S('çalıştın', 'çalıştı') + '</span></div><div class="eh-cam"><b>' + seri + '</b><span>üst üste çalışma</span></div>' : '') +
         '<div class="eh-cam"><b>' + toplamKez + '</b><span>toplam etkinlik</span></div><div class="eh-cam"><b>' + Object.keys(calisilan).length + '</b><span>' + S('çalıştığın', 'çalıştığı') + ' tema</span></div></div>';
 
+      // 🏅 rozetler: bütün sınıfların çalışmalarından (öğrenci: sunucudaki günler; misafir: bu cihazdaki günler)
+      var rozetHtml = '';
+      if (window.EHRozet) {
+        var RL = EHRozet.hesapla({ ilerleme: ilerleme, temalar: T, gunler: ogr ? (gunOnbellek || []) : oku('eh-cl-misafir-gun', []) }), rk = RL.filter(function (x) { return x.kazandi; }).length;
+        if (!V) EHRozet.yeniler(rozetAnahtar(), RL);   // sayfada görüldü: ayrıca bildirim çıkmasın
+        rozetHtml = '<section class="il-kutu eh-cam" id="rozetler"><h2>🏅 Rozet' + S('lerin', 'leri') + ' <span class="rz-sayi">' + rk + '/' + RL.length + '</span></h2><p>' +
+          S('Düzenli çalıştıkça ve alıştırmaları bitirdikçe yeni rozetler açılır. Gri olanlar sırada; altında ne kadar kaldığı yazar.',
+            'Düzenli çalıştıkça ve alıştırmaları bitirdikçe yeni rozetler açılır. Gri olanlar henüz kazanılmadı.') +
+          (ogr ? '' : ' Misafir rozetleri yalnız bu cihazdaki çalışmalardan hesaplanır.') + '</p>' + EHRozet.html(RL) + '</section>';
+      }
       // tema tema ilerleme + tekrar edilecekler
       var tekrar = [];
       var temaHtml = L.map(function (t) {
@@ -1474,7 +1512,7 @@
         '<div class="cl-baslik"><h1>📈 ' + (V ? esc(ilgi(oturum.ad || 'Öğrenci')) + ' çalışmaları' : 'İlerlemem') + '</h1><p>' +
         (V ? 'Çalışmalar bölümünde yaptığı alıştırmalar, çalıştığı günler ve temalardaki ilerlemesi. Her çalışmadan sonra hemen güncellenir.'
           : ogr ? esc(oturum.ad) + ', çalışmaların burada.' : (misafirAdi() ? esc(misafirAdi()) + ', bu cihazda' : 'Bu cihazda') + ' misafir olarak yaptığın çalışmalar.') + '</p></div>' +
-        ozet +
+        ozet + rozetHtml +
         (ogr ? '<section class="il-kutu eh-cam"><h2>🗓️ Son 5 hafta</h2><p>Her gün biraz çalışmak, bir günde çok çalışmaktan daha etkilidir.</p>' + (takvim || '<p>' + S('Çalıştığın', 'Çalıştığı') + ' günler yüklenemedi.</p>') + '</section>' : '') +
         '<section class="il-kutu eh-cam" id="tk-bolum"><h2>🧠 Kelime tekrar ' + S('kutun', 'kutusu') + '</h2><p>' + S('Yanlış yaptığın', 'Yanlış yaptığı') + ' kelimeler burada; bildikçe bir sonraki kutuya geçer ve daha seyrek sorulur.</p><p class="cl-not" style="margin:0">Yükleniyor…</p></section>' +
         '<section class="il-kutu eh-cam"><h2>🔁 Tekrar ' + S('etmen', 'etmesi') + ' gerekenler</h2><p>En iyi sonucu %70\'in altında kalan kelime grupları ve çalışma kâğıtları.</p>' + tekrarHtml + '</section>' +

@@ -576,9 +576,19 @@
       $app.innerHTML = '<nav class="cl-yol"><a href="#" id="geri">‹ Alıştırma takibi</a></nav>' +
         '<div class="cl-baslik"><h1>' + foto(no, o.ad, true) + '<span>' + esc(o.ad) + '</span></h1><p>' + esc(o.sinif || '') + ' · Okul no ' + esc(no) + ' · ' + k.length + ' etkinlik</p></div>' + gozlemDugmeleri(no) +
         (k.some(function (x) { return x.etkinlik === 'kagit'; }) ? beceriOzeti(k) : '') +
+        rozetKutusu(k) +
         (k.length ? satirlar(k, false) : '<div class="cl-panel eh-cam" style="margin-top:16px">Bu öğrenci henüz giriş yapıp çalışmadı.</div>');
       document.getElementById('geri').onclick = function (e) { e.preventDefault(); geri('/alistirma'); };
     });
+  }
+
+  // 🏅 öğrencinin rozetleri (öğrencinin İlerlemem sayfasındakiyle aynı hesap: /ortak/rozet.js). Son 500 kayıttan hesaplanır.
+  function rozetKutusu(k) {
+    if (!window.EHRozet || !k.length) return '';
+    var d = EHRozet.kayitlardan(k), l = EHRozet.hesapla({ ilerleme: d.ilerleme, gunler: d.gunler, temalar: Object.keys(TEMA).map(function (x) { return TEMA[x]; }) });
+    var n = l.filter(function (x) { return x.kazandi; }).length;
+    return '<div class="og-kutu eh-cam" style="padding:14px 16px;margin-top:14px"><h3 style="margin:0 0 4px;color:var(--eh-lacivert)">🏅 Rozetler <span class="sol" style="font-size:14px">' + n + '/' + l.length +
+      '</span></h3><p class="sol" style="margin:0 0 6px;font-size:13px">Öğrencinin İlerlemem sayfasında gördükleri. Gri olanlar henüz kazanılmadı. Sıralama yok; yalnız kendi gelişimi.</p>' + EHRozet.html(l) + '</div>';
   }
 
   function sonEtkinlikler() {
