@@ -174,7 +174,7 @@
       '<div class="cl-dugmeler"><button class="cl-dugme" id="ogr-gir" type="submit">Giriş yap</button></div>' +
       '<p class="cl-not">PIN kodu, Veli Portalı\'na girerken kullanılan koddur. Bilmiyorsan öğretmenine sor.</p></form>' +
       '<form class="cl-panel eh-cam" id="misafir-form" novalidate><h2>Misafir olarak çalış</h2>' +
-      '<p>Giriş yapmadan bütün alıştırmaları, çalışma kâğıtlarını ve oyunları kullanabilirsin. İlerlemen bu cihazda tutulur.</p>' +
+      '<p>Giriş yapmadan bütün alıştırmaları, çalışma kâğıtlarını ve oyunları kullanabilirsin. İlerlemen yalnız bu cihazda görünür.</p>' +
       '<label class="cl-alan"><span>Adın (isteğe bağlı)</span><input id="misafir-ad" maxlength="30" autocomplete="nickname" placeholder="Örn. Elif" value="' + esc(misafirAdi()) + '"></label>' +
       '<div class="cl-dugmeler"><button class="cl-dugme ikincil" id="misafir" type="submit">Misafir olarak devam et →</button></div>' +
       '<p class="cl-not">Oyunlarda bu adla oynarsın; ad bu tarayıcıda saklanır. Öğretmen, sitenin nasıl kullanıldığını görebilmek için misafir çalışmalarını bu adla görür. Okul numarası ya da başka bir bilgi istenmez.</p></form>' +

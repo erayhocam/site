@@ -40,7 +40,11 @@
       T.forEach(function (t) { hepsi.push({ tur: 'tema', b: t.ad, a: t.tr + ' · ' + t.sinif + '. sınıf', yol: t.yol, s: t.sinif, n1: duz(t.ad + ' ' + t.tr), n2: '' }); });
       j.K.forEach(function (k) { var t = T[k[2]]; hepsi.push({ tur: 'konu', b: k[0], a: k[1], yol: t.yol + k[3], s: t.sinif, tema: t.ad, n1: duz(k[0]), n2: duz(k[1]) }); });
       (j.V || []).forEach(function (x) { hepsi.push({ tur: 'video', b: x[0], a: x[1], yol: x[2], s: 0, n1: duz(x[0]), n2: duz(x[1] + ' ' + (x[3] || '') + ' video ders izle youtube') }); });
-      (j.S || []).forEach(function (x) { hepsi.push({ tur: 'sinav', b: x[0], a: x[1], yol: x[3], s: x[2], n1: duz(x[0]), n2: duz(x[1] + ' yazili sinav deneme hazirlik sorulari exam test') }); });
+      // yeni: sonra eklenen sınav dizisi (ör. y2s1…5) eski dizilerden (s2d…) önce gelir; dizi içinde sıra (Senaryo 1, 2, …) korunur.
+      // Dizi adı sınıftan bağımsızdır: '/sinav/7-y2s3/' → 'y2s'.
+      var dizi = {};
+      (j.S || []).forEach(function (x, n) { var d = x[3].replace(/^\/sinav\/[0-9]+-/, '').replace(/[0-9]+\/$/, ''); if (!(d in dizi)) dizi[d] = n;
+        hepsi.push({ tur: 'sinav', b: x[0], a: x[1], yol: x[3], s: x[2], yeni: dizi[d] / 50, n1: duz(x[0]), n2: duz(x[1] + ' yazili sinav deneme hazirlik sorulari exam test') }); });
       (j.C || []).forEach(function (c) { var t = T[c[2]]; hepsi.push({ tur: 'kagit', b: c[0], a: c[1], yol: '/calisma/#/t/' + c[3] + '/ks/' + c[4], s: t.sinif, tema: t.ad, n1: duz(c[0]), n2: duz(c[1] + ' calisma kagit worksheet ' + t.ad + ' ' + t.tr) }); });
       j.W.forEach(function (w) { var t = T[w[2]]; hepsi.push({ tur: 'kelime', b: w[0], a: w[1], yol: t.k + '#kelime-' + w[3], s: t.sinif, tema: t.ad, n1: duz(w[0]), n2: duz(w[1]) }); });
       DIZIN = hepsi;
@@ -50,12 +54,20 @@
   }
 
   function kelimeBasi(metin, parca) { return metin === parca || metin.indexOf(parca) === 0 || metin.indexOf(' ' + parca) >= 0; }
+  // Sayılar (13.12.2026): "senaryo 3", "7. sınıf …" gibi aramalarda sayı yalnız başlıkta ya da sınıfta eşleşir;
+  // açıklamadaki bölüm adları ("3. soru") yüzünden Senaryo 1 videosu çıkıyordu. Sınıfı olan sonuçta "sınıf" sözü şart değil.
+  var SINIF_SOZ = { sinif: 1, sinifi: 1, sinifta: 1, siniflar: 1 };
   function puanla(o, sorgu) {   // sorgu: düzleştirilmiş; 0 = eşleşmez
-    var p = sorgu.split(' '), ikisi = o.n1 + ' ' + o.n2, i;
+    var p = sorgu.split(' '), ikisi = o.n1 + ' ' + o.n2, i, sinifTuttu = false;
     for (i = 0; i < p.length; i++) {
-      var x = p[i], uygun = x.length >= 3 ? ikisi.indexOf(x) >= 0 : kelimeBasi(ikisi, x);
+      var x = p[i], uygun;
+      if (/^[0-9]+$/.test(x)) { uygun = (o.s && String(o.s) === x) || kelimeBasi(o.n1, x); if (o.s && String(o.s) === x) sinifTuttu = true; }
+      else uygun = x.length >= 3 ? ikisi.indexOf(x) >= 0 : kelimeBasi(ikisi, x);
+      if (!uygun && o.s && SINIF_SOZ[x]) uygun = true;
       if (!uygun) return 0;
     }
+    p = p.filter(function (x) { return !(o.s && (SINIF_SOZ[x] || String(o.s) === x)); });
+    if (!p.length) p = [sorgu];
     var puan = 10;
     if (o.n1 === sorgu || o.n2 === sorgu) puan = 100;
     else if (o.n1.indexOf(sorgu) === 0 || o.n2.indexOf(sorgu) === 0) puan = 80;
@@ -63,7 +75,9 @@
     else if (p.every(function (x) { return kelimeBasi(o.n1, x); })) puan = 45;
     else if (p.every(function (x) { return kelimeBasi(ikisi, x); })) puan = 30;
     if (o.tur === 'tema') puan += 8; else if (o.tur === 'konu') puan += 5;
-    return puan - Math.min(o.n1.length, 60) / 100;   // eşit puanda kısa başlık önce
+    if (sinifTuttu) puan += 3;
+    if (p.length > 1 && kelimeBasi(o.n1, p.join(' '))) puan += 20;   // "senaryo 2" başlıkta yan yana geçiyorsa öne
+    return puan - Math.min(o.n1.length, 60) / 100 + (o.yeni || 0);   // eşit puanda kısa başlık önce; sınavlarda yenisi önce
   }
   function ara(q) {
     var s = duz(q);

@@ -40,7 +40,7 @@ PAYLASIM_GORSELI = "/ortak/paylasim.jpg?v=1"
 PAYLASIM_OLCU = ('<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                  '<meta property="og:image:alt" content="Eray Hocam · 5–8. sınıf İngilizce">\n')
 SURUM = "10"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
-ARAMA_SURUM = "4"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
+ARAMA_SURUM = "5"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()
 
@@ -226,6 +226,24 @@ def video_resim(v):
     return f"/videolar/resim/{v.get('resim', v['slug'])}.jpg"
 
 
+def video_kapak(v):
+    """Listelerdeki kapak: 1280x720 asıl resim ~320 piksel gösteriliyordu (42 kapak 3,1 MB). 640x360 WebP kopya
+    üretilir (/videolar/resim/k/), asıl JPG paylaşım görseli ve site haritası için kalır (13.12.2026)."""
+    asil = video_resim(v)
+    try:
+        from PIL import Image
+        kaynak = os.path.join(KOK, asil.strip("/").replace("/", os.sep))
+        kucuk = f"/videolar/resim/k/{v.get('resim', v['slug'])}.webp"
+        hedef = os.path.join(KOK, kucuk.strip("/").replace("/", os.sep))
+        if not os.path.exists(hedef) or os.path.getmtime(hedef) < os.path.getmtime(kaynak):
+            os.makedirs(os.path.dirname(hedef), exist_ok=True)
+            with Image.open(kaynak) as im:
+                im.convert("RGB").resize((640, 360), Image.LANCZOS).save(hedef, "WEBP", quality=80, method=6)
+        return kucuk
+    except Exception:
+        return asil   # resim okunamazsa asıl JPG
+
+
 # Gömülü oynatıcı: arayüz Türkçe (hl=tr) olunca YouTube Türkçe videoda altyazıyı kendiliğinden açmaz; cc_load_policy=0.
 # enablejsapi=1: ingilizce.js oynatıcı hazır olunca / ilk oynatmada altyazı modülünü kapatır (tahtalarda altyazı çıkıyordu, 08.12.2026).
 YT_PARAM = "rel=0&hl=tr&cc_lang_pref=tr&cc_load_policy=0&iv_load_policy=3&playsinline=1&enablejsapi=1"
@@ -262,7 +280,7 @@ def video_soru(q):
 def video_kucuk(S, v, n, simdi=False):
     """Seri listesindeki bir video: küçük resim, numara, ad, süre."""
     return (f'<a class="vd-oge eh-cam" href="{e(video_yol(S, v))}"' + (' aria-current="page"' if simdi else "") + '>'
-            f'<span class="vd-kapak"><img src="{e(video_resim(v))}" alt="" width="320" height="180" loading="lazy">'
+            f'<span class="vd-kapak"><img src="{e(video_kapak(v))}" alt="" width="320" height="180" loading="lazy" decoding="async">'
             f'<span class="vd-sure">{sure_yazi(v["sure"])}</span></span>'
             f'<span class="vd-oge-metin"><small>{e(S.get("oge_kisa", "Ders"))} {n}{" · izliyorsun" if simdi else ""}</small><strong>{e(v["kisa"])}</strong></span></a>')
 
@@ -398,8 +416,8 @@ def videolari_yaz(seriler, konular, adresler, arama, video_ek):
                                " ".join(v["maddeler"])])
             say += 1
     yaz("/videolar/", sayfa("/videolar/", "İngilizce Video Dersler — Eray Hocam",
-                            "İngilizce dil bilgisi konuları 1-1,5 dakikalık videolarla (Geniş Zaman, Şimdiki Zaman, Geçmiş Zaman, Gelecek Zaman, Modallar) "
-                            "ve yazılı hazırlık sınavlarının soru soru çözümleri. Bölümler, videonun metni ve mini sorular.",
+                            kisalt("İngilizce dil bilgisi videoları: zamanlar, modallar, karşılaştırma, sıklık zarfları, miktar. "
+                                   "Kısa dersler, mini sorular ve yazılı sınav çözümleri."),
                             [("Ana sayfa", "/"), ("Video Dersler", "/videolar/")], videolar_govde(seriler),
                             resim=video_resim(seriler[0]["videolar"][0]) if seriler else None))
     adresler.append(("/videolar/", "0.8"))
@@ -845,7 +863,7 @@ def main():
                        for s in siniflar)
              + "</div>")
     yaz("/ingilizce/", sayfa("/ingilizce/", "5–8. Sınıf İngilizce Konu Anlatımları — Eray Hocam",
-                             "5, 6, 7 ve 8. sınıf İngilizce temalarına göre kelime listeleri, dil bilgisi konu anlatımları, çalışma kâğıtları ve oyunlar.",
+                             "5, 6, 7 ve 8. sınıf İngilizce dil bilgisi konu anlatımları: kurallar, örnek cümleler, sık yapılan hatalar, video dersler ve temaların kelime listeleri.",
                              [("Ana sayfa", "/"), ("İngilizce", "/ingilizce/")], govde))
     adresler.insert(0, ("/ingilizce/", "0.9"))
 
