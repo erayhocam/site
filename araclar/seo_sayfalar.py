@@ -459,6 +459,35 @@ def konu_aciklama(k, sinif, videolu=False):
     return kisalt(f"{ad}: {liste}. {sinif}. sınıf İngilizce{', videolu' if videolu else ''} konu anlatımı.")
 
 
+def konu_resmi(src, alt, ilk):
+    """Konu sayfasının üst resmi. Ölçü yazılır (yüklenince alttaki metin kaymasın); ilk resim sayfanın en büyük
+    öğesi olduğu için geç yüklenmez, öne alınır; telefona 960 piksellik hafif kopya verilir, asıl resme dokunulmaz
+    (12.12.2026, Unlighthouse: LCP 4,6 sn, CLS 0,12-0,22)."""
+    ek = ""
+    try:
+        from PIL import Image
+        yol = src.split("?")[0].lstrip("/")
+        asil = os.path.join(KOK, yol.replace("/", os.sep))
+        with Image.open(asil) as im:
+            g, y = im.size
+            ek = f' width="{g}" height="{y}" style="height:auto"'
+            if g > 1100:
+                # /calisma/veri/6-2/img/ad.jpg -> /ingilizce/resim/6-2-ad.jpg
+                p = yol.split("/")
+                kucuk = f"ingilizce/resim/{p[-3]}-{p[-1]}"
+                hedef = os.path.join(KOK, kucuk.replace("/", os.sep))
+                if not os.path.exists(hedef) or os.path.getmtime(hedef) < os.path.getmtime(asil):
+                    os.makedirs(os.path.dirname(hedef), exist_ok=True)
+                    im.convert("RGB").resize((960, round(960 * y / g)), Image.LANCZOS).save(
+                        hedef, "JPEG", quality=82, optimize=True, progressive=True)
+                ek += (f' srcset="/{kucuk} 960w, {e(src)} {g}w"'
+                       ' sizes="(max-width: 800px) 92vw, 780px"')
+    except Exception:
+        pass   # resim okunamazsa eski davranış (ölçüsüz, tek dosya)
+    return (f'<img class="gr-resim" src="{e(src)}" alt="{e(alt)}"{ek} '
+            + ('fetchpriority="high" decoding="async">' if ilk else 'loading="lazy" decoding="async">'))
+
+
 def konu_govde(t, G, i, k, tyol, kyollar, ek=""):
     sinif, no = t["sinif"], t["no"]
     ad = baslik_harf(t["title"])
@@ -469,7 +498,7 @@ def konu_govde(t, G, i, k, tyol, kyollar, ek=""):
              f'<span class="gr-kucuk">{sinif}. Sınıf · {no}. Tema: {e(ad)} · {e(G["groups"].get(k["group"], ""))}</span>'
              f'<h1>{e(k["tr"])}</h1><p class="gr-alt">{e(k["en"])}</p>'
              + (f'<p class="gr-giris">{md(k["intro"])}</p>' if k.get("intro") else "")
-             + "".join(f'<img class="gr-resim" src="{e(s)}" alt="{e(k["tr"])}" loading="lazy">' for s in k.get("img", []))
+             + "".join(konu_resmi(s, k["tr"], n == 0) for n, s in enumerate(k.get("img", [])))
              + '<div class="cl-dugmeler">'
              + (dugme(f"/calisma/#/t/{t['kod']}/ks/{ks['id']}", "📝 Bu konunun çalışma kâğıdını çöz", "petrol kucuk") if ks else "")
              + "</div></div>")
