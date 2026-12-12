@@ -142,7 +142,7 @@
       '</div>' +
       '<div class="og-kutu eh-cam"><table class="og-tablo"><thead><tr><th data-o="ad">Öğrenci</th><th>Sınıf</th><th data-o="son">Son çalışma</th><th>Bu hafta</th><th data-o="kayit">Toplam</th><th data-o="ort">Ort. başarı</th><th>Tema</th><th data-o="pdf" title="Kâğıt üzerinde çalışmak için PDF olarak kaydettiği çalışma kâğıdı sayısı">📄 PDF</th></tr></thead><tbody>' +
       l.map(function (o) {
-        return '<tr class="tik" data-no="' + esc(o.no) + '"><td><span class="og-ms-yan">' + kisi(o.no, o.ad, '<b>' + esc(o.ad) + '</b> <span class="sol">' + esc(o.no) + '</span>') + msDugme(o.no) + '</span></td><td>' + (esc(o.sinif) || '<span class="sol">—</span>') + '</td><td>' + tarih(o.son) + '</td>' +
+        return '<tr class="tik" data-no="' + esc(o.no) + '"><td>' + kisi(o.no, o.ad, '<b>' + esc(o.ad) + '</b> <span class="sol">' + esc(o.no) + '</span>' + msDugme(o.no)) + '</td><td>' + (esc(o.sinif) || '<span class="sol">—</span>') + '</td><td>' + tarih(o.son) + '</td>' +
           '<td>' + (o.hafta || '') + '</td><td>' + (o.kayit || '') + '</td><td>' + (o.ort != null ? '%' + o.ort : '') + '</td><td>' + (o.tema_sayisi || '') + '</td><td>' + (o.pdf || '') + '</td></tr>';
       }).join('') + '</tbody></table></div>';
     $app.querySelectorAll('.og-filtre button[data-s]').forEach(function (b) { b.onclick = function () { sinifFiltre = b.dataset.s; liste(); }; });
@@ -362,7 +362,7 @@
         if (isa.length) supheSay++;
         return '<span style="display:inline-flex;align-items:center;gap:6px;margin-right:14px"><span title="' + esc(lgsHafta(s.hafta)) + (s.bos ? ' · ' + s.bos + ' boş' : '') + (s.sure_sn != null ? ' · ' + lgsSure(s.sure_sn) + (doldu ? ' (süre doldu)' : '') : '') + '" style="display:inline-flex;align-items:center;gap:6px"><b>' + s.dogru + '</b>' +
           (s.sure_sn != null ? '<span style="font-size:11.5px;line-height:1;padding:3px 7px;border-radius:999px;' + (doldu ? 'background:#fef3c7;color:#92400e' : 'background:#e8edf5;color:#475569') + '">' + (doldu ? '⏱ ' : '') + lgsDk(s.sure_sn) + '</span>' : '') + '</span>' + lgsIsaretHtml(isa) + '</span>'; }).join('');
-      return '<tr class="tik" data-lgs="' + esc(k.no) + '"' + (k.durum === 'aktif' ? '' : ' style="opacity:.6"') + '><td><span class="og-ms-yan">' + kisi(k.no, k.ad, '<b>' + esc(k.ad || '—') + '</b> <span class="sol">' + esc(k.no) + '</span>' + (k.no === '9999' ? ' <span class="cl-rozet">🧪 deneme</span>' : '')) + (k.no === '9999' ? '' : msDugme(k.no)) + '</span></td>' +
+      return '<tr class="tik" data-lgs="' + esc(k.no) + '"' + (k.durum === 'aktif' ? '' : ' style="opacity:.6"') + '><td>' + kisi(k.no, k.ad, '<b>' + esc(k.ad || '—') + '</b> <span class="sol">' + esc(k.no) + '</span>' + (k.no === '9999' ? ' <span class="cl-rozet">🧪 deneme</span>' : msDugme(k.no))) + '</td>' +
         '<td>' + esc(k.sube || '') + '</td><td style="white-space:nowrap">' + hareket + '</td><td><b>' + k.ogrendi + '</b><span class="sol">/' + KZ.length + '</span></td><td>' + (k.seri ? '🔥 ' + k.seri : '<span class="sol">—</span>') + '</td>' +
         '<td>' + (k.bu_hafta ? LGS_HAFTA[k.bu_hafta] : '<span class="sol">set yok</span>') + '</td><td style="white-space:nowrap">' + (son || '<span class="sol">—</span>') + '</td><td style="white-space:nowrap">' + durum + '</td></tr>';
     }).join('') + '</tbody></table>' : '<p class="sol">Henüz katılan yok. Katılımı açınca öğrenciler kendileri katılır.</p>';
@@ -975,7 +975,7 @@
       : '<th>Durum</th><th>En son ne yaptı</th><th>Ne zaman</th><th class="og-gizle-dar">Bitirdiği hafta</th><th class="og-gizle-dar">Seri</th><th class="og-gizle-dar">Siteye son giriş</th>';
     var satirHtml = G.map(function (x) {
       var o = x.o, d = x.d, tik = bolum !== 'lgs' || o.lgs;
-      var ad = '<td><span class="og-ms-yan">' + kisi(o.no, o.ad, '<b>' + esc(o.ad) + '</b> <span class="sol">' + esc(noSade(o.no)) + '</span>') + msDugme(o.no) + '</span></td>';
+      var ad = '<td>' + kisi(o.no, o.ad, '<b>' + esc(o.ad) + '</b> <span class="sol">' + esc(noSade(o.no)) + '</span>' + msDugme(o.no)) + '</td>';
       var ic = bolum === 'alistirma' ? '<td>' + stRozet(d) + '</td><td>' + d.ne + '</td><td>' + stZaman(o.cal_son && o.cal_son.zaman) + '</td><td class="og-gizle-dar">' + (o.cal_hafta || '<span class="sol">0</span>') + '</td>' +
           '<td class="og-gizle-dar">' + (o.cal_kayit || '<span class="sol">0</span>') + '</td><td class="og-gizle-dar">' + (o.cal_ort != null ? '%' + o.cal_ort : '') + '</td><td class="og-gizle-dar">' + stZaman(o.giris_son) + '</td>'
         : bolum === 'veli' ? '<td>' + stRozet(d) + '</td><td>' + stZaman(o.veli_son) + '</td><td class="og-gizle-dar">' + stZaman(o.ogr_son) + '</td><td>' + d.ne + '</td><td class="og-gizle-dar">' + (o.giris_gun || '<span class="sol">0</span>') + '</td>'
