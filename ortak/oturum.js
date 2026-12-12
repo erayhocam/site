@@ -150,7 +150,7 @@
       if (!r || !r.token) return null;
       try { sessionStorage.removeItem('eh-lgs-deneme'); } catch (e) {}
       yaz({ tur: 'ogrenci', token: r.token, ad: r.ad, sinif: r.sinif, gorunum: g === 'veli' ? 'veli' : 'ogrenci' });
-      misafirYaz(false); duyur(); iz('giris');
+      misafirYaz(false); duyur(); iz('giris'); mesajYokla(true);
       return oku();
     });
   }
@@ -199,7 +199,29 @@
     '.eh-gozlem button:hover,.eh-gozlem button:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(255,217,138,.7)}' +
     'html.eh-gozlemde body{padding-bottom:64px}' +
     '@media (max-width:580px){.eh-gozlem{font-size:13px;gap:6px 10px}.eh-gozlem .not{display:none}html.eh-gozlemde body{padding-bottom:96px}}' +
-    '@media print{.eh-serit,.eh-kim,.eh-gozlem{display:none}}';
+    '.eh-kim-dugme .eh-mnokta{width:10px;height:10px;border-radius:50%;background:#e11d48;box-shadow:0 0 0 2px #fff;flex:none}' +
+    '.eh-kim-menu button .eh-msay{margin-left:auto;background:#e11d48;color:#fff;border-radius:99px;font-size:12px;padding:1px 8px}' +
+    '.eh-mp{position:fixed;inset:0;z-index:9995;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,30,60,.45);animation:ehMpA .2s ease-out}' +
+    '.eh-mp-kutu{width:100%;max-width:460px;max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.3);animation:ehMpK .35s cubic-bezier(.2,1.4,.4,1)}' +
+    '.eh-mp-bas{position:relative;padding:22px 22px 18px;background:linear-gradient(135deg,#5a63b0,#8a5cb8);color:#fff;border-radius:24px 24px 0 0;text-align:center}' +
+    '.eh-mp-bas .zarf{font-size:46px;line-height:1;display:block;animation:ehMpZ 1.2s ease-in-out 2}' +
+    '.eh-mp-bas h2{margin:8px 0 0;font-size:20px;line-height:1.3;color:#fff}.eh-mp-bas p{margin:4px 0 0;font-size:14px;opacity:.9}' +
+    '.eh-mp-kapat{position:absolute;top:10px;right:12px;border:0;background:rgba(255,255,255,.18);color:#fff;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer}' +
+    '.eh-mp-liste{padding:14px 18px 4px}' +
+    '.eh-mp-m{padding:14px 16px;border-radius:16px;background:#f5f4fc;border:1px solid rgba(90,99,176,.18);margin-bottom:12px}' +
+    '.eh-mp-m.eski{background:#f8fafc;border-color:rgba(28,53,99,.08)}' +
+    '.eh-mp-m .z{font-size:12.5px;color:#64748b;font-weight:700}.eh-mp-m .z b{color:#5a63b0}' +
+    '.eh-mp-m p{margin:6px 0 0;font-size:16px;line-height:1.5;color:#1e293b;white-space:pre-line;overflow-wrap:anywhere}' +
+    '.eh-mp-t{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}.eh-mp-t span{font-size:12.5px;color:#64748b;font-weight:700;margin-right:2px}' +
+    '.eh-mp-t button{font-size:20px;line-height:1;border:1.5px solid rgba(28,53,99,.12);background:#fff;border-radius:99px;padding:6px 10px;cursor:pointer;transition:transform .15s}' +
+    '.eh-mp-t button:hover{transform:scale(1.12)}.eh-mp-t button.on{border-color:#5a63b0;background:#ebe9fb;transform:scale(1.1)}' +
+    '.eh-mp-t .iletildi{font-size:12.5px;color:#166534;font-weight:750}' +
+    '.eh-mp-alt{padding:4px 18px 18px;text-align:center}.eh-mp-alt button{font:inherit;font-size:16px;font-weight:800;border:0;cursor:pointer;border-radius:999px;padding:12px 28px;background:#5a63b0;color:#fff}' +
+    '.eh-mp-alt button:hover,.eh-mp-alt button:focus-visible{background:#474f99;outline:none}' +
+    '@keyframes ehMpA{from{opacity:0}}@keyframes ehMpK{from{opacity:0;transform:translateY(24px) scale(.92)}}@keyframes ehMpZ{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}' +
+    '@media (max-width:420px){.eh-mp-t button{font-size:18px;padding:5px 8px}.eh-mp-t span{width:100%}.eh-mp-bas h2{font-size:18px}}' +
+    '@media (prefers-reduced-motion:reduce){.eh-mp,.eh-mp-kutu,.eh-mp-bas .zarf{animation:none}}' +
+    '@media print{.eh-serit,.eh-kim,.eh-gozlem,.eh-mp{display:none}}';
 
   var $menu = null, $sag = null, $giris = [], $serit = null, $kim = null, $altCikis = null, $gozlem = null;
   function hazirla() {
@@ -236,16 +258,18 @@
       var diger = g === 'veli' ? 'ogrenci' : 'veli';
       $kim = document.createElement('div'); $kim.className = 'eh-kim';
       $kim.innerHTML = '<button type="button" class="eh-kim-dugme" aria-haspopup="true" aria-expanded="false">' +
-        simge(g, 24) + '<span>' + esc(o.ad || 'Hesabım') + '</span><span aria-hidden="true">▾</span></button>' +
+        simge(g, 24) + '<span>' + esc(o.ad || 'Hesabım') + '</span>' + (okunmamis().length ? '<i class="eh-mnokta" title="Okunmamış mesaj"></i>' : '') + '<span aria-hidden="true">▾</span></button>' +
         '<div class="eh-kim-menu" hidden><div class="baslik"><b>' + esc(o.ad || '') + (o.sinif ? ' · ' + esc(o.sinif) : '') + '</b>' +
         (g === 'veli' ? 'Veli görünümündesiniz' : 'Öğrenci görünümündesin') + '</div>' +
         '<button type="button" data-g="' + diger + '">' + simge(diger, 26) + (diger === 'veli' ? 'Veli görünümüne geç' : 'Öğrenci görünümüne geç') + '</button>' +
+        '<button type="button" data-mesajlar>💌 Eray Hocam\'dan mesajlar' + (okunmamis().length ? '<span class="eh-msay">' + okunmamis().length + '</span>' : '') + '</button>' +
         '<button type="button" class="cikis" data-cikis>↩ Çıkış yap</button></div>';
       $sag.appendChild($kim);
       var d = $kim.querySelector('.eh-kim-dugme'), m = $kim.querySelector('.eh-kim-menu');
       d.onclick = function () { var ac = m.hidden; m.hidden = !ac; d.setAttribute('aria-expanded', String(ac)); if (ac) m.querySelector('button').focus(); };
       m.querySelector('[data-g]').onclick = function () { gorunum(diger); };
       m.querySelector('[data-cikis]').onclick = function () { cikis(); };
+      m.querySelector('[data-mesajlar]').onclick = function () { menuKapat(); mesajPencere(null); };
     }
     // görünüm şeridi (üst menünün hemen altında)
     if ($serit) { $serit.remove(); $serit = null; }
@@ -285,11 +309,89 @@
     }
   }
 
+  // ---------------- 💌 Eray Hocam'dan mesaj (araclar/mesaj_sema.sql; öğretmen sayfası › Mesajlar) ----------------
+  // Girişli kişi her sayfada: okunmamış mesaj varsa pencere açılır. Kapatınca / tepki verince "okundu" yazılır.
+  // Okunmamış yoksa 3 dakikada bir sorulur (sessionStorage). Simülasyonda okundu kaydedilmez; aynı oturumda yeniden açılmasın diye gösterilenler saklanır.
+  var MESAJ = null, KMY = 'eh-mesaj-yokla', KMG = 'eh-mesaj-gosterilen', TEPKI = ['👍', '❤️', '💪', '🙏', '😊'];
+  function gosterilen() { try { return JSON.parse(sessionStorage.getItem(KMG) || '[]'); } catch (e) { return []; } }
+  function okunmamis() { var g = gozlemde() ? gosterilen() : []; return (MESAJ || []).filter(function (m) { return !m.okundu && g.indexOf(m.id) < 0; }); }
+  function mesajYokla(zorla) {
+    var o = oku();
+    if (!o || denemeKipi()) { MESAJ = null; return; }
+    try {
+      var c = JSON.parse(sessionStorage.getItem(KMY) || 'null');
+      if (!zorla && c && c.tok === o.token.slice(0, 8) && c.n === 0 && Date.now() - c.t < 180000) return;
+    } catch (e) {}
+    rpc('ogrenci_mesajlar', { p_token: o.token }).then(function (l) {
+      if (!l || !oku() || oku().token !== o.token) return;
+      MESAJ = l;
+      var y = okunmamis();
+      try { sessionStorage.setItem(KMY, JSON.stringify({ t: Date.now(), tok: o.token.slice(0, 8), n: y.length })); } catch (e) {}
+      ciz();
+      if (y.length) mesajPencere(y);
+    }).catch(function () {});
+  }
+  function mesajTarih(z) {
+    var d = new Date(z), g = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(z).setHours(0, 0, 0, 0)) / 864e5);
+    var saat = d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+    return g <= 0 ? 'Bugün ' + saat : g === 1 ? 'Dün ' + saat : d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' }) + ' ' + saat;
+  }
+  var $mp = null;
+  function mesajPencere(yeni) {   // yeni: okunmamışlar (kendiliğinden açılış) | null (menüden: hepsi)
+    var o = oku(); if (!o) return;
+    if ($mp) { $mp.remove(); $mp = null; }
+    if (!yeni && MESAJ === null) { rpc('ogrenci_mesajlar', { p_token: o.token }).then(function (l) { MESAJ = l || []; mesajPencere(null); }).catch(function () {}); return; }
+    var L = yeni || MESAJ || [], veli = gorunumu(o) === 'veli', ad = String(o.ad || '').split(' ')[0];
+    var baslik = yeni ? (veli ? 'Eray Hocam\'dan ' + esc(ad) + ' için mesaj var!' : 'Eray Hocam\'dan mesajın var!') : 'Eray Hocam\'dan mesajlar';
+    var alt = yeni ? (L.length > 1 ? L.length + ' yeni mesaj' : (veli ? 'Öğretmeninin mesajı' : 'Sana özel bir mesaj')) : (L.length ? 'Son mesajlar' : '');
+    $mp = document.createElement('div'); $mp.className = 'eh-mp'; $mp.setAttribute('role', 'dialog'); $mp.setAttribute('aria-modal', 'true'); $mp.setAttribute('aria-label', 'Eray Hocam\'dan mesaj');
+    $mp.innerHTML = '<div class="eh-mp-kutu"><div class="eh-mp-bas"><button type="button" class="eh-mp-kapat" aria-label="Kapat">✕</button><span class="zarf" aria-hidden="true">💌</span><h2>' + baslik + '</h2>' + (alt ? '<p>' + alt + '</p>' : '') + '</div>' +
+      '<div class="eh-mp-liste">' + (L.length ? L.map(function (m) {
+        return '<div class="eh-mp-m' + (!yeni && m.okundu ? ' eski' : '') + '" data-id="' + m.id + '"><div class="z"><b>Eray Hocam</b> · ' + esc(mesajTarih(m.gonderildi)) + '</div><p>' + esc(m.metin) + '</p>' +
+          '<div class="eh-mp-t"><span>' + (veli ? 'Tepki:' : 'Hocana tepki ver:') + '</span>' + TEPKI.map(function (t) { return '<button type="button" data-t="' + t + '" class="' + (m.tepki === t ? 'on' : '') + '" aria-label="' + t + '">' + t + '</button>'; }).join('') + '<em class="iletildi"></em></div></div>';
+      }).join('') : '<p style="text-align:center;color:#64748b;margin:10px 0 18px">Henüz mesaj yok.</p>') + '</div>' +
+      '<div class="eh-mp-alt"><button type="button" data-tamam>' + (yeni ? 'Okudum, teşekkürler ✓' : 'Kapat') + '</button></div></div>';
+    document.body.appendChild($mp);
+    var onceki = document.activeElement;
+    var kapat = function () {
+      if (!$mp) return;
+      $mp.remove(); $mp = null; document.removeEventListener('keydown', tus);
+      if (yeni) {
+        var idler = L.map(function (m) { return m.id; });
+        L.forEach(function (m) { m.okundu = m.okundu || new Date().toISOString(); });
+        if (gozlemde()) { try { sessionStorage.setItem(KMG, JSON.stringify(gosterilen().concat(idler))); } catch (e) {} }
+        rpc('ogrenci_mesaj_okundu', { p_token: o.token, p_ids: idler, p_gorunum: gorunumu(o) }).catch(function () {});
+        try { sessionStorage.setItem(KMY, JSON.stringify({ t: Date.now(), tok: o.token.slice(0, 8), n: 0 })); } catch (e) {}
+      }
+      ciz();
+      try { if (onceki && onceki.focus) onceki.focus(); } catch (e) {}
+    };
+    var tus = function (e) { if (e.key === 'Escape') kapat(); };
+    document.addEventListener('keydown', tus);
+    $mp.querySelector('.eh-mp-kapat').onclick = kapat;
+    $mp.querySelector('[data-tamam]').onclick = kapat;
+    $mp.onclick = function (e) { if (e.target === $mp) kapat(); };
+    $mp.querySelectorAll('.eh-mp-m').forEach(function (k) {
+      var id = +k.dataset.id, m = L.filter(function (x) { return x.id === id; })[0];
+      k.querySelectorAll('[data-t]').forEach(function (b) {
+        b.onclick = function () {
+          var t = m.tepki === b.dataset.t ? '' : b.dataset.t;
+          m.tepki = t || null;
+          k.querySelectorAll('[data-t]').forEach(function (x) { x.classList.toggle('on', x.dataset.t === t); });
+          var bilgi = k.querySelector('.iletildi'); bilgi.textContent = '';
+          rpc('ogrenci_mesaj_tepki', { p_token: o.token, p_id: id, p_tepki: t, p_gorunum: gorunumu(o) })
+            .then(function () { bilgi.textContent = t ? 'Eray Hocam\'a iletildi ✓' : ''; }).catch(function () { bilgi.textContent = 'İletilemedi'; });
+        };
+      });
+    });
+    $mp.querySelector('[data-tamam]').focus();
+  }
+
   window.EHOturum = { yenile: duyur, oku: oku, giris: giris, cikis: cikis, gorunum: gorunum, misafir: misafir, misafirMi: misafirMi,
                       gorunumu: function () { return gorunumu(oku()); }, sinifNo: function () { return sinifNo(oku()); }, ilgi: ilgi, rpc: rpc,
                       misafirAd: misafirAd, misafirAdYaz: misafirAdYaz, misafirKaydet: misafirKaydet, gozlemde: function () { return gozlemde(); } };
   siniflar();
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { hazirla(); ciz(); iz('sayfa'); });
-  else { hazirla(); ciz(); iz('sayfa'); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { hazirla(); ciz(); iz('sayfa'); mesajYokla(); });
+  else { hazirla(); ciz(); iz('sayfa'); mesajYokla(); }
   window.addEventListener('hashchange', function () { iz('sayfa'); });
 })();

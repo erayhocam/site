@@ -87,6 +87,31 @@
   .og-d { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 800; white-space: nowrap; background: #eef1f5; color: #475569; }
   .og-d.yesil { background: #dcf3e5; color: #166534; } .og-d.mavi { background: #e5f1fb; color: #1b5c96; } .og-d.sari { background: #fef3c7; color: #92400e; }
   .og-d.turuncu { background: #fdeee4; color: #a5481b; } .og-d.kirmizi { background: #ffe4e6; color: #be123c; } .og-d.gri { background: #eef1f5; color: #475569; }
+  /* 💌 Mesajlar */
+  .og-ms-adim h3 { margin: 6px 8px 0; color: var(--eh-lacivert); font-size: 17px; }
+  .og-ms-adim { padding: 14px 16px; overflow: visible; }
+  .og-ms-ara { font: inherit; font-size: 15px; width: 100%; max-width: 360px; padding: 9px 14px; border-radius: 12px; border: 1.5px solid rgba(28,53,99,.18); background: #fff; }
+  .og-ms-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px; margin-top: 10px; max-height: 420px; overflow-y: auto; padding: 2px; }
+  .og-ms-kisi { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 12px; background: rgba(255,255,255,.6); cursor: pointer; font-size: 14px; border: 1.5px solid transparent; }
+  .og-ms-kisi.on { background: #eef4ff; border-color: rgba(31,111,181,.35); }
+  .og-ms-kisi input { width: 18px; height: 18px; flex: none; accent-color: var(--eh-lacivert); }
+  .og-ms-kisi .ad { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; } .og-ms-kisi .ad .sol { font-size: 12px; }
+  .og-ms-kisi .og-d { font-size: 10.5px; padding: 2px 7px; }
+  .og-ms-tur { margin-top: 10px; } .og-ms-tur summary { cursor: pointer; font-weight: 800; color: var(--eh-lacivert); padding: 4px 2px; }
+  .og-ms-hazir { display: block; width: 100%; text-align: left; font: inherit; font-size: 14px; line-height: 1.45; margin-top: 6px; padding: 9px 12px; border-radius: 12px; border: 1.5px solid rgba(28,53,99,.10); background: rgba(255,255,255,.75); cursor: pointer; color: var(--eh-yazi); }
+  .og-ms-hazir:hover, .og-ms-hazir:focus-visible { border-color: rgba(90,99,176,.45); outline: none; } .og-ms-hazir.on { border-color: var(--eh-mor); background: #f1f0fb; }
+  .og-ms-kendi { display: flex; gap: 6px; align-items: center; } .og-ms-kendi .og-ms-hazir { flex: 1; }
+  #ms-metin { display: block; width: 100%; margin-top: 14px; font: inherit; font-size: 15px; line-height: 1.5; padding: 12px 14px; border-radius: 14px; border: 1.5px solid rgba(28,53,99,.2); background: #fff; resize: vertical; box-sizing: border-box; }
+  .og-ms-onizle { margin-top: 12px; } .og-ms-onizle .sol { font-size: 13px; font-weight: 700; }
+  .og-ms-onizle .kart { margin-top: 6px; max-width: 460px; padding: 14px 16px; border-radius: 16px; background: linear-gradient(135deg, #f1f0fb, #fff); border: 1px solid rgba(90,99,176,.25); }
+  .og-ms-onizle .kart b { color: var(--eh-mor); } .og-ms-onizle .kart p { margin: 6px 0 0; white-space: pre-line; }
+  .og-ms-gonder { position: sticky; bottom: 10px; z-index: 5; margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; font-size: 15px; }
+  .og-ms-gonder .og-gz-ac { font-size: 16px; padding: 10px 22px; } .og-ms-gonder .og-gz-ac:disabled { opacity: .45; cursor: default; }
+  .og-ms-grup { padding: 14px 16px; } .og-ms-grup .ust { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; font-size: 14px; }
+  .og-ms-grup .metin { margin: 8px 0 6px; font-size: 15px; line-height: 1.5; white-space: pre-line; } .og-ms-grup summary { cursor: pointer; font-weight: 750; color: var(--eh-lacivert); font-size: 14px; }
+  .og-ms-alici { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 0; border-top: 1px solid var(--eh-cizgi); font-size: 14px; }
+  .og-ms-alici .og-kisi { flex: 1; min-width: 180px; } .og-ms-tepki { font-size: 20px; }
+  .og-ms-bilgi { margin: 10px 0 0; padding: 10px 14px; border-radius: 12px; background: #dcf3e5; color: #166534; font-weight: 750; }
   .og-nokta { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: #94a3b8; }
   .og-nokta.yesil { background: #16a34a; } .og-nokta.mavi { background: #1f6fb5; } .og-nokta.sari { background: #d97706; } .og-nokta.turuncu { background: #ea580c; } .og-nokta.kirmizi { background: #e11d48; }
   .og-st tr.og-st-kirmizi td { background: rgba(225,29,72,.06); } .og-st tr.og-st-sari td { background: rgba(245,158,11,.07); }
@@ -172,6 +197,6 @@
 </div>
 <div class="og-sekme-sar"><nav id="bolumler" class="og-sekmeler eh-cam" aria-label="Öğretmen bölümleri" hidden></nav></div>
 <main id="uygulama" class="cl-sayfa"><p class="cl-yukleniyor">Yükleniyor…</p></main>
-<script src="/ogretmen/ogretmen.js?v=31"></script>
+<script src="/ogretmen/ogretmen.js?v=32"></script>
 </body>
 </html>

@@ -1021,14 +1021,16 @@
     lgs: '<circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z"/>',
     son: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
     ziyaret: '<path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/>',
-    gozlem: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
+    gozlem: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+    mesaj: '<path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/>'
   };
   function svg(ad) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SVG[ad] + '</svg>'; }
-  var BOLUMLER = [['/alistirma', 'alistirma', 'Alıştırmalar'], ['/veli', 'veli', 'Veli girişleri'], ['/analiz', 'analiz', 'Sınav analizi'], ['/lgs', 'lgs', 'LGS Yolculuğu'], ['/gozlem', 'gozlem', 'Gözünden gör']];
+  var BOLUMLER = [['/alistirma', 'alistirma', 'Alıştırmalar'], ['/veli', 'veli', 'Veli girişleri'], ['/analiz', 'analiz', 'Sınav analizi'], ['/lgs', 'lgs', 'LGS Yolculuğu'], ['/mesaj', 'mesaj', 'Mesajlar'], ['/gozlem', 'gozlem', 'Gözünden gör']];
   var AYRINTILAR = [['/son', 'son', 'Son etkinlikler'], ['/ziyaret', 'ziyaret', 'Ziyaretler']];
   function bolumAc(r) {   // bölüme her girişte taze veri (ayrıntı ekranından Geri ile dönüşte önbellekteki kullanılır)
     if (r === '/lgs') LGS = null;
     if (r === '/veli') GT_VERI = null;
+    if (r === '/mesaj') { ST = null; MS_SABLON = null; }
     git(r);
   }
   function sekmeCiz(r) {
@@ -1062,6 +1064,7 @@
         kart('/analiz', 'analiz', 'petrol', 'Sınav analizi', 'Deneme sınavları, kazanım takip sınavları ve yazılı kazanımları; dikkat edilmesi gereken öğrenciler.',
           '<span class="sol">şube şube net ortalamaları ve en çok yanlış yapılan konular</span>') +
         kart('/lgs', 'lgs', 'bronz', 'LGS Yolculuğu', 'Haftalık kişiye özel 20 soru: katılımcılar, kazanım haritası, tema ve katılım ayarları.', bekle) +
+        kart('/mesaj', 'mesaj', 'mor', 'Öğrencilere mesaj', 'Hazır ya da kendi yazdığınız mesaj; öğrenci siteye girince "Eray Hocam\'dan mesajın var" diye görür. Okudu mu, tepkisi ne?', bekle) +
       '</div>' +
       '<h2 class="og-grup">👁 Veli ve öğrenci gözünden</h2><div class="og-kartlar kucuk">' +
         '<a class="og-kart kucuk eh-cam turuncu" href="#/gozlem/veli" data-bolum="/gozlem/veli"><span class="ikon">' + svg('veli') + '</span><span class="metin"><h3>Veli gözünden</h3><p>Bir öğrenci seç; site o öğrencinin velisi giriş yapmış gibi açılır. Hiçbir şey kaydedilmez.</p></span></a>' +
@@ -1079,6 +1082,12 @@
       var k = d.kisiler || [];
       yaz('st-veli', sayi(d.bugun || 0, 'veli bugün girdi') + sayi(k.length, 'veli son 7 günde') + (k[0] ? '<span class="sol">son: ' + esc(k[0].ad || k[0].no) + ', ' + tarih(k[0].son) + '</span>' : ''));
     }).catch(function () { yaz('st-veli', ''); });
+    rpc('ogretmen_mesajlar', { p_token: token, p_gun: 7 }).then(function (d) {
+      if (!d) return yaz('st-mesaj', '');
+      var ok = d.filter(function (m) { return m.okundu; }).length, tp = d.filter(function (m) { return m.tepki; });
+      yaz('st-mesaj', d.length ? sayi(d.length, 'mesaj son 7 günde') + sayi(ok, 'okundu') + (tp.length ? sayi(tp.length, 'tepki') + '<span class="sol">son: ' + esc(String(tp.sort(function (a, b) { return String(b.tepki_zaman).localeCompare(String(a.tepki_zaman)); })[0].ad || '').split(' ')[0]) + ' ' + tp[0].tepki + '</span>' : '')
+        : '<span class="sol">son 7 günde mesaj yok</span>');
+    }).catch(function () { yaz('st-mesaj', ''); });
     rpc('ogretmen_misafir', { p_token: token, p_gun: 7 }).then(function (d) {
       var n = d && d.kisiler ? d.kisiler.length : 0, el = document.getElementById('st-alistirma');
       if (el && n) el.insertAdjacentHTML('beforeend', '<span><b>' + n + '</b> misafir son 7 günde</span>');
@@ -1110,7 +1119,7 @@
   // Giriş kaydına (Veli girişleri) yazılmaz; çalışma, LGS, tekrar kayıtları sunucuda geri alınır; ödev gönderilemez.
   var GZ = { sinif: 'hepsi', ara: '' };
   function gozlemDugmeleri(no) {
-    return '<div class="og-filtre og-gozlem-dugme"><button type="button" data-gozlem="veli" data-no="' + esc(no) + '">👨‍👩‍👧 Veli gözünden gör ↗</button>' +
+    return '<div class="og-filtre og-gozlem-dugme"><button type="button" data-mesajkisi="' + esc(noSade(no)) + '">💌 Mesaj gönder</button><button type="button" data-gozlem="veli" data-no="' + esc(no) + '">👨‍👩‍👧 Veli gözünden gör ↗</button>' +
       '<button type="button" data-gozlem="ogrenci" data-no="' + esc(no) + '">🎒 Öğrenci gözünden gör ↗</button></div>';
   }
   function gozlemAc(no, g, el) {
@@ -1131,6 +1140,8 @@
       .then(function () { if (el) el.disabled = false; });
   }
   $app.addEventListener('click', function (e) {
+    var mk = e.target.closest && e.target.closest('[data-mesajkisi]');
+    if (mk) { e.preventDefault(); MS.kisi = null; git('/mesaj/kisi/' + mk.dataset.mesajkisi); return; }
     var b = e.target.closest && e.target.closest('[data-gozlem]');
     if (b) { e.preventDefault(); e.stopPropagation(); gozlemAc(b.dataset.no, b.dataset.gozlem, b); }
   });
@@ -1164,6 +1175,198 @@
     ara.oninput = function () { GZ.ara = ara.value; ciz(); };
   }
 
+  // ---------- 💌 Mesajlar: öğrencilere hazır ya da kendi yazdığı mesaj (araclar/mesaj_sema.sql) ----------
+  // Öğrenci siteye girince her sayfada "Eray Hocam'dan mesajın var" penceresi (ortak/oturum.js); okudu mu, tepkisi ne, burada görünür.
+  // Kime: sınıf seç → durumuna göre hızlı seçim (Sınıf listesi verisi: ogretmen_sinif_takip). Metindeki {ad} öğrencinin adı olur.
+  var MESAJ_HAZIR = [
+    { tur: 'tebrik', ad: '🎉 Tebrik', uyan: ['hafta', 'lgs_bitti'], m: [
+      'Tebrikler {ad}! Bu hafta sitede çok güzel çalıştın, emeğini görüyorum. Böyle devam! 🌟',
+      'Bravo {ad}! Düzenli çalışman meyvesini veriyor. Bu tempoyu koru! 💪',
+      '{ad}, çalışma kâğıtlarındaki sonuçların harika. Seninle gurur duyuyorum! 👏',
+      '{ad}, bu haftanın LGS setini bitirdin, süpersin! Gelecek hafta da seni bekliyorum. 🧭'] },
+    { tur: 'hatirlatma', ad: '⏰ Hatırlatma', uyan: ['once', 'lgs_cozmedi'], m: [
+      '{ad}, bu hafta seni sitede göremedim. Günde 10 dakika bile çok şey değiştirir. Hadi bir tema seç ve başla! 📚',
+      'Seni özledim {ad}! Kelime kartlarıyla kısa bir tekrar yapmaya ne dersin? 🙂',
+      '{ad}, bu haftanın LGS setini henüz çözmedin. 20 soru seni bekliyor, sen yaparsın! 🧭'] },
+    { tur: 'ilk_adim', ad: '🚀 İlk adım', uyan: ['girdi'], m: [
+      'Hoş geldin {ad}! Siteye girdiğini gördüm. Şimdi Alıştırmalar\'dan kendi temanı seçip ilk çalışmanı yapabilirsin. 🚀',
+      '{ad}, ilk adımı attın! Sıradaki adım: bir kelime çalışması ya da çalışma kâğıdı. Sonuçlarını ben de görüyorum. 😊'] },
+    { tur: 'hos_geldin', ad: '👋 Hoş geldin', uyan: ['hic'], m: [
+      'Hoş geldin {ad}! Sitemize girdiğine çok sevindim. Burada konu anlatımları, alıştırmalar ve sınava hazırlık seni bekliyor. Keyifli çalışmalar! 👋'] },
+    { tur: 'duyuru', ad: '📣 Duyuru', uyan: [], m: [
+      '{ad}, yazılı yaklaşıyor! Sınava Hazırlık bölümündeki denemeleri çözmeyi unutma. Başarılar! 🍀',
+      'Yeni ders videoları eklendi {ad}! Videolar bölümünden konu anlatımlarını izleyebilirsin. 🎬',
+      'Hafta sonu kısa bir tekrar için harika bir zaman {ad}. Kelime Tekrarı seni bekliyor! ✨',
+      '{ad}, ödevini Ödev Gönder bölümünden yüklemeyi unutma. 📸'] }
+  ];
+  var MS = { sinif: null, secili: {}, metin: '', tur: null, hizli: null, ara: '', kisi: null }, MS_GIDEN = null, MS_SABLON = null, MS_BILGI = '';
+  function msAltSekme(hangi) {
+    return '<div class="og-filtre og-alt-sekme">' + [['/mesaj', 'yeni', '✍️ Yeni mesaj'], ['/mesaj/giden', 'giden', '📬 Gönderilenler']].map(function (s) {
+      return '<button data-mssek="' + s[0] + '" class="' + (hangi === s[1] ? 'on' : '') + '">' + s[2] + '</button>'; }).join('') + '</div>';
+  }
+  function msSekmeBagla() { $app.querySelectorAll('[data-mssek]').forEach(function (b) { b.onclick = function () { if (b.dataset.mssek === '/mesaj/giden') MS_GIDEN = null; history.replaceState(history.state, '', adres(b.dataset.mssek)); yonlendir(); }; }); }
+  // Bir öğrencinin mesaj için durumu: alıştırma + LGS (hızlı seçim anahtarları)
+  function msDurum(o) {
+    var k = [], d = stDurum('alistirma', o);
+    k.push(d.k);
+    if (o.lgs && o.lgs.durum === 'aktif') k.push(o.lgs.bu_hafta === 'bitti' ? 'lgs_bitti' : 'lgs_cozmedi');
+    return { k: k, d: d };
+  }
+  var MS_HIZLI = [['hafta', 'Bu hafta çalışanlar', 'yesil'], ['once', 'Bu hafta çalışmayanlar', 'mavi'], ['girdi', 'Girdi, hiç çalışmadı', 'sari'], ['hic', 'Siteye hiç girmedi', 'kirmizi'],
+                  ['lgs_bitti', 'LGS\'yi bu hafta bitirenler', 'yesil'], ['lgs_cozmedi', 'LGS\'yi bu hafta çözmeyenler', 'turuncu']];
+  function msOnizle(m, ad) { return String(m || '').split('{ad}').join(String(ad || '').trim().split(/\s+/)[0] || ''); }
+  function mesajYeni(kisiNo) {
+    if (!ST || Date.now() - ST_ZAMAN > 120000 || MS_SABLON === null) {
+      $app.innerHTML = msAltSekme('yeni') + '<p class="cl-yukleniyor">Yükleniyor…</p>';
+      return Promise.all([ST && Date.now() - ST_ZAMAN <= 120000 ? ST : rpc('ogretmen_sinif_takip', { p_token: token }), rpc('ogretmen_sablonlar', { p_token: token })]).then(function (r) {
+        if (r[0] === null || r[1] === null) return oturumBitti();
+        ST = r[0]; ST_ZAMAN = Date.now(); MS_SABLON = r[1] || []; mesajYeni(kisiNo);
+      }).catch(function () { $app.innerHTML = '<p class="cl-yukleniyor">Yüklenemedi. Sayfayı yenile.</p>'; });
+    }
+    var hepsi = ST.ogrenciler || [];
+    if (kisiNo && MS.kisi !== kisiNo) {   // öğrenci ayrıntısından "Mesaj gönder": yalnız o öğrenci seçili gelir
+      var ok = hepsi.filter(function (o) { return noSade(o.no) === noSade(kisiNo); })[0];
+      MS.kisi = kisiNo; MS.secili = {}; MS.hizli = null;
+      if (ok) { MS.sinif = stSinif(ok); MS.secili[ok.no] = true; }
+    }
+    var siniflar = Array.from(new Set(hepsi.map(stSinif))).sort(function (a, b) { return a === 'diger' ? 1 : b === 'diger' ? -1 : a.localeCompare(b, 'tr', { numeric: true }); });
+    if (MS.sinif && MS.sinif !== 'hepsi' && siniflar.indexOf(MS.sinif) < 0) MS.sinif = null;
+    var L = hepsi.filter(function (o) { return MS.sinif === 'hepsi' || stSinif(o) === MS.sinif; }).map(function (o) { var x = msDurum(o); return { o: o, k: x.k, d: x.d }; });
+    var say = {}; L.forEach(function (x) { x.k.forEach(function (k) { say[k] = (say[k] || 0) + 1; }); });
+    var secSay = Object.keys(MS.secili).length;
+    var secAd = hepsi.filter(function (o) { return MS.secili[o.no]; });
+    var a = trKucuk(MS.ara);
+    var G = L.filter(function (x) { return !a || trKucuk(x.o.ad).indexOf(a) >= 0 || noSade(x.o.no).indexOf(noSade(a)) === 0; })
+      .sort(function (x, y) { return String(x.o.sinif || '~').localeCompare(String(y.o.sinif || '~'), 'tr') || String(x.o.ad).localeCompare(String(y.o.ad), 'tr'); });
+    var kime = '<div class="og-kutu eh-cam og-ms-adim"><h3>1 · Kime?</h3>' +
+      '<div class="og-filtre" style="margin-top:8px">' + siniflar.map(function (s) { return '<button data-mss="' + esc(s) + '" class="' + (s === MS.sinif ? 'on' : '') + '">' + esc(stSinifAdi(s)) + '</button>'; }).join('') +
+        '<button data-mss="hepsi" class="' + (MS.sinif === 'hepsi' ? 'on' : '') + '">Bütün sınıflar</button></div>' +
+      (MS.sinif ? '<div class="og-filtre"><span class="sol" style="align-self:center;font-weight:750;font-size:14px">Hızlı seç:</span><button data-msh="hepsi" class="' + (MS.hizli === 'hepsi' ? 'on' : '') + '">Hepsi (' + L.length + ')</button>' +
+          MS_HIZLI.filter(function (h) { return say[h[0]]; }).map(function (h) { return '<button data-msh="' + h[0] + '" class="' + (MS.hizli === h[0] ? 'on' : '') + '"><span class="og-nokta ' + h[2] + '"></span>' + h[1] + ' (' + say[h[0]] + ')</button>'; }).join('') +
+          (secSay ? '<button data-msh="temizle">✕ Seçimi temizle</button>' : '') + '</div>' +
+        '<div style="margin-top:10px"><input id="ms-ara" type="search" placeholder="Ad ya da okul no ile ara" autocomplete="off" value="' + esc(MS.ara) + '" class="og-ms-ara"></div>' +
+        '<div class="og-ms-liste">' + (G.length ? G.map(function (x) {
+          var o = x.o;
+          return '<label class="og-ms-kisi' + (MS.secili[o.no] ? ' on' : '') + '"><input type="checkbox" data-msno="' + esc(o.no) + '"' + (MS.secili[o.no] ? ' checked' : '') + '>' +
+            foto(o.no, o.ad) + '<span class="ad"><b>' + esc(o.ad) + '</b><span class="sol">' + esc(stSinifAdi(stSinif(o))) + ' · ' + esc(noSade(o.no)) + '</span></span>' + stRozet(x.d) + '</label>';
+        }).join('') : '<p class="sol" style="padding:8px">Öğrenci yok.</p>') + '</div>'
+        : '<p class="sol" style="margin:10px 2px 0">Önce bir sınıf seçin.</p>') +
+      '</div>';
+    // hazır mesajlar: seçilen hızlı gruba uyan tür önce
+    var turler = MESAJ_HAZIR.slice().sort(function (x, y) { var u = function (t) { return MS.hizli && t.uyan.indexOf(MS.hizli) >= 0 ? 0 : 1; }; return u(x) - u(y); });
+    var ornekAd = secAd[0] ? secAd[0].ad : 'Ayşe';
+    var hazir = '<div class="og-kutu eh-cam og-ms-adim"><h3>2 · Mesaj</h3><p class="sol" style="margin:4px 0 0;font-size:13.5px">Hazır bir mesaja dokunun (aşağıda düzenleyebilirsiniz) ya da kendiniz yazın. <b>{ad}</b> her öğrencinin kendi adı olur.</p>' +
+      turler.map(function (t) {
+        var uygun = MS.hizli && t.uyan.indexOf(MS.hizli) >= 0;
+        return '<details class="og-ms-tur"' + (uygun || (!MS.hizli && t.tur === 'tebrik') ? ' open' : '') + '><summary>' + t.ad + (uygun ? ' <span class="og-d yesil">seçtiğiniz gruba uygun</span>' : '') + '</summary>' +
+          t.m.map(function (m) { return '<button type="button" class="og-ms-hazir' + (MS.metin === m ? ' on' : '') + '" data-mstur="' + t.tur + '" data-msm="' + esc(m) + '">' + esc(msOnizle(m, ornekAd)) + '</button>'; }).join('') + '</details>';
+      }).join('') +
+      (MS_SABLON.length ? '<details class="og-ms-tur" open><summary>⭐ Kendi kaydettiklerim</summary>' + MS_SABLON.map(function (s) {
+        return '<div class="og-ms-kendi"><button type="button" class="og-ms-hazir' + (MS.metin === s.metin ? ' on' : '') + '" data-mstur="" data-msm="' + esc(s.metin) + '">' + esc(msOnizle(s.metin, ornekAd)) + '</button>' +
+          '<button type="button" class="og-kucuk" data-mssil="' + s.id + '" title="Kaydettiklerimden sil">✕</button></div>'; }).join('') + '</details>' : '') +
+      '<textarea id="ms-metin" maxlength="600" rows="4" placeholder="Mesajınızı yazın… Örn: Tebrikler {ad}! 🌟">' + esc(MS.metin) + '</textarea>' +
+      '<div class="og-filtre" style="margin-top:8px"><button type="button" id="ms-ad">+ {ad}</button>' + ['🌟', '👏', '💪', '📚', '🧭', '🍀', '🙂'].map(function (e) { return '<button type="button" data-mse="' + e + '">' + e + '</button>'; }).join('') +
+        '<button type="button" id="ms-kaydet">⭐ Kaydettiklerime ekle</button><span class="sol" id="ms-sayac" style="align-self:center;font-size:13px">' + MS.metin.length + '/600</span></div>' +
+      '<div class="og-ms-onizle" id="ms-onizle"' + (MS.metin.trim() ? '' : ' hidden') + '><span class="sol">' + esc(ornekAd.split(/\s+/)[0]) + ' şöyle görecek:</span><div class="kart"><b>💌 Eray Hocam</b><p id="ms-onizle-metin">' + esc(msOnizle(MS.metin, ornekAd)) + '</p></div></div>' +
+      '</div>';
+    var gonder = '<div class="og-ms-gonder eh-cam"><span>' + (secSay ? '<b>' + secSay + '</b> öğrenci seçili' + (secSay <= 4 ? ': ' + secAd.map(function (o) { return esc(String(o.ad).split(/\s+/)[0]); }).join(', ') : '') : '<span class="sol">Kimse seçilmedi</span>') + '</span>' +
+      '<button type="button" id="ms-gonder" class="og-gz-ac"' + (secSay && MS.metin.trim() ? '' : ' disabled') + '>💌 Gönder</button></div>';
+    $app.innerHTML = msAltSekme('yeni') + '<div class="cl-baslik"><h1>💌 Öğrencilere mesaj</h1><p>Öğrenci siteye girdiğinde (hangi sayfada olursa olsun) "Eray Hocam\'dan mesajın var" diye görür. Okuyup okumadığını ve tepkisini 📬 Gönderilenler\'de görürsünüz.</p></div>' +
+      kime + hazir + gonder;
+    msSekmeBagla();
+    $app.querySelectorAll('[data-mss]').forEach(function (b) { b.onclick = function () { MS.sinif = b.dataset.mss; MS.hizli = null; MS.ara = ''; mesajYeni(); }; });
+    $app.querySelectorAll('[data-msh]').forEach(function (b) {
+      b.onclick = function () {
+        var h = b.dataset.msh;
+        if (h === 'temizle') { MS.secili = {}; MS.hizli = null; return mesajYeni(); }
+        MS.hizli = h; MS.secili = {};
+        L.forEach(function (x) { if (h === 'hepsi' || x.k.indexOf(h) >= 0) MS.secili[x.o.no] = true; });
+        var t = MESAJ_HAZIR.filter(function (t) { return t.uyan.indexOf(h) >= 0; })[0];   // gruba uygun ilk hazır mesaj, metin boşsa
+        if (t && !MS.metin.trim()) { MS.metin = t.m[h === 'lgs_bitti' ? 3 : h === 'lgs_cozmedi' ? 2 : 0] || t.m[0]; MS.tur = t.tur; }
+        mesajYeni();
+      };
+    });
+    $app.querySelectorAll('[data-msno]').forEach(function (c) { c.onchange = function () { if (c.checked) MS.secili[c.dataset.msno] = true; else delete MS.secili[c.dataset.msno]; MS.hizli = null; mesajYeni(); }; });
+    var ara = document.getElementById('ms-ara');
+    if (ara) ara.oninput = function () { MS.ara = ara.value; var p = ara.selectionStart; mesajYeni(); var y = document.getElementById('ms-ara'); y.focus(); try { y.setSelectionRange(p, p); } catch (x) {} };
+    var $m = document.getElementById('ms-metin');
+    var guncelle = function () {
+      MS.metin = $m.value;
+      document.getElementById('ms-sayac').textContent = MS.metin.length + '/600';
+      document.getElementById('ms-onizle').hidden = !MS.metin.trim();
+      document.getElementById('ms-onizle-metin').textContent = msOnizle(MS.metin, ornekAd);
+      document.getElementById('ms-gonder').disabled = !(secSay && MS.metin.trim());
+      $app.querySelectorAll('.og-ms-hazir').forEach(function (b) { b.classList.toggle('on', b.dataset.msm === MS.metin); });
+    };
+    $m.oninput = function () { MS.tur = null; guncelle(); };
+    var ekle = function (s) { var p = $m.selectionStart == null ? $m.value.length : $m.selectionStart, q = $m.selectionEnd == null ? p : $m.selectionEnd; $m.value = $m.value.slice(0, p) + s + $m.value.slice(q); $m.focus(); $m.setSelectionRange(p + s.length, p + s.length); MS.tur = null; guncelle(); };
+    document.getElementById('ms-ad').onclick = function () { ekle('{ad}'); };
+    $app.querySelectorAll('[data-mse]').forEach(function (b) { b.onclick = function () { ekle(b.dataset.mse); }; });
+    $app.querySelectorAll('.og-ms-hazir').forEach(function (b) { b.onclick = function () { $m.value = b.dataset.msm; MS.tur = b.dataset.mstur || null; guncelle(); $m.focus(); }; });
+    document.getElementById('ms-kaydet').onclick = function () {
+      var t = $m.value.trim(); if (!t) return;
+      rpc('ogretmen_sablon_kaydet', { p_token: token, p_metin: t }).then(function (id) { if (id === null) throw 0; MS_SABLON = null; mesajYeni(); }).catch(function () { alert('Kaydedilemedi.'); });
+    };
+    $app.querySelectorAll('[data-mssil]').forEach(function (b) {
+      b.onclick = function () { if (!confirm('Bu mesaj kaydettiklerinizden silinsin mi?')) return; rpc('ogretmen_sablon_sil', { p_token: token, p_id: +b.dataset.mssil }).then(function () { MS_SABLON = null; mesajYeni(); }); };
+    });
+    document.getElementById('ms-gonder').onclick = function () {
+      var nolar = Object.keys(MS.secili), t = MS.metin.trim();
+      if (!nolar.length || !t) return;
+      if (!confirm(nolar.length + ' öğrenciye gönderilsin mi?\n\n' + msOnizle(t, ornekAd))) return;
+      var el = this; el.disabled = true; el.textContent = 'Gönderiliyor…';
+      rpc('ogretmen_mesaj_gonder', { p_token: token, p_nolar: nolar, p_metin: t, p_tur: MS.tur }).then(function (n) {
+        if (n === null) return oturumBitti();
+        if (!n) throw 0;
+        MS.secili = {}; MS.metin = ''; MS.tur = null; MS.hizli = null; MS.kisi = null; MS_GIDEN = null;
+        MS_BILGI = '✓ ' + n + ' öğrenciye gönderildi. Siteye girdiklerinde görecekler.';
+        history.replaceState(history.state, '', adres('/mesaj/giden')); yonlendir();
+      }).catch(function () { el.disabled = false; el.textContent = '💌 Gönder'; alert('Gönderilemedi. Bağlantınızı kontrol edip yeniden deneyin.'); });
+    };
+  }
+  function mesajGiden() {
+    if (!MS_GIDEN) {
+      $app.innerHTML = msAltSekme('giden') + '<p class="cl-yukleniyor">Yükleniyor…</p>';
+      return rpc('ogretmen_mesajlar', { p_token: token, p_gun: 120 }).then(function (d) {
+        if (d === null) return oturumBitti();
+        MS_GIDEN = d || []; mesajGiden();
+      }).catch(function () { $app.innerHTML = '<p class="cl-yukleniyor">Yüklenemedi. Sayfayı yenile.</p>'; });
+    }
+    // aynı anda gönderilenler bir grup (sunucuda aynı işlemde: aynı zaman damgası)
+    var gruplar = [], g = {};
+    MS_GIDEN.forEach(function (m) { var a = m.gonderildi; if (!g[a]) { g[a] = { zaman: a, tur: m.tur, liste: [] }; gruplar.push(g[a]); } g[a].liste.push(m); });
+    var okunan = MS_GIDEN.filter(function (m) { return m.okundu; }).length, tepki = MS_GIDEN.filter(function (m) { return m.tepki; }).length;
+    var html = gruplar.map(function (G, gi) {
+      var L = G.liste, ok = L.filter(function (m) { return m.okundu; }).length, tp = L.filter(function (m) { return m.tepki; });
+      var ilk = L[0], ayni = L.every(function (m) { return m.metin === ilk.metin; });
+      var tepkiOzet = {}; tp.forEach(function (m) { tepkiOzet[m.tepki] = (tepkiOzet[m.tepki] || 0) + 1; });
+      var siniflar = Array.from(new Set(L.map(function (m) { return m.sinif || '?'; }))).sort();
+      return '<div class="og-kutu eh-cam og-ms-grup"><div class="ust"><span class="sol">' + tarih(G.zaman) + ' · ' + gunOnce(G.zaman) + '</span>' +
+          '<span><b>' + L.length + '</b> öğrenci (' + esc(siniflar.join(', ')) + ') · <b>' + ok + '</b> okudu' + (tp.length ? ' · ' + Object.keys(tepkiOzet).map(function (e) { return e + ' ' + tepkiOzet[e]; }).join(' ') : '') + '</span></div>' +
+        '<p class="metin">' + esc(ilk.metin) + (L.length > 1 && !ayni ? ' <span class="sol" style="font-size:12.5px">(örnek: ' + esc(String(ilk.ad || '').split(' ')[0]) + '; her öğrenci kendi adıyla gördü)</span>' : '') + '</p>' +
+        '<details><summary>Kim okudu?</summary><div class="og-ms-alicilar">' + L.slice().sort(function (x, y) { return (x.okundu ? 1 : 0) - (y.okundu ? 1 : 0) || String(x.sinif).localeCompare(String(y.sinif), 'tr') || String(x.ad).localeCompare(String(y.ad), 'tr'); }).map(function (m) {
+          return '<div class="og-ms-alici"><span class="og-kisi">' + foto(m.no, m.ad || m.no) + '<span><b>' + esc(m.ad || m.no) + '</b> <span class="sol">' + esc(m.sinif || '') + '</span></span></span>' +
+            (m.okundu ? '<span class="og-d yesil" title="' + esc(tarih(m.okundu)) + '">✓ okudu' + (m.okuyan === 'veli' ? ' (veli görünümü)' : '') + ' · ' + gunOnce(m.okundu) + '</span>' : '<span class="og-d gri">henüz görmedi</span>') +
+            (m.tepki ? '<span class="og-ms-tepki" title="' + esc(tarih(m.tepki_zaman)) + '">' + m.tepki + '</span>' : '') +
+            '<button type="button" class="og-kucuk" data-msgerial="' + m.id + '" title="Bu öğrenciden geri al">Geri al</button></div>';
+        }).join('') + '</div>' + (L.length > 1 ? '<div class="og-filtre"><button type="button" data-msgrupsil="' + gi + '">🗑 Bu mesajı herkesten geri al</button></div>' : '') + '</details></div>';
+    }).join('');
+    $app.innerHTML = msAltSekme('giden') + '<div class="cl-baslik"><h1>📬 Gönderilenler</h1><p>Son 120 gün. ' + MS_GIDEN.length + ' mesaj · ' + okunan + ' okundu · ' + tepki + ' tepki. "Geri al" mesajı öğrencinin ekranından da kaldırır.</p></div>' +
+      (MS_BILGI ? '<p class="og-ms-bilgi">' + esc(MS_BILGI) + '</p>' : '') +
+      '<div class="og-filtre"><button id="ms-yenile">↻ Yenile</button></div>' +
+      (gruplar.length ? html : '<div class="cl-panel eh-cam" style="margin-top:16px">Henüz mesaj göndermediniz. ✍️ Yeni mesaj\'dan başlayın.</div>');
+    MS_BILGI = '';
+    msSekmeBagla();
+    document.getElementById('ms-yenile').onclick = function () { MS_GIDEN = null; mesajGiden(); };
+    var sil = function (idler) {
+      return Promise.all(idler.map(function (id) { return rpc('ogretmen_mesaj_sil', { p_token: token, p_id: id }); })).then(function () { MS_GIDEN = null; mesajGiden(); }).catch(function () { alert('Geri alınamadı.'); });
+    };
+    $app.querySelectorAll('[data-msgerial]').forEach(function (b) { b.onclick = function () { if (confirm('Bu mesaj öğrenciden geri alınsın mı?')) sil([+b.dataset.msgerial]); }; });
+    $app.querySelectorAll('[data-msgrupsil]').forEach(function (b) {
+      b.onclick = function () { var L = gruplar[+b.dataset.msgrupsil].liste; if (confirm('Bu mesaj ' + L.length + ' öğrencinin hepsinden geri alınsın mı?')) sil(L.map(function (m) { return m.id; })); };
+    });
+  }
+
   // ---------- ↩ tarayıcının Geri tuşu: her ekranın kendi adresi (#/lgs, #/lgs/123, #/ogrenci/123, #/veli …) ----------
   // Ekrana geçiş history.pushState ile; Geri tuşu (popstate) bir önceki ekranı çizer ve kaydırma yerini geri getirir. Sayfa noindex: Google'a etkisi yok.
   var KAYDIR = {};
@@ -1188,6 +1391,9 @@
       else rpc('lgs_ogretmen_ozet', { p_token: token, p_sinif: LGS_SINIF }).then(function (o) { if (o === null) return oturumBitti(); LGS = o; lgsOgrenci(m[1]); });
     }
     else if (r === '/lgs') lgs();
+    else if (r === '/mesaj') mesajYeni();
+    else if (r === '/mesaj/giden') mesajGiden();
+    else if ((m = /^\/mesaj\/kisi\/(\w+)$/.exec(r))) mesajYeni(m[1]);
     else if ((m = /^\/gozlem(?:\/(veli|ogrenci))?$/.exec(r))) gozlemSayfa(m[1] || 'veli');
     else if ((m = /^\/ogrenci\/(\w+)$/.exec(r))) ogrenci(m[1]);
     else if ((m = /^\/veli\/(\w+)$/.exec(r))) girisKisi(m[1]);
