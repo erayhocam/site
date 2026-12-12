@@ -7378,5 +7378,851 @@
     ]
    }
   ]
+ },
+ {
+  "kod": "miktar",
+  "ad": "Miktar (There is / are, some / any, much / many)",
+  "kisa": "Miktar",
+  "aciklama": "Miktar beş kısa videoda: There is / There are (var), There isn't / Is there …? / How many …? (yok, var mı, kaç tane), sayılabilen ve sayılamayan isimlerle some / any, much / many / a lot of / a few / a little ve How much …?, 5 soruluk alıştırma. Örnek cümlelerin Türkçesi ekranda.",
+  "liste": "PLKEh36atm9Rw",
+  "konular": [
+   "/ingilizce/5-sinif/school-life/var-yok-there-is-there-are/",
+   "/ingilizce/5-sinif/classroom-life/var-yok-there-is-there-are/",
+   "/ingilizce/5-sinif/life-in-the-neighbourhood-and-city/evde-ve-sehirde-neler-var-there-is-are/",
+   "/ingilizce/5-sinif/life-in-the-world/sayilabilen-ve-sayilamayan-isimler/",
+   "/ingilizce/5-sinif/life-in-the-world/biraz-hic-some-any/",
+   "/ingilizce/5-sinif/life-in-the-world/ne-kadar-kac-tane-how-much-how-many/",
+   "/ingilizce/6-sinif/school-life/var-yok/",
+   "/ingilizce/7-sinif/celebrations/ihtiyac-ve-miktar-need-some-any-a-lot-of-many-much-a-few-a/",
+   "/ingilizce/7-sinif/planets/uzayda-neler-var-is-there-are-there/"
+  ],
+  "videolar": [
+   {
+    "yt": "gm-ti1LyUA4",
+    "tarih": "2026-12-12",
+    "slug": "1-there-is-there-are",
+    "kisa": "There is / There are (var)",
+    "baslik": "There is / There are (Var): Tekil mi, Çoğul mu? | Miktar 1",
+    "sayfa_basligi": "There is / There are (Var): Tekil ve Çoğul — Video Ders 1",
+    "aciklama": "İngilizcede var demek: tek şey için There is, çok şey için There are. Formüller, There's kısaltması, 1 fincan / 2 fincan karşılaştırması ve sonda mini soru.",
+    "maddeler": [
+     "TEK şey → There is: There is a jar on the shelf.",
+     "There is + a / an + İSİM + YER · There is = There's",
+     "ÇOK şey → There are: There are three eggs in the box.",
+     "There are + SAYI + İSİM-s + YER",
+     "Var derken has kullanılmaz: There has ✗"
+    ],
+    "sure": 80,
+    "bolumler": [
+     [
+      0,
+      "Giriş: rafta ne var?"
+     ],
+     [
+      13,
+      "TEK şey → There is"
+     ],
+     [
+      27,
+      "ÇOK şey → There are"
+     ],
+     [
+      40,
+      "1 → is · 2+ → are"
+     ],
+     [
+      46,
+      "Mini soru"
+     ],
+     [
+      66,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "There ___ two windows in my room.",
+      "ops": [
+       "is",
+       "has",
+       "are"
+      ],
+      "a": 2,
+      "why": "İki pencere → birden çok → are. Var derken has kullanılmaz."
+     }
+    ],
+    "resim": "miktar-1-there-is-there-are",
+    "metin": [
+     [
+      "tr",
+      "Yeni seri: MİKTAR · var mı, yok mu, ne kadar?"
+     ],
+     [
+      "tr",
+      "Rafta bir saat var →"
+     ],
+     [
+      "en",
+      "There is a clock."
+     ],
+     [
+      "tr",
+      "TEK şey →"
+     ],
+     [
+      "en",
+      "There is"
+     ],
+     [
+      "tr",
+      "There is + a / an + İSİM + YER"
+     ],
+     [
+      "en",
+      "There is a jar on the shelf."
+     ],
+     [
+      "tr",
+      "There is = There's"
+     ],
+     [
+      "en",
+      "There's an apple."
+     ],
+     [
+      "tr",
+      "ÇOK şey →"
+     ],
+     [
+      "en",
+      "There are"
+     ],
+     [
+      "tr",
+      "There are + SAYI + İSİM-s + YER"
+     ],
+     [
+      "en",
+      "There are three eggs in the box."
+     ],
+     [
+      "en",
+      "There are two lemons on the table."
+     ],
+     [
+      "tr",
+      "1 → is · 2 ve fazlası → are"
+     ],
+     [
+      "en",
+      "There is a cup. There are two cups."
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "There are two windows in my room."
+     ],
+     [
+      "tr",
+      "Evet! 2 pencere → ÇOK →"
+     ],
+     [
+      "en",
+      "are"
+     ],
+     [
+      "tr",
+      "There has ✗"
+     ],
+     [
+      "tr",
+      "Özetle: TEK → There is · ÇOK → There are. Sırada: yok ve var mı?"
+     ]
+    ]
+   },
+   {
+    "yt": "I6sTxXTPImU",
+    "tarih": "2026-12-12",
+    "slug": "2-there-isnt-is-there-how-many",
+    "kisa": "There isn't · Is there …? · How many …?",
+    "baslik": "Miktar 2: There isn't · Is there …? · How many …? (Yok, Var mı, Kaç Tane)",
+    "sayfa_basligi": "There isn't, Is there …?, How many …? (Yok, Var mı, Kaç Tane) — Video Ders 2",
+    "aciklama": "There is / are ile olumsuz cümle (isn't, aren't any), soru (Is there …? Are there …?), kısa cevaplar ve How many …are there? Sonda mini soru.",
+    "maddeler": [
+     "is + not = isn't → There isn't a garage.",
+     "are + not = aren't → There aren't any posters.",
+     "Is there a park near your house? Yes, there is. / No, there isn't.",
+     "Are there any shops? Yes, there are.",
+     "How many rooms are there in your house? There are five."
+    ],
+    "sure": 92,
+    "bolumler": [
+     [
+      0,
+      "Giriş: yok, var mı, kaç tane?"
+     ],
+     [
+      11,
+      "Olumsuz: isn't · aren't any"
+     ],
+     [
+      28,
+      "Soru ve kısa cevaplar"
+     ],
+     [
+      44,
+      "How many …? (kaç tane)"
+     ],
+     [
+      52,
+      "Mini soru"
+     ],
+     [
+      75,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "A: ___ there a bank in this street?  B: No, there isn't.",
+      "ops": [
+       "Is",
+       "Are",
+       "Does"
+      ],
+      "a": 0,
+      "why": "Tek bir banka → Is there …? Are çoğul için; Does bu kalıpta kullanılmaz."
+     }
+    ],
+    "resim": "miktar-2-there-isnt-is-there-how-many",
+    "metin": [
+     [
+      "tr",
+      "Geçen derste var demeyi öğrendik:"
+     ],
+     [
+      "en",
+      "There is a clock. There are three eggs."
+     ],
+     [
+      "tr",
+      "Yok · Var mı? · Kaç tane?"
+     ],
+     [
+      "tr",
+      "1) Olumsuz: yok"
+     ],
+     [
+      "en",
+      "There is a garage."
+     ],
+     [
+      "tr",
+      "is + not = isn't"
+     ],
+     [
+      "en",
+      "There isn't a garage."
+     ],
+     [
+      "tr",
+      "are + not = aren't · aren't + any + İSİM-s"
+     ],
+     [
+      "en",
+      "There aren't any posters."
+     ],
+     [
+      "tr",
+      "2) Soru: There is → Is there …?"
+     ],
+     [
+      "en",
+      "Is there a park near your house?"
+     ],
+     [
+      "tr",
+      "Kısa cevaplar:"
+     ],
+     [
+      "en",
+      "Yes, there is. No, there isn't."
+     ],
+     [
+      "tr",
+      "There are → Are there …?"
+     ],
+     [
+      "en",
+      "Are there any shops? Yes, there are."
+     ],
+     [
+      "tr",
+      "3) How many + İSİM-s + are there?"
+     ],
+     [
+      "en",
+      "How many rooms are there in your house?"
+     ],
+     [
+      "en",
+      "There are five."
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "Is there a bank in this street? No, there isn't."
+     ],
+     [
+      "tr",
+      "Evet! TEK banka →"
+     ],
+     [
+      "en",
+      "Is there"
+     ],
+     [
+      "tr",
+      "Does ✗ · Are → çoğul ✗"
+     ],
+     [
+      "tr",
+      "Özetle: There isn't / aren't · Is / Are there …? · How many …? Sırada: sayılabilen mi, sayılamayan mı?"
+     ]
+    ]
+   },
+   {
+    "yt": "IB7na9zao1U",
+    "tarih": "2026-12-12",
+    "slug": "3-some-any",
+    "kisa": "sayılabilen / sayılamayan · some · any",
+    "baslik": "Some / Any: Sayılabilen ve Sayılamayan İsimler | Miktar 3",
+    "sayfa_basligi": "Some / Any ve Sayılabilen / Sayılamayan İsimler — Video Ders 3",
+    "aciklama": "Sayılabilen ve sayılamayan isimler (a / an, -s), olumlu cümlede some, olumsuz cümle ve soruda any, kibar teklifte some (Would you like some tea?). Sonda mini soru.",
+    "maddeler": [
+     "Sayılabilen: a / an · çoğul -s → a lemon · three lemons",
+     "Sayılamayan: a / an yok, -s yok → water, flour, sugar, cheese",
+     "Olumlu → some: There is some milk. There are some eggs.",
+     "Olumsuz ve soru → any: There isn't any cheese. Are there any lemons?",
+     "Kibar teklif → some: Would you like some tea?"
+    ],
+    "sure": 90,
+    "bolumler": [
+     [
+      0,
+      "Giriş: sayılır mı?"
+     ],
+     [
+      11,
+      "Sayılabilen / sayılamayan"
+     ],
+     [
+      26,
+      "Olumlu → some"
+     ],
+     [
+      37,
+      "Olumsuz ve soru → any"
+     ],
+     [
+      54,
+      "Mini soru"
+     ],
+     [
+      75,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "There aren't ___ eggs in the fridge.",
+      "ops": [
+       "some",
+       "a",
+       "any"
+      ],
+      "a": 2,
+      "why": "Cümle olumsuz → any. some olumlu cümlede kullanılır; a çoğul isimle gelmez."
+     }
+    ],
+    "resim": "miktar-3-some-any",
+    "metin": [
+     [
+      "tr",
+      "Yumurta → 1, 2, 3 … sayılır"
+     ],
+     [
+      "en",
+      "an egg · two eggs"
+     ],
+     [
+      "tr",
+      "Süt → sayılamaz"
+     ],
+     [
+      "en",
+      "milk"
+     ],
+     [
+      "tr",
+      "Sayılabilen → a / an · çoğul -s"
+     ],
+     [
+      "en",
+      "a lemon · three lemons"
+     ],
+     [
+      "tr",
+      "Sayılamayan → a / an yok · -s yok"
+     ],
+     [
+      "en",
+      "water · flour · sugar · cheese"
+     ],
+     [
+      "tr",
+      "Olumlu → some (biraz, birkaç)"
+     ],
+     [
+      "en",
+      "There is some milk."
+     ],
+     [
+      "en",
+      "There are some eggs."
+     ],
+     [
+      "tr",
+      "some + sayılamayan · some + İSİM-s"
+     ],
+     [
+      "tr",
+      "Olumsuz ve soru → any (hiç)"
+     ],
+     [
+      "en",
+      "There isn't any cheese."
+     ],
+     [
+      "en",
+      "Are there any lemons?"
+     ],
+     [
+      "tr",
+      "Kibar teklif → some"
+     ],
+     [
+      "en",
+      "Would you like some tea?"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "There aren't any eggs in the fridge."
+     ],
+     [
+      "tr",
+      "Evet! olumsuz →"
+     ],
+     [
+      "en",
+      "any"
+     ],
+     [
+      "tr",
+      "some → olumlu cümlede · a + çoğul ✗"
+     ],
+     [
+      "tr",
+      "Özetle: sayılabilen mi? · olumlu → some · olumsuz ve soru → any. Sırada: much / many"
+     ]
+    ]
+   },
+   {
+    "yt": "p4rTYfq6eaI",
+    "tarih": "2026-12-12",
+    "slug": "4-much-many-a-few-a-little",
+    "kisa": "much · many · a lot of · a few · a little",
+    "baslik": "Much / Many · A lot of · A few / A little | How much, How many? Miktar 4",
+    "sayfa_basligi": "Much / Many, A lot of, A few / A little, How much / How many — Video Ders 4",
+    "aciklama": "Sayılabilenle many ve a few, sayılamayanla much ve a little, ikisiyle de a lot of; How many …? ve How much …? soruları. Sonda mini soru.",
+    "maddeler": [
+     "Sayılabilen + çok → many: There are many books in the library.",
+     "Sayılamayan + çok → much: We don't have much time.",
+     "İkisi de → a lot of: We have a lot of food.",
+     "a few (birkaç) + sayılabilen · a little (biraz) + sayılamayan",
+     "How many eggs do we need? · How much water do you drink?"
+    ],
+    "sure": 83,
+    "bolumler": [
+     [
+      0,
+      "Giriş: çok mu, az mı?"
+     ],
+     [
+      7,
+      "Çok: many · much · a lot of"
+     ],
+     [
+      31,
+      "Az: a few · a little"
+     ],
+     [
+      41,
+      "How many? · How much?"
+     ],
+     [
+      49,
+      "Mini soru"
+     ],
+     [
+      68,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "We have ___ milk. Only one glass.",
+      "ops": [
+       "a few",
+       "a little",
+       "many"
+      ],
+      "a": 1,
+      "why": "Süt sayılamaz ve az → a little. a few ve many sayılabilen isimlerle kullanılır."
+     }
+    ],
+    "resim": "miktar-4-much-many-a-few-a-little",
+    "metin": [
+     [
+      "tr",
+      "Çok mu, az mı? → önce: sayılabilir mi?"
+     ],
+     [
+      "tr",
+      "Sayılabilen + çok →"
+     ],
+     [
+      "en",
+      "many"
+     ],
+     [
+      "en",
+      "There are many books in the library."
+     ],
+     [
+      "tr",
+      "Sayılamayan + çok → much (olumsuz · soru)"
+     ],
+     [
+      "en",
+      "We don't have much time."
+     ],
+     [
+      "tr",
+      "İkisi de + çok → a lot of"
+     ],
+     [
+      "en",
+      "We have a lot of food."
+     ],
+     [
+      "en",
+      "There are a lot of balloons."
+     ],
+     [
+      "tr",
+      "Sayılabilen + az → a few (birkaç)"
+     ],
+     [
+      "en",
+      "There are a few apples."
+     ],
+     [
+      "tr",
+      "Sayılamayan + az → a little (biraz)"
+     ],
+     [
+      "en",
+      "There is a little milk."
+     ],
+     [
+      "tr",
+      "How many + İSİM-s?"
+     ],
+     [
+      "en",
+      "How many eggs do we need?"
+     ],
+     [
+      "tr",
+      "How much + sayılamayan?"
+     ],
+     [
+      "en",
+      "How much water do you drink?"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "We have a little milk. Only one glass."
+     ],
+     [
+      "tr",
+      "Evet! süt → sayılamayan + az →"
+     ],
+     [
+      "en",
+      "a little"
+     ],
+     [
+      "tr",
+      "a few · many → sayılabilen için"
+     ],
+     [
+      "tr",
+      "Özetle: many · a few · How many → sayılabilen | much · a little · How much → sayılamayan | a lot of → ikisi de. Sırada: alıştırma!"
+     ]
+    ]
+   },
+   {
+    "yt": "lGxHYgPBObA",
+    "tarih": "2026-12-12",
+    "slug": "5-alistirma-ve-cozum",
+    "kisa": "5 soruluk alıştırma ve çözüm",
+    "baslik": "There is / Some / Much: Alıştırma ve Çözüm | 5 Soruda Miktar",
+    "sayfa_basligi": "Miktar Alıştırma ve Çözüm: 5 Soru — Video Ders 5",
+    "aciklama": "There is / are, isn't, some / any, a lot of ve How much konularını 5 soruda test et. Çözümleriyle.",
+    "maddeler": [
+     "3 elma → çok → There are",
+     "Sokağa park → garaj yok → There isn't",
+     "Olumlu cümle → some butter",
+     "Çok kalabalık → a lot of students",
+     "Su sayılamaz → How much water?"
+    ],
+    "sure": 117,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      16,
+      "1. soru: is mi, are mi?"
+     ],
+     [
+      31,
+      "2. soru: yok"
+     ],
+     [
+      49,
+      "3. soru: some / any"
+     ],
+     [
+      67,
+      "4. soru: çok"
+     ],
+     [
+      86,
+      "5. soru: How much?"
+     ],
+     [
+      104,
+      "Cevap anahtarı"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "There ___ three apples on the table.",
+      "ops": [
+       "is",
+       "are",
+       "has"
+      ],
+      "a": 1,
+      "why": "Üç elma → birden çok → are. is tek şey için; var derken has kullanılmaz."
+     },
+     {
+      "q": "There ___ a garage near our house. We park on the street.",
+      "ops": [
+       "isn't",
+       "aren't",
+       "is"
+      ],
+      "a": 0,
+      "why": "Sokağa park ediyorlar → garaj yok; tek garaj → isn't. aren't çoğul için."
+     },
+     {
+      "q": "We need ___ butter for the cake.",
+      "ops": [
+       "any",
+       "some",
+       "many"
+      ],
+      "a": 1,
+      "why": "Cümle olumlu, biraz tereyağı → some. any olumsuz ve soru için; many sayılabilenle gelir."
+     },
+     {
+      "q": "There are ___ students in the library. It is very crowded.",
+      "ops": [
+       "much",
+       "a little",
+       "a lot of"
+      ],
+      "a": 2,
+      "why": "Çok kalabalık → çok öğrenci; öğrenci sayılabilir → a lot of. much ve a little sayılamayanla gelir."
+     },
+     {
+      "q": "A: How ___ water do you drink every day?  B: Two litres.",
+      "ops": [
+       "much",
+       "many",
+       "often"
+      ],
+      "a": 0,
+      "why": "Su sayılamaz → How much. How many = kaç tane, How often = ne sıklıkla."
+     }
+    ],
+    "resim": "miktar-5-alistirma-ve-cozum",
+    "metin": [
+     [
+      "tr",
+      "Bu seride var ve yok demeyi, miktar anlatmayı öğrendik:"
+     ],
+     [
+      "en",
+      "There is / are · some / any · much / many"
+     ],
+     [
+      "tr",
+      "Şimdi sıra alıştırmada!"
+     ],
+     [
+      "tr",
+      "Beş soru var. Her soruda üç saniyen olacak; istersen videoyu durdurup düşün!"
+     ],
+     [
+      "tr",
+      "Birinci soru!"
+     ],
+     [
+      "en",
+      "There are three apples on the table."
+     ],
+     [
+      "tr",
+      "3 elma → ÇOK →"
+     ],
+     [
+      "en",
+      "are"
+     ],
+     [
+      "tr",
+      "is → tek için · There has ✗"
+     ],
+     [
+      "tr",
+      "İkinci soru!"
+     ],
+     [
+      "en",
+      "There isn't a garage near our house. We park on the street."
+     ],
+     [
+      "tr",
+      "sokağa park → garaj yok · TEK →"
+     ],
+     [
+      "en",
+      "isn't"
+     ],
+     [
+      "tr",
+      "aren't → çoğul için · is → var demek"
+     ],
+     [
+      "tr",
+      "Üçüncü soru!"
+     ],
+     [
+      "en",
+      "We need some butter for the cake."
+     ],
+     [
+      "tr",
+      "olumlu → biraz →"
+     ],
+     [
+      "en",
+      "some"
+     ],
+     [
+      "tr",
+      "any → olumsuz · soru için · many → sayılabilen için"
+     ],
+     [
+      "tr",
+      "Dördüncü soru!"
+     ],
+     [
+      "en",
+      "There are a lot of students in the library. It is very crowded."
+     ],
+     [
+      "tr",
+      "çok kalabalık → çok öğrenci →"
+     ],
+     [
+      "en",
+      "a lot of"
+     ],
+     [
+      "tr",
+      "much · a little → sayılamayan için"
+     ],
+     [
+      "tr",
+      "Beşinci soru!"
+     ],
+     [
+      "en",
+      "How much water do you drink every day? Two litres."
+     ],
+     [
+      "tr",
+      "su → sayılamayan → ne kadar? →"
+     ],
+     [
+      "en",
+      "How much"
+     ],
+     [
+      "tr",
+      "How many = kaç tane · How often = ne sıklıkla"
+     ],
+     [
+      "tr",
+      "Kaç doğru yaptın? Yanlışın varsa o dersi bir kez daha izle."
+     ],
+     [
+      "tr",
+      "Miktar serisi burada bitti. Bir sonraki seride görüşmek üzere!"
+     ]
+    ]
+   }
+  ]
  }
 ]
