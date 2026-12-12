@@ -216,6 +216,12 @@
     '.eh-mp-t button{font-size:20px;line-height:1;border:1.5px solid rgba(28,53,99,.12);background:#fff;border-radius:99px;padding:6px 10px;cursor:pointer;transition:transform .15s}' +
     '.eh-mp-t button:hover{transform:scale(1.12)}.eh-mp-t button.on{border-color:#5a63b0;background:#ebe9fb;transform:scale(1.1)}' +
     '.eh-mp-t .iletildi{font-size:12.5px;color:#166534;font-weight:750}' +
+    '.eh-mp-c{margin-top:10px}.eh-mp-c textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:15px;line-height:1.45;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(90,99,176,.3);background:#fff;resize:vertical;min-height:46px}' +
+    '.eh-mp-c textarea:focus{outline:none;border-color:#5a63b0;box-shadow:0 0 0 3px rgba(90,99,176,.18)}' +
+    '.eh-mp-c .sat{display:flex;align-items:center;gap:8px;margin-top:6px}.eh-mp-c .sat small{flex:1;color:#64748b;font-size:12px}' +
+    '.eh-mp-c button{font:inherit;font-size:14px;font-weight:800;border:0;cursor:pointer;border-radius:999px;padding:7px 16px;background:#5a63b0;color:#fff}.eh-mp-c button:disabled{opacity:.45;cursor:default}' +
+    '.eh-mp-c .ac{background:none;color:#5a63b0;padding:4px 2px;font-size:14px;text-decoration:underline}' +
+    '.eh-mp-cv{margin-top:10px;padding:9px 12px;border-radius:12px;background:#fff;border:1px dashed rgba(90,99,176,.35);font-size:14.5px;color:#334155;white-space:pre-line;overflow-wrap:anywhere}.eh-mp-cv b{display:block;font-size:12px;color:#5a63b0}' +
     '.eh-mp-alt{padding:4px 18px 18px;text-align:center}.eh-mp-alt button{font:inherit;font-size:16px;font-weight:800;border:0;cursor:pointer;border-radius:999px;padding:12px 28px;background:#5a63b0;color:#fff}' +
     '.eh-mp-alt button:hover,.eh-mp-alt button:focus-visible{background:#474f99;outline:none}' +
     '@keyframes ehMpA{from{opacity:0}}@keyframes ehMpK{from{opacity:0;transform:translateY(24px) scale(.92)}}@keyframes ehMpZ{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}' +
@@ -336,6 +342,13 @@
     var saat = d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
     return g <= 0 ? 'Bugün ' + saat : g === 1 ? 'Dün ' + saat : d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' }) + ' ' + saat;
   }
+  // Yazılı cevap: her mesaja bir kez, en çok 300 karakter (sunucu da denetler); önce "Cevap yaz" bağlantısı, dokununca kutu açılır
+  function cevapHtml(m, veli) {
+    if (m.cevaplandi) return m.cevap ? '<div class="eh-mp-cv"><b>' + (veli ? 'Cevabınız' : 'Cevabın') + '</b>' + esc(m.cevap) + '</div>' : '';
+    return '<div class="eh-mp-c"><button type="button" class="ac" data-cac>✏️ ' + (veli ? 'Eray Hocam\'a cevap yazın' : 'Eray Hocam\'a cevap yaz') + '</button>' +
+      '<div data-ckutu hidden><textarea maxlength="300" rows="2" placeholder="' + (veli ? 'Cevabınızı yazın…' : 'Cevabını yaz…') + '"></textarea>' +
+      '<div class="sat"><small>Her mesaja bir kez cevap yazılabilir · <span data-csay>0</span>/300</small><button type="button" data-cgonder disabled>Gönder</button></div></div></div>';
+  }
   var $mp = null;
   function mesajPencere(yeni) {   // yeni: okunmamışlar (kendiliğinden açılış) | null (menüden: hepsi)
     var o = oku(); if (!o) return;
@@ -348,13 +361,16 @@
     $mp.innerHTML = '<div class="eh-mp-kutu"><div class="eh-mp-bas"><button type="button" class="eh-mp-kapat" aria-label="Kapat">✕</button><span class="zarf" aria-hidden="true">💌</span><h2>' + baslik + '</h2>' + (alt ? '<p>' + alt + '</p>' : '') + '</div>' +
       '<div class="eh-mp-liste">' + (L.length ? L.map(function (m) {
         return '<div class="eh-mp-m' + (!yeni && m.okundu ? ' eski' : '') + '" data-id="' + m.id + '"><div class="z"><b>Eray Hocam</b> · ' + esc(mesajTarih(m.gonderildi)) + '</div><p>' + esc(m.metin) + '</p>' +
-          '<div class="eh-mp-t"><span>' + (veli ? 'Tepki:' : 'Hocana tepki ver:') + '</span>' + TEPKI.map(function (t) { return '<button type="button" data-t="' + t + '" class="' + (m.tepki === t ? 'on' : '') + '" aria-label="' + t + '">' + t + '</button>'; }).join('') + '<em class="iletildi"></em></div></div>';
+          '<div class="eh-mp-t"><span>' + (veli ? 'Tepki:' : 'Hocana tepki ver:') + '</span>' + TEPKI.map(function (t) { return '<button type="button" data-t="' + t + '" class="' + (m.tepki === t ? 'on' : '') + '" aria-label="' + t + '">' + t + '</button>'; }).join('') + '<em class="iletildi"></em></div>' +
+          cevapHtml(m, veli) + '</div>';
       }).join('') : '<p style="text-align:center;color:#64748b;margin:10px 0 18px">Henüz mesaj yok.</p>') + '</div>' +
       '<div class="eh-mp-alt"><button type="button" data-tamam>' + (yeni ? 'Okudum, teşekkürler ✓' : 'Kapat') + '</button></div></div>';
     document.body.appendChild($mp);
     var onceki = document.activeElement;
     var kapat = function () {
       if (!$mp) return;
+      var yarim = Array.prototype.some.call($mp.querySelectorAll('.eh-mp-c textarea'), function (t) { return !t.disabled && t.value.trim(); });
+      if (yarim && !confirm('Yazdığın cevabı göndermedin. Yine de kapatılsın mı?')) return;
       $mp.remove(); $mp = null; document.removeEventListener('keydown', tus);
       if (yeni) {
         var idler = L.map(function (m) { return m.id; });
@@ -383,6 +399,27 @@
             .then(function () { bilgi.textContent = t ? 'Eray Hocam\'a iletildi ✓' : ''; }).catch(function () { bilgi.textContent = 'İletilemedi'; });
         };
       });
+      var $c = k.querySelector('.eh-mp-c');
+      if ($c) {
+        var $ta = $c.querySelector('textarea'), $g = $c.querySelector('[data-cgonder]'), $say = $c.querySelector('[data-csay]');
+        $c.querySelector('[data-cac]').onclick = function () { this.hidden = true; $c.querySelector('[data-ckutu]').hidden = false; $ta.focus(); };
+        $ta.oninput = function () { $say.textContent = $ta.value.length; $g.disabled = !$ta.value.trim(); };
+        $g.onclick = function () {
+          var metin = $ta.value.trim(); if (!metin) return;
+          $g.disabled = true; $ta.disabled = true; $g.textContent = 'Gönderiliyor…';
+          rpc('ogrenci_mesaj_cevap', { p_token: o.token, p_id: id, p_metin: metin, p_gorunum: gorunumu(o) }).then(function (s) {
+            if (s === 'tamam' || s === 'var') {
+              if (s === 'tamam') { m.cevap = metin; } m.cevaplandi = true;
+              var veli = gorunumu(o) === 'veli', yer = document.createElement('div');
+              yer.innerHTML = cevapHtml(m, veli) + (s === 'tamam' ? '<div class="iletildi" style="margin-top:6px;font-size:12.5px;color:#166534;font-weight:750">Eray Hocam\'a iletildi ✓</div>' : '');
+              $c.replaceWith.apply($c, Array.prototype.slice.call(yer.childNodes));
+            } else {
+              $g.disabled = false; $ta.disabled = false; $g.textContent = 'Gönder';
+              alert(s === 'sinir' ? 'Bugün çok cevap yazdın; yarın yeniden dene.' : 'Gönderilemedi.');
+            }
+          }).catch(function () { $g.disabled = false; $ta.disabled = false; $g.textContent = 'Gönder'; alert('Gönderilemedi. Bağlantını kontrol edip yeniden dene.'); });
+        };
+      }
     });
     $mp.querySelector('[data-tamam]').focus();
   }

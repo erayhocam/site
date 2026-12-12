@@ -3,7 +3,9 @@
 --
 -- * ogrenci_mesaj: bir satır = bir öğrenciye giden bir mesaj. Metindeki {ad} gönderirken öğrencinin adıyla değişir.
 --   okundu: öğrenci (ya da aynı hesapla veli görünümünde) "Okudum" deyince; okuyan 'ogrenci' | 'veli'.
---   tepki: öğrencinin tek dokunuşla cevabı (👍 ❤️ 💪 🙏 😊), yazılı cevap yok.
+--   tepki: öğrencinin tek dokunuşla cevabı (👍 ❤️ 💪 🙏 😊).
+--   cevap: öğrencinin bu mesaja kısa yazılı cevabı (≤300, her mesaja BİR kez; kendiliğinden yeni mesaj açamaz; günde en çok 10).
+--          cevap_goruldu: öğretmen Gönderilenler'i açınca (panelde "yeni cevap" sayısı buna göre). Öğretmen uygunsuz cevabı silebilir.
 -- * ogretmen_mesaj_sablon: öğretmenin kendi kaydettiği hazır mesajlar (sitedeki hazır mesajlara ek; her cihazda aynı).
 -- * Öğrenci yalnız kendi mesajını görür (oturum anahtarıyla); 120 günden eski mesajlar silinir.
 -- * Simülasyon (gozlem) okundu/tepki yazamaz: tabloda gozlem_engel tetikleyicisi.
@@ -24,6 +26,10 @@ create table if not exists public.ogrenci_mesaj (
   tepki       text check (tepki in ('👍', '❤️', '💪', '🙏', '😊')),
   tepki_zaman timestamptz
 );
+alter table public.ogrenci_mesaj add column if not exists cevap text check (length(cevap) between 1 and 300);
+alter table public.ogrenci_mesaj add column if not exists cevap_zaman timestamptz;
+alter table public.ogrenci_mesaj add column if not exists cevap_gorunum text check (cevap_gorunum in ('ogrenci', 'veli'));
+alter table public.ogrenci_mesaj add column if not exists cevap_goruldu timestamptz;
 create index if not exists ogrenci_mesaj_no on public.ogrenci_mesaj (ogrenci_no, gonderildi desc);
 create index if not exists ogrenci_mesaj_zaman on public.ogrenci_mesaj (gonderildi desc);
 alter table public.ogrenci_mesaj enable row level security;
@@ -75,12 +81,33 @@ language plpgsql volatile security definer set search_path = public as $$
 begin
   if not public._ogretmen(p_token) then return null; end if;
   return coalesce((select json_agg(json_build_object('id', m.id, 'no', m.ogrenci_no, 'ad', s.ad, 'sinif', s.sinif, 'metin', m.metin, 'tur', m.tur,
-                                                     'gonderildi', m.gonderildi, 'okundu', m.okundu, 'okuyan', m.okuyan, 'tepki', m.tepki, 'tepki_zaman', m.tepki_zaman)
+                                                     'gonderildi', m.gonderildi, 'okundu', m.okundu, 'okuyan', m.okuyan, 'tepki', m.tepki, 'tepki_zaman', m.tepki_zaman,
+                                                     'cevap', m.cevap, 'cevap_zaman', m.cevap_zaman, 'cevap_gorunum', m.cevap_gorunum, 'cevap_yeni', m.cevap is not null and m.cevap_goruldu is null)
                                    order by m.gonderildi desc, s.sinif, s.ad)
                      from public.ogrenci_mesaj m
                      left join lateral (select o."Ad Soyad" as ad, public._sinif(o."Kazanımlar") as sinif from public."Sonuçlar" o
                                          where ltrim(o."Öğrenci No", '0') = m.ogrenci_no limit 1) s on true
                     where m.gonderildi > now() - make_interval(days => greatest(1, least(coalesce(p_gun, 60), 120)))), '[]'::json);
+end $$;
+
+-- Gönderilenler açıldı: bütün cevaplar görüldü
+create or replace function public.ogretmen_cevap_goruldu(p_token text) returns int
+language plpgsql volatile security definer set search_path = public as $$
+declare v_n int;
+begin
+  if not public._ogretmen(p_token) then return null; end if;
+  update public.ogrenci_mesaj set cevap_goruldu = now() where cevap is not null and cevap_goruldu is null;
+  get diagnostics v_n = row_count;
+  return v_n;
+end $$;
+
+-- Uygunsuz cevabı sil (mesaj kalır; öğrenci yeniden cevap YAZAMAZ: cevap_zaman dolu kalır)
+create or replace function public.ogretmen_cevap_sil(p_token text, p_id bigint) returns boolean
+language plpgsql volatile security definer set search_path = public as $$
+begin
+  if not public._ogretmen(p_token) then return null; end if;
+  update public.ogrenci_mesaj set cevap = null, cevap_goruldu = coalesce(cevap_goruldu, now()) where id = p_id and cevap is not null;
+  return found;
 end $$;
 
 -- Geri al: okunmamış ya da okunmuş, fark etmez; öğrencinin ekranından da kalkar
@@ -125,7 +152,8 @@ language plpgsql volatile security definer set search_path = public as $$
 declare v_no text := public._ogrenci(p_token);
 begin
   if v_no is null then return null; end if;
-  return coalesce((select json_agg(json_build_object('id', m.id, 'metin', m.metin, 'gonderildi', m.gonderildi, 'okundu', m.okundu, 'tepki', m.tepki)
+  return coalesce((select json_agg(json_build_object('id', m.id, 'metin', m.metin, 'gonderildi', m.gonderildi, 'okundu', m.okundu, 'tepki', m.tepki,
+                                                     'cevap', m.cevap, 'cevaplandi', m.cevap_zaman is not null)
                                    order by m.gonderildi desc)
                      from (select * from public.ogrenci_mesaj where ogrenci_no = v_no and gonderildi > now() - interval '120 days'
                             order by gonderildi desc limit 50) m), '[]'::json);
@@ -156,7 +184,29 @@ begin
   return found;
 end $$;
 
+-- Yazılı cevap: yalnız kendi mesajına, bir kez. Dönen: 'tamam' | 'var' (zaten cevaplandı) | 'sinir' (günde 10) | 'bos' | null (oturum yok)
+create or replace function public.ogrenci_mesaj_cevap(p_token text, p_id bigint, p_metin text, p_gorunum text default 'ogrenci') returns text
+language plpgsql volatile security definer set search_path = public as $$
+declare v_no text := public._ogrenci(p_token);
+begin
+  if v_no is null then return null; end if;
+  p_metin := left(regexp_replace(trim(coalesce(p_metin, '')), '\s*\n\s*\n\s*(\n\s*)+', E'\n\n', 'g'), 300);
+  if p_metin = '' then return 'bos'; end if;
+  if (select count(*) from public.ogrenci_mesaj where ogrenci_no = v_no and cevap_zaman > now() - interval '1 day') >= 10 then return 'sinir'; end if;
+  update public.ogrenci_mesaj set cevap = p_metin, cevap_zaman = now(), cevap_gorunum = case when p_gorunum = 'veli' then 'veli' else 'ogrenci' end,
+         okundu = coalesce(okundu, now()), okuyan = coalesce(okuyan, case when p_gorunum = 'veli' then 'veli' else 'ogrenci' end)
+   where ogrenci_no = v_no and id = p_id and cevap_zaman is null;
+  if found then return 'tamam'; end if;
+  return case when exists (select 1 from public.ogrenci_mesaj where ogrenci_no = v_no and id = p_id) then 'var' else 'bos' end;
+end $$;
+
 revoke all on function public._ad_duzgun(text) from public, anon;
+revoke all on function public.ogretmen_cevap_goruldu(text) from public;
+revoke all on function public.ogretmen_cevap_sil(text, bigint) from public;
+revoke all on function public.ogrenci_mesaj_cevap(text, bigint, text, text) from public;
+grant execute on function public.ogretmen_cevap_goruldu(text) to anon, service_role;
+grant execute on function public.ogretmen_cevap_sil(text, bigint) to anon, service_role;
+grant execute on function public.ogrenci_mesaj_cevap(text, bigint, text, text) to anon, service_role;
 revoke all on function public.ogretmen_mesaj_gonder(text, text[], text, text) from public;
 revoke all on function public.ogretmen_mesajlar(text, int) from public;
 revoke all on function public.ogretmen_mesaj_sil(text, bigint) from public;

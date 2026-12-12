@@ -1083,8 +1083,10 @@
       var k = d.kisiler || [];
       yaz('st-veli', sayi(d.bugun || 0, 'veli bugün girdi') + sayi(k.length, 'veli son 7 günde') + (k[0] ? '<span class="sol">son: ' + esc(k[0].ad || k[0].no) + ', ' + tarih(k[0].son) + '</span>' : ''));
     }).catch(function () { yaz('st-veli', ''); });
-    rpc('ogretmen_mesajlar', { p_token: token, p_gun: 7 }).then(function (d) {
-      if (!d) return yaz('st-mesaj', '');
+    rpc('ogretmen_mesajlar', { p_token: token, p_gun: 120 }).then(function (h) {
+      if (!h) return yaz('st-mesaj', '');
+      var yeniCevap = h.filter(function (m) { return m.cevap_yeni; }).length, d = h.filter(function (m) { return new Date(m.gonderildi) > new Date(Date.now() - 7 * 864e5); });
+      if (yeniCevap) setTimeout(function () { var el = document.getElementById('st-mesaj'); if (el) el.insertAdjacentHTML('afterbegin', '<span class="og-d kirmizi" style="font-size:13px">✏️ ' + yeniCevap + ' yeni cevap</span>'); }, 0);
       var ok = d.filter(function (m) { return m.okundu; }).length, tp = d.filter(function (m) { return m.tepki; });
       yaz('st-mesaj', d.length ? sayi(d.length, 'mesaj son 7 günde') + sayi(ok, 'okundu') + (tp.length ? sayi(tp.length, 'tepki') + '<span class="sol">son: ' + esc(String(tp.sort(function (a, b) { return String(b.tepki_zaman).localeCompare(String(a.tepki_zaman)); })[0].ad || '').split(' ')[0]) + ' ' + tp[0].tepki + '</span>' : '')
         : '<span class="sol">son 7 günde mesaj yok</span>');
@@ -1338,23 +1340,30 @@
     // aynı anda gönderilenler bir grup (sunucuda aynı işlemde: aynı zaman damgası)
     var gruplar = [], g = {};
     MS_GIDEN.forEach(function (m) { var a = m.gonderildi; if (!g[a]) { g[a] = { zaman: a, tur: m.tur, liste: [] }; gruplar.push(g[a]); } g[a].liste.push(m); });
-    var okunan = MS_GIDEN.filter(function (m) { return m.okundu; }).length, tepki = MS_GIDEN.filter(function (m) { return m.tepki; }).length;
+    var okunan = MS_GIDEN.filter(function (m) { return m.okundu; }).length, tepki = MS_GIDEN.filter(function (m) { return m.tepki; }).length, cevapSay = MS_GIDEN.filter(function (m) { return m.cevap; }).length;
     var html = gruplar.map(function (G, gi) {
       var L = G.liste, ok = L.filter(function (m) { return m.okundu; }).length, tp = L.filter(function (m) { return m.tepki; });
-      var ilk = L[0], ayni = L.every(function (m) { return m.metin === ilk.metin; });
+      var ilk = L[0], ayni = L.every(function (m) { return m.metin === ilk.metin; }), cv = L.filter(function (m) { return m.cevap; }), cvYeni = cv.filter(function (m) { return m.cevap_yeni; }).length;
       var tepkiOzet = {}; tp.forEach(function (m) { tepkiOzet[m.tepki] = (tepkiOzet[m.tepki] || 0) + 1; });
       var siniflar = Array.from(new Set(L.map(function (m) { return m.sinif || '?'; }))).sort();
       return '<div class="og-kutu eh-cam og-ms-grup"><div class="ust"><span class="sol">' + tarih(G.zaman) + ' · ' + gunOnce(G.zaman) + '</span>' +
-          '<span><b>' + L.length + '</b> öğrenci (' + esc(siniflar.join(', ')) + ') · <b>' + ok + '</b> okudu' + (tp.length ? ' · ' + Object.keys(tepkiOzet).map(function (e) { return e + ' ' + tepkiOzet[e]; }).join(' ') : '') + '</span></div>' +
+          '<span><b>' + L.length + '</b> öğrenci (' + esc(siniflar.join(', ')) + ') · <b>' + ok + '</b> okudu' + (tp.length ? ' · ' + Object.keys(tepkiOzet).map(function (e) { return e + ' ' + tepkiOzet[e]; }).join(' ') : '') +
+          (cv.length ? ' · ✏️ <b>' + cv.length + '</b> cevap' + (cvYeni ? ' <span class="og-d kirmizi">' + cvYeni + ' yeni</span>' : '') : '') + '</span></div>' +
         '<p class="metin">' + esc(ilk.metin) + (L.length > 1 && !ayni ? ' <span class="sol" style="font-size:12.5px">(örnek: ' + esc(msAd(ilk.ad)) + '; her öğrenci kendi adıyla gördü)</span>' : '') + '</p>' +
+        (cv.length ? '<div class="og-ms-cevaplar">' + cv.slice().sort(function (x, y) { return String(y.cevap_zaman).localeCompare(String(x.cevap_zaman)); }).map(function (m) {
+          return '<div class="og-ms-cevap' + (m.cevap_yeni ? ' yeni' : '') + '"><div class="kim">' + foto(m.no, m.ad || m.no) + '<b>' + esc(m.ad || m.no) + '</b> <span class="sol">' + esc(m.sinif || '') +
+            (m.cevap_gorunum === 'veli' ? ' · veli görünümünden' : '') + ' · ' + tarih(m.cevap_zaman) + '</span>' + (m.cevap_yeni ? ' <span class="og-d kirmizi">yeni</span>' : '') + '</div>' +
+            '<p>' + esc(m.cevap) + '</p><div class="og-filtre" style="margin-top:6px"><button type="button" data-mesajkisi="' + esc(m.no) + '">💌 Ona yeni mesaj</button>' +
+            '<button type="button" data-mscvsil="' + m.id + '">🗑 Cevabı sil</button></div></div>';
+        }).join('') + '</div>' : '') +
         '<details><summary>Kim okudu?</summary><div class="og-ms-alicilar">' + L.slice().sort(function (x, y) { return (x.okundu ? 1 : 0) - (y.okundu ? 1 : 0) || String(x.sinif).localeCompare(String(y.sinif), 'tr') || String(x.ad).localeCompare(String(y.ad), 'tr'); }).map(function (m) {
           return '<div class="og-ms-alici"><span class="og-kisi">' + foto(m.no, m.ad || m.no) + '<span><b>' + esc(m.ad || m.no) + '</b> <span class="sol">' + esc(m.sinif || '') + '</span></span></span>' +
             (m.okundu ? '<span class="og-d yesil" title="' + esc(tarih(m.okundu)) + '">✓ okudu' + (m.okuyan === 'veli' ? ' (veli görünümü)' : '') + ' · ' + gunOnce(m.okundu) + '</span>' : '<span class="og-d gri">henüz görmedi</span>') +
-            (m.tepki ? '<span class="og-ms-tepki" title="' + esc(tarih(m.tepki_zaman)) + '">' + m.tepki + '</span>' : '') +
+            (m.tepki ? '<span class="og-ms-tepki" title="' + esc(tarih(m.tepki_zaman)) + '">' + m.tepki + '</span>' : '') + (m.cevap ? '<span class="og-d mavi">✏️ cevap yazdı</span>' : '') +
             '<button type="button" class="og-kucuk" data-msgerial="' + m.id + '" title="Bu öğrenciden geri al">Geri al</button></div>';
         }).join('') + '</div>' + (L.length > 1 ? '<div class="og-filtre"><button type="button" data-msgrupsil="' + gi + '">🗑 Bu mesajı herkesten geri al</button></div>' : '') + '</details></div>';
     }).join('');
-    $app.innerHTML = msAltSekme('giden') + '<div class="cl-baslik"><h1>📬 Gönderilenler</h1><p>Son 120 gün. ' + MS_GIDEN.length + ' mesaj · ' + okunan + ' okundu · ' + tepki + ' tepki. "Geri al" mesajı öğrencinin ekranından da kaldırır.</p></div>' +
+    $app.innerHTML = msAltSekme('giden') + '<div class="cl-baslik"><h1>📬 Gönderilenler</h1><p>Son 120 gün. ' + MS_GIDEN.length + ' mesaj · ' + okunan + ' okundu · ' + tepki + ' tepki · ' + cevapSay + ' cevap. "Geri al" mesajı öğrencinin ekranından da kaldırır.</p></div>' +
       (MS_BILGI ? '<p class="og-ms-bilgi">' + esc(MS_BILGI) + '</p>' : '') +
       '<div class="og-filtre"><button id="ms-yenile">↻ Yenile</button></div>' +
       (gruplar.length ? html : '<div class="cl-panel eh-cam" style="margin-top:16px">Henüz mesaj göndermediniz. ✍️ Yeni mesaj\'dan başlayın.</div>');
@@ -1364,6 +1373,13 @@
     var sil = function (idler) {
       return Promise.all(idler.map(function (id) { return rpc('ogretmen_mesaj_sil', { p_token: token, p_id: id }); })).then(function () { MS_GIDEN = null; mesajGiden(); }).catch(function () { alert('Geri alınamadı.'); });
     };
+    $app.querySelectorAll('[data-mscvsil]').forEach(function (b) {
+      b.onclick = function () {
+        if (!confirm('Bu cevap silinsin mi? (Öğrenci bu mesaja yeniden cevap yazamaz.)')) return;
+        rpc('ogretmen_cevap_sil', { p_token: token, p_id: +b.dataset.mscvsil }).then(function () { MS_GIDEN = null; mesajGiden(); }).catch(function () { alert('Silinemedi.'); });
+      };
+    });
+    if (MS_GIDEN.some(function (m) { return m.cevap_yeni; })) rpc('ogretmen_cevap_goruldu', { p_token: token }).catch(function () {});   // bu ekranda "yeni" kalır, sonra görüldü
     $app.querySelectorAll('[data-msgerial]').forEach(function (b) { b.onclick = function () { if (confirm('Bu mesaj öğrenciden geri alınsın mı?')) sil([+b.dataset.msgerial]); }; });
     $app.querySelectorAll('[data-msgrupsil]').forEach(function (b) {
       b.onclick = function () { var L = gruplar[+b.dataset.msgrupsil].liste; if (confirm('Bu mesaj ' + L.length + ' öğrencinin hepsinden geri alınsın mı?')) sil(L.map(function (m) { return m.id; })); };
