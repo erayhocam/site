@@ -626,18 +626,18 @@
       var cih = z.cihazlar || [], topCih = cih.reduce(function (s, c) { return s + c.ziyaretci; }, 0) || 1;
       var saat = {}; (z.saatler || []).forEach(function (s) { saat[s.saat] = s.goruntuleme; });
       var enSaat = Math.max.apply(null, [1].concat(Object.keys(saat).map(function (k) { return saat[k]; })));
-      var bos = '<p class="sol">Henüz veri yok.</p>';
+      var bos = '<p class="sol">Henüz veri yok.</p>', donem = gun === 1 ? 'bugün' : gun + ' günde';
       var kutu = function (baslik, ic) { return '<div class="og-kutu eh-cam" style="padding:16px 18px"><h3 style="margin:0 0 6px;color:var(--eh-lacivert)">' + baslik + '</h3>' + ic + '</div>'; };
       $app.innerHTML = 
         '<div class="cl-baslik"><h1>Ziyaretler</h1><p>Sitede görünmez; kişi tanınmaz. Öğretmen girişi yapılan bu cihaz sayılmıyor.</p></div>' +
         '<div class="og-zgrup"><section><h2>Bugün</h2><p class="og-zaciklama">Yalnız bugünü sayar; dönem seçimi bu kartları değiştirmez.</p><div class="og-ozet"><div class="eh-cam"><b>' + z.bugun.ziyaretci + '</b><span>ziyaretçi</span></div><div class="eh-cam"><b>' + z.bugun.goruntuleme + '</b><span>sayfa görüntüleme</span></div></div></section>' +
-        '<section><h2>Seçilen dönem</h2><div class="og-filtre">' + [7, 30, 90].map(function (g) { return '<button data-g="' + g + '" class="' + (g === gun ? 'on' : '') + '">Son ' + g + ' gün</button>'; }).join('') + '</div>' +
-        '<div class="og-ozet"><div class="eh-cam"><b>' + z.toplam.ziyaretci + '</b><span>' + gun + ' günde ziyaretçi*</span></div><div class="eh-cam"><b>' + z.toplam.goruntuleme + '</b><span>' + gun + ' günde görüntüleme</span></div></div></section></div>' +
-        '<p class="cl-not" style="margin:8px 4px 0">* Aynı cihaz her gün yeniden sayılır (kişiyi tanımamak için); bu yüzden dönemdeki gerçek kişi sayısı daha azdır.</p>' +
-        kutu('Günlere göre ziyaretçi', gunler.length ? '<div style="display:flex;align-items:flex-end;gap:3px;height:140px;margin-top:10px">' + gunler.map(function (g) {
+        '<section><h2>Seçilen dönem</h2><div class="og-filtre">' + [1, 7, 30, 90].map(function (g) { return '<button data-g="' + g + '" class="' + (g === gun ? 'on' : '') + '">' + (g === 1 ? 'Bugün' : 'Son ' + g + ' gün') + '</button>'; }).join('') + '</div>' +
+        '<div class="og-ozet"><div class="eh-cam"><b>' + z.toplam.ziyaretci + '</b><span>' + donem + ' ziyaretçi' + (gun > 1 ? '*' : '') + '</span></div><div class="eh-cam"><b>' + z.toplam.goruntuleme + '</b><span>' + donem + ' görüntüleme</span></div></div></section></div>' +
+        (gun > 1 ? '<p class="cl-not" style="margin:8px 4px 0">* Aynı cihaz her gün yeniden sayılır (kişiyi tanımamak için); bu yüzden dönemdeki gerçek kişi sayısı daha azdır.</p>' : '') +
+        (gun === 1 ? '' : kutu('Günlere göre ziyaretçi', gunler.length ? '<div style="display:flex;align-items:flex-end;gap:3px;height:140px;margin-top:10px">' + gunler.map(function (g) {
             return '<div title="' + esc(g.gun) + ': ' + g.ziyaretci + ' ziyaretçi, ' + g.goruntuleme + ' görüntüleme" style="flex:1;min-width:4px;height:' + Math.max(3, Math.round(130 * g.ziyaretci / enGun)) +
               'px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--eh-petrol),var(--eh-petrol-koyu))"></div>';
-          }).join('') + '</div><div class="sol" style="display:flex;justify-content:space-between;font-size:12px;margin-top:6px"><span>' + esc(gunler[0].gun) + '</span><span>' + esc(gunler[gunler.length - 1].gun) + '</span></div>' : bos) +
+          }).join('') + '</div><div class="sol" style="display:flex;justify-content:space-between;font-size:12px;margin-top:6px"><span>' + esc(gunler[0].gun) + '</span><span>' + esc(gunler[gunler.length - 1].gun) + '</span></div>' : bos)) +
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">' +
         kutu('Nereden geldiler?', kay.length ? kay.map(function (k) {
           var ad = KAYNAK_AD[k.kaynak] || (k.kaynak.indexOf('diger:') === 0 ? '🌐 ' + k.kaynak.slice(6) : k.kaynak);
