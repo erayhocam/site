@@ -1215,7 +1215,9 @@
   }
   var MS_HIZLI = [['hafta', 'Bu hafta çalışanlar', 'yesil'], ['once', 'Bu hafta çalışmayanlar', 'mavi'], ['girdi', 'Girdi, hiç çalışmadı', 'sari'], ['hic', 'Siteye hiç girmedi', 'kirmizi'],
                   ['lgs_bitti', 'LGS\'yi bu hafta bitirenler', 'yesil'], ['lgs_cozmedi', 'LGS\'yi bu hafta çözmeyenler', 'turuncu']];
-  function msOnizle(m, ad) { return String(m || '').split('{ad}').join(String(ad || '').trim().split(/\s+/)[0] || ''); }
+  // Sunucudaki _ad_duzgun ile aynı: "ZEYNEP" → "Zeynep" (Türkçe I/İ)
+  function msAd(ad) { var a = String(ad || '').trim().split(/\s+/)[0] || ''; return a ? a.charAt(0).toLocaleUpperCase('tr') + a.slice(1).toLocaleLowerCase('tr') : ''; }
+  function msOnizle(m, ad) { return String(m || '').split('{ad}').join(msAd(ad)); }
   function mesajYeni(kisiNo) {
     if (!ST || Date.now() - ST_ZAMAN > 120000 || MS_SABLON === null) {
       $app.innerHTML = msAltSekme('yeni') + '<p class="cl-yukleniyor">Yükleniyor…</p>';
@@ -1256,7 +1258,7 @@
     // hazır mesajlar: seçilen hızlı gruba uyan tür önce
     var turler = MESAJ_HAZIR.slice().sort(function (x, y) { var u = function (t) { return MS.hizli && t.uyan.indexOf(MS.hizli) >= 0 ? 0 : 1; }; return u(x) - u(y); });
     var ornekAd = secAd[0] ? secAd[0].ad : 'Ayşe';
-    var hazir = '<div class="og-kutu eh-cam og-ms-adim"><h3>2 · Mesaj</h3><p class="sol" style="margin:4px 0 0;font-size:13.5px">Hazır bir mesaja dokunun (aşağıda düzenleyebilirsiniz) ya da kendiniz yazın. <b>{ad}</b> her öğrencinin kendi adı olur.</p>' +
+    var hazir = '<div class="og-kutu eh-cam og-ms-adim"><h3>2 · Mesaj</h3><p class="sol" style="margin:4px 0 0;font-size:13.5px">Hazır bir mesaja dokunun (aşağıda düzenleyebilirsiniz) ya da kendiniz yazın. <b>{ad}</b> her öğrencinin kendi adı olur' + (secSay > 1 ? ' (örneklerde ' + esc(msAd(ornekAd)) + ' görünüyor; her öğrenciye kendi adıyla gider)' : '') + '.</p>' +
       turler.map(function (t) {
         var uygun = MS.hizli && t.uyan.indexOf(MS.hizli) >= 0;
         return '<details class="og-ms-tur"' + (uygun || (!MS.hizli && t.tur === 'tebrik') ? ' open' : '') + '><summary>' + t.ad + (uygun ? ' <span class="og-d yesil">seçtiğiniz gruba uygun</span>' : '') + '</summary>' +
@@ -1268,9 +1270,9 @@
       '<textarea id="ms-metin" maxlength="600" rows="4" placeholder="Mesajınızı yazın… Örn: Tebrikler {ad}! 🌟">' + esc(MS.metin) + '</textarea>' +
       '<div class="og-filtre" style="margin-top:8px"><button type="button" id="ms-ad">+ {ad}</button>' + ['🌟', '👏', '💪', '📚', '🧭', '🍀', '🙂'].map(function (e) { return '<button type="button" data-mse="' + e + '">' + e + '</button>'; }).join('') +
         '<button type="button" id="ms-kaydet">⭐ Kaydettiklerime ekle</button><span class="sol" id="ms-sayac" style="align-self:center;font-size:13px">' + MS.metin.length + '/600</span></div>' +
-      '<div class="og-ms-onizle" id="ms-onizle"' + (MS.metin.trim() ? '' : ' hidden') + '><span class="sol">' + esc(ornekAd.split(/\s+/)[0]) + ' şöyle görecek:</span><div class="kart"><b>💌 Eray Hocam</b><p id="ms-onizle-metin">' + esc(msOnizle(MS.metin, ornekAd)) + '</p></div></div>' +
+      '<div class="og-ms-onizle" id="ms-onizle"' + (MS.metin.trim() ? '' : ' hidden') + '><span class="sol">' + (secSay > 1 ? 'Örnek: ' + esc(msAd(ornekAd)) + ' şöyle görecek (seçili ' + secSay + ' öğrencinin her biri kendi adıyla görür):' : esc(msAd(ornekAd)) + ' şöyle görecek:') + '</span><div class="kart"><b>💌 Eray Hocam</b><p id="ms-onizle-metin">' + esc(msOnizle(MS.metin, ornekAd)) + '</p></div></div>' +
       '</div>';
-    var gonder = '<div class="og-ms-gonder eh-cam"><span>' + (secSay ? '<b>' + secSay + '</b> öğrenci seçili' + (secSay <= 4 ? ': ' + secAd.map(function (o) { return esc(String(o.ad).split(/\s+/)[0]); }).join(', ') : '') : '<span class="sol">Kimse seçilmedi</span>') + '</span>' +
+    var gonder = '<div class="og-ms-gonder eh-cam"><span>' + (secSay ? '<b>' + secSay + '</b> öğrenci seçili' + (secSay <= 4 ? ': ' + secAd.map(function (o) { return esc(msAd(o.ad)); }).join(', ') : '') : '<span class="sol">Kimse seçilmedi</span>') + '</span>' +
       '<button type="button" id="ms-gonder" class="og-gz-ac"' + (secSay && MS.metin.trim() ? '' : ' disabled') + '>💌 Gönder</button></div>';
     $app.innerHTML = msAltSekme('yeni') + '<div class="cl-baslik"><h1>💌 Öğrencilere mesaj</h1><p>Öğrenci siteye girdiğinde (hangi sayfada olursa olsun) "Eray Hocam\'dan mesajın var" diye görür. Okuyup okumadığını ve tepkisini 📬 Gönderilenler\'de görürsünüz.</p></div>' +
       kime + hazir + gonder;
@@ -1314,7 +1316,7 @@
     document.getElementById('ms-gonder').onclick = function () {
       var nolar = Object.keys(MS.secili), t = MS.metin.trim();
       if (!nolar.length || !t) return;
-      if (!confirm(nolar.length + ' öğrenciye gönderilsin mi?\n\n' + msOnizle(t, ornekAd))) return;
+      if (!confirm(nolar.length + ' öğrenciye gönderilsin mi?' + (nolar.length > 1 ? ' Her öğrenci kendi adıyla görür.\n\nÖrnek (' + msAd(ornekAd) + '):' : '') + '\n\n' + msOnizle(t, ornekAd))) return;
       var el = this; el.disabled = true; el.textContent = 'Gönderiliyor…';
       rpc('ogretmen_mesaj_gonder', { p_token: token, p_nolar: nolar, p_metin: t, p_tur: MS.tur }).then(function (n) {
         if (n === null) return oturumBitti();
@@ -1344,7 +1346,7 @@
       var siniflar = Array.from(new Set(L.map(function (m) { return m.sinif || '?'; }))).sort();
       return '<div class="og-kutu eh-cam og-ms-grup"><div class="ust"><span class="sol">' + tarih(G.zaman) + ' · ' + gunOnce(G.zaman) + '</span>' +
           '<span><b>' + L.length + '</b> öğrenci (' + esc(siniflar.join(', ')) + ') · <b>' + ok + '</b> okudu' + (tp.length ? ' · ' + Object.keys(tepkiOzet).map(function (e) { return e + ' ' + tepkiOzet[e]; }).join(' ') : '') + '</span></div>' +
-        '<p class="metin">' + esc(ilk.metin) + (L.length > 1 && !ayni ? ' <span class="sol" style="font-size:12.5px">(örnek: ' + esc(String(ilk.ad || '').split(' ')[0]) + '; her öğrenci kendi adıyla gördü)</span>' : '') + '</p>' +
+        '<p class="metin">' + esc(ilk.metin) + (L.length > 1 && !ayni ? ' <span class="sol" style="font-size:12.5px">(örnek: ' + esc(msAd(ilk.ad)) + '; her öğrenci kendi adıyla gördü)</span>' : '') + '</p>' +
         '<details><summary>Kim okudu?</summary><div class="og-ms-alicilar">' + L.slice().sort(function (x, y) { return (x.okundu ? 1 : 0) - (y.okundu ? 1 : 0) || String(x.sinif).localeCompare(String(y.sinif), 'tr') || String(x.ad).localeCompare(String(y.ad), 'tr'); }).map(function (m) {
           return '<div class="og-ms-alici"><span class="og-kisi">' + foto(m.no, m.ad || m.no) + '<span><b>' + esc(m.ad || m.no) + '</b> <span class="sol">' + esc(m.sinif || '') + '</span></span></span>' +
             (m.okundu ? '<span class="og-d yesil" title="' + esc(tarih(m.okundu)) + '">✓ okudu' + (m.okuyan === 'veli' ? ' (veli görünümü)' : '') + ' · ' + gunOnce(m.okundu) + '</span>' : '<span class="og-d gri">henüz görmedi</span>') +
