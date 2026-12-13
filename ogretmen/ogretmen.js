@@ -1243,7 +1243,7 @@
       'Hafta sonu kısa bir tekrar için harika bir zaman {ad}. Kelime Tekrarı seni bekliyor! ✨',
       '{ad}, ödevini Ödev Gönder bölümünden yüklemeyi unutma. 📸'] }
   ];
-  var MS = { sinif: null, secili: {}, metin: '', tur: null, hizli: null, ara: '', kisi: null }, MS_GIDEN = null, MS_SABLON = null, MS_BILGI = '';
+  var MS = { sinif: null, secili: {}, metin: '', tur: null, hizli: null, ara: '', kisi: null }, MS_GIDEN = null, MS_SABLON = null, MS_BILGI = '', MS_HOCA_TEPKI = ['👍', '👏', '❤️', '🌟', '💪', '😊', '😂', '🙏'];
   function msAltSekme(hangi) {
     return '<div class="og-filtre og-alt-sekme">' + [['/mesaj', 'yeni', '✍️ Yeni mesaj'], ['/mesaj/giden', 'giden', '📬 Gönderilenler']].map(function (s) {
       return '<button data-mssek="' + s[0] + '" class="' + (hangi === s[1] ? 'on' : '') + '">' + s[2] + '</button>'; }).join('') + '</div>';
@@ -1394,7 +1394,11 @@
         (cv.length ? '<div class="og-ms-cevaplar">' + cv.slice().sort(function (x, y) { return String(y.cevap_zaman).localeCompare(String(x.cevap_zaman)); }).map(function (m) {
           return '<div class="og-ms-cevap' + (m.cevap_yeni ? ' yeni' : '') + '"><div class="kim">' + foto(m.no, m.ad || m.no) + '<b>' + esc(m.ad || m.no) + '</b> <span class="sol">' + esc(m.sinif || '') +
             (m.cevap_gorunum === 'veli' ? ' · veli görünümünden' : '') + ' · ' + tarih(m.cevap_zaman) + '</span>' + (m.cevap_yeni ? ' <span class="og-d kirmizi">yeni</span>' : '') + '</div>' +
-            '<p>' + esc(m.cevap) + '</p><div class="og-filtre" style="margin-top:6px"><button type="button" data-mesajkisi="' + esc(m.no) + '">💌 Ona yeni mesaj</button>' +
+            '<p>' + esc(m.cevap) + '</p>' +
+            '<div class="og-ms-htepki" data-mshid="' + m.id + '"><span>Emojiyle karşılık ver:</span>' + MS_HOCA_TEPKI.map(function (t) {
+              return '<button type="button" data-msht="' + t + '" class="' + (m.hoca_tepki === t ? 'on' : '') + '" aria-label="' + t + '">' + t + '</button>'; }).join('') +
+            '<em>' + (m.hoca_tepki ? (m.hoca_tepki_goruldu ? '✓ gördü' : 'iletildi, henüz görmedi') : '') + '</em></div>' +
+            '<div class="og-filtre" style="margin-top:6px"><button type="button" data-mesajkisi="' + esc(m.no) + '">💌 Ona yeni mesaj</button>' +
             '<button type="button" data-mscvsil="' + m.id + '">🗑 Cevabı sil</button></div></div>';
         }).join('') + '</div>' : '') +
         '<details><summary>Kim okudu?</summary><div class="og-ms-alicilar">' + L.slice().sort(function (x, y) { return (x.okundu ? 1 : 0) - (y.okundu ? 1 : 0) || String(x.sinif).localeCompare(String(y.sinif), 'tr') || String(x.ad).localeCompare(String(y.ad), 'tr'); }).map(function (m) {
@@ -1414,6 +1418,25 @@
     var sil = function (idler) {
       return Promise.all(idler.map(function (id) { return rpc('ogretmen_mesaj_sil', { p_token: token, p_id: id }); })).then(function () { MS_GIDEN = null; mesajGiden(); }).catch(function () { alert('Geri alınamadı.'); });
     };
+    // 👏 cevaba emojiyle karşılık: tek dokunuş; aynısına yeniden dokununca kalkar. Öğrenci girince bildirim olarak görür.
+    $app.querySelectorAll('[data-mshid]').forEach(function (k) {
+      var id = +k.dataset.mshid, m = MS_GIDEN.filter(function (x) { return x.id === id; })[0], bilgi = k.querySelector('em');
+      k.querySelectorAll('[data-msht]').forEach(function (b) {
+        b.onclick = function () {
+          var t = m.hoca_tepki === b.dataset.msht ? '' : b.dataset.msht, once = m.hoca_tepki;
+          m.hoca_tepki = t || null; m.hoca_tepki_goruldu = null;
+          k.querySelectorAll('[data-msht]').forEach(function (x) { x.classList.toggle('on', x.dataset.msht === t); });
+          bilgi.textContent = t ? 'Gönderiliyor…' : '';
+          rpc('ogretmen_cevap_tepki', { p_token: token, p_id: id, p_tepki: t }).then(function (d) {
+            if (d === null) return oturumBitti();
+            bilgi.textContent = t ? 'iletildi ✓' : '';
+          }).catch(function () {
+            m.hoca_tepki = once; bilgi.textContent = 'İletilemedi';
+            k.querySelectorAll('[data-msht]').forEach(function (x) { x.classList.toggle('on', x.dataset.msht === once); });
+          });
+        };
+      });
+    });
     $app.querySelectorAll('[data-mscvsil]').forEach(function (b) {
       b.onclick = function () {
         if (!confirm('Bu cevap silinsin mi? (Öğrenci bu mesaja yeniden cevap yazamaz.)')) return;

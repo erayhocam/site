@@ -6,6 +6,8 @@
 --   tepki: öğrencinin tek dokunuşla cevabı (👍 ❤️ 💪 🙏 😊).
 --   cevap: öğrencinin bu mesaja kısa yazılı cevabı (≤300, her mesaja BİR kez; kendiliğinden yeni mesaj açamaz; günde en çok 10).
 --          cevap_goruldu: öğretmen Gönderilenler'i açınca (panelde "yeni cevap" sayısı buna göre). Öğretmen uygunsuz cevabı silebilir.
+--   hoca_tepki (13.12.2026): öğretmenin öğrencinin cevabına tek emojiyle karşılığı (yazı yok, sohbet uzamaz). Öğrenci girince
+--          "Eray Hocam cevabına 👏 dedi" penceresi çıkar; kapatınca hoca_tepki_goruldu yazılır. Değiştirilir / kaldırılabilir.
 -- * ogretmen_mesaj_sablon: öğretmenin kendi kaydettiği hazır mesajlar (sitedeki hazır mesajlara ek; her cihazda aynı).
 -- * Öğrenci yalnız kendi mesajını görür (oturum anahtarıyla); 120 günden eski mesajlar silinir.
 -- * Simülasyon (gozlem) okundu/tepki yazamaz: tabloda gozlem_engel tetikleyicisi.
@@ -30,6 +32,9 @@ alter table public.ogrenci_mesaj add column if not exists cevap text check (leng
 alter table public.ogrenci_mesaj add column if not exists cevap_zaman timestamptz;
 alter table public.ogrenci_mesaj add column if not exists cevap_gorunum text check (cevap_gorunum in ('ogrenci', 'veli'));
 alter table public.ogrenci_mesaj add column if not exists cevap_goruldu timestamptz;
+alter table public.ogrenci_mesaj add column if not exists hoca_tepki text check (hoca_tepki in ('👍', '👏', '❤️', '🌟', '💪', '😊', '😂', '🙏'));
+alter table public.ogrenci_mesaj add column if not exists hoca_tepki_zaman timestamptz;
+alter table public.ogrenci_mesaj add column if not exists hoca_tepki_goruldu timestamptz;
 create index if not exists ogrenci_mesaj_no on public.ogrenci_mesaj (ogrenci_no, gonderildi desc);
 create index if not exists ogrenci_mesaj_zaman on public.ogrenci_mesaj (gonderildi desc);
 alter table public.ogrenci_mesaj enable row level security;
@@ -82,7 +87,8 @@ begin
   if not public._ogretmen(p_token) then return null; end if;
   return coalesce((select json_agg(json_build_object('id', m.id, 'no', m.ogrenci_no, 'ad', s.ad, 'sinif', s.sinif, 'metin', m.metin, 'tur', m.tur,
                                                      'gonderildi', m.gonderildi, 'okundu', m.okundu, 'okuyan', m.okuyan, 'tepki', m.tepki, 'tepki_zaman', m.tepki_zaman,
-                                                     'cevap', m.cevap, 'cevap_zaman', m.cevap_zaman, 'cevap_gorunum', m.cevap_gorunum, 'cevap_yeni', m.cevap is not null and m.cevap_goruldu is null)
+                                                     'cevap', m.cevap, 'cevap_zaman', m.cevap_zaman, 'cevap_gorunum', m.cevap_gorunum, 'cevap_yeni', m.cevap is not null and m.cevap_goruldu is null,
+                                                     'hoca_tepki', m.hoca_tepki, 'hoca_tepki_goruldu', m.hoca_tepki_goruldu)
                                    order by m.gonderildi desc, s.sinif, s.ad)
                      from public.ogrenci_mesaj m
                      left join lateral (select o."Ad Soyad" as ad, public._sinif(o."Kazanımlar") as sinif from public."Sonuçlar" o
@@ -101,12 +107,25 @@ begin
   return v_n;
 end $$;
 
+-- Öğrencinin cevabına emojiyle karşılık (boş = kaldır). Değişince öğrenci yeniden görür.
+create or replace function public.ogretmen_cevap_tepki(p_token text, p_id bigint, p_tepki text) returns boolean
+language plpgsql volatile security definer set search_path = public as $$
+begin
+  if not public._ogretmen(p_token) then return null; end if;
+  p_tepki := nullif(trim(coalesce(p_tepki, '')), '');
+  if p_tepki is not null and p_tepki not in ('👍', '👏', '❤️', '🌟', '💪', '😊', '😂', '🙏') then return false; end if;
+  update public.ogrenci_mesaj set hoca_tepki = p_tepki, hoca_tepki_zaman = case when p_tepki is null then null else now() end, hoca_tepki_goruldu = null,
+         cevap_goruldu = coalesce(cevap_goruldu, now())
+   where id = p_id and cevap is not null and hoca_tepki is distinct from p_tepki;
+  return true;
+end $$;
+
 -- Uygunsuz cevabı sil (mesaj kalır; öğrenci yeniden cevap YAZAMAZ: cevap_zaman dolu kalır)
 create or replace function public.ogretmen_cevap_sil(p_token text, p_id bigint) returns boolean
 language plpgsql volatile security definer set search_path = public as $$
 begin
   if not public._ogretmen(p_token) then return null; end if;
-  update public.ogrenci_mesaj set cevap = null, cevap_goruldu = coalesce(cevap_goruldu, now()) where id = p_id and cevap is not null;
+  update public.ogrenci_mesaj set cevap = null, hoca_tepki = null, cevap_goruldu = coalesce(cevap_goruldu, now()) where id = p_id and cevap is not null;
   return found;
 end $$;
 
@@ -153,7 +172,8 @@ declare v_no text := public._ogrenci(p_token);
 begin
   if v_no is null then return null; end if;
   return coalesce((select json_agg(json_build_object('id', m.id, 'metin', m.metin, 'gonderildi', m.gonderildi, 'okundu', m.okundu, 'tepki', m.tepki,
-                                                     'cevap', m.cevap, 'cevaplandi', m.cevap_zaman is not null)
+                                                     'cevap', m.cevap, 'cevaplandi', m.cevap_zaman is not null,
+                                                     'hoca_tepki', m.hoca_tepki, 'hoca_yeni', m.cevap is not null and m.hoca_tepki is not null and m.hoca_tepki_goruldu is null)
                                    order by m.gonderildi desc)
                      from (select * from public.ogrenci_mesaj where ogrenci_no = v_no and gonderildi > now() - interval '120 days'
                             order by gonderildi desc limit 50) m), '[]'::json);
@@ -168,6 +188,7 @@ begin
   update public.ogrenci_mesaj set okundu = now(), okuyan = case when p_gorunum = 'veli' then 'veli' else 'ogrenci' end
    where ogrenci_no = v_no and okundu is null and id = any (p_ids);
   get diagnostics v_n = row_count;
+  update public.ogrenci_mesaj set hoca_tepki_goruldu = now() where ogrenci_no = v_no and hoca_tepki is not null and hoca_tepki_goruldu is null and id = any (p_ids);
   return v_n;
 end $$;
 
@@ -203,6 +224,8 @@ end $$;
 revoke all on function public._ad_duzgun(text) from public, anon;
 revoke all on function public.ogretmen_cevap_goruldu(text) from public;
 revoke all on function public.ogretmen_cevap_sil(text, bigint) from public;
+revoke all on function public.ogretmen_cevap_tepki(text, bigint, text) from public;
+grant execute on function public.ogretmen_cevap_tepki(text, bigint, text) to anon, service_role;
 revoke all on function public.ogrenci_mesaj_cevap(text, bigint, text, text) from public;
 grant execute on function public.ogretmen_cevap_goruldu(text) to anon, service_role;
 grant execute on function public.ogretmen_cevap_sil(text, bigint) to anon, service_role;
