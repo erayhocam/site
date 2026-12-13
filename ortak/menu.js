@@ -121,6 +121,9 @@
     grafik: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>'
   };
+  // 3B renkli simgeler (13.12.2026): tek resim /ortak/ikon/menu-ikon.webp, 9 simge yan yana bu sırayla; "menu" SVG kalır
+  var IK3 = ['ev', 'kitap', 'liste', 'video', 'kalem', 'sinav', 'pusula', 'kamera', 'grafik'];
+  function ik(n) { var i = IK3.indexOf(n); return i < 0 ? svg(n) : '<span class="eh-ik3" aria-hidden="true" style="background-position:' + (i * 12.5) + '% 0"></span>'; }
   function svg(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + IK[n] + '</svg>'; }
   // [adres, ad, kısa ad (alt şerit), simge, renk, açık renk, grup, YENİ]
   var YAN = [
@@ -144,7 +147,7 @@
     YAN.forEach(function (b) {
       if (b[6] && b[6] !== grup) m += '<div class="eh-yan-grup">' + b[6] + '</div>';
       grup = b[6];
-      m += '<a class="eh-yo" href="' + b[0] + '"' + renk(b) + (burada(b[0]) ? ' aria-current="page"' : '') + '><span class="eh-yo-ik">' + svg(b[3]) +
+      m += '<a class="eh-yo" href="' + b[0] + '"' + renk(b) + (burada(b[0]) ? ' aria-current="page"' : '') + '><span class="eh-yo-ik">' + ik(b[3]) +
         '</span><span class="eh-yo-ad">' + b[1] + '</span>' + (b[7] ? '<span class="eh-yo-yeni">YENİ</span>' : '') + '</a>';
     });
     var yan = document.createElement('aside');
@@ -157,7 +160,7 @@
     alt.innerHTML = ALT.map(function (y) {
       var b = YAN.filter(function (x) { return x[0] === y; })[0], bu = burada(y);
       if (bu) digerde = false;
-      return '<a href="' + y + '"' + renk(b) + (bu ? ' aria-current="page"' : '') + '><span class="i">' + svg(b[3]) + '</span>' + b[2] + '</a>';
+      return '<a href="' + y + '"' + renk(b) + (bu ? ' aria-current="page"' : '') + '><span class="i">' + ik(b[3]) + '</span>' + b[2] + '</a>';
     }).join('') + '<button type="button" class="eh-altbar-menu" style="--r:#1c3563;--ra:#e6ebf4"' + (digerde && !burada('/') ? ' aria-current="page"' : '') +
       ' aria-controls="eh-yan" aria-expanded="false"><span class="i">' + svg('menu') + '</span>Menü</button>';
     var perde = document.createElement('div'); perde.className = 'eh-perde';
