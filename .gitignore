@@ -4,3 +4,4 @@ _pdf_gecici/
 calisma/pdf/
 araclar/__pycache__/
 lgs/g/
+araclar/**/__pycache__/

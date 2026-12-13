@@ -262,17 +262,21 @@
   }
 
   function temaGoster(kod, sekme) {
-    return Promise.all([tema(kod), yollar()]).then(function (r) {
-      var t = r[0], Y = r[1][kod];
+    return Promise.all([tema(kod), yollar(), dkTemalar()]).then(function (r) {
+      var t = r[0], Y = r[1][kod], dk = r[2].indexOf(kod) >= 0;
       if (!t) return bulunamadi();
-      sekme = sekme === 'kagit' || sekme === 'oyun' ? sekme : 'kelime';
+      sekme = sekme === 'kagit' || sekme === 'oyun' || (dk && (sekme === 'dinleme' || sekme === 'konusma')) ? sekme : 'kelime';
       var ust = yol([['Sınıflar', '#/s'], [t.sinif + '. Sınıf', '#/s/' + t.sinif], ['Tema ' + t.no]]) +
         '<div class="cl-baslik"><h1>' + esc(t.title) + '</h1><p>' + esc(t.titleTr) + ' · ' + t.sinif + '. Sınıf, Tema ' + t.no + '</p>' +
         (Y ? '<a class="cl-konu-bag" href="' + esc(Y.tema) + '">📘 Konu anlatımı →</a>' + (Y.k ? ' <a class="cl-konu-bag" href="' + esc(Y.k) + '">📖 Kelime listesi →</a>' : '') +
           (Y.oz ? ' <a class="cl-konu-bag" href="' + esc(Y.oz) + '">📄 Tema özeti (tek sayfa) →</a>' : '') : '') + '</div>' +
-        '<div class="cl-sekme eh-cam"><a href="#/t/' + kod + '" class="' + (sekme === 'kelime' ? 'on' : '') + '">🔤 Kelime Alıştırmaları</a>' +
-        '<a href="#/t/' + kod + '/kagit" class="' + (sekme === 'kagit' ? 'on' : '') + '">📝 Çalışma Kâğıtları</a>' +
-        '<a href="#/t/' + kod + '/oyun" class="' + (sekme === 'oyun' ? 'on' : '') + '">🎮 Oyunlar</a></div>';
+        '<div class="cl-sekme eh-cam' + (dk ? ' bes' : '') + '"><a href="#/t/' + kod + '" class="' + (sekme === 'kelime' ? 'on' : '') + '">🔤 Kelime' + (dk ? '' : ' Alıştırmaları') + '</a>' +
+        '<a href="#/t/' + kod + '/kagit" class="' + (sekme === 'kagit' ? 'on' : '') + '">📝 ' + (dk ? 'Kâğıtlar' : 'Çalışma Kâğıtları') + '</a>' +
+        '<a href="#/t/' + kod + '/oyun" class="' + (sekme === 'oyun' ? 'on' : '') + '">🎮 Oyunlar</a>' +
+        (dk ? '<a href="#/t/' + kod + '/dinleme" class="' + (sekme === 'dinleme' ? 'on' : '') + '">🎧 Dinleme</a>' +
+          '<a href="#/t/' + kod + '/konusma" class="' + (sekme === 'konusma' ? 'on' : '') + '">🗣️ Konuşma</a>' : '') + '</div>';
+      if (sekme === 'dinleme') return dinlemeListesi(kod, ust);
+      if (sekme === 'konusma') return konusmaListesi(kod, ust);
       if (sekme === 'kelime') {
         ciz(ust + '<div class="cl-izgara">' +
           '<a class="cl-kart eh-cam" style="--renk:var(--eh-bronz)" href="#/t/' + kod + '/k/hepsi"><div class="ust"><span class="ikon">🎲</span>' + rozet(ogeEnIyi(kod, 'hepsi')) + '</div>' +
@@ -1532,6 +1536,296 @@
     });
   }
 
+  // ---------------- 🎧 Dinleme ve 🗣️ Konuşma (13.12.2026; araclar/dinleme/dinleme_uret.py üretir) ----------------
+  // Metinler kitap kuralıyla yazıldı, sesler öğretmenin (ElevenLabs) ve kadın/kız sesleriyle; kitap kaydı ve kitap resmi YOK (telif).
+  // Konuşmada konuşma tanıma YOK (kullanıcı kararı): öğrenci yüksek sesle söyler, örneği dinler, kendini değerlendirir.
+  // İsteğe bağlı "🎙 Kendini kaydet" yalnız tarayıcıda çalışır; kayıt hiçbir yere gönderilmez.
+  var DK = null;
+  function dkTemalar() { return DK ? Promise.resolve(DK) : getir('dinleme_temalar.json').then(function (l) { DK = l || []; return DK; }).catch(function () { return []; }); }
+  function sesYolu(kod, ad) { return VERI + kod + '/ses/' + ad + '?v=' + VERI_SURUM; }
+  var dkSes = null, dkYavas = oku('eh-dk-yavas', false);
+  function dkCal(kod, ad, bitince) {   // kısa sesler (soru, örnek cevap): tek ortak oynatıcı
+    if (!dkSes) dkSes = new Audio();
+    try { dkSes.pause(); } catch (e) {}
+    dkSes.src = sesYolu(kod, ad); dkSes.playbackRate = dkYavas ? 0.75 : 1; dkSes.onended = bitince || null;
+    var p = dkSes.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function dkDur() { if (dkSes) try { dkSes.pause(); dkSes.onended = null; } catch (e) {} }
+  var DK_ETK = { d1: 'Dinle, kutudan seç', d2: 'Dinle, eksik kelimeyi yaz', d3: 'Dinle, doğru cevabı seç' };
+  var DK_SIMGE = { kutu: '🧩', yaz: '✍️', secim: '✅' };
+  var KN_BOL = [['a', '🙋', 'Kendini anlat', 'Soruyu dinle, kendi cevabını söyle'], ['b', '🖼️', 'Resme bak, söyle', 'Resimle ilgili soruları cevapla'],
+    ['c', '🔀', 'Seç ve söyle', 'Doğru kelimeyi seç, cümleyi söyle'], ['d', '📞', 'Konuşmayı tamamla', 'Sırası gelince sen konuş']];
+  function dkVeri(kod, ad) { return Promise.all([tema(kod), getir(kod + '/' + ad + '.json')]); }
+
+  function dinlemeListesi(kod, ust) {
+    return getir(kod + '/dinleme.json').then(function (D) {
+      ciz(ust + '<p class="cl-not" style="margin:14px 4px 0">Kaydı istediğin kadar dinleyebilirsin; 🐢 düğmesiyle yavaşlatabilirsin. Cevaplarını kontrol edince konuşmanın metni Türkçesiyle açılır.</p>' +
+        '<div class="cl-izgara">' + D.map(function (d, i) {
+          return '<a class="cl-kart eh-cam" style="--renk:var(--eh-petrol)" href="#/t/' + kod + '/dinleme/' + d.id + '"><div class="ust"><span class="ikon">' + (DK_SIMGE[d.tur] || '🎧') + '</span>' + rozet(enIyi(kod, 'dinleme', d.id)) + '</div>' +
+            '<h2>' + (i + 1) + '. ' + esc(d.ad) + '</h2><p>' + esc(DK_ETK[d.id] || '') + '</p></a>';
+        }).join('') + '</div>');
+    });
+  }
+
+  function dinlemeGoster(kod, id) {
+    return dkVeri(kod, 'dinleme').then(function (r) {
+      var t = r[0], d = (r[1] || []).filter(function (x) { return x.id === id; })[0];
+      if (!t || !d) return bulunamadi();
+      var bas = Date.now(), M = d.tur === 'secim' ? d.sorular : d.maddeler, kontrol = false;
+      function bosluk(m, i) {
+        if (d.tur === 'kutu') return '<select class="dk-sec" data-i="' + i + '" aria-label="' + (i + 1) + '. boşluk"><option value="">……</option>' +
+          d.kutu.map(function (w) { return '<option>' + esc(w) + '</option>'; }).join('') + '</select>';
+        return '<input class="dk-gir" data-i="' + i + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="' + (i + 1) + '. boşluk">';
+      }
+      function madde(m, i) {
+        if (d.tur === 'secim') return '<div class="dk-madde dk-soru" data-i="' + i + '"><div class="dk-s"><b>' + (i + 1) + '.</b> ' + esc(m.s) + '</div><div class="dk-tr">' + esc(m.tr) + '</div>' +
+          '<div class="dk-secenekler">' + m.secenek.map(function (o, j) { return '<button type="button" class="dk-secenek" data-j="' + j + '"><b>' + 'abc'[j] + ')</b> ' + esc(o) + '</button>'; }).join('') + '</div><div class="dk-cvp"></div></div>';
+        var p = m[0].split('___');
+        return '<div class="dk-madde" data-i="' + i + '"><b>' + (i + 1) + '.</b> ' + esc(p[0]) + bosluk(m, i) + esc(p[1] || '') + '<div class="dk-cvp"></div></div>';
+      }
+      ciz(yol([['Tema ' + t.no, '#/t/' + kod], ['Dinleme', '#/t/' + kod + '/dinleme'], [d.ad]]) +
+        '<div class="cl-oyun dk eh-cam"><h1 class="dk-baslik">🎧 ' + esc(d.ad) + '</h1>' +
+        '<p class="dk-yon">' + esc(d.yonerge) + '<br><span>' + esc(d.yonergeTr) + '</span></p>' +
+        '<div class="dk-oynat"><audio id="dk-a" controls preload="metadata" src="' + sesYolu(kod, d.ses) + '"></audio>' +
+        '<button class="cl-dugme ikincil kucuk" id="dk-y" aria-pressed="' + dkYavas + '">🐢 Yavaş: ' + (dkYavas ? 'açık' : 'kapalı') + '</button></div>' +
+        (d.tur === 'kutu' ? '<div class="dk-kutu">' + d.kutu.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('') + '</div>' : '') +
+        '<div class="dk-maddeler">' + M.map(madde).join('') + '</div>' +
+        '<div class="cl-dugmeler" style="justify-content:center"><button class="cl-dugme" id="dk-k" disabled>Kontrol et</button></div>' +
+        '<div id="dk-sonuc"></div></div>');
+      var A = document.getElementById('dk-a'), K = document.getElementById('dk-k');
+      A.playbackRate = dkYavas ? 0.75 : 1;
+      A.addEventListener('play', function () { A.playbackRate = dkYavas ? 0.75 : 1; dkDur(); });
+      document.getElementById('dk-y').onclick = function () {
+        dkYavas = !dkYavas; yaz('eh-dk-yavas', dkYavas); A.playbackRate = dkYavas ? 0.75 : 1;
+        this.textContent = '🐢 Yavaş: ' + (dkYavas ? 'açık' : 'kapalı'); this.setAttribute('aria-pressed', dkYavas);
+      };
+      var secim = {};
+      function cevaplar() {
+        return M.map(function (m, i) {
+          if (d.tur === 'secim') return secim[i];
+          var e = $app.querySelector('[data-i="' + i + '"].dk-sec, [data-i="' + i + '"].dk-gir'); return e ? e.value.trim() : '';
+        });
+      }
+      function hazirMi() { K.disabled = kontrol || cevaplar().some(function (c) { return c === '' || c == null; }); }
+      $app.querySelectorAll('.dk-sec, .dk-gir').forEach(function (e) { e.addEventListener('input', hazirMi); e.addEventListener('change', hazirMi); });
+      $app.querySelectorAll('.dk-soru').forEach(function (q) {
+        q.querySelectorAll('.dk-secenek').forEach(function (b) {
+          b.onclick = function () {
+            if (kontrol) return;
+            q.querySelectorAll('.dk-secenek').forEach(function (x) { x.classList.remove('secili'); });
+            b.classList.add('secili'); secim[+q.dataset.i] = +b.dataset.j; hazirMi();
+          };
+        });
+      });
+      function dogruMu(m, c) {
+        if (d.tur === 'secim') return c === m.d;
+        var n = function (s) { return String(s).toLowerCase().replace(/[’`]/g, "'").replace(/[.!?,]+/g, '').replace(/\s+/g, ' ').trim(); };
+        return [m[1]].concat(m[2] || []).some(function (x) { return n(x) === n(c); });
+      }
+      K.onclick = function () {
+        if (K.disabled) return;
+        kontrol = true; K.disabled = true;
+        var C = cevaplar(), dogru = 0, hatalar = [];
+        M.forEach(function (m, i) {
+          var ok = dogruMu(m, C[i]), kutu = $app.querySelector('.dk-madde[data-i="' + i + '"]'), cv = kutu.querySelector('.dk-cvp');
+          if (ok) dogru++; else hatalar.push([i + 1, d.tur === 'secim' ? m.secenek[C[i]] : C[i], d.tur === 'secim' ? m.secenek[m.d] : m[1]]);
+          kutu.classList.add(ok ? 'dogru' : 'yanlis');
+          if (d.tur === 'secim') kutu.querySelectorAll('.dk-secenek').forEach(function (b) { b.disabled = true; if (+b.dataset.j === m.d) b.classList.add('dogru'); else if (+b.dataset.j === C[i]) b.classList.add('yanlis'); });
+          else { kutu.querySelectorAll('select, input').forEach(function (e) { e.disabled = true; }); if (!ok) cv.textContent = 'Doğrusu: ' + m[1]; }
+          cv.insertAdjacentText('afterbegin', ok ? '✓ ' : '✗ ');
+        });
+        var p = yuzde(dogru, M.length);
+        var durum = oturum && oturum.tur === 'ogrenci' ? 'Kaydediliyor…' : 'Bu cihaza kaydedildi.';
+        document.getElementById('dk-sonuc').innerHTML = '<div class="cl-sonuc"><div class="yuzde">%' + p + '</div><div class="yildiz">' + (p >= 90 ? '⭐⭐⭐' : p >= 70 ? '⭐⭐' : p >= 40 ? '⭐' : '') + '</div>' +
+          '<p>' + M.length + ' sorudan ' + dogru + ' doğru.</p><p id="dk-kd">' + durum + '</p></div>' +
+          '<h2 class="dk-alt">📜 Konuşmanın metni</h2><p class="cl-not">Bir satıra dokunursan kayıt o satırdan çalar.</p>' +
+          '<div class="dk-metin">' + d.metin.map(function (s, i) {
+            return '<button type="button" class="dk-satir" data-z="' + (s.z == null ? '' : s.z) + '"><b>' + esc(s.k) + ':</b> ' + esc(s.t) + '<span>' + esc(s.tr) + '</span></button>';
+          }).join('') + '</div>' +
+          '<div class="cl-dugmeler" style="justify-content:center"><button class="cl-dugme" id="dk-t">Yeniden dene</button><a class="cl-dugme ikincil" href="#/t/' + kod + '/dinleme">Dinlemeye dön</a></div>';
+        $app.querySelectorAll('.dk-satir').forEach(function (b) {
+          b.onclick = function () { if (b.dataset.z === '') return; A.currentTime = Math.max(0, +b.dataset.z - 0.1); A.play(); };
+        });
+        document.getElementById('dk-t').onclick = function () { dinlemeGoster(kod, id); };
+        bip(p >= 70);
+        kaydet(kod, 'dinleme', d.id, dogru, M.length - dogru, M.length, (Date.now() - bas) / 1000, hatalar.length ? { yanlis: hatalar.map(function (h) { return h[0] + '. ' + (h[1] || '—') + ' → ' + h[2]; }) } : null).then(function (ok) {
+          var e = document.getElementById('dk-kd'); if (e && oturum && oturum.tur === 'ogrenci') e.textContent = ok ? 'Çalışman kaydedildi ✓' : 'Kaydedilemedi (bağlantı); sonuç yalnız ekranda.';
+        });
+      };
+    });
+  }
+
+  function konusmaListesi(kod, ust) {
+    return getir(kod + '/konusma.json').then(function () {
+      ciz(ust + '<p class="cl-not" style="margin:14px 4px 0">Her soruda yüksek sesle konuş, sonra örneği dinleyip kendini değerlendir. Konuşman hiçbir yere gönderilmez; ' +
+        'istersen telefonunda ya da bilgisayarında 🎙 ile kendini kaydedip dinleyebilirsin.</p>' +
+        '<div class="cl-izgara">' + KN_BOL.map(function (b) {
+          return '<a class="cl-kart eh-cam" style="--renk:var(--eh-bronz)" href="#/t/' + kod + '/konusma/' + b[0] + '"><div class="ust"><span class="ikon">' + b[1] + '</span>' + rozet(enIyi(kod, 'konusma', b[0])) + '</div>' +
+            '<h2>' + b[2] + '</h2><p>' + b[3] + '</p></a>';
+        }).join('') + '</div>');
+    });
+  }
+
+  // 🎙 isteğe bağlı kayıt: yalnız bu sayfada, bellekte; sunucuya gitmez
+  var dkKayit = null;
+  function kayitDugmesi() {
+    if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder)) return '';
+    return '<span class="kn-kayit"><button type="button" class="cl-dugme ikincil kucuk kn-kay">🎙 Kendini kaydet</button><button type="button" class="cl-dugme ikincil kucuk kn-dinle" hidden>▶ Kendini dinle</button></span>';
+  }
+  function kayitBagla(kok) {
+    var b = kok.querySelector('.kn-kay'), dl = kok.querySelector('.kn-dinle'); if (!b) return;
+    var url = null;
+    b.onclick = function () {
+      if (dkKayit && dkKayit.state === 'recording') { dkKayit.stop(); return; }
+      dkDur();
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (akis) {
+        var parcalar = []; dkKayit = new MediaRecorder(akis);
+        dkKayit.ondataavailable = function (e) { if (e.data.size) parcalar.push(e.data); };
+        dkKayit.onstop = function () {
+          akis.getTracks().forEach(function (x) { x.stop(); });
+          if (url) URL.revokeObjectURL(url);
+          url = URL.createObjectURL(new Blob(parcalar, { type: dkKayit.mimeType || 'audio/webm' }));
+          b.textContent = '🎙 Yeniden kaydet'; b.classList.remove('kayitta'); dl.hidden = false;
+        };
+        dkKayit.start(); b.textContent = '⏹ Kaydı bitir'; b.classList.add('kayitta');
+      }).catch(function () { b.textContent = '🎙 Mikrofon açılamadı'; b.disabled = true; });
+    };
+    dl.onclick = function () { if (url) { dkDur(); new Audio(url).play(); } };
+  }
+  function kayitBirak() { if (dkKayit && dkKayit.state === 'recording') try { dkKayit.stop(); } catch (e) {} }
+
+  function konusmaGoster(kod, b) {
+    return dkVeri(kod, 'konusma').then(function (r) {
+      var t = r[0], K = r[1], bol = KN_BOL.filter(function (x) { return x[0] === b; })[0];
+      if (!t || !K || !bol) return bulunamadi();
+      var bas = Date.now(), adimlar = [], i = 0, basardi = 0, sayilan = 0;
+      // her adım: {tur, ...}; "say" (okunuş) varsayılan kapalı
+      if (b === 'a') K.A.forEach(function (x, j) { adimlar.push({ tur: 'soru', q: x.q, qtr: x.qtr, frame: x.frame, ex: x.ex, extr: x.extr, say: x.say, sq: 'a' + (j + 1) + 'q.mp3', sx: 'a' + (j + 1) + 'x.mp3' }); });
+      if (b === 'b') K.B.forEach(function (p) {
+        [p.model].concat(p.items).forEach(function (x, j) {
+          adimlar.push({ tur: 'soru', resim: p.resim, kart: p.kart, ornek: j === 0, q: x.q, qtr: x.qtr, ex: x.a, extr: x.atr, say: x.say, sq: p.resim + '-' + j + 'q.mp3', sx: p.resim + '-' + j + 'a.mp3' });
+        });
+      });
+      if (b === 'c') K.C.forEach(function (x, j) { adimlar.push({ tur: 'sec', s: x.s, secenek: x.secenek, d: x.d, cumle: x.cumle, tr: x.tr, say: x.say, sx: 'c' + (j + 1) + '.mp3' }); });
+      if (b === 'd') adimlar.push({ tur: 'rol' });
+      function ust() {
+        return yol([['Tema ' + t.no, '#/t/' + kod], ['Konuşma', '#/t/' + kod + '/konusma'], [bol[2]]]) +
+          '<div class="cl-oyun kn eh-cam"><h1 class="dk-baslik">' + bol[1] + ' ' + bol[2] + '</h1><div id="kn-i"></div></div>';
+      }
+      ciz(ust());
+      var $i = document.getElementById('kn-i');
+      function okunus(say) { return say ? '<button type="button" class="kn-oku-d">Okunuşu göster</button><span class="kn-oku" hidden>' + esc(say) + '</span>' : ''; }
+      function okunusBagla() { var o = $i.querySelector('.kn-oku-d'); if (o) o.onclick = function () { o.hidden = true; $i.querySelector('.kn-oku').hidden = false; }; }
+      function degerlendir(sonra) {   // ✅ söyleyebildim / 🔁 bir daha
+        var y = document.createElement('div'); y.className = 'kn-deg';
+        y.innerHTML = '<p>Sen de söyleyebildin mi?</p><div class="cl-dugmeler" style="justify-content:center;margin-top:6px">' +
+          '<button class="cl-dugme" data-v="1">✅ Söyleyebildim</button><button class="cl-dugme ikincil" data-v="0">🔁 Bir daha deneyeceğim</button></div>';
+        y.querySelectorAll('button').forEach(function (x) { x.onclick = function () { sayilan++; if (x.dataset.v === '1') basardi++; sonra(); }; });
+        return y;
+      }
+      function adim() {
+        kayitBirak(); dkDur();
+        if (i >= adimlar.length) return bitir();
+        var a = adimlar[i];
+        var sayac = b === 'd' ? '' : ilerlemeCubugu(i, adimlar.length, basardi).replace('Soru ', '');
+        if (a.tur === 'rol') return rol();
+        if (a.tur === 'sec') {
+          $i.innerHTML = sayac + '<p class="dk-yon">Doğru kelimeyi seç, sonra cümleyi yüksek sesle söyle.</p><div class="kn-kart"><div class="kn-cumle">' + esc(a.s) + '</div>' +
+            '<div class="dk-secenekler iki">' + a.secenek.map(function (o, j) { return '<button type="button" class="dk-secenek" data-j="' + j + '">' + esc(o) + '</button>'; }).join('') + '</div><div id="kn-c"></div></div>';
+          $i.querySelectorAll('.dk-secenek').forEach(function (x) {
+            x.onclick = function () {
+              var ok = +x.dataset.j === a.d; sayilan++; if (ok) basardi++;
+              $i.querySelectorAll('.dk-secenek').forEach(function (y) { y.disabled = true; if (+y.dataset.j === a.d) y.classList.add('dogru'); else if (y === x) y.classList.add('yanlis'); });
+              bip(ok); dkCal(kod, a.sx);
+              document.getElementById('kn-c').innerHTML = '<div class="kn-ornek"><div class="en">🔊 ' + esc(a.cumle) + '</div><div class="tr">' + esc(a.tr) + '</div>' + okunus(a.say) + '</div>' +
+                '<p class="dk-yon">Şimdi cümleyi yüksek sesle söyle.</p><div class="cl-dugmeler" style="justify-content:center">' +
+                '<button class="cl-dugme ikincil kucuk" id="kn-tk">🔊 Yeniden dinle</button>' + kayitDugmesi() + '<button class="cl-dugme" id="kn-s">Sonraki →</button></div>';
+              okunusBagla(); kayitBagla($i);
+              document.getElementById('kn-tk').onclick = function () { dkCal(kod, a.sx); };
+              document.getElementById('kn-s').onclick = function () { i++; adim(); };
+            };
+          });
+          return;
+        }
+        var resim = a.resim ? '<div class="kn-resim"><img src="' + VERI + kod + '/konusma/' + a.resim + '.webp?v=' + VERI_SURUM + '" alt="" width="768" height="576">' +
+          (a.kart ? '<table class="kn-bilgi">' + a.kart.map(function (s) { return '<tr><th>' + esc(s[0]) + '</th><td>' + esc(s[1]) + '</td></tr>'; }).join('') + '</table>' : '') + '</div>' : '';
+        $i.innerHTML = sayac + resim + '<div class="kn-kart">' + (a.ornek ? '<div class="kn-etiket">Örnek</div>' : '') +
+          '<button type="button" class="kn-soru" id="kn-q">🔊 ' + esc(a.q) + '</button><div class="dk-tr">' + esc(a.qtr) + '</div>' +
+          (a.frame ? '<div class="kn-kalip">' + esc(a.frame).replace('___', '<i>……</i>') + '</div>' : '') +
+          '<p class="dk-yon">' + (a.ornek ? 'Soruyu dinle, cevabı gör ve sen de söyle.' : 'Soruyu dinle ve yüksek sesle cevap ver.') + '</p>' +
+          '<div class="cl-dugmeler" style="justify-content:center">' + kayitDugmesi() + '<button class="cl-dugme petrol" id="kn-x">💬 Örnek cevabı dinle</button></div><div id="kn-c"></div></div>';
+        document.getElementById('kn-q').onclick = function () { dkCal(kod, a.sq); };
+        kayitBagla($i); dkCal(kod, a.sq);
+        function goster() {
+          var x = document.getElementById('kn-x'); if (x) x.remove();
+          dkCal(kod, a.sx);
+          var c = document.getElementById('kn-c');
+          c.innerHTML = '<div class="kn-ornek"><button type="button" class="en" id="kn-ex">🔊 ' + esc(a.ex) + '</button><div class="tr">' + esc(a.extr) + '</div>' + okunus(a.say) + '</div>';
+          document.getElementById('kn-ex').onclick = function () { dkCal(kod, a.sx); };
+          okunusBagla();
+          c.appendChild(degerlendir(function () { i++; adim(); }));
+        }
+        document.getElementById('kn-x').onclick = goster;
+      }
+      function rol() {
+        var D = K.D, S = D.satirlar, j = 0;
+        $i.innerHTML = '<p class="dk-yon">' + esc(D.durum) + '</p><div class="kn-rol" id="kn-r"></div><div id="kn-c"></div>';
+        var $r = document.getElementById('kn-r'), $c = document.getElementById('kn-c');
+        function satir() {
+          kayitBirak();
+          if (j >= S.length) {
+            $c.innerHTML = '<div class="cl-dugmeler" style="justify-content:center"><button class="cl-dugme petrol" id="kn-hep">🔊 Bütün konuşmayı dinle</button><button class="cl-dugme" id="kn-bit">Bitir</button></div>';
+            document.getElementById('kn-hep').onclick = function () {
+              var n = 0; (function sira() { if (n >= S.length) return; var s = S[n]; n++; dkCal(kod, 'r' + n + (s.k === 'Sen' ? 'x' : '') + '.mp3', function () { setTimeout(sira, 350); }); })();
+            };
+            document.getElementById('kn-bit').onclick = function () { i++; adim(); };
+            return;
+          }
+          var s = S[j], no = j + 1;
+          if (s.k !== 'Sen') {
+            $r.insertAdjacentHTML('beforeend', '<button type="button" class="kn-balon o" data-s="r' + no + '.mp3"><b>' + esc(s.k) + '</b>' + esc(s.t) + '<span>' + esc(s.tr) + '</span></button>');
+            $r.lastChild.onclick = function () { dkCal(kod, this.dataset.s); };
+            $c.innerHTML = '';
+            dkCal(kod, 'r' + no + '.mp3', function () { j++; setTimeout(satir, 400); });
+            $c.innerHTML = '<div class="cl-dugmeler" style="justify-content:center"><button class="cl-dugme ikincil kucuk" id="kn-ge">Devam →</button></div>';
+            document.getElementById('kn-ge').onclick = function () { dkDur(); j++; satir(); };
+            return;
+          }
+          $c.innerHTML = '<div class="kn-kart sen"><div class="kn-etiket">Sıra sende</div><div class="kn-ipucu">' + esc(s.ipucu) + '</div>' +
+            '<p class="dk-yon">Yüksek sesle söyle, sonra örneği dinle.</p><div class="cl-dugmeler" style="justify-content:center">' + kayitDugmesi() +
+            '<button class="cl-dugme petrol" id="kn-x">💬 Örneği dinle</button></div><div id="kn-o"></div></div>';
+          kayitBagla($c);
+          document.getElementById('kn-x').onclick = function () {
+            this.remove(); dkCal(kod, 'r' + no + 'x.mp3');
+            var o = document.getElementById('kn-o');
+            o.innerHTML = '<div class="kn-ornek"><button type="button" class="en" id="kn-ex">🔊 ' + esc(s.ex) + '</button><div class="tr">' + esc(s.extr) + '</div>' + okunus(s.say) + '</div>';
+            document.getElementById('kn-ex').onclick = function () { dkCal(kod, 'r' + no + 'x.mp3'); };
+            okunusBagla();
+            o.appendChild(degerlendir(function () {
+              $r.insertAdjacentHTML('beforeend', '<button type="button" class="kn-balon sen" data-s="r' + no + 'x.mp3"><b>Sen</b>' + esc(s.ex) + '<span>' + esc(s.extr) + '</span></button>');
+              $r.lastChild.onclick = function () { dkCal(kod, this.dataset.s); };
+              j++; satir();
+            }));
+          };
+        }
+        satir();
+      }
+      function bitir() {
+        kayitBirak(); dkDur();
+        var top = sayilan || 1, p = yuzde(basardi, top);
+        var durum = oturum && oturum.tur === 'ogrenci' ? 'Kaydediliyor…' : 'Bu cihaza kaydedildi.';
+        $i.innerHTML = '<div class="cl-sonuc"><div class="yuzde">%' + p + '</div><div class="yildiz">' + (p >= 90 ? '⭐⭐⭐' : p >= 70 ? '⭐⭐' : p >= 40 ? '⭐' : '') + '</div>' +
+          '<p>' + (b === 'c' ? sayilan + ' cümlenin ' + basardi + ' tanesinde doğru kelimeyi seçtin.' : b === 'd' ? 'Sıra sendeyken ' + sayilan + ' cümlenin ' + basardi + ' tanesini söyleyebildin.' : sayilan + ' sorunun ' + basardi + ' tanesini söyleyebildin.') + '</p><p id="kn-kd">' + durum + '</p></div>' +
+          '<div class="cl-dugmeler" style="justify-content:center"><button class="cl-dugme" id="kn-t">Yeniden</button><a class="cl-dugme ikincil" href="#/t/' + kod + '/konusma">Konuşmaya dön</a></div>';
+        document.getElementById('kn-t').onclick = function () { konusmaGoster(kod, b); };
+        kaydet(kod, 'konusma', b, basardi, sayilan - basardi, sayilan, (Date.now() - bas) / 1000, null).then(function (ok) {
+          var e = document.getElementById('kn-kd'); if (e && oturum && oturum.tur === 'ogrenci') e.textContent = ok ? 'Çalışman kaydedildi ✓' : 'Kaydedilemedi (bağlantı); sonuç yalnız ekranda.';
+        });
+      }
+      adim();
+    });
+  }
+
   function bulunamadi() { ciz('<div class="cl-baslik"><h1>Sayfa bulunamadı</h1><p><a href="#/s">Sınıflara dön</a></p></div>'); }
 
   // ---------------- yönlendirme ----------------
@@ -1539,6 +1833,7 @@
     var h = (location.hash || '#/').slice(1).split('/').filter(Boolean);
     var st = document.getElementById('ks-css'); if (st && !(h[0] === 't' && h[2] === 'ks')) st.remove();
     if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) {}
+    dkDur(); kayitBirak();
     if (h[0] === 'cikis' || h[0] === 'giris') { oturumKapat(false); return; }   // misafirin "Giriş yap"ı da oturumu bırakıp giriş ekranına döner
     // dil bilgisi /ingilizce/'ye taşındı: eski bağlantılar giriş istemeden oraya gider
     if (h[0] === 't' && (h[2] === 'g' || h[2] === 'gramer')) { gramerGoster(h[1], h[2] === 'g' ? +h[3] : -1); return; }
@@ -1551,6 +1846,8 @@
     else if (h[0] === 'tekrar') is = tekrarGoster();
     else if (h[0] === 't' && h[2] === 'ks' && h[3]) is = kagitGoster(h[1], h[3]);
     else if (h[0] === 't' && h[2] === 'oyun' && h[3]) is = oyunGoster(h[1], h[3]);
+    else if (h[0] === 't' && h[2] === 'dinleme' && h[3]) is = dinlemeGoster(h[1], h[3]);
+    else if (h[0] === 't' && h[2] === 'konusma' && h[3]) is = konusmaGoster(h[1], h[3]);
     else if (h[0] === 't' && h[2] === 'k' && h[3] != null && h[4]) {
       is = h[4] === 'kart' ? kartGoster(h[1], h[3]) : h[4] === 'yaz' ? yazGoster(h[1], h[3]) : testGoster(h[1], h[3], h[4]);
     }

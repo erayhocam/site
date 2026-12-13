@@ -1,0 +1,124 @@
+{
+ "kod": "6-2",
+ "sesler": {"Mrs Güneş": "matilda", "Lina": "jessica", "Okan": "eray", "Arda": "eray", "Susan": "jessica", "Atlas": "eray", "Larry": "eray"},
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Çalışma alışkanlıkları",
+   "yonerge": "Listen to Mrs Güneş, Lina and Okan. Complete the sentences with the words. There is an extra one.",
+   "yonergeTr": "Güneş Hanım'ı, Lina'yı ve Okan'ı dinle. Cümleleri kelimelerle tamamla. Bir kelime fazla.",
+   "metin": [
+    ["Mrs Güneş", "Today, we are talking about daily and study routines. Lina, how often do you revise your lessons?", "Bugün günlük ve ders çalışma alışkanlıklarını konuşuyoruz. Lina, derslerini ne sıklıkla tekrar edersin?"],
+    ["Lina", "I always revise my lessons in the evening, but today I am revising them in the afternoon.", "Derslerimi her zaman akşam tekrar ederim ama bugün öğleden sonra tekrar ediyorum."],
+    ["Mrs Güneş", "And you, Okan?", "Ya sen, Okan?"],
+    ["Okan", "I normally do my homework after school, but today I am doing it after dinner.", "Ödevimi normalde okuldan sonra yaparım ama bugün akşam yemeğinden sonra yapıyorum."],
+    ["Mrs Güneş", "Do you like working in groups?", "Grup hâlinde çalışmayı sever misin?"],
+    ["Okan", "Yes, I do. I usually work in pairs or groups. It is an effective method.", "Evet, severim. Genellikle ikili ya da grup hâlinde çalışırım. Etkili bir yöntem."],
+    ["Lina", "I sometimes work alone, and I read the new words aloud with a peer.", "Ben bazen yalnız çalışırım ve yeni kelimeleri bir arkadaşımla sesli okurum."],
+    ["Mrs Güneş", "Perfect! Now, read the text silently. Then, check your answers together.", "Mükemmel! Şimdi metni sessizce okuyun. Sonra cevaplarınızı birlikte kontrol edin."]
+   ],
+   "kutu": ["revise", "afternoon", "dinner", "groups", "peer", "silently", "aloud"],
+   "maddeler": [
+    ["Lina: I always ___ my lessons in the evening.", "revise"],
+    ["Lina: Today, I am revising them in the ___ .", "afternoon"],
+    ["Okan: Today, I am doing my homework after ___ .", "dinner"],
+    ["Okan: I usually work in pairs or ___ .", "groups"],
+    ["Lina: I read the new words aloud with a ___ .", "peer"],
+    ["Mrs Güneş: Now, read the text ___ .", "silently"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Arda'nın günü",
+   "yonerge": "Listen to Arda. Write the missing words.",
+   "yonergeTr": "Arda'yı dinle. Eksik kelimeleri yaz.",
+   "metin": [
+    ["Arda", "Hi, I am Arda. I am a student in year six.", "Merhaba, ben Arda. Altıncı sınıf öğrencisiyim."],
+    ["Arda", "There are four hundred students in my school.", "Okulumda dört yüz öğrenci var."],
+    ["Arda", "I normally wake up at half past seven.", "Normalde yedi buçukta uyanırım."],
+    ["Arda", "I always have breakfast with my family, and I brush my teeth after breakfast.", "Kahvaltıyı her zaman ailemle yaparım ve dişlerimi kahvaltıdan sonra fırçalarım."],
+    ["Arda", "But today, I am having a quick breakfast. We have a project at school.", "Ama bugün hızlı bir kahvaltı yapıyorum. Okulda bir projemiz var."],
+    ["Arda", "I go to school by bike every day.", "Her gün okula bisikletle giderim."]
+   ],
+   "maddeler": [
+    ["There are ___ students in my school.", "four hundred", ["400"]],
+    ["I normally wake up at half past ___ .", "seven", ["7"]],
+    ["I always have breakfast with my ___ .", "family"],
+    ["I brush my ___ after breakfast.", "teeth"],
+    ["But today, I am having a ___ breakfast.", "quick"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Susan ve Atlas",
+   "yonerge": "Listen to Susan and Atlas. Choose the correct answer.",
+   "yonergeTr": "Susan ve Atlas'ı dinle. Doğru cevabı seç.",
+   "metin": [
+    ["Atlas", "Hi, Susan. What are you doing?", "Merhaba Susan. Ne yapıyorsun?"],
+    ["Susan", "Hi, Atlas. I am marking some important points in my notes. We have an English test on Friday.", "Merhaba Atlas. Notlarımdaki bazı önemli noktaları işaretliyorum. Cuma günü İngilizce sınavımız var."],
+    ["Atlas", "How often do you review your notes?", "Notlarını ne sıklıkla tekrar edersin?"],
+    ["Susan", "I review them every day. And you?", "Her gün tekrar ederim. Ya sen?"],
+    ["Atlas", "I sometimes review them. I need some help with vocabulary work!", "Ben bazen tekrar ederim. Kelime çalışmasında biraz yardıma ihtiyacım var!"],
+    ["Susan", "I can help you. Let's practise the new words together in the library after school.", "Sana yardım edebilirim. Okuldan sonra kütüphanede yeni kelimeleri birlikte çalışalım."],
+    ["Atlas", "Perfect! How do you practise new words?", "Mükemmel! Yeni kelimeleri nasıl çalışırsın?"],
+    ["Susan", "We read each word aloud. Then, we ask each other questions. It is an effective method.", "Her kelimeyi sesli okuruz. Sonra birbirimize sorular sorarız. Etkili bir yöntem."],
+    ["Atlas", "Thanks a lot for your help.", "Yardımın için çok teşekkürler."]
+   ],
+   "sorular": [
+    {"s": "What is Susan doing now?", "tr": "Susan şu anda ne yapıyor?", "dogru": "She is marking points in her notes.", "yanlis": ["She is writing a story.", "She is reading a book silently."]},
+    {"s": "How often does Susan review her notes?", "tr": "Susan notlarını ne sıklıkla tekrar eder?", "dogru": "Every day.", "yanlis": ["Sometimes.", "On Friday."]},
+    {"s": "Who needs help with vocabulary work?", "tr": "Kelime çalışmasında kimin yardıma ihtiyacı var?", "dogru": "Atlas.", "yanlis": ["Susan.", "Their teacher."]},
+    {"s": "Susan and Atlas will practise the new words ...", "tr": "Susan ve Atlas yeni kelimeleri ... çalışacak.", "dogru": "in the library.", "yanlis": ["in the canteen.", "in the classroom."]},
+    {"s": "Susan says the method is ...", "tr": "Susan yöntemin ... olduğunu söylüyor.", "dogru": "effective.", "yanlis": ["boring.", "strange."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "How often do you revise your lessons?", "qtr": "Derslerini ne sıklıkla tekrar edersin?", "frame": "I ___ revise my lessons. (always / usually / sometimes)", "ex": "I usually revise my lessons.", "extr": "Derslerimi genellikle tekrar ederim.", "say": "ay yujuıli rivayz may lesınz"},
+   {"q": "Do you like working in pairs or groups?", "qtr": "İkili ya da grup hâlinde çalışmayı sever misin?", "frame": "Yes, I do. / No, I don't.", "ex": "Yes, I do.", "extr": "Evet, severim.", "say": "yes, ay du"},
+   {"q": "How do you go to school?", "qtr": "Okula nasıl gidersin?", "frame": "I go to school by ___. / I walk to school.", "ex": "I walk to school every day.", "extr": "Her gün okula yürürüm.", "say": "ay vok tu skuul evri dey"},
+   {"q": "What are you doing now?", "qtr": "Şu anda ne yapıyorsun?", "frame": "I am ___ now.", "ex": "I am studying English now.", "extr": "Şu anda İngilizce çalışıyorum.", "say": "ay em stadiyiŋ ingliş nau"},
+   {"q": "How often do you have breakfast with your family?", "qtr": "Ailenle ne sıklıkla kahvaltı yaparsın?", "frame": "I ___ have breakfast with my family.", "ex": "I always have breakfast with my family.", "extr": "Ailemle her zaman kahvaltı yaparım.", "say": "ay olveyz hev brekfıst vid may femili"},
+   {"q": "Which activities do you like doing in the classroom?", "qtr": "Sınıfta hangi etkinlikleri yapmayı seversin?", "frame": "I like ___.", "ex": "I like reading aloud.", "extr": "Sesli okumayı severim.", "say": "ay layk ridiŋ ılaud"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "Four students of about twelve work together around one table in a classroom on a recycling project. One boy is writing in a notebook. One girl is counting plastic bottles. A girl wearing a simple headscarf points at a poster. Another girl smiles and helps. Everybody is awake and busy; nobody is sleeping.",
+    "model": {"q": "What are the students doing?", "qtr": "Öğrenciler ne yapıyor?", "a": "They are working in groups.", "atr": "Grup hâlinde çalışıyorlar.", "say": "dey ar vörkiŋ in grups"},
+    "items": [
+     {"q": "Is the boy writing?", "qtr": "Çocuk yazıyor mu?", "a": "Yes, he is.", "atr": "Evet, yazıyor.", "say": "yes, hi iz"},
+     {"q": "Are they working alone?", "qtr": "Yalnız mı çalışıyorlar?", "a": "No, they aren't.", "atr": "Hayır, yalnız çalışmıyorlar.", "say": "nou, dey arınt"},
+     {"q": "Is the girl sleeping?", "qtr": "Kız uyuyor mu?", "a": "No, she isn't.", "atr": "Hayır, uyumuyor.", "say": "nou, şi izınt"}
+    ]},
+   {"resim": "b2",
+    "istem": "A quiet school library with bookshelves. A girl of about twelve reads a book aloud with her mouth open, and a boy of the same age sits next to her and listens carefully. They are both happy. There is no food on the table.",
+    "model": {"q": "What is the girl doing?", "qtr": "Kız ne yapıyor?", "a": "She is reading aloud.", "atr": "Sesli okuyor.", "say": "şi iz ridiŋ ılaud"},
+    "items": [
+     {"q": "Are they in the library?", "qtr": "Kütüphanedeler mi?", "a": "Yes, they are.", "atr": "Evet, kütüphanedeler.", "say": "yes, dey ar"},
+     {"q": "Are they eating?", "qtr": "Yemek mi yiyorlar?", "a": "No, they aren't.", "atr": "Hayır, yemiyorlar.", "say": "nou, dey arınt"},
+     {"q": "Is the boy happy?", "qtr": "Çocuk mutlu mu?", "a": "Yes, he is.", "atr": "Evet, mutlu.", "say": "yes, hi iz"}
+    ]}
+  ],
+  "C": [
+   {"s": "I am (revising / revise) the new words now.", "a": "revising", "tr": "Şu anda yeni kelimeleri tekrar ediyorum.", "say": "ay em rivayziŋ dı nyu vörds nau"},
+   {"s": "She normally (reads / is reading) her book silently.", "a": "reads", "tr": "Kitabını normalde sessizce okur.", "say": "şi normıli ridz hör buk saylıntli"},
+   {"s": "Today, he (studies / is studying) in the library.", "a": "is studying", "tr": "Bugün kütüphanede çalışıyor.", "say": "tıdey, hi iz stadiyiŋ in dı laybrıri"},
+   {"s": "Yiğit brushes his teeth after breakfast, (doesn't / isn't) he?", "a": "doesn't", "tr": "Yiğit dişlerini kahvaltıdan sonra fırçalar, değil mi?", "say": "yiğit braşız hiz tit aftır brekfıst, dazınt hi"},
+   {"s": "You are working in pairs, (aren't / don't) you?", "a": "aren't", "tr": "İkili çalışıyorsunuz, değil mi?", "say": "yu ar vörkiŋ in perz, arınt yu"},
+   {"s": "This is Mary. (Her / His) sister is Laura.", "a": "Her", "tr": "Bu Mary. Onun kız kardeşi Laura.", "say": "dis iz meri. hör sistır iz lora"},
+   {"s": "How often (do / does) you rest?", "a": "do", "tr": "Ne sıklıkla dinlenirsin?", "say": "hau ofın du yu rest"},
+   {"s": "We (always revise / revise always) our lessons.", "a": "always revise", "tr": "Derslerimizi her zaman tekrar ederiz.", "say": "vi olveyz rivayz auır lesınz"}
+  ],
+  "D": {
+   "ad": "Kelime çalışması",
+   "durum": "Larry sınıf arkadaşın. Ne yaptığını soruyor ve senden yardım istiyor. Larry'yi dinle, sırası gelince sen konuş.",
+   "satirlar": [
+    {"k": "Larry", "t": "Hi! What are you doing?", "tr": "Merhaba! Ne yapıyorsun?"},
+    {"k": "Sen", "ipucu": "Şu anda ne yaptığını söyle (ör. İngilizce çalışıyorum).", "ex": "I am studying English now.", "extr": "Şu anda İngilizce çalışıyorum.", "say": "ay em stadiyiŋ ingliş nau"},
+    {"k": "Larry", "t": "How often do you study English?", "tr": "Ne sıklıkla İngilizce çalışırsın?"},
+    {"k": "Sen", "ipucu": "Ne sıklıkla çalıştığını söyle.", "ex": "I study English every day.", "extr": "Her gün İngilizce çalışırım.", "say": "ay stadi ingliş evri dey"},
+    {"k": "Larry", "t": "I need some help with vocabulary work!", "tr": "Kelime çalışmasında biraz yardıma ihtiyacım var!"},
+    {"k": "Sen", "ipucu": "Yardım edebileceğini söyle ve birlikte çalışmayı öner.", "ex": "I can help you. Let's practise the words together.", "extr": "Sana yardım edebilirim. Kelimeleri birlikte çalışalım.", "say": "ay ken help yu. lets praktis dı vörds tıgedır"},
+    {"k": "Larry", "t": "Thanks a lot for your help!", "tr": "Yardımın için çok teşekkürler!"}
+   ]
+  }
+ }
+}

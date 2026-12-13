@@ -6,7 +6,8 @@
   var $app = document.getElementById('uygulama'), $menu = document.getElementById('menu');
   var token = null; try { token = sessionStorage.getItem('eh-og-token'); } catch (e) {}
   var TEMA = {}, OGRENCI = [], sinifFiltre = 'hepsi', siralama = 'son';
-  var ETK = { kart: 'Kelime kartları', 'en-tr': 'İngilizce → Türkçe', 'tr-en': 'Türkçe → İngilizce', dinle: 'Dinle ve seç', yaz: 'Yazarak öğren', kagit: 'Çalışma kâğıdı', gramer: 'Dil bilgisi (hızlı kontrol)', pdf: '📄 Kâğıdı PDF olarak kaydetti', oyun: '🎮 Oyun' };
+  var ETK = { kart: 'Kelime kartları', 'en-tr': 'İngilizce → Türkçe', 'tr-en': 'Türkçe → İngilizce', dinle: 'Dinle ve seç', yaz: 'Yazarak öğren', kagit: 'Çalışma kâğıdı', gramer: 'Dil bilgisi (hızlı kontrol)', pdf: '📄 Kâğıdı PDF olarak kaydetti', oyun: '🎮 Oyun', dinleme: '🎧 Dinleme', konusma: '🗣️ Konuşma (kendi değerlendirmesi)' };
+  var DK_AD = { d1: '1. dinleme (kutudan seç)', d2: '2. dinleme (eksik kelime)', d3: '3. dinleme (doğru cevap)', a: 'Kendini anlat', b: 'Resme bak, söyle', c: 'Seç ve söyle', d: 'Konuşmayı tamamla' };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function rpc(fn, g) {
@@ -62,6 +63,7 @@
     var t = TEMA[k.tema]; if (!t) return k.oge;
     if (k.etkinlik === 'kagit' || k.etkinlik === 'pdf') { var s = t.kagitlar.filter(function (x) { return x.id === k.oge; })[0]; return s ? s.baslik + (s.ad ? ' · ' + s.ad : '') : k.oge; }
     if (k.etkinlik === 'oyun') return '🎮 ' + (OYUN_AD[k.oge] || k.oge);
+    if (k.etkinlik === 'dinleme' || k.etkinlik === 'konusma') return DK_AD[k.oge] || k.oge;
     if (k.etkinlik === 'gramer') { var g = (t.gramer || [])[+String(k.oge).replace('g', '')]; return g ? g.tr : k.oge; }
     if (k.oge === 'hepsi') return 'Karışık tekrar';
     var c = t.kategoriler[+String(k.oge).replace('k', '')]; return c ? c.cat : k.oge;

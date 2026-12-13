@@ -1,0 +1,137 @@
+{
+ "kod": "7-3",
+ "sesler": {"Kevin": "eray", "Grandmother": "bella", "Narrator": "eray", "Tom": "eray", "Emma": "jessica", "David": "eray"},
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Kevin'in büyükannesi",
+   "yonerge": "Listen to Kevin and his grandmother. Fill in the blanks with the correct words. One word is extra.",
+   "yonergeTr": "Kevin'i ve büyükannesini dinle. Boşlukları doğru kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    ["Kevin", "Grandmother, I'm doing a research for my project. May I ask you a few questions?", "Büyükanne, projem için bir araştırma yapıyorum. Sana birkaç soru sorabilir miyim?"],
+    ["Grandmother", "Sure.", "Tabii."],
+    ["Kevin", "When and where were you born?", "Ne zaman ve nerede doğdun?"],
+    ["Grandmother", "I was born in Liverpool in 1955.", "1955'te Liverpool'da doğdum."],
+    ["Kevin", "Where did you grow up?", "Nerede büyüdün?"],
+    ["Grandmother", "I grew up in Liverpool. Then, my family moved to London when I was twelve.", "Liverpool'da büyüdüm. Sonra, ben on iki yaşındayken ailem Londra'ya taşındı."],
+    ["Kevin", "When did you graduate from university?", "Üniversiteden ne zaman mezun oldun?"],
+    ["Grandmother", "I graduated from university in 1977, and I became a teacher.", "1977'de üniversiteden mezun oldum ve öğretmen oldum."],
+    ["Kevin", "When did you get married?", "Ne zaman evlendin?"],
+    ["Grandmother", "I got married in 1980.", "1980'de evlendim."],
+    ["Kevin", "How many awards did you win?", "Kaç ödül kazandın?"],
+    ["Grandmother", "I won an award in 1995.", "1995'te bir ödül kazandım."],
+    ["Kevin", "Thank you, grandmother.", "Teşekkür ederim, büyükanne."],
+    ["Grandmother", "You're welcome.", "Rica ederim."]
+   ],
+   "kutu": ["research", "grew", "moved", "graduated", "married", "award", "born"],
+   "maddeler": [
+    ["Kevin: I'm doing a ___ for my project.", "research"],
+    ["Grandmother: I ___ up in Liverpool.", "grew"],
+    ["Grandmother: My family ___ to London when I was twelve.", "moved"],
+    ["Grandmother: I ___ from university in 1977.", "graduated"],
+    ["Grandmother: I got ___ in 1980.", "married"],
+    ["Grandmother: I won an ___ in 1995.", "award"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Helen Parker'ın hayatı",
+   "yonerge": "Listen to Helen Parker's biography. Fill in the blanks.",
+   "yonergeTr": "Helen Parker'ın biyografisini dinle. Boşlukları doldur.",
+   "metin": [
+    ["Narrator", "Helen Parker was a famous pianist.", "Helen Parker ünlü bir piyanistti."],
+    ["Narrator", "She was born in Manchester in 1950.", "1950'de Manchester'da doğdu."],
+    ["Narrator", "She started playing the piano when she was very young.", "Çok küçükken piyano çalmaya başladı."],
+    ["Narrator", "When she was nineteen, she moved to London to study music.", "On dokuz yaşındayken müzik okumak için Londra'ya taşındı."],
+    ["Narrator", "She got married to Daniel in 1975, and they had a son.", "1975'te Daniel ile evlendi ve bir oğulları oldu."],
+    ["Narrator", "She gave concerts in many countries and won several music awards.", "Birçok ülkede konser verdi ve birkaç müzik ödülü kazandı."],
+    ["Narrator", "She died in 2015.", "2015'te öldü."]
+   ],
+   "maddeler": [
+    ["She started playing the ___ when she was very young.", "piano"],
+    ["When she was nineteen, she moved to London to study ___ .", "music"],
+    ["She got married to Daniel, and they had a ___ .", "son"],
+    ["She gave concerts in many ___ .", "countries"],
+    ["She ___ in 2015.", "died"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Tom ve Emma'nın projesi",
+   "yonerge": "Listen to Tom and Emma. Choose the correct answer.",
+   "yonergeTr": "Tom ve Emma'yı dinle. Doğru cevabı seç.",
+   "metin": [
+    ["Tom", "Hi, Emma. I'm doing a research on a famous scientist for my project.", "Merhaba Emma. Projem için ünlü bir bilim insanı hakkında araştırma yapıyorum."],
+    ["Emma", "Oh, who is it?", "Aa, kim o?"],
+    ["Tom", "Thomas Edison. He was born in 1847 in the USA.", "Thomas Edison. 1847'de ABD'de doğdu."],
+    ["Emma", "Did he go to school?", "Okula gitti mi?"],
+    ["Tom", "Yes, but he rarely went to school. His mother taught him at home.", "Evet ama okula nadiren gitti. Ona annesi evde öğretti."],
+    ["Emma", "What did he invent?", "Ne icat etti?"],
+    ["Tom", "He had a lot of inventions. In 1879, he made the first electric bulb.", "Birçok icadı vardı. 1879'da ilk elektrik ampulünü yaptı."],
+    ["Emma", "I see. My project is about Marie Curie. She won the Nobel Prize in 1911.", "Anlıyorum. Benim projem Marie Curie hakkında. 1911'de Nobel Ödülü'nü kazandı."],
+    ["Tom", "Was she a scientist, too?", "O da mı bilim insanıydı?"],
+    ["Emma", "Yes. She discovered two new elements: polonium and radium.", "Evet. İki yeni element keşfetti: polonyum ve radyum."]
+   ],
+   "sorular": [
+    {"s": "Tom's project is about ...", "tr": "Tom'un projesi ... hakkında.", "dogru": "Thomas Edison.", "yanlis": ["Marie Curie.", "Alexander Graham Bell."]},
+    {"s": "When was Edison born?", "tr": "Edison ne zaman doğdu?", "dogru": "In 1847.", "yanlis": ["In 1879.", "In 1911."]},
+    {"s": "Who taught Edison at home?", "tr": "Edison'a evde kim öğretti?", "dogru": "His mother.", "yanlis": ["His father.", "His teachers."]},
+    {"s": "What did Edison make in 1879?", "tr": "Edison 1879'da ne yaptı?", "dogru": "The first electric bulb.", "yanlis": ["The first telephone.", "The printing machine."]},
+    {"s": "Marie Curie ...", "tr": "Marie Curie ...", "dogru": "discovered two new elements.", "yanlis": ["made the first electric bulb.", "was born in the USA."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "When were you born?", "qtr": "Ne zaman doğdun?", "frame": "I was born in ___.", "ex": "I was born in 2014.", "extr": "2014'te doğdum.", "say": "ay voz born in tventi fortin"},
+   {"q": "Where were you born?", "qtr": "Nerede doğdun?", "frame": "I was born in ___.", "ex": "I was born in Ankara.", "extr": "Ankara'da doğdum.", "say": "ay voz born in ankara"},
+   {"q": "Where did you grow up?", "qtr": "Nerede büyüdün?", "frame": "I grew up in ___.", "ex": "I grew up in Ankara.", "extr": "Ankara'da büyüdüm.", "say": "ay gru ap in ankara"},
+   {"q": "Were you a hardworking student at primary school?", "qtr": "İlkokulda çalışkan bir öğrenci miydin?", "frame": "Yes, I was. / No, I wasn't.", "ex": "Yes, I was.", "extr": "Evet, çalışkandım.", "say": "yes, ay voz"},
+   {"q": "When did you graduate from primary school?", "qtr": "İlkokuldan ne zaman mezun oldun?", "frame": "I graduated from primary school in ___.", "ex": "I graduated from primary school in 2024.", "extr": "2024'te ilkokuldan mezun oldum.", "say": "ay grecueytıd from praymıri skuul in tventi tventi for"},
+   {"q": "Did you always live in this city?", "qtr": "Hep bu şehirde mi yaşadın?", "frame": "Yes, I did. / No, I didn't.", "ex": "No, I didn't.", "extr": "Hayır, yaşamadım.", "say": "nou, ay didınt"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "kart": [["Name", "Ayla Demir"], ["Born", "1960, İzmir"], ["Graduated", "1983"], ["Career", "scientist"], ["Award", "2005"]],
+    "istem": "A smiling middle-aged woman scientist in a long white lab coat working in a bright laboratory with test tubes and a microscope. She wears long sleeves and modest clothes.",
+    "model": {"q": "When was Ayla Demir born?", "qtr": "Ayla Demir ne zaman doğdu?", "a": "She was born in 1960.", "atr": "1960'ta doğdu.", "say": "şi voz born in nayntin siksti"},
+    "items": [
+     {"q": "Where was she born?", "qtr": "Nerede doğdu?", "a": "She was born in İzmir.", "atr": "İzmir'de doğdu.", "say": "şi voz born in izmir"},
+     {"q": "When did she graduate?", "qtr": "Ne zaman mezun oldu?", "a": "She graduated in 1983.", "atr": "1983'te mezun oldu.", "say": "şi grecueytıd in nayntin eyti tri"},
+     {"q": "Did she win an award?", "qtr": "Ödül kazandı mı?", "a": "Yes, she did.", "atr": "Evet, kazandı.", "say": "yes, şi did"}
+    ]},
+   {"resim": "b2",
+    "kart": [["Name", "Ali Kaya"], ["Born", "1948, Konya"], ["Moved to", "Ankara, 1966"], ["Career", "pianist"], ["Died", "2019"]],
+    "istem": "An elderly man with grey hair in a dark suit playing a grand piano on a concert stage, warm stage lights, an empty dark audience area.",
+    "model": {"q": "Where was Ali Kaya born?", "qtr": "Ali Kaya nerede doğdu?", "a": "He was born in Konya.", "atr": "Konya'da doğdu.", "say": "hi voz born in trabzon"},
+    "items": [
+     {"q": "When did he move to Ankara?", "qtr": "Ankara'ya ne zaman taşındı?", "a": "He moved to Ankara in 1966.", "atr": "1966'da Ankara'ya taşındı.", "say": "hi muvd tu ankara in nayntin siksti siks"},
+     {"q": "Was he a scientist?", "qtr": "Bilim insanı mıydı?", "a": "No, he wasn't. He was a pianist.", "atr": "Hayır, değildi. Piyanistti.", "say": "nou, hi vozınt. hi voz ı piyenist"},
+     {"q": "When did he die?", "qtr": "Ne zaman öldü?", "a": "He died in 2019.", "atr": "2019'da öldü.", "say": "hi dayd in tventi nayntin"}
+    ]}
+  ],
+  "C": [
+   {"s": "She (was / were) born in 1990.", "a": "was", "tr": "1990'da doğdu.", "say": "şi voz born in nayntin naynti"},
+   {"s": "They (got married / get married) in 2010.", "a": "got married", "tr": "2010'da evlendiler.", "say": "dey gat merid in tventi ten"},
+   {"s": "He (grew up / grow up) in Konya.", "a": "grew up", "tr": "Konya'da büyüdü.", "say": "hi gru ap in trabzon"},
+   {"s": "When (did / was) you graduate from high school?", "a": "did", "tr": "Liseden ne zaman mezun oldun?", "say": "ven did yu grecueyt from hay skuul"},
+   {"s": "Where (were / did) you born?", "a": "were", "tr": "Nerede doğdun?", "say": "ver vör yu born"},
+   {"s": "He (won / win) many awards.", "a": "won", "tr": "Birçok ödül kazandı.", "say": "hi van meni ıvordz"},
+   {"s": "My grandfather (died / dies) in 2018.", "a": "died", "tr": "Büyükbabam 2018'de öldü.", "say": "may grendfadır dayd in tventi eytin"},
+   {"s": "Why did you (move / moved) to London?", "a": "move", "tr": "Neden Londra'ya taşındın?", "say": "vay did yu muv tu landın"}
+  ],
+  "D": {
+   "ad": "Bir proje röportajı",
+   "durum": "David projesi için seninle röportaj yapıyor. David'in sorularını dinle, sırası gelince kendin hakkında cevap ver.",
+   "satirlar": [
+    {"k": "David", "t": "Hi! I'm doing a research for my project. May I ask you a few questions?", "tr": "Merhaba! Projem için bir araştırma yapıyorum. Sana birkaç soru sorabilir miyim?"},
+    {"k": "Sen", "ipucu": "Kabul et.", "ex": "Sure.", "extr": "Tabii.", "say": "şur"},
+    {"k": "David", "t": "When and where were you born?", "tr": "Ne zaman ve nerede doğdun?"},
+    {"k": "Sen", "ipucu": "Nerede ve hangi yıl doğduğunu söyle.", "ex": "I was born in İzmir in 2014.", "extr": "2014'te İzmir'de doğdum.", "say": "ay voz born in izmir in tventi fortin"},
+    {"k": "David", "t": "Where did you grow up?", "tr": "Nerede büyüdün?"},
+    {"k": "Sen", "ipucu": "Nerede büyüdüğünü söyle.", "ex": "I grew up in İzmir.", "extr": "İzmir'de büyüdüm.", "say": "ay gru ap in izmir"},
+    {"k": "David", "t": "Were you a hardworking student at primary school?", "tr": "İlkokulda çalışkan bir öğrenci miydin?"},
+    {"k": "Sen", "ipucu": "Kısa cevap ver: evet ya da hayır.", "ex": "Yes, I was.", "extr": "Evet, çalışkandım.", "say": "yes, ay voz"},
+    {"k": "David", "t": "Thank you.", "tr": "Teşekkür ederim."},
+    {"k": "Sen", "ipucu": "Rica et.", "ex": "You're welcome.", "extr": "Rica ederim.", "say": "yor velkım"}
+   ]
+  }
+ }
+}

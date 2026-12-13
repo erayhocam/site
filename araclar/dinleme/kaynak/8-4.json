@@ -1,0 +1,125 @@
+{
+ "kod": "8-4",
+ "sesler": {"Mum": "bella", "Selin": "jessica", "Kevin": "eray", "Ms Peters": "matilda", "Daniel": "eray", "Mr Aksoy": "eray"},
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Selin arıyor",
+   "yonerge": "Listen to the phone conversation. Fill in the blanks with the correct words. One word is extra.",
+   "yonergeTr": "Telefon konuşmasını dinle. Boşlukları doğru kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    ["Mum", "Hello.", "Alo."],
+    ["Selin", "Hello, this is Selin speaking. May I speak to Emre, please?", "Merhaba, ben Selin. Emre ile konuşabilir miyim lütfen?"],
+    ["Mum", "Hi, Selin. Hold on a minute, please. I'm sorry, he isn't available at the moment. He has gone out.", "Merhaba Selin. Bir dakika bekler misin lütfen. Üzgünüm, şu anda müsait değil. Dışarı çıktı."],
+    ["Selin", "Okay. Can I leave a message?", "Tamam. Mesaj bırakabilir miyim?"],
+    ["Mum", "Sure.", "Tabii."],
+    ["Selin", "We have a meeting for our science project tomorrow. Please tell him to meet me at the bookshop at two o'clock.", "Yarın fen projemiz için bir toplantımız var. Lütfen ona yarın saat ikide kitapçıda benimle buluşmasını söyleyin."],
+    ["Mum", "Could you repeat your message? I couldn't hear you. The line is bad.", "Mesajını tekrar eder misin? Seni duyamadım. Hat kötü."],
+    ["Selin", "Sure. Please tell him to meet me at the bookshop at two o'clock tomorrow.", "Tabii. Lütfen ona yarın saat ikide kitapçıda benimle buluşmasını söyleyin."],
+    ["Mum", "Okay, I will. Bye for now.", "Tamam, söylerim. Şimdilik hoşça kal."],
+    ["Selin", "Thank you. Bye.", "Teşekkürler. Hoşça kalın."]
+   ],
+   "kutu": ["speak", "available", "message", "meeting", "line", "bookshop", "engaged"],
+   "maddeler": [
+    ["Selin: May I ___ to Emre, please?", "speak"],
+    ["Mum: I'm sorry, he isn't ___ at the moment.", "available"],
+    ["Selin: Can I leave a ___ ?", "message"],
+    ["Selin: We have a ___ for our science project tomorrow.", "meeting"],
+    ["Mum: I couldn't hear you. The ___ is bad.", "line"],
+    ["Selin: Please tell him to meet me at the ___ at two o'clock.", "bookshop"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Kevin'in sesli mesajı",
+   "yonerge": "Listen to Kevin's message. Fill in the blanks.",
+   "yonergeTr": "Kevin'in mesajını dinle. Boşlukları doldur.",
+   "metin": [
+    ["Kevin", "Hello, Bill. This is Kevin calling.", "Merhaba Bill. Ben Kevin, arıyorum."],
+    ["Kevin", "I'm sorry, but I can't go camping with you on Saturday.", "Üzgünüm ama cumartesi seninle kampa gidemiyorum."],
+    ["Kevin", "I must study maths.", "Matematik çalışmam gerekiyor."],
+    ["Kevin", "But I'm free on Sunday.", "Ama pazar günü boşum."],
+    ["Kevin", "Would you like to go to the cinema?", "Sinemaya gitmek ister misin?"],
+    ["Kevin", "Please call me back. I'll be at home in the afternoon.", "Lütfen beni geri ara. Öğleden sonra evde olacağım."],
+    ["Kevin", "Take care. Bye for now.", "Kendine iyi bak. Şimdilik hoşça kal."]
+   ],
+   "maddeler": [
+    ["I'm sorry, but I can't go ___ with you on Saturday.", "camping"],
+    ["I must study ___ .", "maths"],
+    ["But I'm ___ on Sunday.", "free"],
+    ["Would you like to go to the ___ ?", "cinema"],
+    ["Please call me ___ .", "back"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Doktorun muayenehanesi",
+   "yonerge": "Listen to the phone call. Choose the correct answer.",
+   "yonergeTr": "Telefon konuşmasını dinle. Doğru cevabı seç.",
+   "metin": [
+    ["Ms Peters", "Good morning. This is the doctor's office. How can I help you?", "Günaydın. Burası doktorun muayenehanesi. Size nasıl yardım edebilirim?"],
+    ["Daniel", "Good morning. This is Daniel speaking. I have an appointment on Monday, but I can't come. Can I change the date of my appointment?", "Günaydın. Ben Daniel. Pazartesi randevum var ama gelemiyorum. Randevumun tarihini değiştirebilir miyim?"],
+    ["Ms Peters", "Hold on, please. The doctor is available on Thursday at one p.m. Is that okay for you?", "Bekleyin lütfen. Doktor perşembe öğleden sonra saat birde müsait. Size uygun mu?"],
+    ["Daniel", "I'm afraid I'm at school at that time. Is Friday available?", "Korkarım o saatte okuldayım. Cuma müsait mi?"],
+    ["Ms Peters", "Yes. Friday at eight o'clock is available.", "Evet. Cuma saat sekiz müsait."],
+    ["Daniel", "That's great. Thank you.", "Harika. Teşekkür ederim."],
+    ["Ms Peters", "You're welcome. Have a nice day.", "Rica ederim. İyi günler."]
+   ],
+   "sorular": [
+    {"s": "Why is Daniel calling?", "tr": "Daniel neden arıyor?", "dogru": "To change the date of his appointment.", "yanlis": ["To talk to the doctor.", "To leave a message for the doctor."]},
+    {"s": "When is Daniel's first appointment?", "tr": "Daniel'in ilk randevusu ne zaman?", "dogru": "On Monday.", "yanlis": ["On Thursday.", "On Friday."]},
+    {"s": "Why can't Daniel come on Thursday?", "tr": "Daniel neden perşembe gelemiyor?", "dogru": "He is at school at that time.", "yanlis": ["The doctor isn't available.", "He is ill."]},
+    {"s": "When is Daniel's new appointment?", "tr": "Daniel'in yeni randevusu ne zaman?", "dogru": "On Friday at eight o'clock.", "yanlis": ["On Thursday at one p.m.", "On Monday at eight o'clock."]},
+    {"s": "Ms Peters is a ...", "tr": "Ms Peters bir ...", "dogru": "secretary.", "yanlis": ["doctor.", "manager."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "Do you prefer making phone calls or texting messages?", "qtr": "Telefonla aramayı mı, mesaj yazmayı mı tercih edersin?", "frame": "I prefer ___.", "ex": "I prefer texting messages.", "extr": "Mesaj yazmayı tercih ederim.", "say": "ay prifır tekstiŋ mesicız"},
+   {"q": "Who do you usually talk to on the phone?", "qtr": "Telefonda genellikle kiminle konuşursun?", "frame": "I usually talk to my ___.", "ex": "I usually talk to my best friend.", "extr": "Genellikle en iyi arkadaşımla konuşurum.", "say": "ay yujuıli tok tu may best frend"},
+   {"q": "How often do you make phone calls?", "qtr": "Ne sıklıkla telefonla arama yaparsın?", "frame": "I make phone calls ___.", "ex": "I make phone calls very often.", "extr": "Çok sık telefonla ararım.", "say": "ay meyk foun kolz veri ofın"},
+   {"q": "How do you keep in touch with people?", "qtr": "İnsanlarla nasıl iletişimde kalırsın?", "frame": "I ___.", "ex": "I send messages.", "extr": "Mesaj gönderirim.", "say": "ay send mesicız"},
+   {"q": "Who do you call the most?", "qtr": "En çok kimi ararsın?", "frame": "I call my ___ the most.", "ex": "I call my mum the most.", "extr": "En çok annemi ararım.", "say": "ay kol may mam dı moust"},
+   {"q": "Do you have a mobile phone?", "qtr": "Cep telefonun var mı?", "frame": "Yes, I do. / No, I don't.", "ex": "No, I don't.", "extr": "Hayır, yok.", "say": "nou, ay dont"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "A teenage girl of about fourteen sits on a sofa at home and types a text message on her mobile phone with both thumbs. She smiles. She is not holding the phone to her ear. She wears a long-sleeved sweater and long trousers.",
+    "model": {"q": "What is the girl doing?", "qtr": "Kız ne yapıyor?", "a": "She is texting.", "atr": "Mesaj yazıyor.", "say": "şi iz tekstiŋ"},
+    "items": [
+     {"q": "Is she making a phone call?", "qtr": "Telefonla arıyor mu?", "a": "No, she isn't.", "atr": "Hayır, aramıyor.", "say": "nou, şi izınt"},
+     {"q": "Is she happy?", "qtr": "Mutlu mu?", "a": "Yes, she is.", "atr": "Evet, mutlu.", "say": "yes, şi iz"},
+     {"q": "Is she at home?", "qtr": "Evde mi?", "a": "Yes, she is.", "atr": "Evet, evde.", "say": "yes, şi iz"}
+    ]},
+   {"resim": "b2",
+    "istem": "A teenage boy of about fourteen stands at home next to a small table. He holds a home telephone to his ear and speaks, and with his other hand he writes a note on a small notepad. There is no mobile phone in his hands.",
+    "model": {"q": "What is the boy doing?", "qtr": "Çocuk ne yapıyor?", "a": "He is speaking on the phone.", "atr": "Telefonda konuşuyor.", "say": "hi iz spikiŋ on dı foun"},
+    "items": [
+     {"q": "Is he taking a message?", "qtr": "Mesaj mı alıyor?", "a": "Yes, he is.", "atr": "Evet, alıyor.", "say": "yes, hi iz"},
+     {"q": "Is he texting?", "qtr": "Mesaj mı yazıyor?", "a": "No, he isn't.", "atr": "Hayır, yazmıyor.", "say": "nou, hi izınt"},
+     {"q": "Is he having a live chat?", "qtr": "Canlı sohbet mi ediyor?", "a": "No, he isn't.", "atr": "Hayır, etmiyor.", "say": "nou, hi izınt"}
+    ]}
+  ],
+  "C": [
+   {"s": "Hello! This is Ali (calling / call).", "a": "calling", "tr": "Merhaba! Ben Ali, arıyorum.", "say": "helou! dis iz ali koliŋ"},
+   {"s": "May I (speak / speaking) to Mary?", "a": "speak", "tr": "Mary ile konuşabilir miyim?", "say": "mey ay spik tu meri"},
+   {"s": "Hang (on / up) a minute, please.", "a": "on", "tr": "Bir dakika bekleyin lütfen.", "say": "heŋ on ı minit, pliz"},
+   {"s": "Would you like to (leave / live) a message?", "a": "leave", "tr": "Mesaj bırakmak ister misiniz?", "say": "vud yu layk tu liv ı mesic"},
+   {"s": "I'm afraid he isn't (available / engaged) at the moment.", "a": "available", "tr": "Korkarım şu anda müsait değil.", "say": "aym ıfreyd hi izınt ıveylıbıl et dı moumınt"},
+   {"s": "I'll (call / calling) you back later.", "a": "call", "tr": "Seni sonra geri ararım.", "say": "ayl kol yu bek leytır"},
+   {"s": "Can you hold (on / in) a moment, please?", "a": "on", "tr": "Bir saniye bekleyebilir misiniz lütfen?", "say": "ken yu hould on ı moumınt, pliz"},
+   {"s": "I'm sorry (to hear / hear) that. Get well soon.", "a": "to hear", "tr": "Bunu duyduğuma üzüldüm. Geçmiş olsun.", "say": "aym sori tu hiır det. get vel suun"}
+  ],
+  "D": {
+   "ad": "Arkadaşını arıyorsun",
+   "durum": "Arkadaşın Arda'yı arıyorsun, telefonu babası Aksoy Bey açıyor. Onu dinle, sırası gelince sen konuş.",
+   "satirlar": [
+    {"k": "Mr Aksoy", "t": "Hello.", "tr": "Alo."},
+    {"k": "Sen", "ipucu": "Kendini tanıt ve Arda ile konuşmak istediğini söyle.", "ex": "Hello, this is Ali speaking. May I speak to Arda, please?", "extr": "Merhaba, ben Ali. Arda ile konuşabilir miyim lütfen?", "say": "helou, dis iz ali spikiŋ. mey ay spik tu arda, pliz"},
+    {"k": "Mr Aksoy", "t": "Hi, Ali. I'm sorry, he isn't available at the moment. Would you like to leave a message?", "tr": "Merhaba Ali. Üzgünüm, şu anda müsait değil. Mesaj bırakmak ister misin?"},
+    {"k": "Sen", "ipucu": "Evet de; öğleden sonra seni geri aramasını iste.", "ex": "Yes, please. Please tell him to call me back in the afternoon.", "extr": "Evet, lütfen. Lütfen ona öğleden sonra beni geri aramasını söyleyin.", "say": "yes, pliz. pliz tel him tu kol mi bek in di aftırnuun"},
+    {"k": "Mr Aksoy", "t": "Okay, I will.", "tr": "Tamam, söylerim."},
+    {"k": "Sen", "ipucu": "Teşekkür et ve vedalaş.", "ex": "Thank you. Bye for now.", "extr": "Teşekkürler. Şimdilik hoşça kalın.", "say": "tenk yu. bay for nau"},
+    {"k": "Mr Aksoy", "t": "Bye. Take care.", "tr": "Hoşça kal. Kendine iyi bak."}
+   ]
+  }
+ }
+}
