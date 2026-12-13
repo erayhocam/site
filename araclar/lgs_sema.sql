@@ -600,7 +600,7 @@ end $$;
 -- Öğretmen: bir setteki tek soru, öğrencinin gördüğü hâliyle (şıklar karışıksa karışık) + doğru şık + çözüm.
 -- Yalnız öğretmen oturumuyla; cevap anahtarı öğrenci tarafına bu yoldan gitmez.
 create or replace function public.lgs_ogretmen_soru(p_token text, p_set bigint, p_sira int) returns json
-language plpgsql stable security definer set search_path = public as $$
+language plpgsql volatile security definer set search_path = public as $$
 begin
   if not public._ogretmen(p_token) then return null; end if;
   return (select json_build_object(
