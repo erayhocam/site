@@ -1,0 +1,135 @@
+{
+ "kod": "7-6",
+ "sesler": {"Ruth": "af_heart", "Kevin": "am_puck", "Sheila": "af_bella", "Martha": "af_heart", "Bob": "am_fenrir", "Doris": "af_sarah"},
+ "anlatici": "am_michael",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Ruth bir parti planlıyor",
+   "yonerge": "Listen to Ruth and Kevin. Fill in the blanks with the given words. One word is extra.",
+   "yonergeTr": "Ruth'u ve Kevin'i dinle. Boşlukları verilen kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    ["Ruth", "Hello, Kevin. I'm planning a surprise party for my sister. Can you help me?", "Merhaba Kevin. Kız kardeşim için bir sürpriz parti planlıyorum. Bana yardım edebilir misin?"],
+    ["Kevin", "Sure.", "Tabii."],
+    ["Ruth", "What should I do first?", "Önce ne yapmalıyım?"],
+    ["Kevin", "First, you should prepare a guest list. Then, write the invitation cards.", "Önce bir misafir listesi hazırlamalısın. Sonra davetiyeleri yaz."],
+    ["Ruth", "What should I do next?", "Sonra ne yapmalıyım?"],
+    ["Kevin", "Next, decorate the house with balloons. After that, order a cake.", "Ardından evi balonlarla süsle. Ondan sonra bir pasta sipariş et."],
+    ["Ruth", "What do I need for the party?", "Parti için neye ihtiyacım var?"],
+    ["Kevin", "You need a lot of balloons, some party hats and a few candles.", "Bir sürü balona, biraz parti şapkasına ve birkaç mumya ihtiyacın var."],
+    ["Ruth", "What about beverages?", "Ya içecekler?"],
+    ["Kevin", "Buy some lemonade and orange juice. Finally, wrap the gifts.", "Biraz limonata ve portakal suyu al. Son olarak hediyeleri paketle."],
+    ["Ruth", "Thank you very much for your help.", "Yardımın için çok teşekkür ederim."],
+    ["Kevin", "Not a problem at all.", "Hiç sorun değil."]
+   ],
+   "kutu": ["guest", "invitation", "decorate", "order", "candles", "wrap", "fancy"],
+   "maddeler": [
+    ["Kevin: First, you should prepare a ___ list.", "guest"],
+    ["Kevin: Then, write the ___ cards.", "invitation"],
+    ["Kevin: Next, ___ the house with balloons.", "decorate"],
+    ["Kevin: After that, ___ a cake.", "order"],
+    ["Kevin: You need a lot of balloons, some party hats and a few ___ .", "candles"],
+    ["Kevin: Finally, ___ the gifts.", "wrap"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Sheila'nın doğum günü hazırlığı",
+   "yonerge": "Listen and fill in the blanks.",
+   "yonergeTr": "Dinle ve boşlukları doldur.",
+   "metin": [
+    ["Sheila", "Hi! I'm Sheila. I'm arranging a birthday party for my brother.", "Merhaba! Ben Sheila. Erkek kardeşim için bir doğum günü partisi düzenliyorum."],
+    ["Sheila", "The party is on Sunday at my house.", "Parti pazar günü benim evimde."],
+    ["Sheila", "I need a lot of balloons and some party hats.", "Bir sürü balona ve biraz parti şapkasına ihtiyacım var."],
+    ["Sheila", "My mum is making a cake.", "Annem bir pasta yapıyor."],
+    ["Sheila", "My friend Peter is bringing music CDs.", "Arkadaşım Peter müzik CD'leri getiriyor."],
+    ["Sheila", "I'm buying the candles and the beverages.", "Mumları ve içecekleri ben alıyorum."],
+    ["Sheila", "I can't wait for the party!", "Parti için sabırsızlanıyorum!"]
+   ],
+   "maddeler": [
+    ["The party is on ___ at my house.", "Sunday"],
+    ["I need a lot of balloons and some party ___ .", "hats"],
+    ["My mum is making a ___ .", "cake"],
+    ["I'm buying the ___ and the beverages.", "candles"],
+    ["I can't ___ for the party!", "wait"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Martha'nın partisinde",
+   "yonerge": "Listen to Martha and Bob. Circle the correct answers.",
+   "yonergeTr": "Martha'yı ve Bob'u dinle. Doğru cevapları işaretle.",
+   "metin": [
+    ["Martha", "Hello, Bob. Welcome to the party.", "Merhaba Bob. Partiye hoş geldin."],
+    ["Bob", "Thank you, Martha. The house looks great! Did you decorate it yourself?", "Teşekkürler, Martha. Ev harika görünüyor! Kendin mi süsledin?"],
+    ["Martha", "No, I didn't. My brother helped me.", "Hayır. Erkek kardeşim bana yardım etti."],
+    ["Martha", "Would you like some sandwiches?", "Biraz sandviç ister misin?"],
+    ["Bob", "Yes, why not. A few, please.", "Evet, neden olmasın. Birkaç tane, lütfen."],
+    ["Martha", "Here you are. Would you like some cake, too?", "Buyur. Biraz pasta da ister misin?"],
+    ["Bob", "No, thanks. I'm full. Maybe later.", "Hayır, teşekkürler. Tokum. Belki sonra."],
+    ["Martha", "What about a drink?", "Bir içecek ne dersin?"],
+    ["Bob", "Is there any orange juice?", "Portakal suyu var mı?"],
+    ["Martha", "Sorry, there isn't any. But there is some lemonade.", "Üzgünüm, hiç yok. Ama biraz limonata var."],
+    ["Bob", "Okay. Just a little, please.", "Tamam. Sadece biraz, lütfen."]
+   ],
+   "sorular": [
+    {"s": "Who decorated the house?", "tr": "Evi kim süsledi?", "dogru": "Martha and her brother.", "yanlis": ["Only Martha.", "Bob."]},
+    {"s": "What does Bob eat?", "tr": "Bob ne yiyor?", "dogru": "A few sandwiches.", "yanlis": ["Some cake.", "A lot of sandwiches."]},
+    {"s": "Why doesn't Bob want any cake?", "tr": "Bob neden pasta istemiyor?", "dogru": "He isn't hungry.", "yanlis": ["He doesn't like cake.", "There isn't any cake."]},
+    {"s": "What does Bob drink?", "tr": "Bob ne içiyor?", "dogru": "A little lemonade.", "yanlis": ["Some orange juice.", "A lot of lemonade."]},
+    {"s": "Bob thinks the house ...", "tr": "Bob evin ... düşünüyor.", "dogru": "looks nice.", "yanlis": ["needs a lot of balloons.", "is too small."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "Do you give parties on your birthday?", "qtr": "Doğum gününde parti verir misin?", "frame": "Yes, I do. / No, I don't.", "ex": "Yes, I do.", "extr": "Evet, veririm.", "say": "yes, ay du"},
+   {"q": "What do you need for a great party?", "qtr": "Harika bir parti için neye ihtiyacın var?", "frame": "I need ___ .", "ex": "I need a lot of balloons and some snacks.", "extr": "Bir sürü balona ve biraz atıştırmalığa ihtiyacım var.", "say": "ay nid ı lat ov bılunz end sam sneks"},
+   {"q": "What should you do first to organize a party?", "qtr": "Parti düzenlemek için önce ne yapmalısın?", "frame": "First, I should ___ .", "ex": "First, I should prepare a guest list.", "extr": "Önce bir misafir listesi hazırlamalıyım.", "say": "först, ay şud pripeyr ı gest list"},
+   {"q": "How many guests do you usually invite to your party?", "qtr": "Partine genellikle kaç misafir davet edersin?", "frame": "I usually invite ___ guests.", "ex": "I usually invite ten guests.", "extr": "Genellikle on misafir davet ederim.", "say": "ay yujuıli invayt ten gests"},
+   {"q": "What is your favourite party food?", "qtr": "En sevdiğin parti yiyeceği hangisi?", "frame": "My favourite party food is ___ .", "ex": "My favourite party food is pizza.", "extr": "En sevdiğim parti yiyeceği pizza.", "say": "may feyvırıt parti fud iz pitsa"},
+   {"q": "Would you like some cake?", "qtr": "Biraz pasta ister misin?", "frame": "Yes, please. Just a little. / No, thanks. I'm full.", "ex": "No, thanks. I'm full.", "extr": "Hayır, teşekkürler. Tokum.", "say": "nou, tenks. aym ful"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "A happy birthday party in a living room at home. Several teenage friends wear colourful party hats and smile around a table with a big birthday cake with candles. Many colourful balloons float near the ceiling. Girls wear long-sleeved tops and long skirts or long trousers, one girl wears a simple headscarf; boys wear long-sleeved shirts and long trousers. Plain, clean walls.",
+    "model": {"q": "What are they doing?", "qtr": "Ne yapıyorlar?", "a": "They are having a party.", "atr": "Parti yapıyorlar.", "say": "dey ar heviŋ ı parti"},
+    "items": [
+     {"q": "Are there any balloons?", "qtr": "Hiç balon var mı?", "a": "Yes, there are.", "atr": "Evet, var.", "say": "yes, deyr ar"},
+     {"q": "Is there a cake?", "qtr": "Pasta var mı?", "a": "Yes, there is.", "atr": "Evet, var.", "say": "yes, deyr iz"},
+     {"q": "Are they at the cinema?", "qtr": "Sinemadalar mı?", "a": "No, they aren't. They are at home.", "atr": "Hayır, değiller. Evdeler.", "say": "nou, dey arınt. dey ar et houm"}
+    ]},
+   {"resim": "b2",
+    "istem": "A smiling teenage girl sits at a table at home and wraps a gift box with bright wrapping paper and a ribbon. She wears a long-sleeved top and long trousers down to the ankles. One person only, warm light.",
+    "model": {"q": "What is she doing?", "qtr": "Ne yapıyor?", "a": "She is wrapping a gift.", "atr": "Bir hediye paketliyor.", "say": "şi iz repiŋ ı gift"},
+    "items": [
+     {"q": "Is she happy?", "qtr": "Mutlu mu?", "a": "Yes, she is.", "atr": "Evet, mutlu.", "say": "yes, şi iz"},
+     {"q": "Does she have a gift?", "qtr": "Bir hediyesi var mı?", "a": "Yes, she does.", "atr": "Evet, var.", "say": "yes, şi daz"},
+     {"q": "Is she decorating the house?", "qtr": "Evi mi süslüyor?", "a": "No, she isn't. She is wrapping a gift.", "atr": "Hayır, süslemiyor. Hediye paketliyor.", "say": "nou, şi izınt. şi iz repiŋ ı gift"}
+    ]}
+  ],
+  "C": [
+   {"s": "Would you like (any / some) cake?", "a": "some", "tr": "Biraz pasta ister misin?", "say": "vud yu layk sam keyk"},
+   {"s": "Sorry, there isn't (any / some) orange juice.", "a": "any", "tr": "Üzgünüm, hiç portakal suyu yok.", "say": "sori, deyr izınt eni orınc cus"},
+   {"s": "I need (a little / a lot of) balloons.", "a": "a lot of", "tr": "Bir sürü balona ihtiyacım var.", "say": "ay nid ı lat ov bılunz"},
+   {"s": "Just (a little / a few) lemonade, please.", "a": "a little", "tr": "Sadece biraz limonata, lütfen.", "say": "cast ı litıl lemıneyd, pliz"},
+   {"s": "(First / Finally), prepare a guest list.", "a": "First", "tr": "Önce bir misafir listesi hazırla.", "say": "först, pripeyr ı gest list"},
+   {"s": "No, thanks. I'm (hungry / full).", "a": "full", "tr": "Hayır, teşekkürler. Tokum.", "say": "nou, tenks. aym ful"},
+   {"s": "Can you (wrap / order) the gifts, please?", "a": "wrap", "tr": "Hediyeleri paketleyebilir misin, lütfen?", "say": "ken yu rep dı gifts, pliz"},
+   {"s": "We need (a little / a few) candles for the cake.", "a": "a few", "tr": "Pasta için birkaç muma ihtiyacımız var.", "say": "vi nid ı fyu kendılz for dı keyk"}
+  ],
+  "D": {
+   "ad": "Doğum günü partisine yardım",
+   "durum": "Doris arkadaşınız Jack için bir doğum günü partisi planlıyor. Daveti kabul et, ona yardım et; pastayı yapamayacağını kibarca söyle.",
+   "satirlar": [
+    {"k": "Doris", "t": "Hello! I'm planning a party for Jack's birthday. Would you like to join it?", "tr": "Merhaba! Jack'in doğum günü için bir parti planlıyorum. Katılmak ister misin?"},
+    {"k": "Sen", "ipucu": "Daveti kabul et.", "ex": "Sure. I'd love to.", "extr": "Tabii. Çok isterim.", "say": "şur. ayd lav tu"},
+    {"k": "Doris", "t": "Great! Can you help me?", "tr": "Harika! Bana yardım edebilir misin?"},
+    {"k": "Sen", "ipucu": "Kabul et ve ne yapman gerektiğini sor.", "ex": "Of course. What should I do?", "extr": "Elbette. Ne yapmalıyım?", "say": "ov kors. vat şud ay du"},
+    {"k": "Doris", "t": "Can you bring some balloons and candles?", "tr": "Biraz balon ve mum getirebilir misin?"},
+    {"k": "Sen", "ipucu": "Getirebileceğini söyle.", "ex": "Sure, I can.", "extr": "Tabii, getirebilirim.", "say": "şur, ay ken"},
+    {"k": "Doris", "t": "What do we need for the party?", "tr": "Parti için neye ihtiyacımız var?"},
+    {"k": "Sen", "ipucu": "İki şey söyle (a cake, some ...).", "ex": "We need a cake and some beverages.", "extr": "Bir pastaya ve biraz içeceğe ihtiyacımız var.", "say": "vi nid ı keyk end sam bevıricız"},
+    {"k": "Doris", "t": "Okay. I'm buying the beverages. Can you make the cake?", "tr": "Tamam. İçecekleri ben alıyorum. Pastayı sen yapabilir misin?"},
+    {"k": "Sen", "ipucu": "Kibarca reddet ve başka bir öneri sun.", "ex": "Sorry, I can't. But I can order one.", "extr": "Üzgünüm, yapamam. Ama bir tane sipariş edebilirim.", "say": "sori, ay kent. bat ay ken ordır van"}
+   ]
+  }
+ }
+}

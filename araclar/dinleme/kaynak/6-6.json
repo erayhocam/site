@@ -1,0 +1,133 @@
+{
+ "kod": "6-6",
+ "sesler": {"Teacher": "bf_emma", "Mary": "af_bella", "Jason": "am_puck", "Jasmine": "af_heart", "Susan": "af_heart", "Atlas": "am_fenrir"},
+ "anlatici": "am_michael",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Geçen yaz neler yaptık?",
+   "yonerge": "Listen to the teacher, Mary and Jason. Complete the sentences with the words. There is an extra one.",
+   "yonergeTr": "Öğretmeni, Mary'yi ve Jason'ı dinle. Cümleleri kelimelerle tamamla. Bir kelime fazla.",
+   "metin": [
+    ["Teacher", "Welcome back, class. Mary, what did you do last summer?", "Tekrar hoş geldiniz sınıf. Mary, geçen yaz ne yaptın?"],
+    ["Mary", "I travelled to Spain with my family. We stayed in Madrid, the capital city.", "Ailemle İspanya'ya gittim. Başkent Madrid'de kaldık."],
+    ["Teacher", "Did you learn any Spanish?", "Biraz İspanyolca öğrendin mi?"],
+    ["Mary", "Yes, a bit. Spanish people were very friendly.", "Evet, biraz. İspanyollar çok cana yakındı."],
+    ["Jason", "Did you taste paella?", "Paella tattın mı?"],
+    ["Mary", "Yes, I did. It was flavourful. We also visited historic places.", "Evet, tattım. Çok lezzetliydi. Tarihî yerleri de gezdik."],
+    ["Teacher", "And you, Jason?", "Ya sen, Jason?"],
+    ["Jason", "I visited my grandparents in England. We had fish and chips every Friday.", "İngiltere'de büyükannemle büyükbabamı ziyaret ettim. Her cuma balık ve patates kızartması yedik."],
+    ["Teacher", "Did you see the red double-decker buses?", "Kırmızı iki katlı otobüsleri gördün mü?"],
+    ["Jason", "Yes, I did. It was rainy, but London was gorgeous.", "Evet, gördüm. Hava yağmurluydu ama Londra muhteşemdi."],
+    ["Teacher", "Great! Which country would you like to travel to next?", "Harika! Bundan sonra hangi ülkeye gitmek istersin?"],
+    ["Jason", "I'd like to travel to India. I like spicy dishes.", "Hindistan'a gitmek isterim. Acılı yemekleri severim."]
+   ],
+   "kutu": ["Spain", "capital", "friendly", "historic", "rainy", "spicy", "Swedish"],
+   "maddeler": [
+    ["Mary: I travelled to ___ with my family.", "Spain"],
+    ["Mary: We stayed in Madrid, the ___ city.", "capital"],
+    ["Mary: Spanish people were very ___ .", "friendly"],
+    ["Mary: We also visited ___ places.", "historic"],
+    ["Jason: It was ___ , but London was gorgeous.", "rainy"],
+    ["Jason: I like ___ dishes.", "spicy"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Jasmine'in İtalya gezisi",
+   "yonerge": "Listen to Jasmine and complete the sentences.",
+   "yonergeTr": "Jasmine'i dinle ve cümleleri tamamla.",
+   "metin": [
+    ["Jasmine", "Hello, I'm Jasmine. I travelled to Italy with my parents three days ago.", "Merhaba, ben Jasmine. Üç gün önce annemle babamla İtalya'ya gittim."],
+    ["Jasmine", "We stayed in a historic hotel in Rome.", "Roma'da tarihî bir otelde kaldık."],
+    ["Jasmine", "Italian people speak Italian, and they were very hospitable.", "İtalyanlar İtalyanca konuşur ve çok misafirperverdiler."],
+    ["Jasmine", "We visited museums and old buildings.", "Müzeleri ve eski binaları gezdik."],
+    ["Jasmine", "I experienced the traditional cuisine. I tasted many kinds of cheese.", "Geleneksel mutfağı deneyimledim. Birçok çeşit peynir tattım."],
+    ["Jasmine", "I took many photos. Italy is worth visiting!", "Bir sürü fotoğraf çektim. İtalya görülmeye değer!"]
+   ],
+   "maddeler": [
+    ["I travelled to Italy with my parents ___ days ago.", "three", ["3"]],
+    ["We stayed in a historic ___ in Rome.", "hotel"],
+    ["We visited ___ and old buildings.", "museums"],
+    ["I tasted many kinds of ___ .", "cheese"],
+    ["I took many ___ .", "photos"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Atlas'ın Londra gezisi",
+   "yonerge": "Listen to Susan and Atlas. Choose the correct answer.",
+   "yonergeTr": "Susan ve Atlas'ı dinle. Doğru cevabı seç.",
+   "metin": [
+    ["Susan", "Hi, Atlas. Where did you go last weekend?", "Merhaba Atlas. Geçen hafta sonu nereye gittin?"],
+    ["Atlas", "I went to London with my dad. We visited my uncle there.", "Babamla Londra'ya gittim. Orada amcamı ziyaret ettik."],
+    ["Susan", "Wow! How was your trip?", "Vay! Gezin nasıldı?"],
+    ["Atlas", "It was incredible. We visited historic museums and castles.", "İnanılmazdı. Tarihî müzeleri ve kaleleri gezdik."],
+    ["Susan", "Did you try fish and chips?", "Balık ve patates kızartması denedin mi?"],
+    ["Atlas", "Yes, I did. But I didn't like it very much. My dad loved it.", "Evet, denedim. Ama pek beğenmedim. Babam çok sevdi."],
+    ["Susan", "What was your favourite dish?", "En sevdiğin yemek neydi?"],
+    ["Atlas", "It was an Indian dish, chicken with curry. It was spicy and delicious!", "Bir Hint yemeğiydi, körili tavuk. Acılı ve lezzetliydi!"],
+    ["Susan", "You can speak English, so it was easy for you, wasn't it?", "İngilizce konuşabiliyorsun, bu yüzden senin için kolaydı, değil mi?"],
+    ["Atlas", "Yes, it was. English people were friendly, too.", "Evet, kolaydı. İngilizler de cana yakındı."]
+   ],
+   "sorular": [
+    {"s": "Who did Atlas visit in London?", "tr": "Atlas Londra'da kimi ziyaret etti?", "dogru": "His uncle.", "yanlis": ["His grandparents.", "His English friends."]},
+    {"s": "What did Atlas think about fish and chips?", "tr": "Atlas balık ve patates kızartması hakkında ne düşündü?", "dogru": "He didn't enjoy it.", "yanlis": ["He loved it.", "It was his favourite dish."]},
+    {"s": "Who loved fish and chips?", "tr": "Balık ve patates kızartmasını kim çok sevdi?", "dogru": "Atlas's dad.", "yanlis": ["Atlas.", "Atlas's uncle."]},
+    {"s": "What was Atlas's favourite dish?", "tr": "Atlas'ın en sevdiği yemek neydi?", "dogru": "A spicy chicken dish.", "yanlis": ["Fish and chips.", "An English dessert."]},
+    {"s": "What does Atlas say about English people?", "tr": "Atlas İngilizler hakkında ne diyor?", "dogru": "They were kind.", "yanlis": ["They were rude.", "They were lazy."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "Which languages can you speak?", "qtr": "Hangi dilleri konuşabilirsin?", "frame": "I can speak ___ .", "ex": "I can speak Turkish and English.", "extr": "Türkçe ve İngilizce konuşabilirim.", "say": "ay ken spiik törkiş end ingliş"},
+   {"q": "What did you do last summer?", "qtr": "Geçen yaz ne yaptın?", "frame": "I ___ last summer.", "ex": "I visited my grandparents last summer.", "extr": "Geçen yaz büyükannemle büyükbabamı ziyaret ettim.", "say": "ay vizitıd may grenperınts last samır"},
+   {"q": "Which country would you like to travel to?", "qtr": "Hangi ülkeye gitmek isterdin?", "frame": "I'd like to travel to ___ .", "ex": "I'd like to travel to Italy.", "extr": "İtalya'ya gitmek isterdim.", "say": "ayd layk tu trevıl tu itıli"},
+   {"q": "Do you like spicy dishes?", "qtr": "Acılı yemekleri sever misin?", "frame": "Yes, I do. / No, I don't.", "ex": "Yes, I do.", "extr": "Evet, severim.", "say": "yes, ay du"},
+   {"q": "What did you eat for breakfast yesterday?", "qtr": "Dün kahvaltıda ne yedin?", "frame": "I ate ___ .", "ex": "I ate bread and cheese.", "extr": "Ekmek ve peynir yedim.", "say": "ay eyt bred end çiiz"},
+   {"q": "Did you travel somewhere last summer?", "qtr": "Geçen yaz bir yere gittin mi?", "frame": "Yes, I did. / No, I didn't.", "ex": "Yes, I did. I went to my hometown.", "extr": "Evet, gittim. Memleketime gittim.", "say": "yes, ay did. ay vent tu may houmtaun"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "kart": [["Name", "Tom"], ["Nationality", "English"], ["Job", "cook"], ["Lived in", "France, Spain"], ["Languages", "English, French, Spanish"]],
+    "istem": "A smiling man cook in a white long-sleeved cook uniform and a white cook hat cooks chicken at a colourful street food stall at an outdoor food festival. Happy visitors in long modest clothes stand in front of the stall. Bright daylight, friendly atmosphere.",
+    "model": {"q": "What is Tom's nationality?", "qtr": "Tom'un uyruğu ne?", "a": "He is English.", "atr": "İngiliz.", "say": "hi iz ingliş"},
+    "items": [
+     {"q": "Which countries did he live in?", "qtr": "Hangi ülkelerde yaşadı?", "a": "He lived in France and Spain.", "atr": "Fransa'da ve İspanya'da yaşadı.", "say": "hi livd in frens end speyn"},
+     {"q": "Which languages can he speak?", "qtr": "Hangi dilleri konuşabilir?", "a": "He can speak English, French and Spanish.", "atr": "İngilizce, Fransızca ve İspanyolca konuşabilir.", "say": "hi ken spiik ingliş, frenç end speniş"},
+     {"q": "Is he a cook?", "qtr": "O bir aşçı mı?", "a": "Yes, he is.", "atr": "Evet, aşçı.", "say": "yes, hi iz"}
+    ]},
+   {"resim": "b2",
+    "istem": "A family at an outdoor food festival on a sunny day. A mother wearing a simple headscarf and a long dress, a father in a long-sleeved shirt and long trousers, and a smiling girl of about twelve in a long-sleeved top and long skirt sit at a table and eat colourful desserts. Food stalls are behind them.",
+    "model": {"q": "What are they doing?", "qtr": "Ne yapıyorlar?", "a": "They are eating desserts.", "atr": "Tatlı yiyorlar.", "say": "dey ar iitiŋ dizörts"},
+    "items": [
+     {"q": "Are they at a food festival?", "qtr": "Bir yemek festivalindeler mi?", "a": "Yes, they are.", "atr": "Evet, oradalar.", "say": "yes, dey ar"},
+     {"q": "Is the girl happy?", "qtr": "Kız mutlu mu?", "a": "Yes, she is.", "atr": "Evet, mutlu.", "say": "yes, şi iz"},
+     {"q": "Is it rainy?", "qtr": "Hava yağmurlu mu?", "a": "No, it isn't.", "atr": "Hayır, değil.", "say": "nou, it izınt"}
+    ]}
+  ],
+  "C": [
+   {"s": "I (travel / travelled) to Sweden two days ago.", "a": "travelled", "tr": "İki gün önce İsveç'e gittim.", "say": "ay trevıld tu swiidın tu deyz ıgou"},
+   {"s": "We visited the museum, (weren't / didn't) we?", "a": "didn't", "tr": "Müzeyi gezdik, değil mi?", "say": "vi vizitıd dı myuziım, didınt vi"},
+   {"s": "She (didn't tried / didn't try) the meatballs.", "a": "didn't try", "tr": "Köfteleri denemedi.", "say": "şi didınt tray dı miitbolz"},
+   {"s": "People in Spain speak (Spanish / Spain).", "a": "Spanish", "tr": "İspanya'da insanlar İspanyolca konuşur.", "say": "piipıl in speyn spiik speniş"},
+   {"s": "They (enjoyed / enjoy) the delicious cuisine yesterday.", "a": "enjoyed", "tr": "Dün lezzetli mutfağın tadını çıkardılar.", "say": "dey incoyd dı dilişıs kuiziin yestırdey"},
+   {"s": "(Was / Did) you taste the cheese?", "a": "Did", "tr": "Peyniri tattın mı?", "say": "did yu teyst dı çiiz"},
+   {"s": "Mary (goes / went) to Rome last week.", "a": "went", "tr": "Mary geçen hafta Roma'ya gitti.", "say": "meri vent tu roum last viik"},
+   {"s": "Last summer, I (stayed / stay) in a historic hotel.", "a": "stayed", "tr": "Geçen yaz tarihî bir otelde kaldım.", "say": "last samır, ay steyd in ı historik houtel"}
+  ],
+  "D": {
+   "ad": "Yaz tatili ve gezi",
+   "durum": "Mary yabancı bir arkadaşın. Geçen yazı ve gitmek istediğin ülkeyi soruyor. Mary'yi dinle, sırası gelince sen konuş.",
+   "satirlar": [
+    {"k": "Mary", "t": "Hi! What did you do last summer?", "tr": "Merhaba! Geçen yaz ne yaptın?"},
+    {"k": "Sen", "ipucu": "Geçen yaz ne yaptığını söyle.", "ex": "I visited my grandparents in my hometown.", "extr": "Memleketimde büyükannemle büyükbabamı ziyaret ettim.", "say": "ay vizitıd may grenperınts in may houmtaun"},
+    {"k": "Mary", "t": "Did you try any traditional dishes?", "tr": "Geleneksel yemekler denedin mi?"},
+    {"k": "Sen", "ipucu": "Cevap ver ve ne tattığını söyle.", "ex": "Yes, I did. I tasted homemade desserts.", "extr": "Evet, denedim. Ev yapımı tatlılar tattım.", "say": "yes, ay did. ay teystıd hoummeyd dizörts"},
+    {"k": "Mary", "t": "Which country would you like to visit one day?", "tr": "Bir gün hangi ülkeyi ziyaret etmek istersin?"},
+    {"k": "Sen", "ipucu": "Bir ülke söyle.", "ex": "I'd like to visit Italy.", "extr": "İtalya'yı ziyaret etmek isterim.", "say": "ayd layk tu vizit itıli"},
+    {"k": "Mary", "t": "Why?", "tr": "Neden?"},
+    {"k": "Sen", "ipucu": "Nedenini söyle.", "ex": "Because Italian cuisine is delicious.", "extr": "Çünkü İtalyan mutfağı lezzetli.", "say": "bikoz itelyın kuiziin iz dilişıs"},
+    {"k": "Mary", "t": "How nice! I hope you can go there one day.", "tr": "Ne güzel! Umarım bir gün oraya gidebilirsin."}
+   ]
+  }
+ }
+}

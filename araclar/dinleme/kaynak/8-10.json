@@ -1,0 +1,131 @@
+{
+ "kod": "8-10",
+ "sesler": {"Kevin": "am_puck", "Rose": "af_heart", "Larry": "am_fenrir", "Robin": "af_bella", "Mike": "am_puck", "Frank": "am_fenrir"},
+ "anlatici": "am_michael",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Gelecekte kuraklık",
+   "yonerge": "Listen to Kevin and Rose. Fill in the blanks with the correct words. One word is extra.",
+   "yonergeTr": "Kevin'i ve Rose'u dinle. Boşlukları doğru kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    ["Kevin", "Do you think there'll be more disasters in the future?", "Sence gelecekte daha fazla afet olacak mı?"],
+    ["Rose", "I think so. For example, I think there'll be serious droughts.", "Bence evet. Örneğin, bence ciddi kuraklıklar olacak."],
+    ["Kevin", "What do you mean?", "Ne demek istiyorsun?"],
+    ["Rose", "There'll be less rain because of global warming. It will be difficult to grow crops.", "Küresel ısınma yüzünden daha az yağmur yağacak. Ürün yetiştirmek zor olacak."],
+    ["Kevin", "Oh! That's bad. What should we do?", "Aa! Bu kötü. Ne yapmalıyız?"],
+    ["Rose", "We should stop wasting water. We can take shorter showers.", "Suyu israf etmeyi bırakmalıyız. Daha kısa duş alabiliriz."],
+    ["Kevin", "I agree. We waste too much water.", "Katılıyorum. Çok fazla su israf ediyoruz."],
+    ["Rose", "We should also plant more trees.", "Ayrıca daha fazla ağaç dikmeliyiz."],
+    ["Kevin", "Why?", "Neden?"],
+    ["Rose", "Because cutting down the trees causes landslides.", "Çünkü ağaçları kesmek heyelanlara yol açar."],
+    ["Kevin", "You're right. Governments should educate people about that.", "Haklısın. Hükümetler insanları bu konuda eğitmeli."]
+   ],
+   "kutu": ["disasters", "droughts", "rain", "crops", "showers", "landslides", "tornado"],
+   "maddeler": [
+    ["Kevin: Do you think there'll be more ___ in the future?", "disasters"],
+    ["Rose: I think there'll be serious ___ .", "droughts"],
+    ["Rose: There'll be less ___ because of global warming.", "rain"],
+    ["Rose: It will be difficult to grow ___ .", "crops"],
+    ["Rose: We can take shorter ___ .", "showers"],
+    ["Rose: Cutting down the trees causes ___ .", "landslides"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Larry'nin projesi: küresel ısınma",
+   "yonerge": "Listen to Larry. Fill in the blanks.",
+   "yonergeTr": "Larry'yi dinle. Boşlukları doldur.",
+   "metin": [
+    ["Larry", "Hi, I'm Larry. My project is about global warming.", "Merhaba, ben Larry. Projem küresel ısınma hakkında."],
+    ["Larry", "Our planet is warming up, and the ice in the poles is melting.", "Gezegenimiz ısınıyor ve kutuplardaki buzlar eriyor."],
+    ["Larry", "Gases from factories and cars cause global warming.", "Fabrikalardan ve arabalardan çıkan gazlar küresel ısınmaya yol açar."],
+    ["Larry", "Because of global warming, there'll be more floods and droughts.", "Küresel ısınma yüzünden daha çok sel ve kuraklık olacak."],
+    ["Larry", "We should plant more trees and use clean energy.", "Daha fazla ağaç dikmeli ve temiz enerji kullanmalıyız."],
+    ["Larry", "We should also stop wasting water.", "Ayrıca suyu israf etmeyi bırakmalıyız."],
+    ["Larry", "Everybody should protect the Earth.", "Herkes Dünya'yı korumalı."]
+   ],
+   "maddeler": [
+    ["My project is about global ___ .", "warming"],
+    ["Our planet is warming up, and the ice in the poles is ___ .", "melting"],
+    ["Gases from ___ and cars cause global warming.", "factories", ["factory"]],
+    ["We should plant more trees and use clean ___ .", "energy"],
+    ["Everybody should ___ the Earth.", "protect"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Orman yangınları",
+   "yonerge": "Listen to Robin and Mike. Choose the correct answer.",
+   "yonergeTr": "Robin'i ve Mike'ı dinle. Doğru cevabı seç.",
+   "metin": [
+    ["Mike", "What are you reading, Robin?", "Ne okuyorsun, Robin?"],
+    ["Robin", "I'm reading the news about wildfires. They destroy forests and animal species. Extreme heat, lightnings and people cause them.", "Orman yangınlarıyla ilgili haberleri okuyorum. Ormanları ve hayvan türlerini yok ediyorlar. Aşırı sıcak, yıldırımlar ve insanlar onlara yol açar."],
+    ["Mike", "Do you think there will be more wildfires in the future?", "Sence gelecekte daha fazla orman yangını olacak mı?"],
+    ["Robin", "Yes, I do. Because of global warming, the temperature is increasing fast.", "Evet. Küresel ısınma yüzünden sıcaklık hızla artıyor."],
+    ["Mike", "What can we do?", "Ne yapabiliriz?"],
+    ["Robin", "We shouldn't make fires in forests, and we should plant more trees.", "Ormanlarda ateş yakmamalıyız ve daha fazla ağaç dikmeliyiz."],
+    ["Mike", "Governments should educate people about that, too.", "Hükümetler de insanları bu konuda eğitmeli."],
+    ["Robin", "Very true. Our school is planting trees next Saturday. Would you like to join us?", "Çok doğru. Okulumuz gelecek cumartesi ağaç dikiyor. Bize katılmak ister misin?"],
+    ["Mike", "Sure, I'd love to!", "Tabii, çok isterim!"]
+   ],
+   "sorular": [
+    {"s": "What is Robin reading about?", "tr": "Robin ne hakkında okuyor?", "dogru": "Fires in forests.", "yanlis": ["Global warming.", "Planting trees."]},
+    {"s": "What do wildfires do?", "tr": "Orman yangınları ne yapar?", "dogru": "They damage forests and animals.", "yanlis": ["They cause landslides.", "They cause global warming."]},
+    {"s": "Why does Robin think there will be more wildfires?", "tr": "Robin neden daha fazla orman yangını olacağını düşünüyor?", "dogru": "The weather is getting hotter.", "yanlis": ["People are planting more trees.", "There are more animal species."]},
+    {"s": "What should governments do?", "tr": "Hükümetler ne yapmalı?", "dogru": "Teach people about wildfires.", "yanlis": ["Make fires in forests.", "Read the news."]},
+    {"s": "What is Mike going to do next Saturday?", "tr": "Mike gelecek cumartesi ne yapacak?", "dogru": "Join Robin's school and plant trees.", "yanlis": ["Read the news about wildfires.", "Educate people about forests."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "Do you think there'll be more disasters in the future?", "qtr": "Sence gelecekte daha fazla afet olacak mı?", "frame": "Yes, I do. / No, I don't.", "ex": "Yes, I do.", "extr": "Evet, öyle düşünüyorum.", "say": "yes, ay du"},
+   {"q": "Which natural disaster is the most dangerous one to you?", "qtr": "Sana göre en tehlikeli doğal afet hangisi?", "frame": "The most dangerous disaster to me is ___.", "ex": "The most dangerous disaster to me is a hurricane.", "extr": "Bana göre en tehlikeli afet kasırga.", "say": "dı moust deyncırıs dizastır tu mi iz ı harikeyn"},
+   {"q": "What causes global warming?", "qtr": "Küresel ısınmaya ne yol açar?", "frame": "___ cause global warming.", "ex": "Gases from cars cause global warming.", "extr": "Arabalardan çıkan gazlar küresel ısınmaya yol açar.", "say": "gesız from karz koz gloubıl vormiŋ"},
+   {"q": "What should we do to stop global warming?", "qtr": "Küresel ısınmayı durdurmak için ne yapmalıyız?", "frame": "We should ___.", "ex": "We should plant more trees.", "extr": "Daha fazla ağaç dikmeliyiz.", "say": "vi şud plent mor triz"},
+   {"q": "Do you waste water?", "qtr": "Su israf eder misin?", "frame": "Yes, I do. / No, I don't.", "ex": "No, I don't. I take short showers.", "extr": "Hayır, etmem. Kısa duş alırım.", "say": "nou, ay dont. ay teyk şort şauırz"},
+   {"q": "What can we do to save water?", "qtr": "Su tasarrufu için ne yapabiliriz?", "frame": "We can ___.", "ex": "We can take shorter showers.", "extr": "Daha kısa duş alabiliriz.", "say": "vi ken teyk şortır şauırz"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "A group of smiling teenage students of about fourteen plant young trees together in a green park on a sunny day. One boy digs with a small spade, and a girl puts a young tree into the ground. The boys wear long-sleeved shirts and long trousers down to the ankles; the girls wear long-sleeved tops and long trousers, and one girl is wearing a simple headscarf.",
+    "model": {"q": "What are they doing?", "qtr": "Ne yapıyorlar?", "a": "They are planting trees.", "atr": "Ağaç dikiyorlar.", "say": "dey ar plentiŋ triz"},
+    "items": [
+     {"q": "Are they outside?", "qtr": "Dışarıdalar mı?", "a": "Yes, they are.", "atr": "Evet, dışarıdalar.", "say": "yes, dey ar"},
+     {"q": "Are they cutting down the trees?", "qtr": "Ağaçları mı kesiyorlar?", "a": "No, they aren't.", "atr": "Hayır, kesmiyorlar.", "say": "nou, dey arınt"},
+     {"q": "Are they happy?", "qtr": "Mutlular mı?", "a": "Yes, they are.", "atr": "Evet, mutlular.", "say": "yes, dey ar"}
+    ]},
+   {"resim": "b2",
+    "istem": "A wide, dry field with cracked brown ground and dry yellow plants under a bright, hot sun in a clear blue sky. A lonely dry tree stands in the field. The scene is calm and quiet.",
+    "model": {"q": "Is it a drought?", "qtr": "Bu bir kuraklık mı?", "a": "Yes, it is.", "atr": "Evet, kuraklık.", "say": "yes, it iz"},
+    "items": [
+     {"q": "Is the weather hot?", "qtr": "Hava sıcak mı?", "a": "Yes, it is.", "atr": "Evet, sıcak.", "say": "yes, it iz"},
+     {"q": "Is it raining?", "qtr": "Yağmur yağıyor mu?", "a": "No, it isn't.", "atr": "Hayır, yağmıyor.", "say": "nou, it izınt"},
+     {"q": "Is there a tree?", "qtr": "Ağaç var mı?", "a": "Yes, there is.", "atr": "Evet, var.", "say": "yes, der iz"}
+    ]}
+  ],
+  "C": [
+   {"s": "I think there (was / will be) more droughts in the future.", "a": "will be", "tr": "Bence gelecekte daha fazla kuraklık olacak.", "say": "ay tink der vil bi mor drauts in dı fyuçır"},
+   {"s": "We should (plant / planting) more trees.", "a": "plant", "tr": "Daha fazla ağaç dikmeliyiz.", "say": "vi şud plent mor triz"},
+   {"s": "Cutting down the trees (cause / causes) landslides.", "a": "causes", "tr": "Ağaçları kesmek heyelanlara yol açar.", "say": "katiŋ daun dı triz kozız lendslaydz"},
+   {"s": "We waste too (many / much) water.", "a": "much", "tr": "Çok fazla su israf ediyoruz.", "say": "vi veyst tu maç votır"},
+   {"s": "There'll be less rain (because of / because) global warming.", "a": "because of", "tr": "Küresel ısınma yüzünden daha az yağmur yağacak.", "say": "derıl bi les reyn bikoz ov gloubıl vormiŋ"},
+   {"s": "We (should / shouldn't) waste water.", "a": "shouldn't", "tr": "Su israf etmemeliyiz.", "say": "vi şudınt veyst votır"},
+   {"s": "The temperature is (increasing / increase) fast.", "a": "increasing", "tr": "Sıcaklık hızla artıyor.", "say": "dı tempırıçır iz inkrisiŋ fest"},
+   {"s": "We should take precautions (prevent / to prevent) the disasters.", "a": "to prevent", "tr": "Afetleri önlemek için önlem almalıyız.", "say": "vi şud teyk prikoşınz tu privent dı dizastırz"}
+  ],
+  "D": {
+   "ad": "Gelecek için tahminler",
+   "durum": "Arkadaşın Frank gelecekteki afetler hakkında ne düşündüğünü soruyor. Frank'i dinle, sırası gelince sen konuş.",
+   "satirlar": [
+    {"k": "Frank", "t": "Do you think there will be more disasters in the future?", "tr": "Sence gelecekte daha fazla afet olacak mı?"},
+    {"k": "Sen", "ipucu": "Evet de ve bir tahmin söyle: ciddi kuraklıklar olacak.", "ex": "Yes, I do. I think there will be serious droughts.", "extr": "Evet. Bence ciddi kuraklıklar olacak.", "say": "yes, ay du. ay tink der vil bi siriıs drauts"},
+    {"k": "Frank", "t": "Why do you think so?", "tr": "Neden öyle düşünüyorsun?"},
+    {"k": "Sen", "ipucu": "Nedenini söyle: küresel ısınma yüzünden daha az yağmur yağacak.", "ex": "There will be less rain because of global warming.", "extr": "Küresel ısınma yüzünden daha az yağmur yağacak.", "say": "der vil bi les reyn bikoz ov gloubıl vormiŋ"},
+    {"k": "Frank", "t": "What can we do?", "tr": "Ne yapabiliriz?"},
+    {"k": "Sen", "ipucu": "Bir öneri söyle: su kaynaklarını israf etmeyi bırakabiliriz.", "ex": "We can stop wasting our water sources.", "extr": "Su kaynaklarımızı israf etmeyi bırakabiliriz.", "say": "vi ken stap veystiŋ aur votır sorsız"},
+    {"k": "Frank", "t": "You're right. What about trees?", "tr": "Haklısın. Peki ağaçlar?"},
+    {"k": "Sen", "ipucu": "Daha fazla ağaç dikmemiz gerektiğini söyle.", "ex": "We should plant more trees.", "extr": "Daha fazla ağaç dikmeliyiz.", "say": "vi şud plent mor triz"},
+    {"k": "Frank", "t": "Very true.", "tr": "Çok doğru."}
+   ]
+  }
+ }
+}

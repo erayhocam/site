@@ -1,0 +1,134 @@
+{
+ "kod": "7-7",
+ "sesler": {"Emma": "af_heart", "Dad": "bm_george", "William": "am_fenrir", "Tom": "am_puck", "Sue": "af_bella", "Amy": "af_bella"},
+ "anlatici": "bf_emma",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Emma'nın hayalleri",
+   "yonerge": "Listen to Emma and her dad. Fill in the blanks with the given words. One word is extra.",
+   "yonergeTr": "Emma'yı ve babasını dinle. Boşlukları verilen kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    ["Emma", "Dad, do you think I'll be successful in my career?", "Baba, sence kariyerimde başarılı olacak mıyım?"],
+    ["Dad", "Yes, you will. You always study hard, and you know your responsibilities.", "Evet, olacaksın. Her zaman çok çalışıyorsun ve sorumluluklarını biliyorsun."],
+    ["Emma", "Do you really think so?", "Gerçekten öyle mi düşünüyorsun?"],
+    ["Dad", "Definitely! You'll probably make good friends at university.", "Kesinlikle! Üniversitede muhtemelen iyi arkadaşlar edineceksin."],
+    ["Emma", "I hope so. I'll definitely go to a university and get a diploma.", "Umarım. Kesinlikle üniversiteye gideceğim ve diploma alacağım."],
+    ["Dad", "Do you have a career plan for the future?", "Gelecek için bir kariyer planın var mı?"],
+    ["Emma", "Yes. I want to become a doctor and help people.", "Evet. Doktor olup insanlara yardım etmek istiyorum."],
+    ["Dad", "Where will you live?", "Nerede yaşayacaksın?"],
+    ["Emma", "I may move to a big city. And I may adopt a dog.", "Büyük bir şehre taşınabilirim. Bir de köpek sahiplenebilirim."],
+    ["Dad", "A dog? You love animals.", "Köpek mi? Hayvanları çok seviyorsun."],
+    ["Emma", "Yes. I believe I'll have an excellent life.", "Evet. Harika bir hayatım olacağına inanıyorum."],
+    ["Dad", "I hope so.", "Umarım öyle olur."]
+   ],
+   "kutu": ["successful", "probably", "diploma", "doctor", "city", "adopt", "famous"],
+   "maddeler": [
+    ["Emma: Dad, do you think I'll be ___ in my career?", "successful"],
+    ["Dad: You'll ___ make good friends at university.", "probably"],
+    ["Emma: I'll definitely go to a university and get a ___ .", "diploma"],
+    ["Emma: Yes. I want to become a ___ and help people.", "doctor"],
+    ["Emma: I may move to a big ___ .", "city"],
+    ["Emma: And I may ___ a dog.", "adopt"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "William'ın gelecek planları",
+   "yonerge": "Listen and fill in the blanks.",
+   "yonergeTr": "Dinle ve boşlukları doldur.",
+   "metin": [
+    ["William", "Hello. I'm William. I have lots of dreams for my future.", "Merhaba. Ben William. Geleceğim için bir sürü hayalim var."],
+    ["William", "I will definitely go to a university.", "Kesinlikle üniversiteye gideceğim."],
+    ["William", "I want to be a scientist.", "Bilim insanı olmak istiyorum."],
+    ["William", "I think I will travel around the world.", "Sanırım dünyayı dolaşacağım."],
+    ["William", "I may live in New York.", "New York'ta yaşayabilirim."],
+    ["William", "I will probably get married and have two children.", "Muhtemelen evlenip iki çocuk sahibi olacağım."],
+    ["William", "I hope I will have a happy life.", "Umarım mutlu bir hayatım olur."]
+   ],
+   "maddeler": [
+    ["I will definitely go to a ___ .", "university"],
+    ["I want to be a ___ .", "scientist"],
+    ["I think I will travel around the ___ .", "world"],
+    ["I will probably get married and have ___ children.", "two", ["2"]],
+    ["I hope I will have a ___ life.", "happy"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Gelecekte dünya",
+   "yonerge": "Listen to Tom and Sue. Circle the correct option.",
+   "yonergeTr": "Tom'u ve Sue'yu dinle. Doğru seçeneği işaretle.",
+   "metin": [
+    ["Tom", "Sue, do you think people will travel to the moon for holiday in the future?", "Sue, sence gelecekte insanlar tatil için Ay'a gidecek mi?"],
+    ["Sue", "Yes, I think so. Companies will make a lot of space shuttles, and tickets will be cheap.", "Evet, bence öyle. Şirketler bir sürü uzay mekiği yapacak ve biletler ucuz olacak."],
+    ["Tom", "Will there be robots in every house?", "Her evde robot olacak mı?"],
+    ["Sue", "Definitely. Everybody will have robots. They will help us at home.", "Kesinlikle. Herkesin robotu olacak. Evde bize yardım edecekler."],
+    ["Tom", "What will cities be like?", "Şehirler nasıl olacak?"],
+    ["Sue", "I guess there will be flying cars. People will grow trees everywhere, so cities will be green.", "Sanırım uçan arabalar olacak. İnsanlar her yere ağaç dikecek, bu yüzden şehirler yeşil olacak."],
+    ["Tom", "Do you think the internet will disappear?", "Sence internet ortadan kalkacak mı?"],
+    ["Sue", "I don't think so. It will probably be more popular.", "Sanmıyorum. Muhtemelen daha popüler olacak."],
+    ["Tom", "What about you? Will you be famous?", "Ya sen? Ünlü olacak mısın?"],
+    ["Sue", "I hope so! I may write a book.", "Umarım! Bir kitap yazabilirim."]
+   ],
+   "sorular": [
+    {"s": "Sue thinks people ...", "tr": "Sue insanların ... düşünüyor.", "dogru": "will go to the moon for holiday.", "yanlis": ["won't travel to the moon.", "will make robots at home."]},
+    {"s": "What will robots do?", "tr": "Robotlar ne yapacak?", "dogru": "They will help people at home.", "yanlis": ["They will make space shuttles.", "They will grow trees."]},
+    {"s": "What will cities be like?", "tr": "Şehirler nasıl olacak?", "dogru": "They will have a lot of trees.", "yanlis": ["They won't have any cars.", "They will be on the moon."]},
+    {"s": "Sue thinks the internet ...", "tr": "Sue internetin ... düşünüyor.", "dogru": "won't disappear.", "yanlis": ["will disappear.", "will be cheap."]},
+    {"s": "What is Sue's dream for the future?", "tr": "Sue'nun gelecekle ilgili hayali ne?", "dogru": "To be famous.", "yanlis": ["To travel to the moon.", "To make space shuttles."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "What are your future dreams?", "qtr": "Gelecekle ilgili hayallerin neler?", "frame": "I will ___ .", "ex": "I will go to a university and become a doctor.", "extr": "Üniversiteye gidip doktor olacağım.", "say": "ay vil gou tu ı yunivörsiti end bikam ı daktır"},
+   {"q": "Where do you think you will live in the future?", "qtr": "Gelecekte nerede yaşayacağını düşünüyorsun?", "frame": "I think I will live in ___ .", "ex": "I think I will live in a big city.", "extr": "Sanırım büyük bir şehirde yaşayacağım.", "say": "ay tiŋk ay vil liv in ı big siti"},
+   {"q": "Will you get married?", "qtr": "Evlenecek misin?", "frame": "I think so. / I don't think so. / I hope so.", "ex": "I hope so.", "extr": "Umarım.", "say": "ay houp sou"},
+   {"q": "Will you adopt a pet?", "qtr": "Bir evcil hayvan sahiplenecek misin?", "frame": "Yes, I will. / No, I won't.", "ex": "Yes, I will. I may adopt a cat.", "extr": "Evet. Bir kedi sahiplenebilirim.", "say": "yes, ay vil. ay mey ıdapt ı ket"},
+   {"q": "Do you think you will be famous?", "qtr": "Sence ünlü olacak mısın?", "frame": "I think so. / I don't think so.", "ex": "I don't think so.", "extr": "Sanmıyorum.", "say": "ay dont tiŋk sou"},
+   {"q": "What will the world be like in the future?", "qtr": "Gelecekte dünya nasıl olacak?", "frame": "I think ___ .", "ex": "I think the world will be more peaceful.", "extr": "Bence dünya daha barışçıl olacak.", "say": "ay tiŋk dı vörld vil bi mor pisfıl"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "A bright, friendly city of the future seen from above: tall modern buildings, many green trees on the roofs and streets, small flying cars in the sky, and a friendly white robot walking on the street with people. People wear long-sleeved tops and long trousers. Sunny, colourful, cheerful.",
+    "model": {"q": "What will cities be like in the future?", "qtr": "Gelecekte şehirler nasıl olacak?", "a": "There will be flying cars.", "atr": "Uçan arabalar olacak.", "say": "deyr vil bi flayiŋ karz"},
+    "items": [
+     {"q": "Is there a robot?", "qtr": "Robot var mı?", "a": "Yes, there is.", "atr": "Evet, var.", "say": "yes, deyr iz"},
+     {"q": "Are there any trees?", "qtr": "Hiç ağaç var mı?", "a": "Yes, there are.", "atr": "Evet, var.", "say": "yes, deyr ar"},
+     {"q": "Is it a village?", "qtr": "Bu bir köy mü?", "a": "No, it isn't. It is a big city.", "atr": "Hayır, değil. Büyük bir şehir.", "say": "nou, it izınt. it iz ı big siti"}
+    ]},
+   {"resim": "b2",
+    "istem": "A smiling young woman doctor in a long white coat over a long-sleeved top and long trousers, wearing a simple headscarf and a stethoscope, kindly helps a smiling little child in a bright, clean doctor's room. Friendly scene.",
+    "model": {"q": "What is her job?", "qtr": "Mesleği ne?", "a": "She is a doctor.", "atr": "O bir doktor.", "say": "şi iz ı daktır"},
+    "items": [
+     {"q": "Is she helping a child?", "qtr": "Bir çocuğa yardım ediyor mu?", "a": "Yes, she is.", "atr": "Evet, ediyor.", "say": "yes, şi iz"},
+     {"q": "Is she a teacher?", "qtr": "Öğretmen mi?", "a": "No, she isn't. She is a doctor.", "atr": "Hayır, değil. Doktor.", "say": "nou, şi izınt. şi iz ı daktır"},
+     {"q": "Is she happy?", "qtr": "Mutlu mu?", "a": "Yes, she is.", "atr": "Evet, mutlu.", "say": "yes, şi iz"}
+    ]}
+  ],
+  "C": [
+   {"s": "I (am / will) go to a university.", "a": "will", "tr": "Üniversiteye gideceğim.", "say": "ay vil gou tu ı yunivörsiti"},
+   {"s": "I think people (will travel / travel) in space in the future.", "a": "will travel", "tr": "Bence gelecekte insanlar uzayda seyahat edecek.", "say": "ay tiŋk pipıl vil trevıl in speys in dı fyuçır"},
+   {"s": "She (doesn't / won't) be famous.", "a": "won't", "tr": "Ünlü olmayacak.", "say": "şi vount bi feyms"},
+   {"s": "Do you think you'll be happy? I (hope / hopes) so.", "a": "hope", "tr": "Sence mutlu olacak mısın? Umarım.", "say": "du yu tiŋk yul bi hepi? ay houp sou"},
+   {"s": "I may (gets / get) married in the future.", "a": "get", "tr": "Gelecekte evlenebilirim.", "say": "ay mey get merid in dı fyuçır"},
+   {"s": "There (will / will be) flying cars.", "a": "will be", "tr": "Uçan arabalar olacak.", "say": "deyr vil bi flayiŋ karz"},
+   {"s": "Will you adopt a pet? Yes, I (will / do).", "a": "will", "tr": "Evcil hayvan sahiplenecek misin? Evet.", "say": "vil yu ıdapt ı pet? yes, ay vil"},
+   {"s": "I'm not sure. I (will definitely / may) move to a big city.", "a": "may", "tr": "Emin değilim. Büyük bir şehre taşınabilirim.", "say": "aym nat şur. ay mey muv tu ı big siti"}
+  ],
+  "D": {
+   "ad": "Gelecek hayallerin",
+   "durum": "Amy seninle gelecek hayallerin hakkında konuşuyor. Sorularını will / may / I hope so ile cevapla.",
+   "satirlar": [
+    {"k": "Amy", "t": "What is your dream for the future?", "tr": "Gelecekle ilgili hayalin ne?"},
+    {"k": "Sen", "ipucu": "Ne yapacağını ve hangi işi yapmak istediğini söyle.", "ex": "I will go to a university and become a teacher.", "extr": "Üniversiteye gidip öğretmen olacağım.", "say": "ay vil gou tu ı yunivörsiti end bikam ı tiçır"},
+    {"k": "Amy", "t": "Do you think you'll be successful in your career?", "tr": "Sence kariyerinde başarılı olacak mısın?"},
+    {"k": "Sen", "ipucu": "Umduğunu söyle ve nedenini ekle.", "ex": "I hope so. I always study hard.", "extr": "Umarım. Her zaman çok çalışırım.", "say": "ay houp sou. ay olveyz stadi hard"},
+    {"k": "Amy", "t": "Where do you think you will live in the future?", "tr": "Gelecekte nerede yaşayacağını düşünüyorsun?"},
+    {"k": "Sen", "ipucu": "Nerede yaşayacağını tahmin et.", "ex": "I think I will live in a big city.", "extr": "Sanırım büyük bir şehirde yaşayacağım.", "say": "ay tiŋk ay vil liv in ı big siti"},
+    {"k": "Amy", "t": "Will you adopt a pet?", "tr": "Evcil hayvan sahiplenecek misin?"},
+    {"k": "Sen", "ipucu": "Cevap ver ve hangi hayvan olabileceğini söyle (may).", "ex": "Yes, I will. I may adopt a dog.", "extr": "Evet. Bir köpek sahiplenebilirim.", "say": "yes, ay vil. ay mey ıdapt ı dog"},
+    {"k": "Amy", "t": "That's great! I hope your dreams come true.", "tr": "Harika! Umarım hayallerin gerçek olur."},
+    {"k": "Sen", "ipucu": "Teşekkür et.", "ex": "Thank you. I hope so, too.", "extr": "Teşekkürler. Ben de umarım.", "say": "tenk yu. ay houp sou, tu"}
+   ]
+  }
+ }
+}

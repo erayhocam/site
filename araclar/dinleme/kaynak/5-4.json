@@ -1,0 +1,130 @@
+{
+ "kod": "5-4",
+ "sesler": {"Mike": "am_puck", "Emma": "af_bella", "Father": "bm_george", "Jane": "af_heart", "Jack": "am_fenrir", "Emily": "af_heart"},
+ "anlatici": "bf_emma",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Bahçede bir cumartesi",
+   "yonerge": "Listen to Mike, Emma and her father. Write the words from the box. There is an extra one.",
+   "yonergeTr": "Mike'ı, Emma'yı ve babasını dinle. Boşlukları kutudaki kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    ["Mike", "Hi, Emma. What are you doing?", "Merhaba Emma. Ne yapıyorsun?"],
+    ["Emma", "Hi, Mike. I'm taking care of our pet. It's a little cat.", "Merhaba Mike. Evcil hayvanımıza bakıyorum. Küçük bir kedi."],
+    ["Mike", "Where is your family?", "Ailen nerede?"],
+    ["Emma", "My mother is making biscuits in the kitchen, and my grandfather is playing the guitar.", "Annem mutfakta kurabiye yapıyor, dedem de gitar çalıyor."],
+    ["Father", "Hi, Mike! I'm having a barbecue. You like barbecues, don't you?", "Merhaba Mike! Mangal yapıyorum. Mangalı seversin, değil mi?"],
+    ["Mike", "Of course! What is your brother doing, Emma?", "Tabii ki! Kardeşin ne yapıyor, Emma?"],
+    ["Emma", "He usually plays computer games, but today he is washing the car.", "Genellikle bilgisayar oyunu oynar ama bugün arabayı yıkıyor."],
+    ["Mike", "Can I lend you a hand with washing the car?", "Araba yıkamada yardım edebilir miyim?"],
+    ["Father", "That's very nice of you, Mike. Thank you!", "Çok naziksin, Mike. Teşekkürler!"],
+    ["Emma", "We always get on well as a family!", "Bir aile olarak hep iyi anlaşırız!"]
+   ],
+   "kutu": ["pet", "biscuits", "guitar", "barbecue", "car", "hand", "tent"],
+   "maddeler": [
+    ["Emma: I'm taking care of our ___ .", "pet"],
+    ["Emma: My mother is making ___ in the kitchen.", "biscuits"],
+    ["Emma: My grandfather is playing the ___ .", "guitar"],
+    ["Father: I'm having a ___ .", "barbecue"],
+    ["Emma: Today he is washing the ___ .", "car"],
+    ["Mike: Can I lend you a ___ with washing the car?", "hand"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Jane'in farklı günü",
+   "yonerge": "Listen to Jane. Write the correct words.",
+   "yonergeTr": "Jane'i dinle. Doğru kelimeleri yaz.",
+   "metin": [
+    ["Jane", "Hi, I'm Jane. Today is Sunday, and it is a different day.", "Merhaba, ben Jane. Bugün pazar ve farklı bir gün."],
+    ["Jane", "I usually ride my bike at weekends, but today I am swimming at the beach.", "Hafta sonları genellikle bisiklet sürerim ama bugün sahilde yüzüyorum."],
+    ["Jane", "My father usually goes fishing by the lake, but now he is resting in the tent.", "Babam genellikle gölün kenarında balık tutar ama şimdi çadırda dinleniyor."],
+    ["Jane", "My mother is taking photos of the sea.", "Annem denizin fotoğraflarını çekiyor."],
+    ["Jane", "My little brother is playing a board game with my grandmother.", "Küçük kardeşim büyükannemle kutu oyunu oynuyor."],
+    ["Jane", "We are having a picnic at the beach.", "Sahilde piknik yapıyoruz."],
+    ["Jane", "We are tired but happy!", "Yorgunuz ama mutluyuz!"]
+   ],
+   "maddeler": [
+    ["I usually ride my ___ at weekends.", "bike"],
+    ["My father usually goes ___ by the lake.", "fishing"],
+    ["My mother is taking ___ of the sea.", "photos"],
+    ["My little brother is playing a board ___ with my grandmother.", "game"],
+    ["We are having a ___ at the beach.", "picnic"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Jack ve Emily",
+   "yonerge": "Listen to Jack and Emily. Choose the correct answer.",
+   "yonergeTr": "Jack ve Emily'yi dinle. Doğru cevabı seç.",
+   "metin": [
+    ["Jack", "Hi, Emily. You usually walk to school, don't you?", "Merhaba Emily. Okula genellikle yürüyerek gidersin, değil mi?"],
+    ["Emily", "Yes, I do. But today I'm going to school by bus. It's rainy.", "Evet. Ama bugün okula otobüsle gidiyorum. Hava yağmurlu."],
+    ["Jack", "Oh, I see. What are you doing after school today?", "Ha, anladım. Bugün okuldan sonra ne yapıyorsun?"],
+    ["Emily", "I usually watch TV after school, but today I'm visiting a museum with my grandmother.", "Okuldan sonra genellikle televizyon izlerim ama bugün büyükannemle bir müzeyi geziyorum."],
+    ["Jack", "Cool! My family is camping in the forest this weekend.", "Harika! Ailem bu hafta sonu ormanda kamp yapıyor."],
+    ["Emily", "That's great! Is your sister coming, too?", "Çok güzel! Kız kardeşin de geliyor mu?"],
+    ["Jack", "No, she isn't. She is having a birthday party with her friends.", "Hayır, gelmiyor. Arkadaşlarıyla doğum günü partisi yapıyor."],
+    ["Emily", "Have fun, Jack!", "İyi eğlenceler, Jack!"]
+   ],
+   "sorular": [
+    {"s": "Emily usually ...", "tr": "Emily genellikle ...", "dogru": "walks to school.", "yanlis": ["goes to school by bus.", "goes to a museum."]},
+    {"s": "Why is Emily going to school by bus today?", "tr": "Emily bugün okula neden otobüsle gidiyor?", "dogru": "It's a rainy day.", "yanlis": ["She is visiting a museum.", "She is camping."]},
+    {"s": "What is Emily doing after school today?", "tr": "Emily bugün okuldan sonra ne yapıyor?", "dogru": "She is going to a museum.", "yanlis": ["She is watching TV.", "She is camping in the forest."]},
+    {"s": "Who is going to the museum with Emily?", "tr": "Emily ile müzeye kim gidiyor?", "dogru": "Her grandmother.", "yanlis": ["Jack's sister.", "Jack."]},
+    {"s": "Jack's sister is ...", "tr": "Jack'in kız kardeşi ...", "dogru": "at a birthday party.", "yanlis": ["in the forest.", "at the museum."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "What do you usually do at weekends?", "qtr": "Hafta sonları genellikle ne yaparsın?", "frame": "I usually ___ at weekends.", "ex": "I usually visit my grandmother at weekends.", "extr": "Hafta sonları genellikle büyükannemi ziyaret ederim.", "say": "ay yujuıli vizit may grenmadır et vikendz"},
+   {"q": "What is your mother doing now?", "qtr": "Annen şu an ne yapıyor?", "frame": "She is ___ .", "ex": "She is making biscuits.", "extr": "Kurabiye yapıyor.", "say": "şi iz meyking biskıts"},
+   {"q": "Do you help your family at home?", "qtr": "Evde ailene yardım eder misin?", "frame": "Yes, I do. / No, I don't.", "ex": "Yes, I do.", "extr": "Evet, ederim.", "say": "yes, ay du"},
+   {"q": "What do you have for breakfast?", "qtr": "Kahvaltıda ne yersin?", "frame": "I have ___ for breakfast.", "ex": "I have cheese and olives for breakfast.", "extr": "Kahvaltıda peynir ve zeytin yerim.", "say": "ay hev çiz end olivz for brekfıst"},
+   {"q": "Do you walk to school?", "qtr": "Okula yürüyerek mi gidersin?", "frame": "Yes, I do. / No, I go to school by ___ .", "ex": "No, I go to school by bus.", "extr": "Hayır, okula otobüsle giderim.", "say": "nou, ay gou tu skuul bay bas"},
+   {"q": "What are you doing now?", "qtr": "Şu an ne yapıyorsun?", "frame": "I am ___ .", "ex": "I am talking to my teacher.", "extr": "Öğretmenimle konuşuyorum.", "say": "ay em toking tu may tiçır"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "A happy family in a sunny garden. The father stands at a barbecue and cooks. The mother takes photos with a camera. The grandmother sits at a small table and plays a board game with a little boy. Trees and flowers around them. The father and the boy wear long-sleeved shirts and long trousers down to the ankles; the mother wears a simple headscarf and a long skirt; the grandmother wears a long dress. Warm, cheerful faces.",
+    "model": {"q": "Is the father having a barbecue?", "qtr": "Baba mangal yapıyor mu?", "a": "Yes, he is.", "atr": "Evet, yapıyor.", "say": "yes, hi iz"},
+    "items": [
+     {"q": "Is the mother taking photos?", "qtr": "Anne fotoğraf çekiyor mu?", "a": "Yes, she is.", "atr": "Evet, çekiyor.", "say": "yes, şi iz"},
+     {"q": "Is the grandmother playing the guitar?", "qtr": "Büyükanne gitar çalıyor mu?", "a": "No, she isn't.", "atr": "Hayır, çalmıyor.", "say": "nou, şi izınt"},
+     {"q": "Are they in the garden?", "qtr": "Bahçedeler mi?", "a": "Yes, they are.", "atr": "Evet, bahçedeler.", "say": "yes, dey ar"}
+    ]},
+   {"resim": "b2",
+    "istem": "A father and his son wash a car in front of their house with a bucket and sponges. Both wear long-sleeved shirts and long trousers down to the ankles. A small dog lies on the grass next to them and rests. Both people smile.",
+    "model": {"q": "Are they washing the car?", "qtr": "Arabayı yıkıyorlar mı?", "a": "Yes, they are.", "atr": "Evet, yıkıyorlar.", "say": "yes, dey ar"},
+    "items": [
+     {"q": "Is there a dog?", "qtr": "Köpek var mı?", "a": "Yes, there is.", "atr": "Evet, var.", "say": "yes, der iz"},
+     {"q": "Are they swimming?", "qtr": "Yüzüyorlar mı?", "a": "No, they aren't.", "atr": "Hayır, yüzmüyorlar.", "say": "nou, dey arınt"},
+     {"q": "Is the dog resting?", "qtr": "Köpek dinleniyor mu?", "a": "Yes, it is.", "atr": "Evet, dinleniyor.", "say": "yes, it iz"}
+    ]}
+  ],
+  "C": [
+   {"s": "My mother (has / is having) a barbecue now.", "a": "is having", "tr": "Annem şu an mangal yapıyor.", "say": "may madır iz heving ı barbıkyu nau"},
+   {"s": "My dad usually (goes / is going) fishing.", "a": "goes", "tr": "Babam genellikle balık tutmaya gider.", "say": "may ded yujuıli gouz fişing"},
+   {"s": "You are having fun, (aren't / are) you?", "a": "aren't", "tr": "Eğleniyorsun, değil mi?", "say": "yu ar heving fan, arınt yu"},
+   {"s": "He isn't playing golf, (isn't / is) he?", "a": "is", "tr": "Golf oynamıyor, değil mi?", "say": "hi izınt pleying golf, iz hi"},
+   {"s": "This board game is (her / hers).", "a": "hers", "tr": "Bu kutu oyunu onun.", "say": "dis bord geym iz hörz"},
+   {"s": "This is my book. It's (mine / my).", "a": "mine", "tr": "Bu benim kitabım. O benim.", "say": "dis iz may buk. its mayn"},
+   {"s": "Look! My brother (is playing / plays) the guitar.", "a": "is playing", "tr": "Bak! Kardeşim gitar çalıyor.", "say": "luk! may bradır iz pleying dı gitar"},
+   {"s": "Emily (is walking / walks) to school every day.", "a": "walks", "tr": "Emily her gün okula yürür.", "say": "emili voks tu skuul evri dey"}
+  ],
+  "D": {
+   "ad": "Odayı birlikte toplayalım",
+   "durum": "Arkadaşın Mike seni arıyor ve ne yaptığını soruyor. Mike'ı dinle, sırası gelince sen konuş.",
+   "satirlar": [
+    {"k": "Mike", "t": "Hi! What are you doing now?", "tr": "Merhaba! Şu an ne yapıyorsun?"},
+    {"k": "Sen", "ipucu": "Odanı topladığını söyle.", "ex": "I'm tidying up my room.", "extr": "Odamı topluyorum.", "say": "aym taydiying ap may rum"},
+    {"k": "Mike", "t": "Oh! Can I lend you a hand?", "tr": "Ha! Sana yardım edebilir miyim?"},
+    {"k": "Sen", "ipucu": "Teşekkür et.", "ex": "That's very nice of you. Thank you!", "extr": "Çok naziksin. Teşekkürler!", "say": "dets veri nays ov yu. tenk yu"},
+    {"k": "Mike", "t": "What is your mother doing?", "tr": "Annen ne yapıyor?"},
+    {"k": "Sen", "ipucu": "Annenin mutfakta kurabiye yaptığını söyle.", "ex": "She is making biscuits in the kitchen.", "extr": "Mutfakta kurabiye yapıyor.", "say": "şi iz meyking biskıts in dı kiçın"},
+    {"k": "Mike", "t": "Great! You like biscuits, don't you?", "tr": "Harika! Kurabiye seversin, değil mi?"},
+    {"k": "Sen", "ipucu": "Evet de.", "ex": "Yes, I do.", "extr": "Evet, severim.", "say": "yes, ay du"},
+    {"k": "Mike", "t": "OK. I'm coming. See you!", "tr": "Tamam. Geliyorum. Görüşürüz!"},
+    {"k": "Sen", "ipucu": "Vedalaş.", "ex": "See you!", "extr": "Görüşürüz!", "say": "si yu"}
+   ]
+  }
+ }
+}

@@ -8,8 +8,11 @@ Adımlar (her biri geçmeden dosya YAZILMAZ):
   1. 📕 kitap kapısı: bütün İngilizce metin (konuşmalar, sorular, seçenekler, örnek cevaplar) kitabın ünite
      sayfalarında mı? (İnteraktif Ders Kitapları/_araclar/kitap_denetimi.py; havuz: aynı sınıfın 1..t temaları)
   2. seçenek sırası: doğru cevaplar sıralara eşit ve düzensiz dağılır (kullanıcı kuralı 09.12.2026)
-  3. ses: ElevenLabs (Eray klonu + kadın/kız sesleri), satır satır; parçalar D:/DevCache/dinleme-ses'te saklanır
-     (aynı metin yeniden üretilmez = kota harcamaz)
+  3. ses, satır satır; parçalar D:/DevCache/dinleme-ses'te saklanır (aynı metin yeniden üretilmez):
+     · ElevenLabs (Eray klonu + matilda/bella/jessica): yalnız pilot 5-2, 6-2, 7-3, 8-4 (kota harcar)
+     · Kokoro (yerel, internetsiz, kotasız; ses adı af_/am_/bf_/bm_ ile başlar): YENİ temaların hepsi (kullanıcı kararı
+       13.12.2026). Hız KOKORO_HIZ = 0.88: öğrenciler zorlanmasın diye biraz yavaş. Kaynakta "anlatici" konuşma bölümünün
+       soru/örnek sesidir (varsayılan eray). Türkçe adlar yerine İngilizce adlar (Kokoro Türkçe adı bozar).
   4. 🎧 ses denetimi: Whisper ile dinlenir (İngilizce mi okunmuş, metin eksiksiz mi); geçmeyen yayına girmez
 
 Kullanım:
@@ -27,6 +30,8 @@ PARCA = Path('D:/DevCache/dinleme-ses')                    # üretilen satır se
 VERI = KOK / 'calisma' / 'veri'
 SESLER = {'eray': 'lOcuyCasgm9fR8DKNPMm', 'matilda': 'XrExE9yKIg1WjnnlVkGX', 'bella': 'hpp4J3VqNfWAUOO0d1Us', 'jessica': 'cgSgspJ2msm6clMCkdW9'}
 RATE = 44100
+KOKORO_HIZ = 0.88  # kullanıcı: "biraz daha yavaş okusun" (13.12.2026)
+KOKORO_PY = Path('D:/DevCache/kokoro-venv/Scripts/python.exe')
 ARA = 0.55        # konuşmacılar arası sessizlik (sn)
 
 sys.path.insert(0, str(IDK))
@@ -113,13 +118,37 @@ def anahtar():
     with winreg.OpenKey(winreg.HKEY_CURRENT_USER, 'Environment') as k: return winreg.QueryValueEx(k, 'ELEVENLABS_API_KEY')[0]
 
 
+def kokoro_mu(ses): return re.match(r'^[ab][fm]_[a-z]+$', ses) is not None
+
+
 def parca_yolu(ses, metin):
+    if kokoro_mu(ses):
+        return PARCA / f'k-{ses}-{hashlib.md5(f"{ses}|{KOKORO_HIZ}|{metin}".encode("utf-8")).hexdigest()[:16]}.wav'
     return PARCA / f'{ses}-{hashlib.md5((ses + "|" + metin).encode("utf-8")).hexdigest()[:16]}.mp3'
+
+
+def kokoro_toplu(I):
+    """eksik Kokoro parçalarını tek seferde üretir (model bir kez yüklenir)"""
+    import subprocess, tempfile
+    isler, gorulen = [], set()
+    for _, P, _ in I:
+        for ses, metin in P:
+            y = parca_yolu(ses, metin)
+            if kokoro_mu(ses) and not y.exists() and y not in gorulen:
+                gorulen.add(y); isler.append({'v': ses, 'l': 'en-gb' if ses[0] == 'b' else 'en-us', 'hiz': KOKORO_HIZ, 't': metin, 'yol': str(y)})
+    if not isler: return
+    PARCA.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f: json.dump(isler, f, ensure_ascii=False)
+    subprocess.run([str(KOKORO_PY), '-I', str(Path(__file__).with_name('kokoro_parca.py')), f.name], check=True)
+    Path(f.name).unlink()
 
 
 def parca(ses, metin, say):
     y = parca_yolu(ses, metin)
     if y.exists(): return y, 0
+    if kokoro_mu(ses):
+        if say: return y, 0
+        raise RuntimeError(f'Kokoro parçası üretilmemiş: {metin[:40]}')
     if say: return y, len(metin)
     g = {'text': metin, 'model_id': 'eleven_v4', 'language_code': 'en', 'voice_settings': {'stability': .5, 'similarity_boost': .83}}
     rq = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{SESLER[ses]}?output_format=mp3_44100_128',
@@ -170,7 +199,7 @@ def isler(kod, K):
     S = K['sesler']; o = []
     for d in K['dinleme']:
         o.append((f'{d["id"]}.mp3', [(S[k], t) for k, t, _ in d['metin']], [t for _, t, _ in d['metin']]))
-    k = K['konusma']; E = 'eray'
+    k = K['konusma']; E = K.get('anlatici', 'eray')
     for i, x in enumerate(k['A']):
         o.append((f'a{i + 1}q.mp3', [(E, x['q'])], [x['q']])); o.append((f'a{i + 1}x.mp3', [(E, x['ex'])], [x['ex']]))
     for b in k['B']:
@@ -189,13 +218,36 @@ def isler(kod, K):
 ONBELLEK = PARCA / '_denetim.json'
 
 
-def ses_denetle(yol, cumleler):
+HOSGORU = PARCA / '_hosgoru.txt'   # Kokoro'da hoş görülen Whisper farkları: fonemleri ayrıca gözden geçirilir
+
+
+def kokoro_hosgor(yol, cumleler, so):
+    """Kokoro yalnız kendi fonemlerini okur: kelime atlayamaz, ekleyemez, başka dilde okuyamaz (dil sabit en-gb/en-us).
+    Whisper small kısa İngiliz aksanlı parçalarda kelime uyduruyor ("Yes, she is her", "Is he a cock?"; 13.12.2026, fonemler doğru: kˈʊk).
+    Hoş görülür: eklenen kelime, benzer uzunlukta değişen kelime (en çok kelimelerin üçte biri).
+    HATA kalır: atlanan kelime (duyulan boş), dil sorunu, çok sayıda fark."""
+    kalan, hos, n = [], [], 0
+    top = sum(len(c.split()) for c in cumleler)
+    for x in so:
+        m = re.match(r'metin "(.*)" ↔ duyulan "(.*)"$', x)
+        if not m: kalan.append(x); continue
+        h, d = m.group(1).split(), m.group(2).split()
+        if not d or (h and abs(len(h) - len(d)) > 1): kalan.append(x); continue
+        hos.append(x); n += max(len(h), 1)
+    if n * 3 > max(top, 3): return so
+    if hos:
+        with open(HOSGORU, 'a', encoding='utf-8') as f: f.write(f'{yol.parent.parent.name}/{yol.name}\t' + ' | '.join(hos) + '\n')
+    return kalan
+
+
+def ses_denetle(yol, cumleler, kokoro=False):
     import ses_denetim as SD
     ob = json.loads(ONBELLEK.read_text(encoding='utf-8')) if ONBELLEK.exists() else {}
     h = hashlib.md5(yol.read_bytes() + json.dumps(cumleler, ensure_ascii=False).encode('utf-8')).hexdigest()
     if ob.get(h): return []
-    tek = len(cumleler) == 1 and len(cumleler[0].split()) <= 2
+    tek = len(cumleler) == 1 and len(cumleler[0].split()) <= 2 and not kokoro
     so = SD.kelime_denetle(yol, cumleler[0].strip('.!?')) if tek else SD.metin_denetle(yol, cumleler)
+    if so and kokoro: so = kokoro_hosgor(yol, cumleler, so)
     if not so: ob[h] = 1; ONBELLEK.write_text(json.dumps(ob), encoding='utf-8')
     return so
 
@@ -232,6 +284,7 @@ def main(a):
         secenekleri_diz(kod, K)
         if yalniz_denetim: continue
         I = isler(kod, K)
+        if not say: kokoro_toplu(I)
         for _, P, _ in I:
             for ses, metin in P: toplam += parca(ses, metin, say)[1]
         if say: continue
@@ -240,7 +293,7 @@ def main(a):
             yol = cik / 'ses' / ad
             z = birlestir(P, yol)
             if ad.startswith('d'): zaman[ad[:-4]] = z
-            so = ses_denetle(yol, cum)
+            so = ses_denetle(yol, cum, all(kokoro_mu(v) for v, _ in P))
             if so:
                 sorun += 1; print(f'  ✗ {ad}:'); [print('      ' + s) for s in so]
         if sorun:

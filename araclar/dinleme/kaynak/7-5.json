@@ -1,0 +1,131 @@
+{
+ "kod": "7-5",
+ "sesler": {"Jim": "am_puck", "Lucy": "af_bella", "Andy": "am_fenrir", "Nora": "af_heart", "Mike": "am_fenrir", "Jane": "af_bella"},
+ "anlatici": "bf_emma",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Lucy ve Jim'in TV tercihleri",
+   "yonerge": "Listen to Jim and Lucy. Fill in the blanks with the words given. One word is extra.",
+   "yonergeTr": "Jim'i ve Lucy'yi dinle. Boşlukları verilen kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    ["Jim", "Hello, Lucy. How are you?", "Merhaba Lucy. Nasılsın?"],
+    ["Lucy", "Great, thanks. And you?", "Harika, teşekkürler. Ya sen?"],
+    ["Jim", "I'm fine. What did you do last night?", "İyiyim. Dün akşam ne yaptın?"],
+    ["Lucy", "I watched a documentary about space. It was fantastic.", "Uzay hakkında bir belgesel izledim. Harikaydı."],
+    ["Jim", "Really? I find documentaries boring. I prefer sitcoms. They are funny.", "Gerçekten mi? Ben belgeselleri sıkıcı buluyorum. Durum komedilerini tercih ederim. Komikler."],
+    ["Lucy", "I never watch sitcoms. I prefer educational programmes like quiz shows.", "Ben hiç durum komedisi izlemem. Bilgi yarışmaları gibi eğitici programları tercih ederim."],
+    ["Jim", "I like quiz shows, too. I watch one every week. I can test myself.", "Ben de bilgi yarışmalarını severim. Her hafta bir tane izlerim. Kendimi sınayabilirim."],
+    ["Lucy", "There's a football match on TV tonight. Would you like to come over?", "Bu akşam televizyonda bir futbol maçı var. Bize gelmek ister misin?"],
+    ["Jim", "Sure. We can watch it together.", "Tabii. Birlikte izleyebiliriz."],
+    ["Lucy", "See you later, then. Bye.", "O zaman sonra görüşürüz. Hoşça kal."],
+    ["Jim", "Take care.", "Kendine iyi bak."]
+   ],
+   "kutu": ["space", "fantastic", "boring", "educational", "test", "together", "commercial"],
+   "maddeler": [
+    ["Lucy: I watched a documentary about ___ .", "space"],
+    ["Lucy: It was ___ .", "fantastic"],
+    ["Jim: I find documentaries ___ .", "boring"],
+    ["Lucy: I prefer ___ programmes like quiz shows.", "educational"],
+    ["Jim: I can ___ myself.", "test"],
+    ["Jim: We can watch it ___ .", "together"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Andy'nin TV tercihleri",
+   "yonerge": "Listen and fill in the blanks.",
+   "yonergeTr": "Dinle ve boşlukları doldur.",
+   "metin": [
+    ["Andy", "Hi. I'm Andy. I'd like to talk about my TV preferences.", "Merhaba. Ben Andy. TV tercihlerim hakkında konuşmak istiyorum."],
+    ["Andy", "I watch TV almost every day.", "Neredeyse her gün televizyon izlerim."],
+    ["Andy", "I prefer sports programmes to talk shows.", "Spor programlarını tartışma programlarına tercih ederim."],
+    ["Andy", "I always watch football matches on weekends.", "Hafta sonları hep futbol maçı izlerim."],
+    ["Andy", "I never watch reality shows. I think they are silly.", "Realite şovlarını hiç izlemem. Bence saçmalar."],
+    ["Andy", "Last night, I watched a film about friendship. It was amusing.", "Dün akşam arkadaşlık hakkında bir film izledim. Eğlenceliydi."]
+   ],
+   "maddeler": [
+    ["I watch TV almost every ___ .", "day"],
+    ["I prefer sports programmes to talk ___ .", "shows"],
+    ["I always watch football matches on ___ .", "weekends"],
+    ["I never watch reality shows. I think they are ___ .", "silly"],
+    ["Last night, I watched a film about ___ .", "friendship"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Nora'nın daveti",
+   "yonerge": "Listen to Mike and Nora. Circle the correct option.",
+   "yonergeTr": "Mike'ı ve Nora'yı dinle. Doğru seçeneği işaretle.",
+   "metin": [
+    ["Mike", "What are you doing this evening, Nora?", "Bu akşam ne yapıyorsun, Nora?"],
+    ["Nora", "My favourite talk show is on at eight. I can't wait for it.", "En sevdiğim tartışma programı saat sekizde. Sabırsızlanıyorum."],
+    ["Mike", "I don't like talk shows. I think they are boring.", "Ben tartışma programlarını sevmem. Bence sıkıcılar."],
+    ["Nora", "Which programmes do you prefer watching?", "Hangi programları izlemeyi tercih edersin?"],
+    ["Mike", "I prefer documentaries about animals. They are educational.", "Hayvanlarla ilgili belgeselleri tercih ederim. Eğiticiler."],
+    ["Nora", "I sometimes watch them, too. Did you watch the quiz show last night?", "Ben de bazen izlerim. Dün akşamki bilgi yarışmasını izledin mi?"],
+    ["Mike", "Yes, I did. I could answer only five questions out of ten. It was difficult.", "Evet, izledim. On sorudan sadece beşini cevaplayabildim. Zordu."],
+    ["Nora", "There is a comedy film on Channel 5 after the talk show. Why don't you come over? We can watch it together.", "Tartışma programından sonra 5. kanalda bir komedi filmi var. Neden bize gelmiyorsun? Birlikte izleyebiliriz."],
+    ["Mike", "Okay. Thank you, Nora.", "Tamam. Teşekkürler, Nora."]
+   ],
+   "sorular": [
+    {"s": "What does Mike think of talk shows?", "tr": "Mike tartışma programları hakkında ne düşünüyor?", "dogru": "They aren't interesting.", "yanlis": ["They are educational.", "They are difficult."]},
+    {"s": "What kind of programmes does Mike prefer?", "tr": "Mike ne tür programları tercih ediyor?", "dogru": "Programmes about wildlife.", "yanlis": ["Talk shows.", "Comedy films."]},
+    {"s": "How many questions did Mike answer in the quiz show?", "tr": "Mike bilgi yarışmasında kaç soruyu cevapladı?", "dogru": "Five.", "yanlis": ["Ten.", "Eight."]},
+    {"s": "Nora invites Mike to ...", "tr": "Nora, Mike'ı ... davet ediyor.", "dogru": "watch a film with her.", "yanlis": ["watch a quiz show with her.", "go to the cinema."]},
+    {"s": "Nora ...", "tr": "Nora ...", "dogru": "sometimes watches documentaries.", "yanlis": ["never watches talk shows.", "answered five questions."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "How often do you watch TV?", "qtr": "Ne sıklıkla televizyon izlersin?", "frame": "I watch TV ___ .", "ex": "I watch TV every day.", "extr": "Her gün televizyon izlerim.", "say": "ay vaç tivi evri dey"},
+   {"q": "What's your favourite TV show?", "qtr": "En sevdiğin TV programı hangisi?", "frame": "My favourite TV show is ___ .", "ex": "My favourite TV show is a quiz show.", "extr": "En sevdiğim TV programı bir bilgi yarışması.", "say": "may feyvırıt tivi şou iz ı kuiz şou"},
+   {"q": "Which one do you prefer watching, the news or soap operas?", "qtr": "Hangisini izlemeyi tercih edersin, haberleri mi pembe dizileri mi?", "frame": "I prefer watching ___ .", "ex": "I prefer watching the news.", "extr": "Haberleri izlemeyi tercih ederim.", "say": "ay prifır vaçiŋ dı nyuz"},
+   {"q": "What did you watch on TV last night?", "qtr": "Dün akşam televizyonda ne izledin?", "frame": "I watched ___ .", "ex": "I watched a documentary about space.", "extr": "Uzay hakkında bir belgesel izledim.", "say": "ay vaçt ı dokyumentıri ıbaut speys"},
+   {"q": "What do you think of reality shows?", "qtr": "Realite şovları hakkında ne düşünüyorsun?", "frame": "I think they are ___ .", "ex": "I think they are boring.", "extr": "Bence sıkıcılar.", "say": "ay tiŋk dey ar boriŋ"},
+   {"q": "Do you watch TV more than three hours a day?", "qtr": "Günde üç saatten fazla televizyon izler misin?", "frame": "Yes, I do. / No, I don't.", "ex": "No, I don't.", "extr": "Hayır, izlemem.", "say": "nou, ay dont"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "A happy family of four (mother, father, a teenage boy and a teenage girl) sits together on a sofa in a cozy living room and watches television. There is a bowl of snacks on the small table in front of them. The mother wears a simple headscarf and a long dress, the father a long-sleeved shirt and long trousers, the children long-sleeved tops and long trousers. The TV screen shows only soft colours.",
+    "model": {"q": "What are they doing?", "qtr": "Ne yapıyorlar?", "a": "They are watching TV.", "atr": "Televizyon izliyorlar.", "say": "dey ar vaçiŋ tivi"},
+    "items": [
+     {"q": "Are they at home?", "qtr": "Evdeler mi?", "a": "Yes, they are.", "atr": "Evet, evdeler.", "say": "yes, dey ar"},
+     {"q": "Do they have snacks?", "qtr": "Atıştırmalıkları var mı?", "a": "Yes, they do.", "atr": "Evet, var.", "say": "yes, dey du"},
+     {"q": "Are they at the cinema?", "qtr": "Sinemadalar mı?", "a": "No, they aren't. They are at home.", "atr": "Hayır, değiller. Evdeler.", "say": "nou, dey arınt. dey ar et houm"}
+    ]},
+   {"resim": "b2",
+    "istem": "A teenage girl wearing a simple headscarf sits on a sofa at home, holds a TV remote control in her hand and laughs happily while watching television. She wears a long-sleeved top and a long skirt. The TV screen shows only soft colours, one person only.",
+    "model": {"q": "What is she doing?", "qtr": "Ne yapıyor?", "a": "She is watching TV.", "atr": "Televizyon izliyor.", "say": "şi iz vaçiŋ tivi"},
+    "items": [
+     {"q": "Does she have the remote control?", "qtr": "Kumanda onda mı?", "a": "Yes, she does.", "atr": "Evet, onda.", "say": "yes, şi daz"},
+     {"q": "Is she laughing?", "qtr": "Gülüyor mu?", "a": "Yes, she is.", "atr": "Evet, gülüyor.", "say": "yes, şi iz"},
+     {"q": "Is she reading a book?", "qtr": "Kitap mı okuyor?", "a": "No, she isn't. She is watching TV.", "atr": "Hayır, okumuyor. Televizyon izliyor.", "say": "nou, şi izınt. şi iz vaçiŋ tivi"}
+    ]}
+  ],
+  "C": [
+   {"s": "I prefer sitcoms (than / to) reality shows.", "a": "to", "tr": "Durum komedilerini realite şovlarına tercih ederim.", "say": "ay prifır sitkomz tu riyelıti şouz"},
+   {"s": "She (prefers / prefer) watching the news.", "a": "prefers", "tr": "Haberleri izlemeyi tercih eder.", "say": "şi prifırz vaçiŋ dı nyuz"},
+   {"s": "I (watch / watched) a documentary last night.", "a": "watched", "tr": "Dün akşam bir belgesel izledim.", "say": "ay vaçt ı dokyumentıri last nayt"},
+   {"s": "(Do / Did) you watch the quiz show yesterday?", "a": "Did", "tr": "Dün bilgi yarışmasını izledin mi?", "say": "did yu vaç dı kuiz şou yestırdey"},
+   {"s": "Sitcoms are (boring / funny). I always laugh.", "a": "funny", "tr": "Durum komedileri komiktir. Hep gülerim.", "say": "sitkomz ar fani. ay olveyz laf"},
+   {"s": "I never watch soap operas. I think they are (amusing / boring).", "a": "boring", "tr": "Pembe dizileri hiç izlemem. Bence sıkıcılar.", "say": "ay nevır vaç soup opırız. ay tiŋk dey ar boriŋ"},
+   {"s": "How often (does / do) Mike watch the news?", "a": "does", "tr": "Mike ne sıklıkla haber izler?", "say": "hav ofın daz mayk vaç dı nyuz"},
+   {"s": "I could answer only five questions. It was a (difficult / educational) quiz.", "a": "difficult", "tr": "Sadece beş soruyu cevaplayabildim. Zor bir yarışmaydı.", "say": "ay kud ensır ounli fayv kuesçınz. it voz ı difikılt kuiz"}
+  ],
+  "D": {
+   "ad": "TV tercihlerin",
+   "durum": "Jane seninle televizyon programları hakkında konuşuyor. Sorularını cevapla; en sonda davetine cevap ver.",
+   "satirlar": [
+    {"k": "Jane", "t": "Hello! How are you?", "tr": "Merhaba! Nasılsın?"},
+    {"k": "Sen", "ipucu": "İyi olduğunu söyle ve onu sor.", "ex": "I'm fine, thanks. And you?", "extr": "İyiyim, teşekkürler. Ya sen?", "say": "aym fayn, tenks. end yu"},
+    {"k": "Jane", "t": "Great. Which programmes do you prefer watching?", "tr": "Harika. Hangi programları izlemeyi tercih edersin?"},
+    {"k": "Sen", "ipucu": "Tercih ettiğin programı söyle.", "ex": "I prefer watching documentaries.", "extr": "Belgesel izlemeyi tercih ederim.", "say": "ay prifır vaçiŋ dokyumentıriz"},
+    {"k": "Jane", "t": "Why?", "tr": "Neden?"},
+    {"k": "Sen", "ipucu": "Nedenini söyle (Because ...).", "ex": "Because they are educational.", "extr": "Çünkü eğiticiler.", "say": "bikoz dey ar edyukeyşınıl"},
+    {"k": "Jane", "t": "What did you watch on TV last night?", "tr": "Dün akşam televizyonda ne izledin?"},
+    {"k": "Sen", "ipucu": "Ne izlediğini ve nasıl bulduğunu söyle.", "ex": "I watched a quiz show. It was fantastic.", "extr": "Bir bilgi yarışması izledim. Harikaydı.", "say": "ay vaçt ı kuiz şou. it voz fentestik"},
+    {"k": "Jane", "t": "There's a comedy film on TV tonight. Would you like to come over?", "tr": "Bu akşam televizyonda bir komedi filmi var. Bize gelmek ister misin?"},
+    {"k": "Sen", "ipucu": "Daveti kabul et.", "ex": "Sure. See you later.", "extr": "Tabii. Sonra görüşürüz.", "say": "şur. si yu leytır"}
+   ]
+  }
+ }
+}

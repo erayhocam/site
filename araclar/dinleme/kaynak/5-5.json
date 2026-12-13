@@ -1,0 +1,129 @@
+{
+ "kod": "5-5",
+ "sesler": {"Mark": "am_puck", "Carol": "af_bella", "Mother": "af_sarah", "Ralph": "am_fenrir", "Laura": "af_heart", "Ben": "am_fenrir"},
+ "anlatici": "bf_emma",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Mark'ın yeni evi",
+   "yonerge": "Listen to Mark, Carol and Mark's mother. Write the words from the box. There is an extra one.",
+   "yonergeTr": "Mark'ı, Carol'ı ve Mark'ın annesini dinle. Boşlukları kutudaki kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    ["Mark", "Welcome, Carol. Come in, please.", "Hoş geldin Carol. İçeri gel lütfen."],
+    ["Carol", "Thanks! What a nice house! Is it bigger than your old flat?", "Teşekkürler! Ne güzel bir ev! Eski dairenizden daha büyük mü?"],
+    ["Mark", "Yes, it is. There are four rooms and a big garden.", "Evet. Dört oda ve büyük bir bahçe var."],
+    ["Mother", "Hi, Carol. This is our sitting room. We watch TV here in the evenings.", "Merhaba Carol. Burası oturma odamız. Akşamları burada televizyon izleriz."],
+    ["Carol", "This sofa is very comfortable.", "Bu kanepe çok rahat."],
+    ["Mark", "That armchair is more comfortable than the sofa. It's my father's.", "Şu koltuk kanepeden daha rahat. Babamın."],
+    ["Mother", "Would you like some lemonade? It's in the fridge.", "Biraz limonata ister misin? Buzdolabında."],
+    ["Carol", "Sure, thanks. Mark, where is your bedroom?", "Tabii, teşekkürler. Mark, senin yatak odan nerede?"],
+    ["Mark", "It's on the top floor. It has got a wide window.", "Üst katta. Geniş bir penceresi var."]
+   ],
+   "kutu": ["garden", "evenings", "sofa", "armchair", "fridge", "floor", "garage"],
+   "maddeler": [
+    ["Mark: There are four rooms and a big ___ .", "garden"],
+    ["Mother: We watch TV here in the ___ .", "evenings"],
+    ["Carol: This ___ is very comfortable.", "sofa"],
+    ["Mark: That ___ is more comfortable than the sofa.", "armchair"],
+    ["Mother: Would you like some lemonade? It's in the ___ .", "fridge"],
+    ["Mark: It's on the top ___ .", "floor"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Ralph'ın mahallesi",
+   "yonerge": "Listen to Ralph. Write the correct words.",
+   "yonergeTr": "Ralph'ı dinle. Doğru kelimeleri yaz.",
+   "metin": [
+    ["Ralph", "Hi, I'm Ralph. I live in a flat in a big city.", "Merhaba, ben Ralph. Büyük bir şehirde, bir dairede yaşıyorum."],
+    ["Ralph", "There are three bedrooms and a small kitchen in our flat.", "Dairemizde üç yatak odası ve küçük bir mutfak var."],
+    ["Ralph", "There is a big park in our neighbourhood. I cycle in the park every Saturday.", "Mahallemizde büyük bir park var. Her cumartesi parkta bisiklet sürerim."],
+    ["Ralph", "There is a cinema near our flat, too.", "Dairemizin yakınında bir sinema da var."],
+    ["Ralph", "But there isn't a library in our neighbourhood.", "Ama mahallemizde kütüphane yok."],
+    ["Ralph", "Our neighbourhood is very crowded, but I love it.", "Mahallemiz çok kalabalık ama onu çok seviyorum."]
+   ],
+   "maddeler": [
+    ["I live in a ___ in a big city.", "flat"],
+    ["There are three ___ and a small kitchen in our flat.", "bedrooms"],
+    ["I cycle in the park every ___ .", "Saturday"],
+    ["There is a ___ near our flat, too.", "cinema"],
+    ["Our neighbourhood is very ___ , but I love it.", "crowded"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Laura ve Ben",
+   "yonerge": "Listen to Laura and Ben. Choose the correct answer.",
+   "yonergeTr": "Laura ve Ben'i dinle. Doğru cevabı seç.",
+   "metin": [
+    ["Ben", "Laura, where do you live now?", "Laura, şimdi nerede yaşıyorsun?"],
+    ["Laura", "I live in a small town by the sea. It is quieter than my old city.", "Deniz kenarında küçük bir kasabada yaşıyorum. Eski şehrimden daha sessiz."],
+    ["Ben", "Is there a cinema in your town?", "Kasabanda sinema var mı?"],
+    ["Laura", "No, there isn't. But there is an open-air cinema near the town in summer.", "Hayır, yok. Ama yazın kasabanın yakınında bir açık hava sineması oluyor."],
+    ["Ben", "What do people do there in summer?", "Oradaki insanlar yazın ne yapar?"],
+    ["Laura", "They swim at the beach and go to the street fair. What about you? Do you live in a house?", "Sahilde yüzerler ve sokak panayırına giderler. Ya sen? Müstakil evde mi yaşıyorsun?"],
+    ["Ben", "No, I live in a flat. It is smaller than my old house, but it is very light.", "Hayır, bir dairede yaşıyorum. Eski evimden daha küçük ama çok aydınlık."],
+    ["Laura", "Is there a playground near your flat?", "Dairenin yakınında oyun parkı var mı?"],
+    ["Ben", "Yes, there is. And there is a gym, too. I go there every Sunday.", "Evet, var. Bir de spor salonu var. Her pazar oraya giderim."]
+   ],
+   "sorular": [
+    {"s": "Where does Laura live?", "tr": "Laura nerede yaşıyor?", "dogru": "Near the sea.", "yanlis": ["In a big city.", "In a flat."]},
+    {"s": "Laura's town is ...", "tr": "Laura'nın kasabası ...", "dogru": "more peaceful than her old city.", "yanlis": ["bigger than her old city.", "more crowded than her old city."]},
+    {"s": "What do people do in Laura's town in summer?", "tr": "Laura'nın kasabasında insanlar yazın ne yapar?", "dogru": "They swim in the sea.", "yanlis": ["They go to the gym.", "They go to the playground."]},
+    {"s": "Ben's flat is ...", "tr": "Ben'in dairesi ...", "dogru": "smaller than his old house.", "yanlis": ["bigger than his old house.", "very dark."]},
+    {"s": "When does Ben go to the gym?", "tr": "Ben spor salonuna ne zaman gider?", "dogru": "On Sundays.", "yanlis": ["On Saturdays.", "In summer."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "Where do you live?", "qtr": "Nerede yaşıyorsun?", "frame": "I live in a ___ .", "ex": "I live in a flat.", "extr": "Bir dairede yaşıyorum.", "say": "ay liv in ı flet"},
+   {"q": "How many rooms are there in your house?", "qtr": "Evinde kaç oda var?", "frame": "There are ___ rooms.", "ex": "There are four rooms.", "extr": "Dört oda var.", "say": "der ar for rumz"},
+   {"q": "Is there a library in your neighbourhood?", "qtr": "Mahallende kütüphane var mı?", "frame": "Yes, there is. / No, there isn't.", "ex": "No, there isn't.", "extr": "Hayır, yok.", "say": "nou, der izınt"},
+   {"q": "What is your favourite room in your house?", "qtr": "Evinde en sevdiğin oda hangisi?", "frame": "My favourite room is the ___ .", "ex": "My favourite room is the sitting room.", "extr": "En sevdiğim oda oturma odası.", "say": "may feyvırıt rum iz dı siting rum"},
+   {"q": "What do you do at weekends?", "qtr": "Hafta sonları ne yaparsın?", "frame": "I ___ every Saturday.", "ex": "I go to the park every Saturday.", "extr": "Her cumartesi parka giderim.", "say": "ay gou tu dı park evri setırdey"},
+   {"q": "Which one is bigger, your house or your school?", "qtr": "Hangisi daha büyük, evin mi okulun mu?", "frame": "My ___ is bigger.", "ex": "My school is bigger.", "extr": "Okulum daha büyük.", "say": "may skuul iz bigır"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "A cosy, bright sitting room. A wide sofa, an armchair in the corner, a tall bookcase full of books and a TV. A smiling girl wearing a simple headscarf, a long-sleeved top and long trousers sits on the sofa and reads a book. A big window with curtains.",
+    "model": {"q": "Is there a sofa?", "qtr": "Kanepe var mı?", "a": "Yes, there is.", "atr": "Evet, var.", "say": "yes, der iz"},
+    "items": [
+     {"q": "Is there a bookcase?", "qtr": "Kitaplık var mı?", "a": "Yes, there is.", "atr": "Evet, var.", "say": "yes, der iz"},
+     {"q": "Is there a fridge?", "qtr": "Buzdolabı var mı?", "a": "No, there isn't.", "atr": "Hayır, yok.", "say": "nou, der izınt"},
+     {"q": "Is she reading a book?", "qtr": "Kitap okuyor mu?", "a": "Yes, she is.", "atr": "Evet, okuyor.", "say": "yes, şi iz"}
+    ]},
+   {"resim": "b2",
+    "istem": "A sunny neighbourhood square. In the front there is a playground with swings and a slide; children play there happily. Behind the playground there is a mosque with a dome and a minaret, and some small shops with colourful awnings. Children wear long-sleeved shirts and long trousers down to the ankles; one girl wears a simple headscarf.",
+    "model": {"q": "Is there a playground?", "qtr": "Oyun parkı var mı?", "a": "Yes, there is.", "atr": "Evet, var.", "say": "yes, der iz"},
+    "items": [
+     {"q": "Are the children playing?", "qtr": "Çocuklar oynuyor mu?", "a": "Yes, they are.", "atr": "Evet, oynuyorlar.", "say": "yes, dey ar"},
+     {"q": "Is there a mosque?", "qtr": "Cami var mı?", "a": "Yes, there is.", "atr": "Evet, var.", "say": "yes, der iz"},
+     {"q": "Is there a castle?", "qtr": "Kale var mı?", "a": "No, there isn't.", "atr": "Hayır, yok.", "say": "nou, der izınt"}
+    ]}
+  ],
+  "C": [
+   {"s": "A house is (bigger / big) than a flat.", "a": "bigger", "tr": "Müstakil ev daireden daha büyüktür.", "say": "ı haus iz bigır den ı flet"},
+   {"s": "The armchair is (comfortable / more comfortable) than the sofa.", "a": "more comfortable", "tr": "Koltuk kanepeden daha rahat.", "say": "dı armçeır iz mor kamftıbıl den dı soufa"},
+   {"s": "(There is / There are) three beds in the bedroom.", "a": "There are", "tr": "Yatak odasında üç yatak var.", "say": "der ar tri bedz in dı bedrum"},
+   {"s": "(Is / Are) there a gym in your neighbourhood?", "a": "Is", "tr": "Mahallende spor salonu var mı?", "say": "iz der ı cim in yor neybırhud"},
+   {"s": "My room is (small / smaller) than my brother's room.", "a": "smaller", "tr": "Odam kardeşimin odasından daha küçük.", "say": "may rum iz smolır den may bradırz rum"},
+   {"s": "I (cycle / cycles) in the park every Saturday.", "a": "cycle", "tr": "Her cumartesi parkta bisiklet sürerim.", "say": "ay saykıl in dı park evri setırdey"},
+   {"s": "Where (is / are) the nearest library?", "a": "is", "tr": "En yakın kütüphane nerede?", "say": "ver iz dı nirıst laybreri"},
+   {"s": "We usually (has / have) breakfast in the kitchen.", "a": "have", "tr": "Genellikle mutfakta kahvaltı yaparız.", "say": "vi yujuıli hev brekfıst in dı kiçın"}
+  ],
+  "D": {
+   "ad": "Mahalleye yeni gelen",
+   "durum": "Mark mahallene yeni taşındı. Sana mahalleyi ve evini soruyor. Mark'ı dinle, sırası gelince sen konuş.",
+   "satirlar": [
+    {"k": "Mark", "t": "Hi! I'm new in this neighbourhood. Where is the nearest library?", "tr": "Merhaba! Bu mahallede yeniyim. En yakın kütüphane nerede?"},
+    {"k": "Sen", "ipucu": "Mahallede kütüphane olmadığını söyle.", "ex": "Sorry, there isn't a library in our neighbourhood.", "extr": "Üzgünüm, mahallemizde kütüphane yok.", "say": "sori, der izınt ı laybreri in auır neybırhud"},
+    {"k": "Mark", "t": "Oh, I see. Is there a park?", "tr": "Ha, anladım. Park var mı?"},
+    {"k": "Sen", "ipucu": "Evet de; caminin yakınında büyük bir park olduğunu söyle.", "ex": "Yes, there is. There is a big park near the mosque.", "extr": "Evet, var. Caminin yakınında büyük bir park var.", "say": "yes, der iz. der iz ı big park nir dı mosk"},
+    {"k": "Mark", "t": "Great! Do you live in a house or a flat?", "tr": "Harika! Müstakil evde mi yaşıyorsun, dairede mi?"},
+    {"k": "Sen", "ipucu": "Bir dairede yaşadığını söyle.", "ex": "I live in a flat.", "extr": "Bir dairede yaşıyorum.", "say": "ay liv in ı flet"},
+    {"k": "Mark", "t": "How many rooms are there in your flat?", "tr": "Dairende kaç oda var?"},
+    {"k": "Sen", "ipucu": "Kaç oda olduğunu söyle.", "ex": "There are four rooms.", "extr": "Dört oda var.", "say": "der ar for rumz"},
+    {"k": "Mark", "t": "Thank you. See you on Sunday!", "tr": "Teşekkürler. Pazar günü görüşürüz!"},
+    {"k": "Sen", "ipucu": "Vedalaş.", "ex": "See you.", "extr": "Görüşürüz.", "say": "si yu"}
+   ]
+  }
+ }
+}

@@ -1,0 +1,535 @@
+{
+ "kod": "7-2",
+ "sesler": {
+  "Interviewer": "am_michael",
+  "Jane": "af_bella",
+  "Sam": "am_puck",
+  "Katie": "af_heart",
+  "Rick": "am_fenrir"
+ },
+ "anlatici": "bf_emma",
+ "dinleme": [
+  {
+   "id": "d1",
+   "tur": "kutu",
+   "ad": "Genç bir bisikletçiyle röportaj",
+   "yonerge": "Listen to the interview. Fill in the blanks with the words in the box. One word is extra.",
+   "yonergeTr": "Röportajı dinle. Boşlukları kutudaki kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    [
+     "Interviewer",
+     "Good evening. Today I'm talking to Jane, a young cyclist. Welcome, Jane.",
+     "İyi akşamlar. Bugün genç bir bisikletçi olan Jane ile konuşuyorum. Hoş geldin, Jane."
+    ],
+    [
+     "Jane",
+     "Thank you.",
+     "Teşekkür ederim."
+    ],
+    [
+     "Interviewer",
+     "How do you start the day?",
+     "Güne nasıl başlıyorsun?"
+    ],
+    [
+     "Jane",
+     "I always wake up early. I have a big breakfast with my parents.",
+     "Her zaman erken uyanırım. Ailemle büyük bir kahvaltı yaparım."
+    ],
+    [
+     "Interviewer",
+     "How often do you train?",
+     "Ne sıklıkla antrenman yapıyorsun?"
+    ],
+    [
+     "Jane",
+     "I train five days a week. I ride my bike every day, and I work out at the gym twice a week.",
+     "Haftada beş gün antrenman yaparım. Her gün bisiklet sürerim ve haftada iki kez spor salonunda çalışırım."
+    ],
+    [
+     "Interviewer",
+     "Do you have a special diet?",
+     "Özel bir beslenme düzenin var mı?"
+    ],
+    [
+     "Jane",
+     "Yes, I do. I eat healthy food. I never have junk food or energy drinks.",
+     "Evet, var. Sağlıklı yiyecekler yerim. Asla abur cubur ya da enerji içeceği tüketmem."
+    ],
+    [
+     "Interviewer",
+     "What do you do in the evenings?",
+     "Akşamları ne yaparsın?"
+    ],
+    [
+     "Jane",
+     "I usually listen to music and rest. I go to bed early.",
+     "Genellikle müzik dinler ve dinlenirim. Erken yatarım."
+    ],
+    [
+     "Interviewer",
+     "What are your plans for the future?",
+     "Gelecek için planların neler?"
+    ],
+    [
+     "Jane",
+     "I want to win a gold medal at the Olympics.",
+     "Olimpiyatlarda altın madalya kazanmak istiyorum."
+    ],
+    [
+     "Interviewer",
+     "Good luck, Jane.",
+     "İyi şanslar, Jane."
+    ]
+   ],
+   "kutu": [
+    "early",
+    "twice",
+    "diet",
+    "junk",
+    "rest",
+    "medal",
+    "injury"
+   ],
+   "maddeler": [
+    [
+     "Jane: I always wake up ___ .",
+     "early"
+    ],
+    [
+     "Jane: I work out at the gym ___ a week.",
+     "twice"
+    ],
+    [
+     "Interviewer: Do you have a special ___ ?",
+     "diet"
+    ],
+    [
+     "Jane: I never have ___ food or energy drinks.",
+     "junk"
+    ],
+    [
+     "Jane: I usually listen to music and ___ .",
+     "rest"
+    ],
+    [
+     "Jane: I want to win a gold ___ at the Olympics.",
+     "medal"
+    ]
+   ]
+  },
+  {
+   "id": "d2",
+   "tur": "yaz",
+   "ad": "Sam'in haftalık düzeni",
+   "yonerge": "Listen and write the missing words.",
+   "yonergeTr": "Dinle ve eksik kelimeleri yaz.",
+   "metin": [
+    [
+     "Sam",
+     "Hello. I'm Sam. I love sports.",
+     "Merhaba. Ben Sam. Sporu çok severim."
+    ],
+    [
+     "Sam",
+     "I always get up early on weekdays and walk to school.",
+     "Hafta içi hep erken kalkarım ve okula yürürüm."
+    ],
+    [
+     "Sam",
+     "I play basketball three times a week.",
+     "Haftada üç kez basketbol oynarım."
+    ],
+    [
+     "Sam",
+     "On Sundays, I go swimming with my dad.",
+     "Pazarları babamla yüzmeye giderim."
+    ],
+    [
+     "Sam",
+     "I sometimes go jogging in the park near my house.",
+     "Bazen evimin yakınındaki parkta koşuya giderim."
+    ],
+    [
+     "Sam",
+     "I never eat junk food because I want to keep fit.",
+     "Asla abur cubur yemem çünkü formda kalmak istiyorum."
+    ]
+   ],
+   "maddeler": [
+    [
+     "I always get up early on weekdays and ___ to school.",
+     "walk"
+    ],
+    [
+     "I play basketball ___ times a week.",
+     "three",
+     [
+      "3"
+     ]
+    ],
+    [
+     "On Sundays, I go ___ with my dad.",
+     "swimming"
+    ],
+    [
+     "I sometimes go jogging in the ___ near my house.",
+     "park"
+    ],
+    [
+     "I never eat junk food because I want to keep ___ .",
+     "fit"
+    ]
+   ]
+  },
+  {
+   "id": "d3",
+   "tur": "secim",
+   "ad": "Rick spor salonuna gidiyor",
+   "yonerge": "Listen to Katie and Rick. Circle the correct option.",
+   "yonergeTr": "Katie'yi ve Rick'i dinle. Doğru seçeneği işaretle.",
+   "metin": [
+    [
+     "Katie",
+     "Hey, Rick. What are you doing?",
+     "Selam Rick. Ne yapıyorsun?"
+    ],
+    [
+     "Rick",
+     "I'm going to the gym to work out.",
+     "Çalışmak için spor salonuna gidiyorum."
+    ],
+    [
+     "Katie",
+     "How often do you go to the gym?",
+     "Spor salonuna ne sıklıkla gidiyorsun?"
+    ],
+    [
+     "Rick",
+     "Four days a week. I usually go in the evenings after school.",
+     "Haftada dört gün. Genellikle akşamları okuldan sonra giderim."
+    ],
+    [
+     "Katie",
+     "Do you do any other sports?",
+     "Başka spor yapıyor musun?"
+    ],
+    [
+     "Rick",
+     "Yes. I play tennis on Sunday mornings. I need a racket and a ball for it.",
+     "Evet. Pazar sabahları tenis oynarım. Bunun için bir rakete ve bir topa ihtiyacım var."
+    ],
+    [
+     "Katie",
+     "I prefer outdoor sports. I go cycling every Sunday.",
+     "Ben açık hava sporlarını tercih ederim. Her pazar bisiklete binerim."
+    ],
+    [
+     "Rick",
+     "Do you go on a special diet?",
+     "Özel bir diyet yapıyor musun?"
+    ],
+    [
+     "Katie",
+     "No, I don't. But I eat fruit and vegetables every day.",
+     "Hayır, yapmıyorum. Ama her gün meyve ve sebze yerim."
+    ],
+    [
+     "Rick",
+     "That's good. Take care.",
+     "Bu iyi. Kendine iyi bak."
+    ],
+    [
+     "Katie",
+     "You, too.",
+     "Sen de."
+    ]
+   ],
+   "sorular": [
+    {
+     "s": "Why is Rick going to the gym?",
+     "tr": "Rick neden spor salonuna gidiyor?",
+     "dogru": "To exercise.",
+     "yanlis": [
+      "To play tennis.",
+      "To meet Katie."
+     ]
+    },
+    {
+     "s": "How often does Rick go to the gym?",
+     "tr": "Rick spor salonuna ne sıklıkla gidiyor?",
+     "dogru": "Four times a week.",
+     "yanlis": [
+      "Twice a week.",
+      "Every Sunday."
+     ]
+    },
+    {
+     "s": "When does Rick play tennis?",
+     "tr": "Rick ne zaman tenis oynuyor?",
+     "dogru": "At the weekend.",
+     "yanlis": [
+      "In the evenings after school.",
+      "Every day."
+     ]
+    },
+    {
+     "s": "Which sport does Katie do every week?",
+     "tr": "Katie her hafta hangi sporu yapıyor?",
+     "dogru": "Cycling.",
+     "yanlis": [
+      "Tennis.",
+      "Working out at the gym."
+     ]
+    },
+    {
+     "s": "Katie ...",
+     "tr": "Katie ...",
+     "dogru": "eats healthy food.",
+     "yanlis": [
+      "goes on a special diet.",
+      "never eats fruit."
+     ]
+    }
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {
+    "q": "How often do you do sports?",
+    "qtr": "Ne sıklıkla spor yaparsın?",
+    "frame": "I do sports ___ .",
+    "ex": "I do sports three times a week.",
+    "extr": "Haftada üç kez spor yaparım.",
+    "say": "ay du sports tri taymz ı vik"
+   },
+   {
+    "q": "What is your favourite sport?",
+    "qtr": "En sevdiğin spor hangisi?",
+    "frame": "My favourite sport is ___ .",
+    "ex": "My favourite sport is basketball.",
+    "extr": "En sevdiğim spor basketbol.",
+    "say": "may feyvırıt sport iz baskıtbol"
+   },
+   {
+    "q": "Do you prefer indoor or outdoor sports?",
+    "qtr": "Kapalı alan sporlarını mı yoksa açık hava sporlarını mı tercih edersin?",
+    "frame": "I prefer ___ sports.",
+    "ex": "I prefer outdoor sports.",
+    "extr": "Açık hava sporlarını tercih ederim.",
+    "say": "ay prifır autdor sports"
+   },
+   {
+    "q": "Do you get up early on weekdays?",
+    "qtr": "Hafta içi erken kalkar mısın?",
+    "frame": "Yes, I do. / No, I don't.",
+    "ex": "Yes, I do. I always get up early.",
+    "extr": "Evet. Her zaman erken kalkarım.",
+    "say": "yes, ay du. ay olveyz get ap örli"
+   },
+   {
+    "q": "How often do you eat junk food?",
+    "qtr": "Ne sıklıkla abur cubur yersin?",
+    "frame": "I ___ eat junk food.",
+    "ex": "I never eat junk food.",
+    "extr": "Asla abur cubur yemem.",
+    "say": "ay nevır it cank fud"
+   },
+   {
+    "q": "Why do you do exercises?",
+    "qtr": "Neden egzersiz yaparsın?",
+    "frame": "Because ___ .",
+    "ex": "Because I want to keep fit.",
+    "extr": "Çünkü formda kalmak istiyorum.",
+    "say": "bikoz ay vant tu kip fit"
+   }
+  ],
+  "B": [
+   {
+    "resim": "b1",
+    "istem": "A teenage boy rides his bike on a path in a green, sunny park with trees. He wears a helmet, a long-sleeved shirt and long trousers down to the ankles. He is smiling. One person only.",
+    "model": {
+     "q": "What is he doing?",
+     "qtr": "Ne yapıyor?",
+     "a": "He is riding his bike.",
+     "atr": "Bisiklet sürüyor.",
+     "say": "hi iz raydiŋ hiz bayk"
+    },
+    "items": [
+     {
+      "q": "Is he in the park?",
+      "qtr": "Parkta mı?",
+      "a": "Yes, he is.",
+      "atr": "Evet, parkta.",
+      "say": "yes, hi iz"
+     },
+     {
+      "q": "Is he swimming?",
+      "qtr": "Yüzüyor mu?",
+      "a": "No, he isn't. He is cycling.",
+      "atr": "Hayır, yüzmüyor. Bisiklet sürüyor.",
+      "say": "nou, hi izınt. hi iz sayklıŋ"
+     },
+     {
+      "q": "Is cycling an outdoor sport?",
+      "qtr": "Bisiklet açık hava sporu mu?",
+      "a": "Yes, it is.",
+      "atr": "Evet, öyle.",
+      "say": "yes, it iz"
+     }
+    ]
+   },
+   {
+    "resim": "b2",
+    "istem": "A teenage girl wearing a simple headscarf plays tennis on an outdoor tennis court. She holds a tennis racket and is about to hit a tennis ball. She wears a long-sleeved sports top and long loose trousers down to the ankles. One person only, sunny day.",
+    "model": {
+     "q": "What is she doing?",
+     "qtr": "Ne yapıyor?",
+     "a": "She is playing tennis.",
+     "atr": "Tenis oynuyor.",
+     "say": "şi iz pleyiŋ tenis"
+    },
+    "items": [
+     {
+      "q": "Does she have a racket?",
+      "qtr": "Raketi var mı?",
+      "a": "Yes, she does.",
+      "atr": "Evet, var.",
+      "say": "yes, şi daz"
+     },
+     {
+      "q": "Is she playing basketball?",
+      "qtr": "Basketbol mu oynuyor?",
+      "a": "No, she isn't. She is playing tennis.",
+      "atr": "Hayır, oynamıyor. Tenis oynuyor.",
+      "say": "nou, şi izınt. şi iz pleyiŋ tenis"
+     },
+     {
+      "q": "Does she have a ball?",
+      "qtr": "Topu var mı?",
+      "a": "Yes, she does.",
+      "atr": "Evet, var.",
+      "say": "yes, şi daz"
+     }
+    ]
+   }
+  ],
+  "C": [
+   {
+    "s": "How often (does / do) you go jogging?",
+    "a": "do",
+    "tr": "Ne sıklıkla koşuya gidersin?",
+    "say": "hav ofın du yu gou cogiŋ"
+   },
+   {
+    "s": "She (goes / go) to the gym twice a week.",
+    "a": "goes",
+    "tr": "Haftada iki kez spor salonuna gider.",
+    "say": "şi gouz tu dı cim tvays ı vik"
+   },
+   {
+    "s": "He (eats never / never eats) junk food.",
+    "a": "never eats",
+    "tr": "Asla abur cubur yemez.",
+    "say": "hi nevır its cank fud"
+   },
+   {
+    "s": "I (usually go / go usually) running in the park.",
+    "a": "usually go",
+    "tr": "Genellikle parkta koşmaya giderim.",
+    "say": "ay yujuıli gou raniŋ in dı park"
+   },
+   {
+    "s": "Katie always (wake up / wakes up) early.",
+    "a": "wakes up",
+    "tr": "Katie her zaman erken uyanır.",
+    "say": "keyti olveyz veyks ap örli"
+   },
+   {
+    "s": "Football is an (outdoor / indoor) sport.",
+    "a": "outdoor",
+    "tr": "Futbol bir açık hava sporudur.",
+    "say": "futbol iz ın autdor sport"
+   },
+   {
+    "s": "You need a (medal / racket) to play tennis.",
+    "a": "racket",
+    "tr": "Tenis oynamak için rakete ihtiyacın var.",
+    "say": "yu nid ı rekıt tu pley tenis"
+   },
+   {
+    "s": "None of the teams could score a goal. The score was a (goal / draw).",
+    "a": "draw",
+    "tr": "Takımların hiçbiri gol atamadı. Skor berabereydi.",
+    "say": "nan ov dı timz kud skor ı goul. dı skor voz ı dro"
+   }
+  ],
+  "D": {
+   "ad": "Ünlü bir sporcuyla röportaj",
+   "durum": "Ünlü bir sporcu olduğunu düşün. Muhabir seninle röportaj yapıyor; günlük düzenin hakkındaki sorularını cevapla.",
+   "satirlar": [
+    {
+     "k": "Interviewer",
+     "t": "Hello. Welcome. Which sport do you do?",
+     "tr": "Merhaba. Hoş geldin. Hangi sporu yapıyorsun?"
+    },
+    {
+     "k": "Sen",
+     "ipucu": "Hangi sporu yaptığını söyle.",
+     "ex": "I play basketball.",
+     "extr": "Basketbol oynuyorum.",
+     "say": "ay pley baskıtbol"
+    },
+    {
+     "k": "Interviewer",
+     "t": "How often do you train?",
+     "tr": "Ne sıklıkla antrenman yapıyorsun?"
+    },
+    {
+     "k": "Sen",
+     "ipucu": "Haftada kaç gün antrenman yaptığını söyle.",
+     "ex": "I train five days a week.",
+     "extr": "Haftada beş gün antrenman yaparım.",
+     "say": "ay treyn fayv deyz ı vik"
+    },
+    {
+     "k": "Interviewer",
+     "t": "How do you start the day?",
+     "tr": "Güne nasıl başlıyorsun?"
+    },
+    {
+     "k": "Sen",
+     "ipucu": "Sabah düzenini anlat.",
+     "ex": "I always wake up early and have a big breakfast.",
+     "extr": "Her zaman erken uyanırım ve büyük bir kahvaltı yaparım.",
+     "say": "ay olveyz veyk ap örli end hev ı big brekfıst"
+    },
+    {
+     "k": "Interviewer",
+     "t": "Do you have a special diet?",
+     "tr": "Özel bir beslenme düzenin var mı?"
+    },
+    {
+     "k": "Sen",
+     "ipucu": "Ne yediğini söyle.",
+     "ex": "Yes, I do. I eat healthy food. I never have junk food.",
+     "extr": "Evet, var. Sağlıklı yiyecekler yerim. Asla abur cubur yemem.",
+     "say": "yes, ay du. ay it helti fud. ay nevır hev cank fud"
+    },
+    {
+     "k": "Interviewer",
+     "t": "Thank you.",
+     "tr": "Teşekkür ederim."
+    },
+    {
+     "k": "Sen",
+     "ipucu": "Rica et.",
+     "ex": "You're welcome.",
+     "extr": "Rica ederim.",
+     "say": "yor velkım"
+    }
+   ]
+  }
+ }
+}

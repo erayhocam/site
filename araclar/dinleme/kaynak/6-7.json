@@ -1,0 +1,129 @@
+{
+ "kod": "6-7",
+ "sesler": {"Mr Green": "bm_george", "Betty": "af_bella", "Tom": "am_puck", "Emma": "af_heart", "Susan": "af_heart", "Atlas": "am_fenrir"},
+ "anlatici": "bf_emma",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Okul kampı",
+   "yonerge": "Listen to Mr Green, Betty and Tom. Complete the sentences with the words. There is an extra one.",
+   "yonergeTr": "Mr Green'i, Betty'yi ve Tom'u dinle. Cümleleri kelimelerle tamamla. Bir kelime fazla.",
+   "metin": [
+    ["Mr Green", "Good morning, kids. You were at the school camp last weekend, weren't you?", "Günaydın çocuklar. Geçen hafta sonu okul kampındaydınız, değil mi?"],
+    ["Betty", "Yes, Mr Green. It was a great adventure! We camped by a lake.", "Evet, Mr Green. Harika bir maceraydı! Bir gölün kenarında kamp yaptık."],
+    ["Mr Green", "What did you do there?", "Orada ne yaptınız?"],
+    ["Tom", "On the first day, we sailed on the lake. Then we walked in the forest.", "İlk gün gölde yelken açtık. Sonra ormanda yürüdük."],
+    ["Betty", "I swam in the lake, and I picked some wild strawberries.", "Ben gölde yüzdüm ve biraz yaban çileği topladım."],
+    ["Mr Green", "That sounds fun! Did you see any problems?", "Kulağa eğlenceli geliyor! Bir sorun gördünüz mü?"],
+    ["Tom", "Yes. We saw plastic rubbish everywhere. It's harmful for nature.", "Evet. Her yerde plastik çöp gördük. Doğaya zararlı."],
+    ["Mr Green", "You're right. How can we protect nature?", "Haklısın. Doğayı nasıl koruyabiliriz?"],
+    ["Betty", "We must recycle more and use reusable bottles.", "Daha çok geri dönüşüm yapmalı ve yeniden kullanılabilir şişeler kullanmalıyız."],
+    ["Tom", "And we mustn't throw rubbish in the forest.", "Ve ormana çöp atmamalıyız."],
+    ["Mr Green", "Great ideas! Let's start a campaign at school.", "Harika fikirler! Okulda bir kampanya başlatalım."]
+   ],
+   "kutu": ["camped", "sailed", "strawberries", "plastic", "reusable", "throw", "skied"],
+   "maddeler": [
+    ["Betty: We ___ by a lake.", "camped"],
+    ["Tom: On the first day, we ___ on the lake.", "sailed"],
+    ["Betty: I picked some wild ___ .", "strawberries"],
+    ["Tom: We saw ___ rubbish everywhere.", "plastic"],
+    ["Betty: We must recycle more and use ___ bottles.", "reusable"],
+    ["Tom: We mustn't ___ rubbish in the forest.", "throw"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Emma doğayı koruyor",
+   "yonerge": "Listen to Emma and complete the sentences.",
+   "yonergeTr": "Emma'yı dinle ve cümleleri tamamla.",
+   "metin": [
+    ["Emma", "Hi, I'm Emma. I'm a nature lover.", "Merhaba, ben Emma. Doğa severim."],
+    ["Emma", "Last weekend, I went hiking with my family. We walked up a green hill.", "Geçen hafta sonu ailemle doğa yürüyüşüne gittim. Yeşil bir tepeye tırmandık."],
+    ["Emma", "We saw a lot of rubbish near the river. It was very sad.", "Nehrin yakınında bir sürü çöp gördük. Çok üzücüydü."],
+    ["Emma", "So, we picked up the rubbish and put it in a bin.", "Bu yüzden çöpleri topladık ve bir çöp kutusuna koyduk."],
+    ["Emma", "At home, we have to save water. We mustn't waste water when we brush our teeth.", "Evde su tasarrufu yapmak zorundayız. Dişlerimizi fırçalarken su israf etmemeliyiz."],
+    ["Emma", "We must protect nature. Every little step counts!", "Doğayı korumalıyız. Her küçük adım önemlidir!"]
+   ],
+   "maddeler": [
+    ["Last weekend, I went ___ with my family.", "hiking"],
+    ["We saw a lot of rubbish near the ___ .", "river"],
+    ["We picked up the rubbish and put it in a ___ .", "bin"],
+    ["We mustn't waste ___ when we brush our teeth.", "water"],
+    ["Every little ___ counts!", "step"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Dağda bir hafta sonu",
+   "yonerge": "Listen to Susan and Atlas. Choose the correct answer.",
+   "yonergeTr": "Susan ve Atlas'ı dinle. Doğru cevabı seç.",
+   "metin": [
+    ["Susan", "Hi, Atlas. You weren't at school on Friday, were you?", "Merhaba Atlas. Cuma günü okulda değildin, değil mi?"],
+    ["Atlas", "No, I wasn't. I went to the mountains with my uncle. I learnt to ski there!", "Hayır, değildim. Amcamla dağlara gittim. Orada kayak yapmayı öğrendim!"],
+    ["Susan", "Wow! Was it difficult?", "Vay! Zor muydu?"],
+    ["Atlas", "Yes, a bit. But it was so much fun. We also rode horses.", "Evet, biraz. Ama çok eğlenceliydi. Ata da bindik."],
+    ["Susan", "That sounds exciting. I stayed at home, but I helped my dad in the garden. We planted a small tree.", "Kulağa heyecan verici geliyor. Ben evde kaldım ama bahçede babama yardım ettim. Küçük bir ağaç diktik."],
+    ["Atlas", "Great! Your dad has green fingers, doesn't he?", "Harika! Babanın eli bahçeye çok yatkın, değil mi?"],
+    ["Susan", "Yes, he does. His garden looks amazing! Now we must start a tree-planting campaign at school.", "Evet. Bahçesi harika görünüyor! Şimdi okulda bir ağaç dikme kampanyası başlatmalıyız."],
+    ["Atlas", "Good idea! I must ask my mum to help us. She's wild about protecting nature!", "İyi fikir! Annemden bize yardım etmesini istemeliyim. Doğayı korumaya bayılır!"]
+   ],
+   "sorular": [
+    {"s": "Where did Atlas go?", "tr": "Atlas nereye gitti?", "dogru": "To the mountains.", "yanlis": ["To school.", "To Susan's garden."]},
+    {"s": "What did Atlas learn?", "tr": "Atlas ne öğrendi?", "dogru": "How to ski.", "yanlis": ["How to sail a boat.", "How to plant a tree."]},
+    {"s": "Who was with Atlas?", "tr": "Atlas'ın yanında kim vardı?", "dogru": "His uncle.", "yanlis": ["His mum.", "Susan's dad."]},
+    {"s": "What did Susan and her dad do?", "tr": "Susan ve babası ne yaptı?", "dogru": "They worked in the garden.", "yanlis": ["They rode horses.", "They went to the mountains."]},
+    {"s": "Who is wild about protecting nature?", "tr": "Doğayı korumaya kim bayılıyor?", "dogru": "Atlas's mum.", "yanlis": ["Susan's dad.", "Atlas's uncle."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "Do you like hiking in the mountains?", "qtr": "Dağlarda doğa yürüyüşü yapmayı sever misin?", "frame": "Yes, I do. / No, I don't.", "ex": "Yes, I do. It is my favourite activity.", "extr": "Evet. En sevdiğim etkinlik.", "say": "yes, ay du. it iz may feyvırıt ektivıti"},
+   {"q": "What did you do last weekend?", "qtr": "Geçen hafta sonu ne yaptın?", "frame": "I ___ last weekend.", "ex": "I cycled in the park last weekend.", "extr": "Geçen hafta sonu parkta bisiklet sürdüm.", "say": "ay saykıld in dı park last vikend"},
+   {"q": "How can we reduce air pollution?", "qtr": "Hava kirliliğini nasıl azaltabiliriz?", "frame": "We must ___ .", "ex": "We must use public transport.", "extr": "Toplu taşıma kullanmalıyız.", "say": "vi mast yuz pablik trensport"},
+   {"q": "How do you save water at home?", "qtr": "Evde suyu nasıl tasarruf edersin?", "frame": "I ___ .", "ex": "I don't waste water when I brush my teeth.", "extr": "Dişlerimi fırçalarken su israf etmem.", "say": "ay dont veyst votır ven ay braş may tiit"},
+   {"q": "Did you swim in a lake before?", "qtr": "Daha önce gölde yüzdün mü?", "frame": "Yes, I did. / No, I didn't.", "ex": "No, I didn't.", "extr": "Hayır, yüzmedim.", "say": "nou, ay didınt"},
+   {"q": "Do you recycle plastic bottles?", "qtr": "Plastik şişeleri geri dönüştürür müsün?", "frame": "Yes, I do. / No, I don't.", "ex": "Yes, I do. I put them in the recycling bin.", "extr": "Evet. Onları geri dönüşüm kutusuna koyarım.", "say": "yes, ay du. ay put dem in dı riisaykliŋ bin"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "A green forest on a sunny day. Students of about twelve plant young trees with small shovels. In front, a boy in a long-sleeved shirt and long trousers down to the ankles picks up rubbish and puts it in a big bag. A girl wearing a simple headscarf, a long-sleeved top and long trousers waters a young tree. Everyone smiles.",
+    "model": {"q": "What are the students doing?", "qtr": "Öğrenciler ne yapıyor?", "a": "They are planting trees.", "atr": "Ağaç dikiyorlar.", "say": "dey ar plentiŋ triiz"},
+    "items": [
+     {"q": "Are they in the forest?", "qtr": "Ormandalar mı?", "a": "Yes, they are.", "atr": "Evet, ormandalar.", "say": "yes, dey ar"},
+     {"q": "Is the boy picking up rubbish?", "qtr": "Çocuk çöp topluyor mu?", "a": "Yes, he is.", "atr": "Evet, topluyor.", "say": "yes, hi iz"},
+     {"q": "Are they swimming?", "qtr": "Yüzüyorlar mı?", "a": "No, they aren't.", "atr": "Hayır, yüzmüyorlar.", "say": "nou, dey arınt"}
+    ]},
+   {"resim": "b2",
+    "istem": "A quiet blue lake in green summer nature. A father in a long-sleeved shirt and long trousers and his son of about twelve in a long-sleeved top and long trousers sit by the lake and fish with fishing rods. They are smiling. Green trees and a warm sunny sky.",
+    "model": {"q": "Where are they?", "qtr": "Neredeler?", "a": "They are by the lake.", "atr": "Gölün kenarındalar.", "say": "dey ar bay dı leyk"},
+    "items": [
+     {"q": "Are they fishing?", "qtr": "Balık mı tutuyorlar?", "a": "Yes, they are.", "atr": "Evet, balık tutuyorlar.", "say": "yes, dey ar"},
+     {"q": "Is it winter?", "qtr": "Kış mı?", "a": "No, it isn't.", "atr": "Hayır, kış değil.", "say": "nou, it izınt"},
+     {"q": "Are they happy?", "qtr": "Mutlular mı?", "a": "Yes, they are.", "atr": "Evet, mutlular.", "say": "yes, dey ar"}
+    ]}
+  ],
+  "C": [
+   {"s": "We (must / mustn't) throw rubbish on the ground.", "a": "mustn't", "tr": "Yere çöp atmamalıyız.", "say": "vi masınt trou rabiş on dı graund"},
+   {"s": "We (mustn't / must) recycle more to save nature.", "a": "must", "tr": "Doğayı kurtarmak için daha çok geri dönüşüm yapmalıyız.", "say": "vi mast riisaykıl mor tu seyv neyçır"},
+   {"s": "They (swim / swam) in the lake last summer.", "a": "swam", "tr": "Geçen yaz gölde yüzdüler.", "say": "dey svem in dı leyk last samır"},
+   {"s": "You ate your sandwich, (did / didn't) you?", "a": "didn't", "tr": "Sandviçini yedin, değil mi?", "say": "yu eyt yor sendviç, didınt yu"},
+   {"s": "Students (planted / plant) trees at school yesterday.", "a": "planted", "tr": "Öğrenciler dün okulda ağaç diktiler.", "say": "styudınts plentıd triiz et skuul yestırdey"},
+   {"s": "She has a week for her homework. She (has to / doesn't have to) finish it today.", "a": "doesn't have to", "tr": "Ödevi için bir haftası var. Onu bugün bitirmek zorunda değil.", "say": "şi hez ı viik for hör houmvörk. şi dazınt hev tu finiş it tıdey"},
+   {"s": "My father (drive / drove) to work yesterday.", "a": "drove", "tr": "Babam dün işe arabayla gitti.", "say": "may fadır drouv tu vörk yestırdey"},
+   {"s": "It was a great adventure, (wasn't / didn't) it?", "a": "wasn't", "tr": "Harika bir maceraydı, değil mi?", "say": "it voz ı greyt ıdvençır, vozınt it"}
+  ],
+  "D": {
+   "ad": "Doğayı koruma kampanyası",
+   "durum": "Betty sınıf arkadaşın. Geçen hafta sonunu ve doğayı korumak için ne yapmanız gerektiğini konuşuyorsunuz. Betty'yi dinle, sırası gelince sen konuş.",
+   "satirlar": [
+    {"k": "Betty", "t": "Hi! What did you do last weekend?", "tr": "Merhaba! Geçen hafta sonu ne yaptın?"},
+    {"k": "Sen", "ipucu": "Geçen hafta sonu ne yaptığını söyle (ör. ailemle doğa yürüyüşüne gittim).", "ex": "I went hiking with my family.", "extr": "Ailemle doğa yürüyüşüne gittim.", "say": "ay vent haykiŋ vid may femili"},
+    {"k": "Betty", "t": "That sounds fun! Did you see any rubbish there?", "tr": "Kulağa eğlenceli geliyor! Orada hiç çöp gördün mü?"},
+    {"k": "Sen", "ipucu": "Cevap ver ve doğaya zararlı olduğunu söyle.", "ex": "Yes, I did. It was harmful for nature.", "extr": "Evet, gördüm. Doğaya zararlıydı.", "say": "yes, ay did. it voz harmfıl for neyçır"},
+    {"k": "Betty", "t": "How can we protect nature?", "tr": "Doğayı nasıl koruyabiliriz?"},
+    {"k": "Sen", "ipucu": "Yapmamız gerekenleri söyle (must).", "ex": "We must recycle more and plant trees.", "extr": "Daha çok geri dönüşüm yapmalı ve ağaç dikmeliyiz.", "say": "vi mast riisaykıl mor end plent triiz"},
+    {"k": "Betty", "t": "Let's start a campaign at school!", "tr": "Okulda bir kampanya başlatalım!"},
+    {"k": "Sen", "ipucu": "Fikri beğendiğini söyle.", "ex": "That's a good idea!", "extr": "Bu iyi bir fikir!", "say": "dets ı gud aydiı"},
+    {"k": "Betty", "t": "Great! Let's talk to our friends.", "tr": "Harika! Arkadaşlarımızla konuşalım."}
+   ]
+  }
+ }
+}

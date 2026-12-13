@@ -1,0 +1,131 @@
+{
+ "kod": "5-1",
+ "sesler": {"Mr Adams": "bm_george", "Sara": "af_bella", "Jack": "am_puck", "Alex": "am_fenrir", "Lucas": "am_puck", "Valeria": "af_heart"},
+ "anlatici": "bf_emma",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Okulda yeni öğrenci",
+   "yonerge": "Listen to Mr Adams, Sara and Jack. Write the words from the box. There is an extra one.",
+   "yonergeTr": "Mr Adams'ı, Sara'yı ve Jack'i dinle. Boşlukları kutudaki kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    ["Jack", "Hi, Mr Adams. This is Sara. She is new at our school.", "Merhaba Mr Adams. Bu Sara. Okulumuzda yeni."],
+    ["Mr Adams", "Hi, Sara. Nice to meet you. Where are you from?", "Merhaba Sara. Tanıştığımıza memnun oldum. Nerelisin?"],
+    ["Sara", "Nice to meet you, too. I'm from Spain.", "Ben de memnun oldum. İspanyalıyım."],
+    ["Mr Adams", "Welcome to our school! What is your favourite school club?", "Okulumuza hoş geldin! En sevdiğin okul kulübü hangisi?"],
+    ["Sara", "It's science club. I like doing experiments.", "Bilim kulübü. Deney yapmayı severim."],
+    ["Mr Adams", "Great! I'm the science teacher. The science lab is downstairs.", "Harika! Ben fen bilimleri öğretmeniyim. Fen laboratuvarı aşağı katta."],
+    ["Jack", "I'm in the chess club. We play chess in the library.", "Ben satranç kulübündeyim. Kütüphanede satranç oynarız."],
+    ["Mr Adams", "Sara, remember the lab rules. You mustn't run in the lab. Wear your lab coat and goggles.", "Sara, laboratuvar kurallarını unutma. Laboratuvarda koşmamalısın. Laboratuvar önlüğünü ve gözlüğünü giy."],
+    ["Sara", "All right, Mr Adams.", "Tamam, Mr Adams."],
+    ["Jack", "Come on, Sara. Let's go to the canteen.", "Hadi Sara. Kantine gidelim."]
+   ],
+   "kutu": ["new", "Spain", "experiments", "downstairs", "library", "run", "shout"],
+   "maddeler": [
+    ["Jack: She is ___ at our school.", "new"],
+    ["Sara: I'm from ___ .", "Spain"],
+    ["Sara: I like doing ___ .", "experiments"],
+    ["Mr Adams: The science lab is ___ .", "downstairs"],
+    ["Jack: We play chess in the ___ .", "library"],
+    ["Mr Adams: You mustn't ___ in the lab.", "run"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Alex'in okulu",
+   "yonerge": "Listen to Alex. Write the correct words.",
+   "yonergeTr": "Alex'i dinle. Doğru kelimeleri yaz.",
+   "metin": [
+    ["Alex", "Hi, I'm Alex. I'm from Italy.", "Merhaba, ben Alex. İtalyalıyım."],
+    ["Alex", "I'm a student at a lower secondary school.", "Bir ortaokulda öğrenciyim."],
+    ["Alex", "My favourite school club is chess club.", "En sevdiğim okul kulübü satranç kulübü."],
+    ["Alex", "I also like playing the piano.", "Piyano çalmayı da severim."],
+    ["Alex", "My best friend is Pedro. He is from Mexico.", "En iyi arkadaşım Pedro. O Meksikalı."],
+    ["Alex", "Our English teacher is great. She is very kind.", "İngilizce öğretmenimiz harika. Çok nazik biri."],
+    ["Alex", "In our school, you mustn't shout in the library.", "Okulumuzda kütüphanede bağırmamalısın."]
+   ],
+   "maddeler": [
+    ["I'm from ___ .", "Italy"],
+    ["My favourite school club is ___ club.", "chess"],
+    ["I also like playing the ___ .", "piano"],
+    ["My best friend is Pedro. He is from ___ .", "Mexico"],
+    ["In our school, you mustn't ___ in the library.", "shout"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Lucas ve Valeria",
+   "yonerge": "Listen to Lucas and Valeria. Choose the correct answer.",
+   "yonergeTr": "Lucas ve Valeria'yı dinle. Doğru cevabı seç.",
+   "metin": [
+    ["Lucas", "Hi, Valeria. Where are you from?", "Merhaba Valeria. Nerelisin?"],
+    ["Valeria", "I'm from Spain, but I live in Italy. And you?", "İspanyalıyım ama İtalya'da yaşıyorum. Ya sen?"],
+    ["Lucas", "I'm from Brazil. What is your favourite school club?", "Ben Brezilyalıyım. En sevdiğin okul kulübü hangisi?"],
+    ["Valeria", "It's art club. I like drawing pictures. Do you like singing songs? Are you in the music club?", "Resim kulübü. Resim çizmeyi severim. Sen şarkı söylemeyi sever misin? Müzik kulübünde misin?"],
+    ["Lucas", "No, I'm not. I'm in the folk dance club. I love dancing.", "Hayır, değilim. Halk dansları kulübündeyim. Dans etmeyi çok severim."],
+    ["Lucas", "We are planning to perform a dance show on Republic Day. It is in the conference hall.", "Cumhuriyet Bayramı'nda bir dans gösterisi yapmayı planlıyoruz. Gösteri konferans salonunda."],
+    ["Valeria", "Great! Our art club has an exhibition on that day, too. It is in the library. Come and visit our exhibition.", "Harika! Resim kulübümüzün de o gün bir sergisi var. Kütüphanede. Gel, sergimizi ziyaret et."],
+    ["Lucas", "Sure! See you, Valeria.", "Tabii! Görüşürüz Valeria."],
+    ["Valeria", "See you, Lucas. And remember, you mustn't run in the library!", "Görüşürüz Lucas. Ve unutma, kütüphanede koşmamalısın!"]
+   ],
+   "sorular": [
+    {"s": "Where is Valeria from?", "tr": "Valeria nereli?", "dogru": "She is from Spain.", "yanlis": ["She is from Brazil.", "She is from Italy."]},
+    {"s": "Lucas is in the ...", "tr": "Lucas ... kulübünde.", "dogru": "folk dance club.", "yanlis": ["music club.", "art club."]},
+    {"s": "Valeria likes ...", "tr": "Valeria ... sever.", "dogru": "drawing.", "yanlis": ["dancing.", "singing songs."]},
+    {"s": "Where is the dance show?", "tr": "Dans gösterisi nerede?", "dogru": "In the conference hall.", "yanlis": ["In the library.", "In the art club."]},
+    {"s": "What is the rule in the library?", "tr": "Kütüphanedeki kural ne?", "dogru": "You can't run.", "yanlis": ["You can't visit the exhibition.", "You can't draw pictures."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "What is your favourite school club?", "qtr": "En sevdiğin okul kulübü hangisi?", "frame": "My favourite school club is ___ .", "ex": "My favourite school club is chess club.", "extr": "En sevdiğim okul kulübü satranç kulübü.", "say": "may feyvırıt skuul klab iz çes klab"},
+   {"q": "Do you like reading books in your free time?", "qtr": "Boş zamanında kitap okumayı sever misin?", "frame": "Yes, I do. / No, I don't.", "ex": "Yes, I do.", "extr": "Evet, severim.", "say": "yes, ay du"},
+   {"q": "Who is your English teacher?", "qtr": "İngilizce öğretmenin kim?", "frame": "___ is my English teacher.", "ex": "Mr Adams is my English teacher.", "extr": "Mr Adams benim İngilizce öğretmenim.", "say": "mistır edımz iz may ingliş tiçır"},
+   {"q": "Who is your best friend?", "qtr": "En iyi arkadaşın kim?", "frame": "My best friend is ___ .", "ex": "My best friend is Mary.", "extr": "En iyi arkadaşım Mary.", "say": "may best frend iz meri"},
+   {"q": "Do you enjoy solving problems?", "qtr": "Problem çözmekten hoşlanır mısın?", "frame": "Yes, I do. / No, I don't.", "ex": "No, I don't.", "extr": "Hayır, hoşlanmam.", "say": "nou, ay dont"},
+   {"q": "What are the rules in your school?", "qtr": "Okulunda kurallar neler?", "frame": "You mustn't ___ .", "ex": "You mustn't run in the classroom.", "extr": "Sınıfta koşmamalısın.", "say": "yu masınt ran in dı klasrum"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "A bright, friendly school science lab. A male teacher in a long white lab coat stands at the front of the room. Some students stand at a long table and do a simple experiment with glass bottles. All the students wear white lab coats, gloves and goggles. The boys wear long-sleeved shirts and long trousers down to the ankles; one girl wears a simple headscarf and a long skirt. Everyone is smiling. Nothing scary.",
+    "model": {"q": "Are they in a science lab?", "qtr": "Fen laboratuvarındalar mı?", "a": "Yes, they are.", "atr": "Evet, öyleler.", "say": "yes, dey ar"},
+    "items": [
+     {"q": "Is there a teacher?", "qtr": "Bir öğretmen var mı?", "a": "Yes, there is.", "atr": "Evet, var.", "say": "yes, der iz"},
+     {"q": "Are the students wearing goggles?", "qtr": "Öğrenciler koruyucu gözlük takıyor mu?", "a": "Yes, they are.", "atr": "Evet, takıyorlar.", "say": "yes, dey ar"},
+     {"q": "Are they playing chess?", "qtr": "Satranç mı oynuyorlar?", "a": "No, they aren't.", "atr": "Hayır, oynamıyorlar.", "say": "nou, dey arınt"}
+    ]},
+   {"resim": "b2",
+    "istem": "A cheerful school music room. A boy sits on a chair and plays the guitar. Next to him, a girl plays the piano. Another girl wearing a simple headscarf stands and sings a song. The boy wears a long-sleeved shirt and long trousers down to the ankles; the girls wear long-sleeved tops and long skirts. Musical instruments on the shelves. Warm, happy faces.",
+    "model": {"q": "Is he playing the guitar?", "qtr": "Erkek çocuk gitar çalıyor mu?", "a": "Yes, he is.", "atr": "Evet, çalıyor.", "say": "yes, hi iz"},
+    "items": [
+     {"q": "Is he dancing?", "qtr": "Erkek çocuk dans ediyor mu?", "a": "No, he isn't.", "atr": "Hayır, etmiyor.", "say": "nou, hi izınt"},
+     {"q": "Is there a piano?", "qtr": "Piyano var mı?", "a": "Yes, there is.", "atr": "Evet, var.", "say": "yes, der iz"},
+     {"q": "Are they in the music club?", "qtr": "Müzik kulübündeler mi?", "a": "Yes, they are.", "atr": "Evet, öyleler.", "say": "yes, dey ar"}
+    ]}
+  ],
+  "C": [
+   {"s": "She (is / are) from Spain.", "a": "is", "tr": "O İspanyalı.", "say": "şi iz frım speyn"},
+   {"s": "You (must / mustn't) run in the lab.", "a": "mustn't", "tr": "Laboratuvarda koşmamalısın.", "say": "yu masınt ran in dı leb"},
+   {"s": "(Don't / Doesn't) shout in the library.", "a": "Don't", "tr": "Kütüphanede bağırma.", "say": "dont şaut in dı laybreri"},
+   {"s": "What is (you / your) favourite school club?", "a": "your", "tr": "En sevdiğin okul kulübü hangisi?", "say": "vat iz yor feyvırıt skuul klab"},
+   {"s": "I like (play / playing) the guitar.", "a": "playing", "tr": "Gitar çalmayı severim.", "say": "ay layk pleying dı gitar"},
+   {"s": "(Where / Who) is Mary from?", "a": "Where", "tr": "Mary nereli?", "say": "ver iz meri frım"},
+   {"s": "He is (an / a) coach.", "a": "a", "tr": "O bir antrenör.", "say": "hi iz ı kouç"},
+   {"s": "We (is / are) in the music club.", "a": "are", "tr": "Biz müzik kulübündeyiz.", "say": "vi ar in dı myuzik klab"}
+  ],
+  "D": {
+   "ad": "Yeni öğrenciyle tanışma",
+   "durum": "Lucas okuluna yeni gelen bir öğrenci. Seninle tanışıyor ve okul hakkında sorular soruyor. Lucas'ı dinle, sırası gelince sen konuş.",
+   "satirlar": [
+    {"k": "Lucas", "t": "Hi! I'm Lucas. I'm new at this school.", "tr": "Merhaba! Ben Lucas. Bu okulda yeniyim."},
+    {"k": "Sen", "ipucu": "Tanıştığına memnun olduğunu söyle.", "ex": "Nice to meet you, Lucas.", "extr": "Tanıştığımıza memnun oldum, Lucas.", "say": "nays tu mit yu, lukas"},
+    {"k": "Lucas", "t": "Nice to meet you, too. Excuse me, where is the science lab?", "tr": "Ben de memnun oldum. Affedersin, fen laboratuvarı nerede?"},
+    {"k": "Sen", "ipucu": "Aşağı katta olduğunu söyle.", "ex": "It's downstairs.", "extr": "Aşağı katta.", "say": "its daunsteırz"},
+    {"k": "Lucas", "t": "Thank you! What is your favourite school club?", "tr": "Teşekkürler! En sevdiğin okul kulübü hangisi?"},
+    {"k": "Sen", "ipucu": "En sevdiğin kulübü söyle.", "ex": "My favourite school club is drama club.", "extr": "En sevdiğim okul kulübü drama kulübü.", "say": "may feyvırıt skuul klab iz drama klab"},
+    {"k": "Lucas", "t": "Cool! What are the rules in the lab?", "tr": "Harika! Laboratuvarda kurallar neler?"},
+    {"k": "Sen", "ipucu": "Laboratuvarda koşmaması gerektiğini söyle.", "ex": "You mustn't run in the lab.", "extr": "Laboratuvarda koşmamalısın.", "say": "yu masınt ran in dı leb"},
+    {"k": "Lucas", "t": "OK. See you!", "tr": "Tamam. Görüşürüz!"},
+    {"k": "Sen", "ipucu": "Vedalaş.", "ex": "See you.", "extr": "Görüşürüz.", "say": "si yu"}
+   ]
+  }
+ }
+}

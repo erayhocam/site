@@ -1,0 +1,128 @@
+{
+ "kod": "6-5",
+ "sesler": {"Rosa": "af_heart", "Ryan": "am_puck", "Sam": "am_fenrir", "Susan": "af_bella", "Atlas": "am_fenrir"},
+ "anlatici": "bf_emma",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Dünkü müzik festivali",
+   "yonerge": "Listen to Rosa, Ryan and Sam. Complete the sentences with the words. There is an extra one.",
+   "yonergeTr": "Rosa'yı, Ryan'ı ve Sam'i dinle. Cümleleri kelimelerle tamamla. Bir kelime fazla.",
+   "metin": [
+    ["Rosa", "Hi, Ryan. How was the music festival yesterday?", "Merhaba Ryan. Dünkü müzik festivali nasıldı?"],
+    ["Ryan", "It was the best! My dad and his band were on the stage.", "Harikaydı! Babam ve grubu sahnedeydi."],
+    ["Sam", "What kind of music was there?", "Ne tür müzik vardı?"],
+    ["Ryan", "There were jazz, pop and rock songs. The audience was pleased with the musicians.", "Caz, pop ve rock şarkıları vardı. Seyirciler müzisyenlerden memnundu."],
+    ["Rosa", "Where were you, Sam? You weren't at the festival.", "Sen neredeydin, Sam? Festivalde değildin."],
+    ["Sam", "I was at the theatre with my family. There was a lot of traffic yesterday, wasn't there?", "Ailemle tiyatrodaydım. Dün çok trafik vardı, değil mi?"],
+    ["Ryan", "Yes. Public transport was crowded because of the festival. There was no parking.", "Evet. Festival yüzünden toplu taşıma kalabalıktı. Park yeri yoktu."],
+    ["Rosa", "I was on my bike, so I wasn't late.", "Ben bisikletimleydim, o yüzden geç kalmadım."],
+    ["Sam", "You are lucky, Rosa! I plan to go to the next festival on my bike, too.", "Şanslısın Rosa! Ben de bir sonraki festivale bisikletimle gitmeyi planlıyorum."]
+   ],
+   "kutu": ["stage", "jazz", "pleased", "theatre", "crowded", "bike", "tram"],
+   "maddeler": [
+    ["Ryan: My dad and his band were on the ___ .", "stage"],
+    ["Ryan: There were ___ , pop and rock songs.", "jazz"],
+    ["Ryan: The audience was ___ with the musicians.", "pleased"],
+    ["Sam: I was at the ___ with my family.", "theatre"],
+    ["Ryan: Public transport was ___ because of the festival.", "crowded"],
+    ["Rosa: I was on my ___ , so I wasn't late.", "bike"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Mahalledeki sanat festivali",
+   "yonerge": "Listen to Rosa and complete the sentences.",
+   "yonergeTr": "Rosa'yı dinle ve cümleleri tamamla.",
+   "metin": [
+    ["Rosa", "Hi, I'm Rosa. Yesterday, there was an art festival in my neighbourhood.", "Merhaba, ben Rosa. Dün mahallemde bir sanat festivali vardı."],
+    ["Rosa", "It was in the park, next to the library.", "Parktaydı, kütüphanenin yanında."],
+    ["Rosa", "The artists were talented, and their paintings were amazing.", "Sanatçılar yetenekliydi ve resimleri harikaydı."],
+    ["Rosa", "I always prefer going everywhere on foot, but yesterday it was rainy, so I was on the tram.", "Her yere yürüyerek gitmeyi tercih ederim ama dün yağmurluydu, bu yüzden tramvaydaydım."],
+    ["Rosa", "The tram was crowded, and the festival area was full of people.", "Tramvay kalabalıktı ve festival alanı insanlarla doluydu."],
+    ["Rosa", "I enjoy seeing different artworks. I plan to attend the next festival with my sister.", "Farklı sanat eserleri görmekten keyif alırım. Bir sonraki festivale kız kardeşimle katılmayı planlıyorum."]
+   ],
+   "maddeler": [
+    ["Yesterday, there was an ___ festival in my neighbourhood.", "art", ["arts"]],
+    ["It was in the park, next to the ___ .", "library"],
+    ["The artists were ___ .", "talented"],
+    ["Yesterday, I was on the ___ .", "tram"],
+    ["I plan to attend the next festival with my ___ .", "sister"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Spor festivali",
+   "yonerge": "Listen to Susan and Atlas. Choose the correct answer.",
+   "yonergeTr": "Susan ve Atlas'ı dinle. Doğru cevabı seç.",
+   "metin": [
+    ["Atlas", "Hi, Susan. Where were you on Saturday? You weren't at the sports festival.", "Merhaba Susan. Cumartesi neredeydin? Spor festivalinde değildin."],
+    ["Susan", "I was at my grandparents' house. How was the festival?", "Büyükannemlerin evindeydim. Festival nasıldı?"],
+    ["Atlas", "It was amazing! Our school team was the best. The teams were happy with their medals.", "Harikaydı! Okul takımımız en iyisiydi. Takımlar madalyalarından mutluydu."],
+    ["Susan", "Great! Were you on the bus?", "Harika! Otobüste miydin?"],
+    ["Atlas", "No, I wasn't. My dad and I were in the car, but we were stuck in a traffic jam.", "Hayır. Babamla arabadaydık ama trafik sıkışıklığına takıldık."],
+    ["Susan", "Oh no! Were you late?", "Eyvah! Geç kaldınız mı?"],
+    ["Atlas", "Yes, a bit. But the music after the festival was great. Local musicians performed pop and rock songs.", "Evet, biraz. Ama festivalden sonraki müzik harikaydı. Yerel müzisyenler pop ve rock şarkıları çaldı."],
+    ["Susan", "I like listening to pop music. I plan to go to the next festival with you!", "Pop müzik dinlemeyi severim. Bir sonraki festivale seninle gitmeyi planlıyorum!"],
+    ["Atlas", "Perfect!", "Mükemmel!"]
+   ],
+   "sorular": [
+    {"s": "Where was Susan on Saturday?", "tr": "Susan cumartesi neredeydi?", "dogru": "At her grandparents' house.", "yanlis": ["At the sports festival.", "On the bus."]},
+    {"s": "How was the sports festival?", "tr": "Spor festivali nasıldı?", "dogru": "It was great.", "yanlis": ["It was boring.", "It was sad."]},
+    {"s": "Why was Atlas late?", "tr": "Atlas neden geç kaldı?", "dogru": "There was a traffic jam.", "yanlis": ["The bus was crowded.", "The festival was late."]},
+    {"s": "Who was in the car with Atlas?", "tr": "Arabada Atlas'la birlikte kim vardı?", "dogru": "His dad.", "yanlis": ["Susan.", "His grandparents."]},
+    {"s": "What does Susan plan to do?", "tr": "Susan ne yapmayı planlıyor?", "dogru": "She plans to go to the next festival with Atlas.", "yanlis": ["She plans to listen to rock songs at home.", "She plans to visit her grandparents."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "What kind of festivals do you like?", "qtr": "Ne tür festivalleri seversin?", "frame": "I like ___ festivals.", "ex": "I like music festivals.", "extr": "Müzik festivallerini severim.", "say": "ay layk myuzik festivılz"},
+   {"q": "How do you come to school every day?", "qtr": "Her gün okula nasıl gelirsin?", "frame": "I come to school ___ .", "ex": "I come to school on foot.", "extr": "Okula yürüyerek gelirim.", "say": "ay kam tu skuul on fut"},
+   {"q": "Where were you yesterday afternoon?", "qtr": "Dün öğleden sonra neredeydin?", "frame": "I was ___ .", "ex": "I was at home.", "extr": "Evdeydim.", "say": "ay voz et houm"},
+   {"q": "What kind of music do you like?", "qtr": "Ne tür müzik seversin?", "frame": "I like ___ music.", "ex": "I like pop music.", "extr": "Pop müziği severim.", "say": "ay layk pop myuzik"},
+   {"q": "Do you enjoy riding a bike?", "qtr": "Bisiklete binmekten hoşlanır mısın?", "frame": "Yes, I do. / No, I don't.", "ex": "Yes, I do. I enjoy riding my bike.", "extr": "Evet. Bisikletime binmekten hoşlanırım.", "say": "yes, ay du. ay incoy raydiŋ may bayk"},
+   {"q": "Was it rainy yesterday?", "qtr": "Dün yağmurlu muydu?", "frame": "Yes, it was. / No, it wasn't.", "ex": "No, it wasn't.", "extr": "Hayır, değildi.", "say": "nou, it vozınt"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "A sunny city street. A big red city bus stands at a bus stop, and some people wait at the bus stop. On the road, a boy of about twelve in a long-sleeved shirt and long trousers rides his bike. Blue sky, bright daylight, friendly neighbourhood.",
+    "model": {"q": "Where is the bus?", "qtr": "Otobüs nerede?", "a": "It is at the bus stop.", "atr": "Otobüs durağında.", "say": "it iz et dı bas stop"},
+    "items": [
+     {"q": "Is the boy riding a bike?", "qtr": "Çocuk bisiklete biniyor mu?", "a": "Yes, he is.", "atr": "Evet, biniyor.", "say": "yes, hi iz"},
+     {"q": "Are the people waiting at the bus stop?", "qtr": "İnsanlar otobüs durağında bekliyor mu?", "a": "Yes, they are.", "atr": "Evet, bekliyorlar.", "say": "yes, dey ar"},
+     {"q": "Is it rainy?", "qtr": "Hava yağmurlu mu?", "a": "No, it isn't.", "atr": "Hayır, değil.", "say": "nou, it izınt"}
+    ]},
+   {"resim": "b2",
+    "istem": "An outdoor music festival in a city park in the afternoon. A band of musicians in long-sleeved shirts and long trousers plays guitars and drums on a stage. The audience sits on the green grass in front of the stage, clapping and smiling. Families and children in modest long clothes, some women wearing simple headscarves.",
+    "model": {"q": "What are the musicians doing?", "qtr": "Müzisyenler ne yapıyor?", "a": "They are performing on the stage.", "atr": "Sahnede çalıyorlar.", "say": "dey ar pırformiŋ on dı steyc"},
+    "items": [
+     {"q": "Are the people sitting on the grass?", "qtr": "İnsanlar çimlerde mi oturuyor?", "a": "Yes, they are.", "atr": "Evet, oturuyorlar.", "say": "yes, dey ar"},
+     {"q": "Is there an audience?", "qtr": "Seyirci var mı?", "a": "Yes, there is.", "atr": "Evet, var.", "say": "yes, der iz"},
+     {"q": "Is it a sports festival?", "qtr": "Bu bir spor festivali mi?", "a": "No, it isn't. It is a music festival.", "atr": "Hayır, değil. Bir müzik festivali.", "say": "nou, it izınt. it iz ı myuzik festivıl"}
+    ]}
+  ],
+  "C": [
+   {"s": "The festival (were / was) amazing, wasn't it?", "a": "was", "tr": "Festival harikaydı, değil mi?", "say": "dı festivıl voz ımeyziŋ, vozınt it"},
+   {"s": "The artworks were creative, (weren't / wasn't) they?", "a": "weren't", "tr": "Sanat eserleri yaratıcıydı, değil mi?", "say": "di artvörks vör kriyeytiv, vörınt dey"},
+   {"s": "I enjoy (to listen / listening) to rock music.", "a": "listening", "tr": "Rock müzik dinlemekten keyif alırım.", "say": "ay incoy lisıniŋ tu rok myuzik"},
+   {"s": "I plan (to attend / attending) the next event.", "a": "to attend", "tr": "Bir sonraki etkinliğe katılmayı planlıyorum.", "say": "ay plen tu ıtend dı nekst ivent"},
+   {"s": "There (was / were) no parking yesterday.", "a": "was", "tr": "Dün park yeri yoktu.", "say": "der voz nou parkiŋ yestırdey"},
+   {"s": "My sister and I (was / were) at the concert.", "a": "were", "tr": "Kız kardeşim ve ben konserdeydik.", "say": "may sistır end ay vör et dı konsırt"},
+   {"s": "Look! The bus is (on / at) the bus stop.", "a": "at", "tr": "Bak! Otobüs durakta.", "say": "luk! dı bas iz et dı bas stop"},
+   {"s": "Public transport was crowded (because of / because) the rain.", "a": "because of", "tr": "Yağmur yüzünden toplu taşıma kalabalıktı.", "say": "pablik trensport voz kraudıd bikoz ov dı reyn"}
+  ],
+  "D": {
+   "ad": "Festival sohbeti",
+   "durum": "Ryan mahallendeki arkadaşın. Dün nerede olduğunu soruyor ve seni bir festivale çağırıyor. Ryan'ı dinle, sırası gelince sen konuş.",
+   "satirlar": [
+    {"k": "Ryan", "t": "Hi! Where were you yesterday?", "tr": "Merhaba! Dün neredeydin?"},
+    {"k": "Sen", "ipucu": "Dün nerede olduğunu söyle (ör. müzik festivalindeydim).", "ex": "I was at the music festival.", "extr": "Müzik festivalindeydim.", "say": "ay voz et dı myuzik festivıl"},
+    {"k": "Ryan", "t": "Wow! How was it?", "tr": "Vay! Nasıldı?"},
+    {"k": "Sen", "ipucu": "Nasıl olduğunu anlat.", "ex": "It was amazing. The musicians were great.", "extr": "Harikaydı. Müzisyenler çok iyiydi.", "say": "it voz ımeyziŋ. dı myuzişınz vör greyt"},
+    {"k": "Ryan", "t": "Was public transport crowded?", "tr": "Toplu taşıma kalabalık mıydı?"},
+    {"k": "Sen", "ipucu": "Cevap ver ve trafiği anlat.", "ex": "Yes, it was. There was a lot of traffic.", "extr": "Evet, kalabalıktı. Çok trafik vardı.", "say": "yes, it voz. der voz ı lot ov trefik"},
+    {"k": "Ryan", "t": "I plan to go to the jazz festival next week. Can you come with me?", "tr": "Gelecek hafta caz festivaline gitmeyi planlıyorum. Benimle gelebilir misin?"},
+    {"k": "Sen", "ipucu": "Kabul et (ör. Tabii! Ben de varım!).", "ex": "Sure! Count me in!", "extr": "Tabii! Ben de varım!", "say": "şuır! kaunt mi in"},
+    {"k": "Ryan", "t": "Great! See you next week!", "tr": "Harika! Gelecek hafta görüşürüz!"}
+   ]
+  }
+ }
+}

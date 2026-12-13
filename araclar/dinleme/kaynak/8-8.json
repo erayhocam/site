@@ -1,0 +1,131 @@
+{
+ "kod": "8-8",
+ "sesler": {"Mum": "bf_emma", "Jill": "af_heart", "Mike": "am_puck", "Emily": "af_bella", "Tony": "am_fenrir", "Angie": "af_heart"},
+ "anlatici": "am_michael",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Annenin yapılacaklar listesi",
+   "yonerge": "Listen to Mum, Jill and Mike. Fill in the blanks with the correct words. One word is extra.",
+   "yonergeTr": "Anneyi, Jill'i ve Mike'ı dinle. Boşlukları doğru kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    ["Mum", "Good morning, kids. I'm going to visit my parents on the weekend, so I prepared a to-do list for you.", "Günaydın çocuklar. Hafta sonu annemle babamı ziyaret edeceğim, bu yüzden size bir yapılacaklar listesi hazırladım."],
+    ["Jill", "Okay, Mum. What are our responsibilities?", "Tamam anne. Görevlerimiz neler?"],
+    ["Mum", "Jill, you're responsible for doing the laundry and washing the dishes.", "Jill, çamaşırları yıkamak ve bulaşıkları yıkamak senin sorumluluğunda."],
+    ["Jill", "I don't mind doing the laundry, but I hate washing the dishes.", "Çamaşır yıkamaya aldırmam ama bulaşık yıkamaktan nefret ederim."],
+    ["Mum", "Sorry, honey, but you must do it. Mike, you're in charge of dusting the furniture.", "Üzgünüm tatlım ama yapmak zorundasın. Mike, mobilyaların tozunu almak senin görevin."],
+    ["Mike", "Do I have to mop the floor, too?", "Yeri de silmek zorunda mıyım?"],
+    ["Mum", "Yes, you do. And don't forget to take out the garbage every evening.", "Evet, zorundasın. Ve her akşam çöpü çıkarmayı unutma."],
+    ["Mike", "Okay. Who's going to walk the dog?", "Tamam. Köpeği kim gezdirecek?"],
+    ["Mum", "Your dad. He'll also do the shopping.", "Baban. Alışverişi de o yapacak."],
+    ["Jill", "Don't get worried about us, Mum. Have a nice trip.", "Bizim için endişelenme anne. İyi yolculuklar."],
+    ["Mum", "Thanks, kids.", "Teşekkürler çocuklar."]
+   ],
+   "kutu": ["list", "laundry", "dishes", "furniture", "floor", "garbage", "carpets"],
+   "maddeler": [
+    ["Mum: I prepared a to-do ___ for you.", "list"],
+    ["Mum: Jill, you're responsible for doing the ___ .", "laundry"],
+    ["Jill: I hate washing the ___ .", "dishes"],
+    ["Mum: Mike, you're in charge of dusting the ___ .", "furniture"],
+    ["Mike: Do I have to mop the ___ , too?", "floor"],
+    ["Mum: Don't forget to take out the ___ every evening.", "garbage"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Emily'nin ev işleri",
+   "yonerge": "Listen to Emily. Fill in the blanks.",
+   "yonergeTr": "Emily'yi dinle. Boşlukları doldur.",
+   "metin": [
+    ["Emily", "Hi! I'm Emily. In my family, everyone has to do some household chores.", "Merhaba! Ben Emily. Ailemde herkes bazı ev işlerini yapmak zorunda."],
+    ["Emily", "I'm responsible for setting the table and loading the dishwasher.", "Sofrayı kurmak ve bulaşık makinesini doldurmak benim sorumluluğumda."],
+    ["Emily", "I must also make my bed every morning.", "Ayrıca her sabah yatağımı toplamak zorundayım."],
+    ["Emily", "My brother is in charge of walking the dog.", "Ağabeyim köpeği gezdirmekten sorumlu."],
+    ["Emily", "He also has to vacuum the carpets, and he hates doing it.", "Ayrıca halıları süpürmek zorunda ve bunu yapmaktan nefret ediyor."],
+    ["Emily", "My dad does the ironing, and my mum cooks the meals.", "Babam ütü yapar, annem de yemekleri pişirir."],
+    ["Emily", "We share the responsibilities because we are a family.", "Sorumlulukları paylaşırız çünkü biz bir aileyiz."]
+   ],
+   "maddeler": [
+    ["I'm responsible for setting the table and loading the ___ .", "dishwasher"],
+    ["I must also make my ___ every morning.", "bed"],
+    ["My brother is in charge of walking the ___ .", "dog"],
+    ["He also has to vacuum the ___ , and he hates doing it.", "carpets", ["carpet"]],
+    ["My dad does the ___ , and my mum cooks the meals.", "ironing"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Tony'nin ev işleri",
+   "yonerge": "Listen to Tony and Angie. Choose the correct answer.",
+   "yonergeTr": "Tony'yi ve Angie'yi dinle. Doğru cevabı seç.",
+   "metin": [
+    ["Angie", "Hi, Tony. Do you want to go to the cinema this afternoon?", "Merhaba Tony. Bu öğleden sonra sinemaya gitmek ister misin?"],
+    ["Tony", "I'm sorry, but I can't. I have to do some chores at home.", "Üzgünüm ama gelemem. Evde bazı işler yapmak zorundayım."],
+    ["Angie", "What are you responsible for?", "Neden sorumlusun?"],
+    ["Tony", "I must tidy up my room and take the garbage out. I also have to feed the cat.", "Odamı toplamalı ve çöpü çıkarmalıyım. Ayrıca kediyi beslemek zorundayım."],
+    ["Angie", "Do you like doing chores?", "Ev işi yapmayı sever misin?"],
+    ["Tony", "I don't mind feeding the cat, but I hate tidying up my room. It's always a mess.", "Kediyi beslemeye aldırmam ama odamı toplamaktan nefret ederim. Her zaman dağınık."],
+    ["Angie", "I share my room with my sister. She never helps me, so I do everything.", "Ben odamı kız kardeşimle paylaşıyorum. Bana hiç yardım etmiyor, bu yüzden her şeyi ben yapıyorum."],
+    ["Tony", "Why don't you tell your mum?", "Neden annene söylemiyorsun?"],
+    ["Angie", "I did, and now we tidy it together on Saturdays.", "Söyledim, şimdi cumartesileri birlikte topluyoruz."],
+    ["Tony", "Good idea. Let's go to the cinema tomorrow, then.", "İyi fikir. O zaman yarın sinemaya gidelim."]
+   ],
+   "sorular": [
+    {"s": "Why can't Tony go to the cinema this afternoon?", "tr": "Tony bu öğleden sonra neden sinemaya gidemiyor?", "dogru": "He is busy with housework.", "yanlis": ["He has to help his sister.", "He doesn't like films."]},
+    {"s": "What does Tony hate doing?", "tr": "Tony ne yapmaktan nefret ediyor?", "dogru": "Cleaning his room.", "yanlis": ["Feeding the cat.", "Going to the cinema."]},
+    {"s": "Who never helps Angie?", "tr": "Angie'ye kim hiç yardım etmiyor?", "dogru": "Her sister.", "yanlis": ["Her mum.", "Tony."]},
+    {"s": "What do Angie and her sister do on Saturdays?", "tr": "Angie ve kız kardeşi cumartesileri ne yapıyor?", "dogru": "They clean their room together.", "yanlis": ["They go to the cinema.", "They feed the cat."]},
+    {"s": "When will Tony and Angie go to the cinema?", "tr": "Tony ve Angie sinemaya ne zaman gidecek?", "dogru": "Tomorrow.", "yanlis": ["This afternoon.", "On Saturday."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "Do you have to help your parents in housework?", "qtr": "Ev işlerinde anne babana yardım etmek zorunda mısın?", "frame": "Yes, I do. / No, I don't.", "ex": "Yes, I do.", "extr": "Evet, zorundayım.", "say": "yes, ay du"},
+   {"q": "What are you responsible for doing at home?", "qtr": "Evde neyi yapmaktan sorumlusun?", "frame": "I'm responsible for ___.", "ex": "I'm responsible for setting the table.", "extr": "Sofrayı kurmaktan sorumluyum.", "say": "aym risponsıbıl for setiŋ dı teybıl"},
+   {"q": "Which chores do you like doing?", "qtr": "Hangi ev işlerini yapmayı seversin?", "frame": "I like ___.", "ex": "I like walking the dog.", "extr": "Köpeği gezdirmeyi severim.", "say": "ay layk vokiŋ dı dog"},
+   {"q": "Which chores do you hate doing?", "qtr": "Hangi ev işlerini yapmaktan nefret edersin?", "frame": "I hate ___.", "ex": "I hate washing the dishes.", "extr": "Bulaşık yıkamaktan nefret ederim.", "say": "ay heyt voşiŋ dı dişız"},
+   {"q": "How often do you make your bed?", "qtr": "Yatağını ne sıklıkla toplarsın?", "frame": "I ___ make my bed.", "ex": "I always make my bed.", "extr": "Yatağımı her zaman toplarım.", "say": "ay olveyz meyk may bed"},
+   {"q": "Should children help their parents?", "qtr": "Çocuklar anne babalarına yardım etmeli mi?", "frame": "Yes, they should. / No, they shouldn't.", "ex": "Yes, they should.", "extr": "Evet, etmeliler.", "say": "yes, dey şud"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "A smiling teenage boy of about fourteen vacuums a carpet with a vacuum cleaner in a bright living room at home. He wears a long-sleeved shirt and long trousers down to the ankles.",
+    "model": {"q": "What is the boy doing?", "qtr": "Çocuk ne yapıyor?", "a": "He is vacuuming the carpet.", "atr": "Halıyı süpürüyor.", "say": "hi iz vekyumiŋ dı karpıt"},
+    "items": [
+     {"q": "Is he at home?", "qtr": "Evde mi?", "a": "Yes, he is.", "atr": "Evet, evde.", "say": "yes, hi iz"},
+     {"q": "Is he washing the dishes?", "qtr": "Bulaşık mı yıkıyor?", "a": "No, he isn't.", "atr": "Hayır, yıkamıyor.", "say": "nou, hi izınt"},
+     {"q": "Is he happy?", "qtr": "Mutlu mu?", "a": "Yes, he is.", "atr": "Evet, mutlu.", "say": "yes, hi iz"}
+    ]},
+   {"resim": "b2",
+    "istem": "A smiling teenage girl of about fourteen sets the dining table at home. She puts white plates and glasses on the table. She is wearing a simple headscarf, a long-sleeved top and a long skirt.",
+    "model": {"q": "What is the girl doing?", "qtr": "Kız ne yapıyor?", "a": "She is setting the table.", "atr": "Sofrayı kuruyor.", "say": "şi iz setiŋ dı teybıl"},
+    "items": [
+     {"q": "Are there plates on the table?", "qtr": "Masada tabaklar var mı?", "a": "Yes, there are.", "atr": "Evet, var.", "say": "yes, der ar"},
+     {"q": "Is she mopping the floor?", "qtr": "Yeri mi siliyor?", "a": "No, she isn't.", "atr": "Hayır, silmiyor.", "say": "nou, şi izınt"},
+     {"q": "Is she happy?", "qtr": "Mutlu mu?", "a": "Yes, she is.", "atr": "Evet, mutlu.", "say": "yes, şi iz"}
+    ]}
+  ],
+  "C": [
+   {"s": "I'm responsible (of / for) setting the table.", "a": "for", "tr": "Sofrayı kurmaktan sorumluyum.", "say": "aym risponsıbıl for setiŋ dı teybıl"},
+   {"s": "He is in charge (of / for) feeding the cat.", "a": "of", "tr": "Kediyi beslemekten o sorumlu.", "say": "hi iz in çarc ov fidiŋ dı ket"},
+   {"s": "I (has / have) to tidy up my room.", "a": "have", "tr": "Odamı toplamak zorundayım.", "say": "ay hev tu taydi ap may rum"},
+   {"s": "My brother (must / musts) take out the garbage.", "a": "must", "tr": "Ağabeyim çöpü çıkarmak zorunda.", "say": "may bradır mast teyk aut dı garbic"},
+   {"s": "She doesn't mind (do / doing) the laundry.", "a": "doing", "tr": "Çamaşır yıkamaya aldırmaz.", "say": "şi dazınt maynd duiŋ dı londri"},
+   {"s": "(Do / Does) you have to help your parents?", "a": "Do", "tr": "Anne babana yardım etmek zorunda mısın?", "say": "du yu hev tu help yor perınts"},
+   {"s": "We should (respects / respect) elders.", "a": "respect", "tr": "Büyüklere saygı göstermeliyiz.", "say": "vi şud rispekt eldırz"},
+   {"s": "I don't like (mopping / mop) the floor.", "a": "mopping", "tr": "Yeri silmeyi sevmem.", "say": "ay dont layk mapiŋ dı flor"}
+  ],
+  "D": {
+   "ad": "Annenin istekleri",
+   "durum": "Annen senden evde bazı işler istiyor. Anneni dinle, sırası gelince sen konuş.",
+   "satirlar": [
+    {"k": "Mum", "t": "Honey, your room is a mess. Can you tidy it up?", "tr": "Tatlım, odan çok dağınık. Toplayabilir misin?"},
+    {"k": "Sen", "ipucu": "Özür dile; ödevini bitirince toplayacağına söz ver.", "ex": "Sorry, Mum. I promise I'll tidy it when I finish my homework.", "extr": "Özür dilerim anne. Ödevimi bitirince toplayacağıma söz veriyorum.", "say": "sori, mam. ay pramis ayl taydi it ven ay finiş may houmvörk"},
+    {"k": "Mum", "t": "Okay. And you're responsible for setting the table this evening.", "tr": "Tamam. Bir de bu akşam sofrayı kurmak senin sorumluluğunda."},
+    {"k": "Sen", "ipucu": "Kabul et ve sofrayı kurmayı sevdiğini söyle.", "ex": "Okay. I like setting the table.", "extr": "Tamam. Sofrayı kurmayı severim.", "say": "oukey. ay layk setiŋ dı teybıl"},
+    {"k": "Mum", "t": "Great. Do you have to walk the dog, too?", "tr": "Harika. Köpeği de gezdirmek zorunda mısın?"},
+    {"k": "Sen", "ipucu": "Hayır de; köpeği gezdirmenin kardeşinin görevi olduğunu söyle.", "ex": "No, I don't. My brother is in charge of walking the dog.", "extr": "Hayır. Köpeği gezdirmek ağabeyimin görevi.", "say": "nou, ay dont. may bradır iz in çarc ov vokiŋ dı dog"},
+    {"k": "Mum", "t": "You're right. Thank you, honey.", "tr": "Haklısın. Teşekkür ederim, tatlım."},
+    {"k": "Sen", "ipucu": "Rica et.", "ex": "You're welcome, Mum.", "extr": "Rica ederim, anne.", "say": "yor velkım, mam"}
+   ]
+  }
+ }
+}

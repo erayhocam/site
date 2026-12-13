@@ -1,0 +1,128 @@
+{
+ "kod": "8-1",
+ "sesler": {"Kate": "af_heart", "Tom": "am_puck", "Emma": "af_bella", "Jane": "af_heart", "Will": "am_fenrir", "Laura": "af_bella"},
+ "anlatici": "bf_emma",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Kate'in pizza partisi",
+   "yonerge": "Listen to Kate and Tom. Fill in the blanks with the correct words. One word is extra.",
+   "yonergeTr": "Kate'i ve Tom'u dinle. Boşlukları doğru kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    ["Kate", "Hi, Tom! How is it going?", "Merhaba Tom! Nasıl gidiyor?"],
+    ["Tom", "I'm okay, thanks.", "İyiyim, teşekkürler."],
+    ["Kate", "I'm giving a pizza party on Saturday. Would you like to come over?", "Cumartesi bir pizza partisi veriyorum. Bize gelmek ister misin?"],
+    ["Tom", "I'd love to, but I'm sorry, I can't. I have a tennis match on Saturday.", "Çok isterim ama üzgünüm, gelemem. Cumartesi tenis maçım var."],
+    ["Kate", "Oh, that's a good excuse. What about Sunday?", "Aa, bu iyi bir mazeret. Peki pazar?"],
+    ["Tom", "Sure, it sounds great. I have nothing to do on Sunday.", "Tabii, harika olur. Pazar günü yapacak hiçbir şeyim yok."],
+    ["Kate", "Great! I'll text Emma and invite her, too.", "Harika! Emma'ya mesaj atıp onu da davet edeceğim."],
+    ["Tom", "Yeah, why not. Will there be chocolate cake at the party?", "Evet, neden olmasın. Partide çikolatalı kek olacak mı?"],
+    ["Kate", "Yes, I'll prepare the snacks for the guests.", "Evet, misafirler için atıştırmalıkları ben hazırlayacağım."],
+    ["Tom", "Chocolate cake is yummy! See you on Sunday.", "Çikolatalı kek çok lezzetli! Pazar günü görüşürüz."],
+    ["Kate", "See you. Bye for now.", "Görüşürüz. Şimdilik hoşça kal."]
+   ],
+   "kutu": ["party", "match", "excuse", "nothing", "text", "yummy", "stuffed"],
+   "maddeler": [
+    ["Kate: I'm giving a pizza ___ on Saturday.", "party"],
+    ["Tom: I have a tennis ___ on Saturday.", "match"],
+    ["Kate: Oh, that's a good ___ .", "excuse"],
+    ["Tom: I have ___ to do on Sunday.", "nothing"],
+    ["Kate: I'll ___ Emma and invite her, too.", "text"],
+    ["Tom: Chocolate cake is ___ !", "yummy"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Emma'nın en iyi arkadaşı",
+   "yonerge": "Listen to Emma. Fill in the blanks.",
+   "yonergeTr": "Emma'yı dinle. Boşlukları doldur.",
+   "metin": [
+    ["Emma", "Hi, I'm Emma. My best friend is Laura.", "Merhaba, ben Emma. En iyi arkadaşım Laura."],
+    ["Emma", "We became friends at primary school.", "İlkokulda arkadaş olduk."],
+    ["Emma", "She is very honest, and I trust her a lot.", "Çok dürüsttür ve ona çok güvenirim."],
+    ["Emma", "We share a lot of interests, so we always enjoy spending time together.", "Birçok ilgi alanımız ortak, bu yüzden birlikte vakit geçirmekten hep keyif alırız."],
+    ["Emma", "Laura is outgoing, but I'm not. She has a lot of friends.", "Laura dışa dönüktür ama ben değilim. Onun bir sürü arkadaşı var."],
+    ["Emma", "She likes doing sports, and I'm interested in art.", "O spor yapmayı sever, ben ise sanatla ilgilenirim."],
+    ["Emma", "We always support each other. She is like a sister to me.", "Her zaman birbirimize destek oluruz. O benim için bir kız kardeş gibi."]
+   ],
+   "maddeler": [
+    ["We became friends at ___ school.", "primary"],
+    ["She is very ___ , and I trust her a lot.", "honest"],
+    ["We share a lot of ___ .", "interests"],
+    ["Laura is ___ , but I'm not.", "outgoing"],
+    ["She likes doing ___ , and I'm interested in art.", "sports", ["sport"]]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Sinemaya ne zaman?",
+   "yonerge": "Listen to Jane and Will. Choose the correct answer.",
+   "yonergeTr": "Jane'i ve Will'i dinle. Doğru cevabı seç.",
+   "metin": [
+    ["Jane", "Hi, Will. How about going to the cinema tomorrow evening?", "Merhaba Will. Yarın akşam sinemaya gitmeye ne dersin?"],
+    ["Will", "I'm sorry, but I can't. I have to help my brother do his project.", "Üzgünüm ama gelemem. Kardeşime projesinde yardım etmek zorundayım."],
+    ["Jane", "I see. What about Saturday?", "Anlıyorum. Peki cumartesi?"],
+    ["Will", "I'd love to, but I'm visiting my grandparents on Saturday. How about Sunday?", "Çok isterim ama cumartesi büyükanne ve büyükbabamı ziyaret ediyorum. Pazara ne dersin?"],
+    ["Jane", "Sure, it sounds awesome. Let's meet in front of the cinema at seven o'clock.", "Tabii, harika olur. Saat yedide sinemanın önünde buluşalım."],
+    ["Will", "Okay. I'll call Robert, too. He loves films.", "Tamam. Robert'ı da arayacağım. O filmlere bayılır."],
+    ["Jane", "Great idea! See you on Sunday.", "Harika fikir! Pazar günü görüşürüz."]
+   ],
+   "sorular": [
+    {"s": "Why can't Will go to the cinema tomorrow evening?", "tr": "Will neden yarın akşam sinemaya gidemiyor?", "dogru": "His brother needs his help.", "yanlis": ["He is visiting his grandparents.", "He doesn't like films."]},
+    {"s": "What is Will doing on Saturday?", "tr": "Will cumartesi ne yapıyor?", "dogru": "He is visiting his family.", "yanlis": ["He is going to the cinema.", "He is helping his brother."]},
+    {"s": "When are Jane and Will going to the cinema?", "tr": "Jane ve Will sinemaya ne zaman gidiyor?", "dogru": "On Sunday.", "yanlis": ["Tomorrow evening.", "On Saturday."]},
+    {"s": "Where are Jane and Will meeting?", "tr": "Jane ve Will nerede buluşuyor?", "dogru": "In front of the cinema.", "yanlis": ["At Will's house.", "At Robert's house."]},
+    {"s": "Will is going to ...", "tr": "Will ... .", "dogru": "call a friend.", "yanlis": ["text his brother.", "visit Robert."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "Who is your best friend?", "qtr": "En iyi arkadaşın kim?", "frame": "My best friend is ___.", "ex": "My best friend is my cousin.", "extr": "En iyi arkadaşım kuzenim.", "say": "may best frend iz may kazın"},
+   {"q": "How can you describe your best friend?", "qtr": "En iyi arkadaşını nasıl tarif edersin?", "frame": "He is ___. / She is ___.", "ex": "She is honest and funny.", "extr": "O dürüst ve komik.", "say": "şi iz onıst end fani"},
+   {"q": "Which activities do you like doing with your friends?", "qtr": "Arkadaşlarınla hangi etkinlikleri yapmayı seversin?", "frame": "I like ___ with my friends.", "ex": "I like playing online games with my friends.", "extr": "Arkadaşlarımla çevrim içi oyun oynamayı severim.", "say": "ay layk pleyiŋ onlayn geymz vid may frendz"},
+   {"q": "Would you like to come over this weekend?", "qtr": "Bu hafta sonu bize gelmek ister misin?", "frame": "Yes, I'd love to. / I'm sorry, but I can't.", "ex": "I'm sorry, but I can't. I'm visiting my aunt.", "extr": "Üzgünüm ama gelemem. Teyzemi ziyaret ediyorum.", "say": "aym sori, bat ay kent. aym vizitiŋ may ant"},
+   {"q": "What does friendship mean to you?", "qtr": "Arkadaşlık senin için ne anlama geliyor?", "frame": "Friendship means ___ to me.", "ex": "Friendship means trust to me.", "extr": "Arkadaşlık benim için güven demek.", "say": "frendşip minz trast tu mi"},
+   {"q": "Would you like some chocolate cake?", "qtr": "Biraz çikolatalı kek ister misin?", "frame": "Yes, I'd love some. / No, thanks. I'm full.", "ex": "No, thanks. I'm full.", "extr": "Hayır, teşekkürler. Tokum.", "say": "nou, tenks. aym ful"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "A bright living room at home. Four smiling teenage friends of about fourteen sit around a low table and eat pizza together at a small party. A big chocolate cake stands on the table next to the pizza. The boys wear long-sleeved shirts and long trousers down to the ankles; the girls wear long-sleeved tops and long skirts or long trousers, and one girl is wearing a simple headscarf.",
+    "model": {"q": "What are they doing?", "qtr": "Ne yapıyorlar?", "a": "They are having a pizza party.", "atr": "Pizza partisi yapıyorlar.", "say": "dey ar heviŋ ı pitza parti"},
+    "items": [
+     {"q": "Are they happy?", "qtr": "Mutlular mı?", "a": "Yes, they are.", "atr": "Evet, mutlular.", "say": "yes, dey ar"},
+     {"q": "Are they at the cinema?", "qtr": "Sinemadalar mı?", "a": "No, they aren't.", "atr": "Hayır, değiller.", "say": "nou, dey arınt"},
+     {"q": "Is there a cake?", "qtr": "Kek var mı?", "a": "Yes, there is.", "atr": "Evet, var.", "say": "yes, der iz"}
+    ]},
+   {"resim": "b2",
+    "istem": "Two teenage boys of about fourteen sit side by side at a desk in a bedroom at home. They play a computer game together on one computer and laugh. They wear long-sleeved shirts and long trousers down to the ankles.",
+    "model": {"q": "What are the boys doing?", "qtr": "Çocuklar ne yapıyor?", "a": "They are playing computer games.", "atr": "Bilgisayar oyunu oynuyorlar.", "say": "dey ar pleyiŋ kımpyutır geymz"},
+    "items": [
+     {"q": "Are they at home?", "qtr": "Evdeler mi?", "a": "Yes, they are.", "atr": "Evet, evdeler.", "say": "yes, dey ar"},
+     {"q": "Are they playing tennis?", "qtr": "Tenis mi oynuyorlar?", "a": "No, they aren't.", "atr": "Hayır, oynamıyorlar.", "say": "nou, dey arınt"},
+     {"q": "Is there a computer?", "qtr": "Bilgisayar var mı?", "a": "Yes, there is.", "atr": "Evet, var.", "say": "yes, der iz"}
+    ]}
+  ],
+  "C": [
+   {"s": "Would you like to (coming / come) over this evening?", "a": "come", "tr": "Bu akşam bize gelmek ister misin?", "say": "vud yu layk tu kam ouvır dis ivniŋ"},
+   {"s": "I'm sorry, (but / because) I can't.", "a": "but", "tr": "Üzgünüm ama gelemem.", "say": "aym sori, bat ay kent"},
+   {"s": "I can't join the party (but / because) I have a concert.", "a": "because", "tr": "Partiye katılamam çünkü konserim var.", "say": "ay kent coyn dı parti bikoz ay hev ı konsırt"},
+   {"s": "How about (going / go) to the cinema?", "a": "going", "tr": "Sinemaya gitmeye ne dersin?", "say": "hau ıbaut gouiŋ tu dı sinıma"},
+   {"s": "No, thanks. I'm (hungry / full).", "a": "full", "tr": "Hayır, teşekkürler. Tokum.", "say": "nou, tenks. aym ful"},
+   {"s": "True friends (support / supports) each other.", "a": "support", "tr": "Gerçek arkadaşlar birbirine destek olur.", "say": "tru frendz sıport iç adır"},
+   {"s": "It (sound / sounds) great.", "a": "sounds", "tr": "Harika görünüyor.", "say": "it saundz greyt"},
+   {"s": "We always count (on / in) each other.", "a": "on", "tr": "Her zaman birbirimize güveniriz.", "say": "vi olveyz kaunt on iç adır"}
+  ],
+  "D": {
+   "ad": "Bir davet",
+   "durum": "Arkadaşın Laura seni bu akşam evine çağırıyor. Laura'yı dinle, sırası gelince sen konuş.",
+   "satirlar": [
+    {"k": "Laura", "t": "Hi! Would you like to come over this evening? We can play online games.", "tr": "Merhaba! Bu akşam bize gelmek ister misin? Çevrim içi oyun oynayabiliriz."},
+    {"k": "Sen", "ipucu": "Özür dile, gelemeyeceğini söyle ve nedenini açıkla (ödevin var).", "ex": "I'm sorry, but I can't. I have a lot of homework.", "extr": "Üzgünüm ama gelemem. Çok ödevim var.", "say": "aym sori, bat ay kent. ay hev ı lat ov houmvörk"},
+    {"k": "Laura", "t": "Oh, I see. What about tomorrow evening?", "tr": "Aa, anlıyorum. Peki yarın akşam?"},
+    {"k": "Sen", "ipucu": "Daveti kabul et.", "ex": "Sure, it sounds great.", "extr": "Tabii, harika olur.", "say": "şur, it saundz greyt"},
+    {"k": "Laura", "t": "Great! Let's meet in front of my house at seven o'clock.", "tr": "Harika! Saat yedide evimin önünde buluşalım."},
+    {"k": "Sen", "ipucu": "Tamam de ve davet için teşekkür et.", "ex": "Okay. Thanks for the invitation.", "extr": "Tamam. Davet için teşekkürler.", "say": "oukey. tenks for di invitey şın"},
+    {"k": "Laura", "t": "See you tomorrow. Bye for now.", "tr": "Yarın görüşürüz. Şimdilik hoşça kal."},
+    {"k": "Sen", "ipucu": "Vedalaş.", "ex": "See you. Bye.", "extr": "Görüşürüz. Hoşça kal.", "say": "si yu. bay"}
+   ]
+  }
+ }
+}

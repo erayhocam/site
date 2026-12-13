@@ -1,0 +1,133 @@
+{
+ "kod": "8-3",
+ "sesler": {"Frank": "am_fenrir", "Alice": "af_heart", "Sarah": "af_bella", "Mum": "af_sarah", "Ben": "am_puck"},
+ "anlatici": "bf_emma",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Alice'in krepleri",
+   "yonerge": "Listen to Frank and Alice. Fill in the blanks with the correct words. One word is extra.",
+   "yonergeTr": "Frank'i ve Alice'i dinle. Boşlukları doğru kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    ["Frank", "What's your favourite dessert, Alice?", "En sevdiğin tatlı ne, Alice?"],
+    ["Alice", "I like eating pancakes. They're delicious.", "Krep yemeyi severim. Çok lezzetliler."],
+    ["Frank", "Do you know how to make them?", "Nasıl yapıldığını biliyor musun?"],
+    ["Alice", "Yes, it's easy. First, put the flour, sugar and salt in a bowl.", "Evet, kolay. Önce unu, şekeri ve tuzu bir kâseye koy."],
+    ["Frank", "What are the other ingredients?", "Diğer malzemeler neler?"],
+    ["Alice", "Milk, eggs and melted butter. Pour them into the bowl and mix until smooth.", "Süt, yumurta ve eritilmiş tereyağı. Onları kâseye dök ve pürüzsüz olana kadar karıştır."],
+    ["Frank", "Do I use oil?", "Yağ kullanıyor muyum?"],
+    ["Alice", "Yes, you should. Heat a frying pan with a little oil over medium heat.", "Evet, kullanmalısın. Bir kızartma tavasını biraz yağla orta ateşte ısıt."],
+    ["Frank", "How long does it take to cook them?", "Pişirmek ne kadar sürer?"],
+    ["Alice", "Cook until both sides get light brown. It takes about two minutes.", "İki tarafı da açık kahverengi olana kadar pişir. Yaklaşık iki dakika sürer."],
+    ["Frank", "What can I serve them with?", "Onları ne ile servis edebilirim?"],
+    ["Alice", "Finally, serve them hot with butter and honey.", "Son olarak, onları tereyağı ve balla sıcak servis et."]
+   ],
+   "kutu": ["dessert", "bowl", "smooth", "frying", "brown", "honey", "oven"],
+   "maddeler": [
+    ["Frank: What's your favourite ___ , Alice?", "dessert"],
+    ["Alice: First, put the flour, sugar and salt in a ___ .", "bowl"],
+    ["Alice: Pour them into the bowl and mix until ___ .", "smooth"],
+    ["Alice: Heat a ___ pan with a little oil over medium heat.", "frying"],
+    ["Alice: Cook until both sides get light ___ .", "brown"],
+    ["Alice: Finally, serve them hot with butter and ___ .", "honey"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Sarah'nın sebze çorbası",
+   "yonerge": "Listen to Sarah. Fill in the blanks.",
+   "yonergeTr": "Sarah'yı dinle. Boşlukları doldur.",
+   "metin": [
+    ["Sarah", "Hi, I'm Sarah. I love cooking vegetable soup. It's easy and healthy.", "Merhaba, ben Sarah. Sebze çorbası pişirmeyi çok severim. Kolay ve sağlıklı."],
+    ["Sarah", "First, peel the potatoes and the carrots.", "Önce patatesleri ve havuçları soy."],
+    ["Sarah", "Then, dice them with a sharp knife.", "Sonra onları keskin bir bıçakla küp küp doğra."],
+    ["Sarah", "Next, put a large pot over high heat and add some water.", "Ardından büyük bir tencereyi yüksek ateşe koy ve biraz su ekle."],
+    ["Sarah", "After that, boil the vegetables until they are tender.", "Ondan sonra sebzeleri yumuşayana kadar kaynat."],
+    ["Sarah", "Then, add some salt and pepper and stir.", "Sonra biraz tuz ve biber ekle ve karıştır."],
+    ["Sarah", "Finally, serve it hot with bread.", "Son olarak, ekmekle sıcak servis et."]
+   ],
+   "maddeler": [
+    ["First, peel the potatoes and the ___ .", "carrots", ["carrot"]],
+    ["Then, dice them with a sharp ___ .", "knife"],
+    ["Next, put a large ___ over high heat and add some water.", "pot"],
+    ["After that, boil the vegetables until they are ___ .", "tender"],
+    ["Finally, serve it hot with ___ .", "bread"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Akşam yemeği hazırlığı",
+   "yonerge": "Listen to Ben and his mum. Choose the correct answer.",
+   "yonergeTr": "Ben'i ve annesini dinle. Doğru cevabı seç.",
+   "metin": [
+    ["Mum", "Ben, can you help me in the kitchen? I'm cooking dinner.", "Ben, mutfakta bana yardım eder misin? Akşam yemeği pişiriyorum."],
+    ["Ben", "Sure. What are you cooking?", "Tabii. Ne pişiriyorsun?"],
+    ["Mum", "Chicken. Do you prefer roasting it in the oven or frying it?", "Tavuk. Fırında kızartmayı mı tercih edersin, tavada kızartmayı mı?"],
+    ["Ben", "I prefer roasting it. I don't like fried food.", "Fırında kızartmayı tercih ederim. Kızarmış yiyecekleri sevmem."],
+    ["Mum", "Okay. Can you make the salad? First, slice the tomatoes. Then, chop the onion and some parsley.", "Tamam. Salatayı yapabilir misin? Önce domatesleri dilimle. Sonra soğanı ve biraz maydanozu doğra."],
+    ["Ben", "Should I add lemon juice?", "Limon suyu eklemeli miyim?"],
+    ["Mum", "Yes, you should. And a pinch of salt, too.", "Evet, eklemelisin. Bir tutam tuz da."],
+    ["Ben", "How long does it take to cook the chicken?", "Tavuğu pişirmek ne kadar sürer?"],
+    ["Mum", "About one hour.", "Yaklaşık bir saat."],
+    ["Ben", "Great. I'm hungry!", "Harika. Acıktım!"]
+   ],
+   "sorular": [
+    {"s": "What is Ben's mum doing?", "tr": "Ben'in annesi ne yapıyor?", "dogru": "She is preparing dinner.", "yanlis": ["She is making a salad.", "She is frying fish."]},
+    {"s": "Where are they going to cook the chicken?", "tr": "Tavuğu nerede pişirecekler?", "dogru": "In the oven.", "yanlis": ["In a frying pan.", "In a pot."]},
+    {"s": "Ben's job is to ...", "tr": "Ben'in görevi ... .", "dogru": "prepare the salad.", "yanlis": ["roast the chicken.", "cook dinner."]},
+    {"s": "What does Ben's mum ask him to slice?", "tr": "Ben'in annesi ondan neyi dilimlemesini istiyor?", "dogru": "The tomatoes.", "yanlis": ["The onion.", "The chicken."]},
+    {"s": "How long does it take to cook the chicken?", "tr": "Tavuğu pişirmek ne kadar sürer?", "dogru": "About an hour.", "yanlis": ["About two minutes.", "About two hours."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "What's your favourite dessert?", "qtr": "En sevdiğin tatlı ne?", "frame": "My favourite dessert is ___.", "ex": "My favourite dessert is baklava.", "extr": "En sevdiğim tatlı baklava.", "say": "may feyvırıt dizört iz baklava"},
+   {"q": "Do you prefer cooking fish or chicken?", "qtr": "Balık pişirmeyi mi, tavuk pişirmeyi mi tercih edersin?", "frame": "I prefer cooking ___.", "ex": "I prefer cooking chicken.", "extr": "Tavuk pişirmeyi tercih ederim.", "say": "ay prifır kukiŋ çikın"},
+   {"q": "Do you like fast food?", "qtr": "Fast food sever misin?", "frame": "Yes, I do. / No, I don't.", "ex": "No, I don't. I like healthy food.", "extr": "Hayır, sevmem. Sağlıklı yiyecekleri severim.", "say": "nou, ay dont. ay layk helti fud"},
+   {"q": "What do you usually have at lunch?", "qtr": "Öğle yemeğinde genellikle ne yersin?", "frame": "I usually have ___ at lunch.", "ex": "I usually have a chicken sandwich at lunch.", "extr": "Öğle yemeğinde genellikle tavuklu sandviç yerim.", "say": "ay yujuıli hev ı çikın sendviç et lanç"},
+   {"q": "Do you know how to make pancakes?", "qtr": "Krep yapmayı biliyor musun?", "frame": "Yes, I do. / No, I don't.", "ex": "Yes, I do. It's easy.", "extr": "Evet, biliyorum. Kolay.", "say": "yes, ay du. its izi"},
+   {"q": "What kitchen tools do you need to make an omelette?", "qtr": "Omlet yapmak için hangi mutfak araçlarına ihtiyacın var?", "frame": "I need a ___.", "ex": "I need a bowl and a frying pan.", "extr": "Bir kâseye ve bir kızartma tavasına ihtiyacım var.", "say": "ay nid ı boul end ı frayiŋ pen"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "A bright, clean home kitchen. A smiling mother stirs soup in a large pot on the cooker with a big spoon. Next to her, her teenage daughter of about fourteen slices red tomatoes on a wooden board with a knife. The mother wears a long-sleeved dress and a simple headscarf; the girl wears a long-sleeved top and long trousers down to the ankles.",
+    "model": {"q": "What is the girl doing?", "qtr": "Kız ne yapıyor?", "a": "She is slicing tomatoes.", "atr": "Domates dilimliyor.", "say": "şi iz slaysiŋ tımeytouz"},
+    "items": [
+     {"q": "Are they in the kitchen?", "qtr": "Mutfaktalar mı?", "a": "Yes, they are.", "atr": "Evet, mutfaktalar.", "say": "yes, dey ar"},
+     {"q": "Is the mother stirring the soup?", "qtr": "Anne çorbayı karıştırıyor mu?", "a": "Yes, she is.", "atr": "Evet, karıştırıyor.", "say": "yes, şi iz"},
+     {"q": "Is the girl peeling potatoes?", "qtr": "Kız patates mi soyuyor?", "a": "No, she isn't.", "atr": "Hayır, soymuyor.", "say": "nou, şi izınt"}
+    ]},
+   {"resim": "b2",
+    "istem": "A teenage boy of about fourteen stands at the cooker in a bright home kitchen and cooks pancakes in a frying pan. He smiles and holds the pan's handle. A plate of pancakes stands next to the cooker. He wears a long-sleeved shirt, long trousers down to the ankles and a kitchen apron.",
+    "model": {"q": "What is the boy doing?", "qtr": "Çocuk ne yapıyor?", "a": "He is making pancakes.", "atr": "Krep yapıyor.", "say": "hi iz meykiŋ penkeyks"},
+    "items": [
+     {"q": "Is he using a frying pan?", "qtr": "Kızartma tavası mı kullanıyor?", "a": "Yes, he is.", "atr": "Evet, kullanıyor.", "say": "yes, hi iz"},
+     {"q": "Is he eating?", "qtr": "Yemek mi yiyor?", "a": "No, he isn't.", "atr": "Hayır, yemiyor.", "say": "nou, hi izınt"},
+     {"q": "Is he happy?", "qtr": "Mutlu mu?", "a": "Yes, he is.", "atr": "Evet, mutlu.", "say": "yes, hi iz"}
+    ]}
+  ],
+  "C": [
+   {"s": "(First / Finally), serve it hot.", "a": "Finally", "tr": "Son olarak, sıcak servis et.", "say": "faynıli, sörv it hat"},
+   {"s": "Mix them (until / after) smooth.", "a": "until", "tr": "Pürüzsüz olana kadar karıştır.", "say": "miks dem antil smud"},
+   {"s": "Do you prefer cooking fish (and / or) chicken?", "a": "or", "tr": "Balık mı tavuk mu pişirmeyi tercih edersin?", "say": "du yu prifır kukiŋ fiş or çikın"},
+   {"s": "Should I (use / using) milk?", "a": "use", "tr": "Süt kullanmalı mıyım?", "say": "şud ay yuz milk"},
+   {"s": "How long (do / does) it take to cook it?", "a": "does", "tr": "Onu pişirmek ne kadar sürer?", "say": "hau loŋ daz it teyk tu kuk it"},
+   {"s": "I need a (knife / pot) to boil the potatoes.", "a": "pot", "tr": "Patatesleri kaynatmak için bir tencereye ihtiyacım var.", "say": "ay nid ı pat tu boyl dı pıteytouz"},
+   {"s": "Bake it in the (oven / grater) for 35 minutes.", "a": "oven", "tr": "Onu fırında 35 dakika pişir.", "say": "beyk it in di avın for törti fayv minits"},
+   {"s": "I don't like fried food, so I (fry / bake) chicken.", "a": "bake", "tr": "Kızarmış yiyecekleri sevmem, bu yüzden tavuğu fırında pişiririm.", "say": "ay dont layk frayd fud, sou ay beyk çikın"}
+  ],
+  "D": {
+   "ad": "Tarif soruluyor",
+   "durum": "Arkadaşın Alice en sevdiğin yemeği ve nasıl yapıldığını soruyor. Alice'i dinle, sırası gelince sen konuş.",
+   "satirlar": [
+    {"k": "Alice", "t": "What's your favourite meal?", "tr": "En sevdiğin yemek ne?"},
+    {"k": "Sen", "ipucu": "En sevdiğin yemeği söyle (omlet).", "ex": "My favourite meal is omelette.", "extr": "En sevdiğim yemek omlet.", "say": "may feyvırıt mil iz omlıt"},
+    {"k": "Alice", "t": "Do you know how to make it?", "tr": "Nasıl yapıldığını biliyor musun?"},
+    {"k": "Sen", "ipucu": "Evet de ve kolay olduğunu söyle.", "ex": "Yes, I do. It's easy.", "extr": "Evet, biliyorum. Kolay.", "say": "yes, ay du. its izi"},
+    {"k": "Alice", "t": "What are the ingredients?", "tr": "Malzemeler neler?"},
+    {"k": "Sen", "ipucu": "Malzemeleri say: yumurta, süt ve tuz.", "ex": "Eggs, milk and salt.", "extr": "Yumurta, süt ve tuz.", "say": "egz, milk end solt"},
+    {"k": "Alice", "t": "What's the first thing I should do?", "tr": "İlk ne yapmalıyım?"},
+    {"k": "Sen", "ipucu": "İlk adımı söyle: tavaya biraz yağ koy ve ısıt.", "ex": "First, put some oil into a frying pan and heat it.", "extr": "Önce bir kızartma tavasına biraz yağ koy ve ısıt.", "say": "först, put sam oyl intu ı frayiŋ pen end hit it"},
+    {"k": "Alice", "t": "Thanks! I'll make it tomorrow.", "tr": "Teşekkürler! Yarın yapacağım."}
+   ]
+  }
+ }
+}

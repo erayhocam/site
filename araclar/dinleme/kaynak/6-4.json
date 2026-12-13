@@ -1,0 +1,128 @@
+{
+ "kod": "6-4",
+ "sesler": {"Teacher": "bf_emma", "Tom": "am_puck", "Sally": "af_bella", "Albert": "am_fenrir", "Leo": "am_fenrir", "Elizabeth": "af_heart"},
+ "anlatici": "am_michael",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Ailemizin meslekleri",
+   "yonerge": "Listen to the teacher, Tom and Sally. Complete the sentences with the words. There is an extra one.",
+   "yonergeTr": "Öğretmeni, Tom'u ve Sally'yi dinle. Cümleleri kelimelerle tamamla. Bir kelime fazla.",
+   "metin": [
+    ["Teacher", "Today, we are talking about jobs. Tom, what does your mum do?", "Bugün meslekleri konuşuyoruz. Tom, annen ne iş yapıyor?"],
+    ["Tom", "My mum is a dentist. She checks her patients' teeth in her clinic.", "Annem diş hekimi. Kliniğinde hastalarının dişlerini kontrol eder."],
+    ["Teacher", "And your dad?", "Peki baban?"],
+    ["Tom", "He is a reporter. He reports the news every day.", "O bir muhabir. Her gün haberleri bildirir."],
+    ["Teacher", "Sally, what about your parents?", "Sally, ya senin annenle baban?"],
+    ["Sally", "My dad is a cook. He prepares delicious meals in a restaurant. My mum is an engineer.", "Babam aşçı. Bir restoranda lezzetli yemekler hazırlar. Annem mühendis."],
+    ["Teacher", "What is your dream job, Sally?", "Hayalindeki meslek ne, Sally?"],
+    ["Sally", "I want to be a pilot. I like travelling by plane.", "Pilot olmak istiyorum. Uçakla yolculuk etmeyi severim."],
+    ["Teacher", "And you, Tom?", "Ya sen, Tom?"],
+    ["Tom", "My dream job is to be a director. I am visiting a film set with my uncle next Saturday.", "Hayalimdeki meslek yönetmen olmak. Gelecek cumartesi amcamla bir film setini ziyaret ediyorum."],
+    ["Teacher", "That's great! I hope you can do your dream jobs one day.", "Harika! Umarım bir gün hayalinizdeki meslekleri yaparsınız."]
+   ],
+   "kutu": ["dentist", "clinic", "reporter", "restaurant", "pilot", "film", "lawyer"],
+   "maddeler": [
+    ["Tom: My mum is a ___ .", "dentist"],
+    ["Tom: She checks her patients' teeth in her ___ .", "clinic"],
+    ["Tom: My dad is a ___ .", "reporter"],
+    ["Sally: My dad prepares delicious meals in a ___ .", "restaurant"],
+    ["Sally: I want to be a ___ .", "pilot"],
+    ["Tom: I am visiting a ___ set with my uncle next Saturday.", "film"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Albert'in hafta sonu",
+   "yonerge": "Listen to Albert and complete the sentences.",
+   "yonergeTr": "Albert'i dinle ve cümleleri tamamla.",
+   "metin": [
+    ["Albert", "Hi, I'm Albert. I have got a busy weekend.", "Merhaba, ben Albert. Yoğun bir hafta sonum var."],
+    ["Albert", "On Saturday morning, I am visiting my grandparents. The train leaves at ten o'clock.", "Cumartesi sabahı büyükannemle büyükbabamı ziyaret ediyorum. Tren saat onda kalkıyor."],
+    ["Albert", "In the afternoon, I am helping my grandfather on his farm.", "Öğleden sonra büyükbabama çiftliğinde yardım ediyorum."],
+    ["Albert", "On Sunday, my family and I are moving to a new apartment.", "Pazar günü ailemle yeni bir daireye taşınıyoruz."],
+    ["Albert", "I am decorating my new room by myself. I want a big mirror and a blue carpet.", "Yeni odamı kendim süslüyorum. Büyük bir ayna ve mavi bir halı istiyorum."],
+    ["Albert", "My dad is painting the walls while my mum is carrying the boxes.", "Annem kutuları taşırken babam duvarları boyuyor."]
+   ],
+   "maddeler": [
+    ["On Saturday morning, I am visiting my ___ .", "grandparents"],
+    ["The train leaves at ___ o'clock.", "ten", ["10"]],
+    ["In the afternoon, I am helping my grandfather on his ___ .", "farm"],
+    ["On Sunday, we are moving to a new ___ .", "apartment"],
+    ["I want a big ___ and a blue carpet.", "mirror"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Leo ve Elizabeth",
+   "yonerge": "Listen to Leo and Elizabeth. Choose the correct answer.",
+   "yonergeTr": "Leo ve Elizabeth'i dinle. Doğru cevabı seç.",
+   "metin": [
+    ["Leo", "Hi, Elizabeth. What are you doing this weekend?", "Merhaba Elizabeth. Bu hafta sonu ne yapıyorsun?"],
+    ["Elizabeth", "I am flying to London with my aunt. The plane takes off on Friday evening.", "Teyzemle Londra'ya uçuyorum. Uçak cuma akşamı kalkıyor."],
+    ["Leo", "Great! What does your aunt do?", "Harika! Teyzen ne iş yapıyor?"],
+    ["Elizabeth", "She is a designer. She designs rooms for a boutique hotel.", "O bir tasarımcı. Butik bir otel için odalar tasarlıyor."],
+    ["Leo", "That sounds interesting. My uncle is a professor. He teaches students at a university.", "Kulağa ilginç geliyor. Amcam profesör. Üniversitede öğrencilere ders veriyor."],
+    ["Elizabeth", "What is your dream job, Leo?", "Hayalindeki meslek ne, Leo?"],
+    ["Leo", "I want to be a journalist. My cousin works for a news agency. I am visiting her office next Monday.", "Gazeteci olmak istiyorum. Kuzenim bir haber ajansında çalışıyor. Gelecek pazartesi onun ofisini ziyaret ediyorum."],
+    ["Elizabeth", "Good luck, Leo!", "Bol şans, Leo!"]
+   ],
+   "sorular": [
+    {"s": "When is Elizabeth flying to London?", "tr": "Elizabeth Londra'ya ne zaman uçuyor?", "dogru": "On Friday evening.", "yanlis": ["Next Monday.", "On Sunday morning."]},
+    {"s": "Where does Elizabeth's aunt work?", "tr": "Elizabeth'in teyzesi nerede çalışıyor?", "dogru": "At a hotel.", "yanlis": ["At a university.", "At a news agency."]},
+    {"s": "Who is a professor?", "tr": "Kim profesör?", "dogru": "Leo's uncle.", "yanlis": ["Leo's cousin.", "Elizabeth's aunt."]},
+    {"s": "What is Leo's dream job?", "tr": "Leo'nun hayalindeki meslek ne?", "dogru": "He wants to be a journalist.", "yanlis": ["He wants to be a professor.", "He wants to be a designer."]},
+    {"s": "When is Leo visiting his cousin's office?", "tr": "Leo kuzeninin ofisini ne zaman ziyaret ediyor?", "dogru": "Next Monday.", "yanlis": ["On Friday evening.", "This weekend."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "What does your mum do?", "qtr": "Annen ne iş yapıyor?", "frame": "My mum is a ___ .", "ex": "My mum is a teacher.", "extr": "Annem öğretmen.", "say": "may mam iz ı tiçır"},
+   {"q": "Where does your dad work?", "qtr": "Baban nerede çalışıyor?", "frame": "He works in ___ .", "ex": "He works in an office.", "extr": "Bir ofiste çalışıyor.", "say": "hi vörks in ın ofis"},
+   {"q": "What is your dream job?", "qtr": "Hayalindeki meslek ne?", "frame": "My dream job is to be ___ .", "ex": "My dream job is to be a dentist.", "extr": "Hayalimdeki meslek diş hekimi olmak.", "say": "may driim cob iz tu bi ı dentist"},
+   {"q": "What are you doing next weekend?", "qtr": "Gelecek hafta sonu ne yapıyorsun?", "frame": "I am ___ next weekend.", "ex": "I am visiting my grandparents next weekend.", "extr": "Gelecek hafta sonu büyükannemle büyükbabamı ziyaret ediyorum.", "say": "ay em viziting may grenperınts nekst vikend"},
+   {"q": "Is your room upstairs or downstairs?", "qtr": "Odan üst katta mı alt katta mı?", "frame": "It is ___ .", "ex": "It is upstairs.", "extr": "Üst katta.", "say": "it iz apsterz"},
+   {"q": "Do you decorate your room by yourself?", "qtr": "Odanı kendin mi süslersin?", "frame": "Yes, I do. / No, I don't.", "ex": "Yes, I do. I decorate it by myself.", "extr": "Evet. Kendim süslerim.", "say": "yes, ay du. ay dekıreyt it bay mayself"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "A clean restaurant kitchen. A smiling young man cook in a white cook uniform with long sleeves and a white cook hat prepares a meal; he cuts vegetables on a chopping board. Pots are on the cooker behind him. Bright and friendly scene.",
+    "model": {"q": "Where is the cook?", "qtr": "Aşçı nerede?", "a": "He is in the kitchen.", "atr": "Mutfakta.", "say": "hi iz in dı kiçın"},
+    "items": [
+     {"q": "Is he preparing a meal?", "qtr": "Yemek hazırlıyor mu?", "a": "Yes, he is.", "atr": "Evet, hazırlıyor.", "say": "yes, hi iz"},
+     {"q": "Is he wearing a uniform?", "qtr": "Üniforma giyiyor mu?", "a": "Yes, he is.", "atr": "Evet, giyiyor.", "say": "yes, hi iz"},
+     {"q": "Is he reading a book?", "qtr": "Kitap mı okuyor?", "a": "No, he isn't.", "atr": "Hayır, okumuyor.", "say": "nou, hi izınt"}
+    ]},
+   {"resim": "b2",
+    "istem": "A bright youth room in an apartment. A girl of about twelve wearing a simple headscarf, a long-sleeved top and long trousers paints a wall light blue with a paint roller. A big mirror hangs on the other wall, and a colourful carpet is on the floor. She looks happy and busy.",
+    "model": {"q": "What is the girl doing?", "qtr": "Kız ne yapıyor?", "a": "She is painting her room.", "atr": "Odasını boyuyor.", "say": "şi iz peyntiŋ hör ruum"},
+    "items": [
+     {"q": "Is there a mirror in the room?", "qtr": "Odada ayna var mı?", "a": "Yes, there is.", "atr": "Evet, var.", "say": "yes, der iz"},
+     {"q": "Is there a carpet on the floor?", "qtr": "Yerde halı var mı?", "a": "Yes, there is.", "atr": "Evet, var.", "say": "yes, der iz"},
+     {"q": "Is she watching a film?", "qtr": "Film mi izliyor?", "a": "No, she isn't.", "atr": "Hayır, izlemiyor.", "say": "nou, şi izınt"}
+    ]}
+  ],
+  "C": [
+   {"s": "I am decorating my room (himself / myself) today.", "a": "myself", "tr": "Bugün odamı kendim süslüyorum.", "say": "ay em dekıreytiŋ may ruum mayself tıdey"},
+   {"s": "My mum is preparing snacks by (herself / himself).", "a": "herself", "tr": "Annem atıştırmalıkları kendisi hazırlıyor.", "say": "may mam iz pripeyriŋ sneks bay hörself"},
+   {"s": "We are organising drinks by (themselves / ourselves).", "a": "ourselves", "tr": "İçecekleri kendimiz düzenliyoruz.", "say": "vi ar orgınayziŋ drinks bay auırselvz"},
+   {"s": "Tom's dad (work / works) as a reporter.", "a": "works", "tr": "Tom'un babası muhabir olarak çalışıyor.", "say": "tomz ded vörks ez ı riportır"},
+   {"s": "The cook prepares the food (when / while) the guests arrive.", "a": "when", "tr": "Aşçı, misafirler geldiğinde yemeği hazırlar.", "say": "dı kuk pripeyrz dı fuud ven dı gests ırayv"},
+   {"s": "I (visiting / am visiting) my grandparents next Sunday.", "a": "am visiting", "tr": "Gelecek pazar büyükannemle büyükbabamı ziyaret ediyorum.", "say": "ay em viziting may grenperınts nekst sandey"},
+   {"s": "What (is / does) your dream job?", "a": "is", "tr": "Hayalindeki meslek ne?", "say": "vot iz yor driim cob"},
+   {"s": "My sister is a lawyer. She works in (his / her) office.", "a": "her", "tr": "Ablam avukat. Kendi ofisinde çalışıyor.", "say": "may sistır iz ı loyır. şi vörks in hör ofis"}
+  ],
+  "D": {
+   "ad": "Hafta sonu planları ve meslekler",
+   "durum": "Leo sınıf arkadaşın. Hafta sonu planını ve hayalindeki mesleği soruyor. Leo'yu dinle, sırası gelince sen konuş.",
+   "satirlar": [
+    {"k": "Leo", "t": "Hi! What are you doing next weekend?", "tr": "Merhaba! Gelecek hafta sonu ne yapıyorsun?"},
+    {"k": "Sen", "ipucu": "Hafta sonu planını söyle (ör. büyükannemle büyükbabamı ziyaret ediyorum).", "ex": "I am visiting my grandparents.", "extr": "Büyükannemle büyükbabamı ziyaret ediyorum.", "say": "ay em viziting may grenperınts"},
+    {"k": "Leo", "t": "That's nice. What does your grandfather do?", "tr": "Ne güzel. Büyükbaban ne iş yapıyor?"},
+    {"k": "Sen", "ipucu": "Büyükbabanın mesleğini ve nerede çalıştığını söyle.", "ex": "He is a cook. He works in a restaurant.", "extr": "O bir aşçı. Bir restoranda çalışıyor.", "say": "hi iz ı kuk. hi vörks in ı restront"},
+    {"k": "Leo", "t": "What is your dream job?", "tr": "Hayalindeki meslek ne?"},
+    {"k": "Sen", "ipucu": "Hayalindeki mesleği söyle.", "ex": "My dream job is to be a pilot.", "extr": "Hayalimdeki meslek pilot olmak.", "say": "may driim cob iz tu bi ı paylıt"},
+    {"k": "Leo", "t": "Great! I hope you can do your dream job one day.", "tr": "Harika! Umarım bir gün hayalindeki mesleği yaparsın."},
+    {"k": "Sen", "ipucu": "Teşekkür et ve sen de öyle umduğunu söyle.", "ex": "Thank you. I hope so.", "extr": "Teşekkürler. Umarım.", "say": "tenk yu. ay houp sou"}
+   ]
+  }
+ }
+}

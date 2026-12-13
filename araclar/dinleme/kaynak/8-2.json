@@ -1,0 +1,129 @@
+{
+ "kod": "8-2",
+ "sesler": {"William": "am_fenrir", "Brooke": "af_heart", "Alex": "am_puck", "Kelly": "af_bella", "Peter": "am_puck", "Emma": "af_heart"},
+ "anlatici": "am_michael",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "William ve Brooke'un hobileri",
+   "yonerge": "Listen to William and Brooke. Fill in the blanks with the correct words. One word is extra.",
+   "yonergeTr": "William'ı ve Brooke'u dinle. Boşlukları doğru kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    ["William", "What do you like doing in your free time, Brooke?", "Boş zamanında ne yapmayı seversin, Brooke?"],
+    ["Brooke", "I'm keen on reading books. I prefer reading detective books. I think they're terrific.", "Kitap okumaya meraklıyım. Polisiye kitap okumayı tercih ederim. Bence müthişler."],
+    ["William", "What type of music do you like?", "Ne tür müzik seversin?"],
+    ["Brooke", "I like listening to pop music, but I dislike metal music. It's too loud.", "Pop müzik dinlemeyi severim ama metal müziği sevmem. Çok gürültülü."],
+    ["William", "I see. How often do you hang out with your friends?", "Anlıyorum. Arkadaşlarınla ne sıklıkla takılırsın?"],
+    ["Brooke", "I sometimes meet my friends on weekends. We go to the cinema or go shopping.", "Hafta sonları bazen arkadaşlarımla buluşurum. Sinemaya ya da alışverişe gideriz."],
+    ["William", "Do you like doing sports?", "Spor yapmayı sever misin?"],
+    ["Brooke", "Yes, I'm fond of cycling. It's relaxing. And you?", "Evet, bisiklete binmeye bayılırım. Rahatlatıcı. Ya sen?"],
+    ["William", "I prefer team sports. I play basketball every day after school.", "Ben takım sporlarını tercih ederim. Her gün okuldan sonra basketbol oynarım."],
+    ["Brooke", "What about watching TV?", "Peki televizyon izlemek?"],
+    ["William", "To be honest, I hate watching TV. Most of the programmes are boring.", "Doğrusu, televizyon izlemekten nefret ederim. Programların çoğu sıkıcı."]
+   ],
+   "kutu": ["detective", "loud", "sometimes", "cycling", "team", "boring", "fashion"],
+   "maddeler": [
+    ["Brooke: I prefer reading ___ books.", "detective"],
+    ["Brooke: I dislike metal music. It's too ___ .", "loud"],
+    ["Brooke: I ___ meet my friends on weekends.", "sometimes"],
+    ["Brooke: Yes, I'm fond of ___ .", "cycling"],
+    ["William: I prefer ___ sports.", "team"],
+    ["William: Most of the programmes are ___ .", "boring"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Alex'in boş zamanı",
+   "yonerge": "Listen to Alex. Fill in the blanks.",
+   "yonergeTr": "Alex'i dinle. Boşlukları doldur.",
+   "metin": [
+    ["Alex", "Hi, I'm Alex, and I'm a teenager.", "Merhaba, ben Alex ve bir gencim."],
+    ["Alex", "In my free time, I like playing chess. It's educative.", "Boş zamanımda satranç oynamayı severim. Öğretici."],
+    ["Alex", "I'm fond of hiking, and I often go camping with my family.", "Doğa yürüyüşüne bayılırım ve ailemle sık sık kampa giderim."],
+    ["Alex", "I prefer historical books to science fiction.", "Tarihi kitapları bilim kurguya tercih ederim."],
+    ["Alex", "I can't stand jazz. I think it's boring.", "Caza dayanamam. Bence sıkıcı."],
+    ["Alex", "I usually go to the gym on Mondays and Fridays.", "Genellikle pazartesi ve cuma günleri spor salonuna giderim."],
+    ["Alex", "On weekends, I stay at home and rest.", "Hafta sonları evde kalır ve dinlenirim."]
+   ],
+   "maddeler": [
+    ["In my free time, I like playing ___ .", "chess"],
+    ["I'm fond of hiking, and I often go ___ with my family.", "camping"],
+    ["I prefer ___ books to science fiction.", "historical"],
+    ["I can't stand ___ .", "jazz"],
+    ["I usually go to the ___ on Mondays and Fridays.", "gym"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Kelly ve Peter",
+   "yonerge": "Listen to Kelly and Peter. Choose the correct answer.",
+   "yonergeTr": "Kelly'yi ve Peter'ı dinle. Doğru cevabı seç.",
+   "metin": [
+    ["Peter", "Hi, Kelly. What do you do in the evenings?", "Merhaba Kelly. Akşamları ne yaparsın?"],
+    ["Kelly", "I usually surf the Internet or write on my blog. My blog is about fashion.", "Genellikle internette gezinirim ya da blogumu yazarım. Blogum moda hakkında."],
+    ["Peter", "That's nice. Do you like going to concerts?", "Güzel. Konserlere gitmeyi sever misin?"],
+    ["Kelly", "Yes, I love them. I'm keen on rock music. I think it's amazing.", "Evet, bayılırım. Rock müziğe meraklıyım. Bence harika."],
+    ["Peter", "Really? I can't stand rock music. It's too loud for me. I prefer classical music. It's relaxing.", "Gerçekten mi? Ben rock müziğe dayanamam. Bana göre çok gürültülü. Klasik müziği tercih ederim. Rahatlatıcı."],
+    ["Peter", "There is a jazz concert on Sunday. Would you like to join me?", "Pazar günü bir caz konseri var. Bana katılmak ister misin?"],
+    ["Kelly", "No, thanks. I think jazz is boring. But my brother loves it. You can go with him.", "Hayır, teşekkürler. Bence caz sıkıcı. Ama kardeşim ona bayılır. Onunla gidebilirsin."],
+    ["Peter", "Okay, good idea!", "Tamam, iyi fikir!"]
+   ],
+   "sorular": [
+    {"s": "What does Kelly do in the evenings?", "tr": "Kelly akşamları ne yapar?", "dogru": "She spends time on the Internet.", "yanlis": ["She goes to concerts.", "She listens to classical music."]},
+    {"s": "What does Kelly think about rock music?", "tr": "Kelly rock müzik hakkında ne düşünüyor?", "dogru": "It's terrific.", "yanlis": ["It's too loud.", "It's boring."]},
+    {"s": "What type of music does Peter dislike?", "tr": "Peter hangi müziği sevmiyor?", "dogru": "Rock music.", "yanlis": ["Classical music.", "Jazz."]},
+    {"s": "Why doesn't Kelly want to go to the concert on Sunday?", "tr": "Kelly neden pazar günkü konsere gitmek istemiyor?", "dogru": "She doesn't like jazz.", "yanlis": ["She hates concerts.", "She is busy with her blog."]},
+    {"s": "Who can go to the jazz concert with Peter?", "tr": "Caz konserine Peter'la kim gidebilir?", "dogru": "Kelly's brother.", "yanlis": ["Kelly.", "Kelly's friends."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "What type of music do you like?", "qtr": "Ne tür müzik seversin?", "frame": "I like ___ music.", "ex": "I like pop music.", "extr": "Pop müziği severim.", "say": "ay layk pap myuzik"},
+   {"q": "What do you do in the evenings?", "qtr": "Akşamları ne yaparsın?", "frame": "I ___ in the evenings.", "ex": "I read books in the evenings.", "extr": "Akşamları kitap okurum.", "say": "ay rid buks in di ivniŋz"},
+   {"q": "How often do you hang out with your friends?", "qtr": "Arkadaşlarınla ne sıklıkla takılırsın?", "frame": "I ___ hang out with my friends.", "ex": "I sometimes hang out with my friends.", "extr": "Arkadaşlarımla bazen takılırım.", "say": "ay samtaymz heŋ aut vid may frendz"},
+   {"q": "What do you prefer doing on weekends?", "qtr": "Hafta sonları ne yapmayı tercih edersin?", "frame": "I prefer ___ on weekends.", "ex": "I prefer going to the cinema on weekends.", "extr": "Hafta sonları sinemaya gitmeyi tercih ederim.", "say": "ay prifır gouiŋ tu dı sinıma on vikendz"},
+   {"q": "What kind of books do you like reading?", "qtr": "Ne tür kitaplar okumayı seversin?", "frame": "I like reading ___ books.", "ex": "I like reading detective books.", "extr": "Polisiye kitaplar okumayı severim.", "say": "ay layk ridiŋ ditektiv buks"},
+   {"q": "Do you like watching TV?", "qtr": "Televizyon izlemeyi sever misin?", "frame": "Yes, I do. / No, I don't.", "ex": "No, I don't. I think it's boring.", "extr": "Hayır, sevmem. Bence sıkıcı.", "say": "nou, ay dont. ay tink its boriŋ"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "A teenage girl of about fourteen sits on her bed in her bright bedroom at home and reads a book. She smiles. She is wearing a simple headscarf, a long-sleeved top and long trousers down to the ankles.",
+    "model": {"q": "What is the girl doing?", "qtr": "Kız ne yapıyor?", "a": "She is reading a book.", "atr": "Kitap okuyor.", "say": "şi iz ridiŋ ı buk"},
+    "items": [
+     {"q": "Is she at home?", "qtr": "Evde mi?", "a": "Yes, she is.", "atr": "Evet, evde.", "say": "yes, şi iz"},
+     {"q": "Is she watching TV?", "qtr": "Televizyon mu izliyor?", "a": "No, she isn't.", "atr": "Hayır, izlemiyor.", "say": "nou, şi izınt"},
+     {"q": "Is she happy?", "qtr": "Mutlu mu?", "a": "Yes, she is.", "atr": "Evet, mutlu.", "say": "yes, şi iz"}
+    ]},
+   {"resim": "b2",
+    "istem": "A group of teenage boys of about fourteen play basketball together in a bright school gym. One boy jumps with the ball towards the basket, and the others smile and run. They wear long-sleeved sports shirts and long tracksuit trousers down to the ankles.",
+    "model": {"q": "What are the boys doing?", "qtr": "Çocuklar ne yapıyor?", "a": "They are playing basketball.", "atr": "Basketbol oynuyorlar.", "say": "dey ar pleyiŋ basketbol"},
+    "items": [
+     {"q": "Are they in the gym?", "qtr": "Spor salonundalar mı?", "a": "Yes, they are.", "atr": "Evet, oradalar.", "say": "yes, dey ar"},
+     {"q": "Are they playing chess?", "qtr": "Satranç mı oynuyorlar?", "a": "No, they aren't.", "atr": "Hayır, oynamıyorlar.", "say": "nou, dey arınt"},
+     {"q": "Are they having fun?", "qtr": "Eğleniyorlar mı?", "a": "Yes, they are.", "atr": "Evet, eğleniyorlar.", "say": "yes, dey ar"}
+    ]}
+  ],
+  "C": [
+   {"s": "I'm keen (of / on) reading books.", "a": "on", "tr": "Kitap okumaya meraklıyım.", "say": "aym kin on ridiŋ buks"},
+   {"s": "I'm fond (of / on) cycling.", "a": "of", "tr": "Bisiklete binmeye bayılırım.", "say": "aym fond ov saykliŋ"},
+   {"s": "I prefer team sports (for / to) individual sports.", "a": "to", "tr": "Takım sporlarını bireysel sporlara tercih ederim.", "say": "ay prifır tim sports tu individyuıl sports"},
+   {"s": "I can't (stand / standing) pop music.", "a": "stand", "tr": "Pop müziğe dayanamam.", "say": "ay kent stend pap myuzik"},
+   {"s": "She (hate / hates) shopping.", "a": "hates", "tr": "Alışverişten nefret eder.", "say": "şi heyts şapiŋ"},
+   {"s": "How often (do / does) you hang out?", "a": "do", "tr": "Ne sıklıkla takılırsın?", "say": "hau ofın du yu heŋ aut"},
+   {"s": "Rock music is too loud. I think it's (relaxing / unbearable).", "a": "unbearable", "tr": "Rock müzik çok gürültülü. Bence dayanılmaz.", "say": "rak myuzik iz tu laud. ay tink its anberıbıl"},
+   {"s": "I enjoy (playing / play) computer games.", "a": "playing", "tr": "Bilgisayar oyunları oynamaktan keyif alırım.", "say": "ay encoy pleyiŋ kımpyutır geymz"}
+  ],
+  "D": {
+   "ad": "Boş zaman sohbeti",
+   "durum": "Arkadaşın Emma boş zamanında neler yaptığını ve neleri sevdiğini soruyor. Emma'yı dinle, sırası gelince sen konuş.",
+   "satirlar": [
+    {"k": "Emma", "t": "Hi! What do you do in your free time?", "tr": "Merhaba! Boş zamanında ne yaparsın?"},
+    {"k": "Sen", "ipucu": "Boş zamanında yaptığın iki etkinliği söyle.", "ex": "I usually read books or listen to music.", "extr": "Genellikle kitap okurum ya da müzik dinlerim.", "say": "ay yujuıli rid buks or lisın tu myuzik"},
+    {"k": "Emma", "t": "What type of music do you like?", "tr": "Ne tür müzik seversin?"},
+    {"k": "Sen", "ipucu": "Sevdiğin müzik türünü ve nedenini söyle.", "ex": "I like pop music because it's fun.", "extr": "Pop müziği severim çünkü eğlenceli.", "say": "ay layk pap myuzik bikoz its fan"},
+    {"k": "Emma", "t": "Do you like watching sports programmes?", "tr": "Spor programları izlemeyi sever misin?"},
+    {"k": "Sen", "ipucu": "Kısa cevap ver ve fikrini söyle.", "ex": "No, I don't. I think they're boring.", "extr": "Hayır, sevmem. Bence sıkıcılar.", "say": "nou, ay dont. ay tink deyr boriŋ"},
+    {"k": "Emma", "t": "I see. There is a hip-hop concert on Saturday. Would you like to join me?", "tr": "Anlıyorum. Cumartesi bir hip-hop konseri var. Bana katılmak ister misin?"},
+    {"k": "Sen", "ipucu": "Daveti kabul et.", "ex": "Sure, I'd love to.", "extr": "Tabii, çok isterim.", "say": "şur, ayd lav tu"}
+   ]
+  }
+ }
+}

@@ -1,0 +1,504 @@
+{
+ "kod": "5-8",
+ "sesler": {
+  "Mr Stark": "bm_george",
+  "Susan": "af_bella",
+  "Justin": "am_puck",
+  "Lisa": "af_heart",
+  "Janet": "af_heart",
+  "Jack": "am_fenrir",
+  "Sara": "af_bella"
+ },
+ "anlatici": "bf_emma",
+ "dinleme": [
+  {
+   "id": "d1",
+   "tur": "kutu",
+   "ad": "Yaz tatili planı",
+   "yonerge": "Listen to Mr Stark, Susan and Justin. Write the words from the box. There is an extra one.",
+   "yonergeTr": "Mr Stark'ı, Susan'ı ve Justin'i dinle. Boşlukları kutudaki kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    [
+     "Mr Stark",
+     "Kids, the summer holiday starts next week. Let's talk about our plans.",
+     "Çocuklar, yaz tatili gelecek hafta başlıyor. Planlarımızı konuşalım."
+    ],
+    [
+     "Susan",
+     "Where are we going to go, Dad?",
+     "Nereye gideceğiz, baba?"
+    ],
+    [
+     "Mr Stark",
+     "We are going to go to the seaside. We are going to stay at a hotel near the beach.",
+     "Deniz kenarına gideceğiz. Sahile yakın bir otelde kalacağız."
+    ],
+    [
+     "Justin",
+     "Great! I'm going to make a sandcastle.",
+     "Harika! Ben kumdan kale yapacağım."
+    ],
+    [
+     "Susan",
+     "And I'm going to swim in the sea every day.",
+     "Ben de her gün denizde yüzeceğim."
+    ],
+    [
+     "Mr Stark",
+     "We are also going to visit a museum and go on a sightseeing tour.",
+     "Ayrıca bir müzeyi ziyaret edeceğiz ve bir gezi turuna katılacağız."
+    ],
+    [
+     "Justin",
+     "Can we go to the amusement park, too? I want to ride the roller coaster.",
+     "Lunaparka da gidebilir miyiz? Hız trenine binmek istiyorum."
+    ],
+    [
+     "Mr Stark",
+     "Of course. But first, we must pack our clothes.",
+     "Tabii ki. Ama önce kıyafetlerimizi toplamalıyız."
+    ],
+    [
+     "Susan",
+     "We should take our hats, sunglasses and sunscreen, too.",
+     "Şapkalarımızı, güneş gözlüklerimizi ve güneş kremimizi de almalıyız."
+    ]
+   ],
+   "kutu": [
+    "hotel",
+    "sandcastle",
+    "museum",
+    "sightseeing",
+    "pack",
+    "sunscreen",
+    "camel"
+   ],
+   "maddeler": [
+    [
+     "Mr Stark: We are going to stay at a ___ near the beach.",
+     "hotel"
+    ],
+    [
+     "Justin: I'm going to make a ___ .",
+     "sandcastle"
+    ],
+    [
+     "Mr Stark: We are also going to visit a ___ .",
+     "museum"
+    ],
+    [
+     "Mr Stark: We are going to go on a ___ tour.",
+     "sightseeing"
+    ],
+    [
+     "Mr Stark: First, we must ___ our clothes.",
+     "pack"
+    ],
+    [
+     "Susan: We should take our hats, sunglasses and ___ , too.",
+     "sunscreen"
+    ]
+   ]
+  },
+  {
+   "id": "d2",
+   "tur": "yaz",
+   "ad": "Lisa'nın kış tatili",
+   "yonerge": "Listen to Lisa. Write the correct words.",
+   "yonergeTr": "Lisa'yı dinle. Doğru kelimeleri yaz.",
+   "metin": [
+    [
+     "Lisa",
+     "Hi, I'm Lisa. The half-term holiday starts tomorrow.",
+     "Merhaba, ben Lisa. Ara tatil yarın başlıyor."
+    ],
+    [
+     "Lisa",
+     "I'm going to visit my uncle in the mountains.",
+     "Dağlardaki amcamı ziyaret edeceğim."
+    ],
+    [
+     "Lisa",
+     "We are going to go skiing every day.",
+     "Her gün kayağa gideceğiz."
+    ],
+    [
+     "Lisa",
+     "In the evenings, we are going to watch films and play board games.",
+     "Akşamları film izleyip kutu oyunları oynayacağız."
+    ],
+    [
+     "Lisa",
+     "My cousin is going to come with us, too.",
+     "Kuzenim de bizimle gelecek."
+    ],
+    [
+     "Lisa",
+     "I can't wait!",
+     "Sabırsızlanıyorum!"
+    ]
+   ],
+   "maddeler": [
+    [
+     "The half-term holiday starts ___ .",
+     "tomorrow"
+    ],
+    [
+     "I'm going to visit my ___ in the mountains.",
+     "uncle"
+    ],
+    [
+     "We are going to go ___ every day.",
+     "skiing"
+    ],
+    [
+     "In the evenings, we are going to watch ___ and play board games.",
+     "films"
+    ],
+    [
+     "My ___ is going to come with us, too.",
+     "cousin"
+    ]
+   ]
+  },
+  {
+   "id": "d3",
+   "tur": "secim",
+   "ad": "Jack ve Janet'in planları",
+   "yonerge": "Listen to Jack and Janet. Choose the correct answer.",
+   "yonergeTr": "Jack ve Janet'i dinle. Doğru cevabı seç.",
+   "metin": [
+    [
+     "Janet",
+     "Jack, what are you going to do for the summer holiday?",
+     "Jack, yaz tatilinde ne yapacaksın?"
+    ],
+    [
+     "Jack",
+     "I'm going to visit my grandparents in the village. We are going to go fishing in the lake.",
+     "Köydeki büyükannemle büyükbabamı ziyaret edeceğim. Gölde balık tutmaya gideceğiz."
+    ],
+    [
+     "Janet",
+     "That sounds great! Are you going to stay in a tent?",
+     "Kulağa harika geliyor! Çadırda mı kalacaksın?"
+    ],
+    [
+     "Jack",
+     "No, I'm not. I'm going to stay at my grandparents' house. What about you?",
+     "Hayır. Büyükannemlerin evinde kalacağım. Ya sen?"
+    ],
+    [
+     "Janet",
+     "We are going to go to the desert. We are going to ride a camel!",
+     "Biz çöle gideceğiz. Deveye bineceğiz!"
+    ],
+    [
+     "Jack",
+     "Wow! Are you going to take photos?",
+     "Vay! Fotoğraf çekecek misin?"
+    ],
+    [
+     "Janet",
+     "Yes, I am. And we are going to enjoy the view when the Sun rises.",
+     "Evet. Bir de güneş doğarken manzaranın tadını çıkaracağız."
+    ],
+    [
+     "Jack",
+     "Cool! Send me a postcard.",
+     "Harika! Bana bir kartpostal gönder."
+    ],
+    [
+     "Janet",
+     "OK, I will!",
+     "Tamam, gönderirim!"
+    ]
+   ],
+   "sorular": [
+    {
+     "s": "Who is Jack going to visit?",
+     "tr": "Jack kimi ziyaret edecek?",
+     "dogru": "His grandmother and grandfather.",
+     "yanlis": [
+      "His uncle.",
+      "His cousins."
+     ]
+    },
+    {
+     "s": "What is Jack going to do in the village?",
+     "tr": "Jack köyde ne yapacak?",
+     "dogru": "Go fishing.",
+     "yanlis": [
+      "Ride a camel.",
+      "Stay in a tent."
+     ]
+    },
+    {
+     "s": "Where is Jack going to stay?",
+     "tr": "Jack nerede kalacak?",
+     "dogru": "At his grandparents' house.",
+     "yanlis": [
+      "In a tent.",
+      "At a hotel."
+     ]
+    },
+    {
+     "s": "Where is Janet going to go?",
+     "tr": "Janet nereye gidecek?",
+     "dogru": "To the desert.",
+     "yanlis": [
+      "To the village.",
+      "To the lake."
+     ]
+    },
+    {
+     "s": "When is Janet going to enjoy the view?",
+     "tr": "Janet manzaranın tadını ne zaman çıkaracak?",
+     "dogru": "In the morning.",
+     "yanlis": [
+      "In the evening.",
+      "At night."
+     ]
+    }
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {
+    "q": "What are you going to do for the summer holiday?",
+    "qtr": "Yaz tatilinde ne yapacaksın?",
+    "frame": "I am going to ___ .",
+    "ex": "I am going to visit my grandparents.",
+    "extr": "Büyükannemle büyükbabamı ziyaret edeceğim.",
+    "say": "ay em going tu vizit may grenperınts"
+   },
+   {
+    "q": "Where are you going to go on your next holiday?",
+    "qtr": "Bir sonraki tatilinde nereye gideceksin?",
+    "frame": "I'm going to go to ___ .",
+    "ex": "I'm going to go to the seaside.",
+    "extr": "Deniz kenarına gideceğim.",
+    "say": "aym going tu gou tu dı sisayd"
+   },
+   {
+    "q": "Are you going to stay at a hotel?",
+    "qtr": "Otelde mi kalacaksın?",
+    "frame": "Yes, I am. / No, I'm not.",
+    "ex": "No, I'm not.",
+    "extr": "Hayır, kalmayacağım.",
+    "say": "nou, aym nat"
+   },
+   {
+    "q": "What are you going to do this weekend?",
+    "qtr": "Bu hafta sonu ne yapacaksın?",
+    "frame": "I am going to ___ .",
+    "ex": "I am going to go to the zoo.",
+    "extr": "Hayvanat bahçesine gideceğim.",
+    "say": "ay em going tu gou tu dı zu"
+   },
+   {
+    "q": "What are you going to pack for your holiday?",
+    "qtr": "Tatilin için çantana ne koyacaksın?",
+    "frame": "I'm going to pack ___ .",
+    "ex": "I'm going to pack my hat and sunglasses.",
+    "extr": "Şapkamı ve güneş gözlüğümü koyacağım.",
+    "say": "aym going tu pek may het end sanglasız"
+   },
+   {
+    "q": "What is your favourite season?",
+    "qtr": "En sevdiğin mevsim hangisi?",
+    "frame": "My favourite season is ___ .",
+    "ex": "My favourite season is summer.",
+    "extr": "En sevdiğim mevsim yaz.",
+    "say": "may feyvırıt sizın iz samır"
+   }
+  ],
+  "B": [
+   {
+    "resim": "b1",
+    "istem": "A sunny beach on a summer holiday with a big colourful beach umbrella. Under the umbrella the father, in a long-sleeved shirt and long trousers, sits on a chair and reads a book. In front of him a boy in a long-sleeved T-shirt and long trousers rolled up at the ankles and a girl wearing a simple headscarf, a long-sleeved top and a long skirt build a big sandcastle together on the sand with a bucket. Calm blue sea behind them.",
+    "model": {
+     "q": "Are they at the beach?",
+     "qtr": "Sahildeler mi?",
+     "a": "Yes, they are.",
+     "atr": "Evet, sahildeler.",
+     "say": "yes, dey ar"
+    },
+    "items": [
+     {
+      "q": "Is there a sandcastle?",
+      "qtr": "Kumdan kale var mı?",
+      "a": "Yes, there is.",
+      "atr": "Evet, var.",
+      "say": "yes, der iz"
+     },
+     {
+      "q": "Is the father swimming?",
+      "qtr": "Baba yüzüyor mu?",
+      "a": "No, he isn't.",
+      "atr": "Hayır, yüzmüyor.",
+      "say": "nou, hi izınt"
+     },
+     {
+      "q": "Is there an umbrella?",
+      "qtr": "Şemsiye var mı?",
+      "a": "Yes, there is.",
+      "atr": "Evet, var.",
+      "say": "yes, der iz"
+     }
+    ]
+   },
+   {
+    "resim": "b2",
+    "istem": "A family on holiday in a sunny desert with big golden sand dunes. A father, a mother wearing a simple headscarf and a girl ride camels in a line. The girl holds a camera and takes a photo of the view. Everyone wears long-sleeved tops, long trousers or long skirts and sun hats. Clear blue sky. Cheerful faces.",
+    "model": {
+     "q": "Are they in the desert?",
+     "qtr": "Çöldeler mi?",
+     "a": "Yes, they are.",
+     "atr": "Evet, çöldeler.",
+     "say": "yes, dey ar"
+    },
+    "items": [
+     {
+      "q": "Are they riding camels?",
+      "qtr": "Deveye biniyorlar mı?",
+      "a": "Yes, they are.",
+      "atr": "Evet, biniyorlar.",
+      "say": "yes, dey ar"
+     },
+     {
+      "q": "Is there a camera?",
+      "qtr": "Fotoğraf makinesi var mı?",
+      "a": "Yes, there is.",
+      "atr": "Evet, var.",
+      "say": "yes, der iz"
+     },
+     {
+      "q": "Are they skiing?",
+      "qtr": "Kayak mı yapıyorlar?",
+      "a": "No, they aren't.",
+      "atr": "Hayır, yapmıyorlar.",
+      "say": "nou, dey arınt"
+     }
+    ]
+   }
+  ],
+  "C": [
+   {
+    "s": "I (is going to / am going to) visit my uncle.",
+    "a": "am going to",
+    "tr": "Amcamı ziyaret edeceğim.",
+    "say": "ay em going tu vizit may ankıl"
+   },
+   {
+    "s": "She (is going to / are going to) ride a camel.",
+    "a": "is going to",
+    "tr": "Deveye binecek.",
+    "say": "şi iz going tu rayd ı kemıl"
+   },
+   {
+    "s": "What (are / is) you going to do this summer?",
+    "a": "are",
+    "tr": "Bu yaz ne yapacaksın?",
+    "say": "vat ar yu going tu du dis samır"
+   },
+   {
+    "s": "We are going to (staying / stay) at a hotel.",
+    "a": "stay",
+    "tr": "Bir otelde kalacağız.",
+    "say": "vi ar going tu stey et ı houtel"
+   },
+   {
+    "s": "(Are / Is) Lisa going to go skiing?",
+    "a": "Is",
+    "tr": "Lisa kayağa gidecek mi?",
+    "say": "iz lisa going tu gou skiing"
+   },
+   {
+    "s": "They (aren't / isn't) going to swim in the lake.",
+    "a": "aren't",
+    "tr": "Gölde yüzmeyecekler.",
+    "say": "dey arınt going tu svim in dı leyk"
+   },
+   {
+    "s": "Arnold is going to (visits / visit) a museum tomorrow.",
+    "a": "visit",
+    "tr": "Arnold yarın bir müzeyi ziyaret edecek.",
+    "say": "arnıld iz going tu vizit ı myuziım tımorou"
+   },
+   {
+    "s": "We are going to go hiking (in / on) the mountains.",
+    "a": "in",
+    "tr": "Dağlarda yürüyüşe çıkacağız.",
+    "say": "vi ar going tu gou hayking in dı mauntınz"
+   }
+  ],
+  "D": {
+   "ad": "Tatil planları",
+   "durum": "Okulun son günü. Arkadaşın Sara yaz tatili planlarını soruyor. Sara'yı dinle, sırası gelince sen konuş.",
+   "satirlar": [
+    {
+     "k": "Sara",
+     "t": "Hi! What are you going to do for the summer holiday?",
+     "tr": "Merhaba! Yaz tatilinde ne yapacaksın?"
+    },
+    {
+     "k": "Sen",
+     "ipucu": "Büyükanne ve büyükbabanı ziyaret edeceğini söyle.",
+     "ex": "I am going to visit my grandparents.",
+     "extr": "Büyükannemle büyükbabamı ziyaret edeceğim.",
+     "say": "ay em going tu vizit may grenperınts"
+    },
+    {
+     "k": "Sara",
+     "t": "Great! Where do they live?",
+     "tr": "Harika! Nerede yaşıyorlar?"
+    },
+    {
+     "k": "Sen",
+     "ipucu": "Bir köyde yaşadıklarını söyle.",
+     "ex": "They live in a village.",
+     "extr": "Bir köyde yaşıyorlar.",
+     "say": "dey liv in ı vilic"
+    },
+    {
+     "k": "Sara",
+     "t": "What are you going to do there?",
+     "tr": "Orada ne yapacaksın?"
+    },
+    {
+     "k": "Sen",
+     "ipucu": "Dağlarda yürüyüşe çıkacağını söyle.",
+     "ex": "I'm going to go hiking in the mountains.",
+     "extr": "Dağlarda yürüyüşe çıkacağım.",
+     "say": "aym going tu gou hayking in dı mauntınz"
+    },
+    {
+     "k": "Sara",
+     "t": "That sounds fun! Are you going to take photos?",
+     "tr": "Kulağa eğlenceli geliyor! Fotoğraf çekecek misin?"
+    },
+    {
+     "k": "Sen",
+     "ipucu": "Evet de.",
+     "ex": "Yes, I am.",
+     "extr": "Evet, çekeceğim.",
+     "say": "yes, ay em"
+    },
+    {
+     "k": "Sara",
+     "t": "Have a nice holiday! See you in year six.",
+     "tr": "İyi tatiller! Altıncı sınıfta görüşürüz."
+    },
+    {
+     "k": "Sen",
+     "ipucu": "Teşekkür et ve vedalaş.",
+     "ex": "Thank you. See you!",
+     "extr": "Teşekkürler. Görüşürüz!",
+     "say": "tenk yu. si yu"
+    }
+   ]
+  }
+ }
+}

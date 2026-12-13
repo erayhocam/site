@@ -1,0 +1,133 @@
+{
+ "kod": "7-8",
+ "sesler": {"Jack": "am_puck", "Helen": "af_bella", "Tony": "am_fenrir", "Kate": "af_heart", "Alex": "am_puck", "Henry": "am_fenrir"},
+ "anlatici": "bf_emma",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Helen'in yoğun hafta sonu",
+   "yonerge": "Listen to Jack and Helen. Fill in the blanks with the given words. One word is extra.",
+   "yonergeTr": "Jack'i ve Helen'i dinle. Boşlukları verilen kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    ["Jack", "Hello, Helen. What did you do on the weekend?", "Merhaba Helen. Hafta sonu ne yaptın?"],
+    ["Helen", "I was very busy. On Saturday morning, I went to the bakery to buy some fresh bread.", "Çok yoğundum. Cumartesi sabahı taze ekmek almak için fırına gittim."],
+    ["Jack", "What did you do after that?", "Ondan sonra ne yaptın?"],
+    ["Helen", "I went to the chemist's to get my grandmother's vitamins.", "Büyükannemin vitaminlerini almak için eczaneye gittim."],
+    ["Jack", "Did you go to the shopping mall?", "Alışveriş merkezine gittin mi?"],
+    ["Helen", "Yes, I did. I went to the music store to buy some CDs.", "Evet, gittim. Birkaç CD almak için müzik mağazasına gittim."],
+    ["Jack", "What about Sunday?", "Ya pazar?"],
+    ["Helen", "I visited the art gallery with my brother. We saw the latest paintings.", "Erkek kardeşimle sanat galerisini ziyaret ettim. En yeni tabloları gördük."],
+    ["Jack", "I went to the amusement park on Sunday. I rode the roller coaster!", "Ben pazar günü lunaparka gittim. Hız trenine bindim!"],
+    ["Helen", "Wow! That's fun.", "Vay! Bu eğlenceli."]
+   ],
+   "kutu": ["busy", "bakery", "chemist's", "CDs", "gallery", "paintings", "library"],
+   "maddeler": [
+    ["Helen: I was very ___ .", "busy"],
+    ["Helen: On Saturday morning, I went to the ___ to buy some fresh bread.", "bakery"],
+    ["Helen: I went to the ___ to get my grandmother's vitamins.", "chemist's"],
+    ["Helen: I went to the music store to buy some ___ .", "CDs"],
+    ["Helen: I visited the art ___ with my brother.", "gallery"],
+    ["Helen: We saw the latest ___ .", "paintings"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Tony'nin cumartesisi",
+   "yonerge": "Listen and fill in the blanks.",
+   "yonergeTr": "Dinle ve boşlukları doldur.",
+   "metin": [
+    ["Tony", "Hi! I'm Tony. Last Saturday, I was very busy.", "Merhaba! Ben Tony. Geçen cumartesi çok yoğundum."],
+    ["Tony", "In the morning, I went to the grocery to do some shopping.", "Sabah alışveriş yapmak için bakkala gittim."],
+    ["Tony", "Then, I went to the department store to buy some clothes.", "Sonra kıyafet almak için büyük mağazaya gittim."],
+    ["Tony", "In the afternoon, I met my friends at the coffee shop.", "Öğleden sonra arkadaşlarımla kafede buluştum."],
+    ["Tony", "We had some cookies and a drink.", "Biraz kurabiye yedik ve bir şey içtik."],
+    ["Tony", "After that, we went to the movie theatre to watch a comedy movie.", "Ondan sonra bir komedi filmi izlemek için sinemaya gittik."],
+    ["Tony", "I was so tired in the evening.", "Akşam çok yorgundum."]
+   ],
+   "maddeler": [
+    ["In the morning, I went to the ___ to do some shopping.", "grocery"],
+    ["Then, I went to the department store to buy some ___ .", "clothes"],
+    ["In the afternoon, I met my friends at the coffee ___ .", "shop"],
+    ["After that, we went to the movie theatre to watch a ___ movie.", "comedy"],
+    ["I was so ___ in the evening.", "tired"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Kate ve Alex dün neredeydi?",
+   "yonerge": "Listen to Alex and Kate. Circle the correct option.",
+   "yonergeTr": "Alex'i ve Kate'i dinle. Doğru seçeneği işaretle.",
+   "metin": [
+    ["Alex", "Kate, where were you yesterday? I called you, but you didn't answer me.", "Kate, dün neredeydin? Seni aradım ama açmadın."],
+    ["Kate", "Sorry. I was at the hospital.", "Üzgünüm. Hastanedeydim."],
+    ["Alex", "Oh! Were you ill?", "Aa! Hasta mıydın?"],
+    ["Kate", "No, I wasn't. My grandfather was ill. I went to the hospital to visit him.", "Hayır, değildim. Büyükbabam hastaydı. Onu ziyaret etmek için hastaneye gittim."],
+    ["Alex", "Is he okay now?", "Şimdi iyi mi?"],
+    ["Kate", "Yes, he is. After that, I went to the chemist's to buy his medicine.", "Evet, iyi. Ondan sonra ilacını almak için eczaneye gittim."],
+    ["Alex", "I see. I went to the police station yesterday.", "Anlıyorum. Ben de dün karakola gittim."],
+    ["Kate", "Why?", "Neden?"],
+    ["Alex", "Someone stole my bike in the park. I went there to report it.", "Biri parkta bisikletimi çaldı. Bunu bildirmek için oraya gittim."],
+    ["Kate", "Oh no!", "Eyvah!"],
+    ["Alex", "Don't worry. The police found it in the evening.", "Merak etme. Polis akşam onu buldu."]
+   ],
+   "sorular": [
+    {"s": "Why did Kate go to the hospital?", "tr": "Kate neden hastaneye gitti?", "dogru": "To see her grandfather.", "yanlis": ["To see a doctor.", "To buy some medicine."]},
+    {"s": "Who was ill?", "tr": "Kim hastaydı?", "dogru": "Kate's grandfather.", "yanlis": ["Kate.", "Alex."]},
+    {"s": "Where did Kate buy the medicine?", "tr": "Kate ilacı nereden aldı?", "dogru": "At the chemist's.", "yanlis": ["At the hospital.", "At the police station."]},
+    {"s": "Why did Alex go to the police station?", "tr": "Alex neden karakola gitti?", "dogru": "To tell the police about his bike.", "yanlis": ["To visit his grandfather.", "To find his bag."]},
+    {"s": "When did the police find Alex's bike?", "tr": "Polis Alex'in bisikletini ne zaman buldu?", "dogru": "Yesterday evening.", "yanlis": ["Yesterday morning.", "In the park."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "Which public buildings are there in your city?", "qtr": "Şehrinde hangi kamu binaları var?", "frame": "There is a ___ .", "ex": "There is a hospital, a library and a shopping mall.", "extr": "Bir hastane, bir kütüphane ve bir alışveriş merkezi var.", "say": "deyr iz ı haspitıl, ı laybrıri end ı şapiŋ mol"},
+   {"q": "How often do you go to the cinema?", "qtr": "Ne sıklıkla sinemaya gidersin?", "frame": "I go to the cinema ___ .", "ex": "I go to the cinema once a week.", "extr": "Haftada bir sinemaya giderim.", "say": "ay gou tu dı sinıma vans ı vik"},
+   {"q": "Why do you go to a bakery?", "qtr": "Fırına neden gidersin?", "frame": "To ___ .", "ex": "To buy some bread.", "extr": "Biraz ekmek almak için.", "say": "tu bay sam bred"},
+   {"q": "Where can you see a doctor?", "qtr": "Doktoru nerede görebilirsin?", "frame": "At the ___ .", "ex": "At the hospital.", "extr": "Hastanede.", "say": "et dı haspitıl"},
+   {"q": "Where did you go last Saturday?", "qtr": "Geçen cumartesi nereye gittin?", "frame": "I went to the ___ to ___ .", "ex": "I went to the shopping mall to buy some clothes.", "extr": "Kıyafet almak için alışveriş merkezine gittim.", "say": "ay vent tu dı şapiŋ mol tu bay sam kloudz"},
+   {"q": "What can you do at an amusement park?", "qtr": "Lunaparkta ne yapabilirsin?", "frame": "I can ___ .", "ex": "I can ride the roller coaster.", "extr": "Hız trenine binebilirim.", "say": "ay ken rayd dı roulır koustır"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "Inside a bright, warm bakery: a smiling teenage girl wearing a simple headscarf, a long-sleeved top and a long skirt buys a loaf of fresh bread from a friendly baker at the counter. Shelves full of bread, cakes and muffins behind the counter. Plain, clean walls and surfaces.",
+    "model": {"q": "Where is she?", "qtr": "Nerede?", "a": "She is at the bakery.", "atr": "Fırında.", "say": "şi iz et dı beykıri"},
+    "items": [
+     {"q": "Is she buying bread?", "qtr": "Ekmek mi alıyor?", "a": "Yes, she is.", "atr": "Evet, alıyor.", "say": "yes, şi iz"},
+     {"q": "Are there any cakes?", "qtr": "Hiç pasta var mı?", "a": "Yes, there are.", "atr": "Evet, var.", "say": "yes, deyr ar"},
+     {"q": "Is she at the hospital?", "qtr": "Hastanede mi?", "a": "No, she isn't. She is at the bakery.", "atr": "Hayır, değil. Fırında.", "say": "nou, şi izınt. şi iz et dı beykıri"}
+    ]},
+   {"resim": "b2",
+    "istem": "A sunny amusement park with a big colourful roller coaster and a ferris wheel in the background. In front, a happy family (mother, father, a boy and a girl) walks and laughs together. The mother wears a long dress and a simple headscarf, the father a long-sleeved shirt and long trousers, the children long-sleeved tops and long trousers. Plain, clean walls and surfaces.",
+    "model": {"q": "Where are they?", "qtr": "Neredeler?", "a": "They are at the amusement park.", "atr": "Lunaparktalar.", "say": "dey ar et dı ımyuzmınt park"},
+    "items": [
+     {"q": "Are they having fun?", "qtr": "Eğleniyorlar mı?", "a": "Yes, they are.", "atr": "Evet, eğleniyorlar.", "say": "yes, dey ar"},
+     {"q": "Is there a roller coaster?", "qtr": "Hız treni var mı?", "a": "Yes, there is.", "atr": "Evet, var.", "say": "yes, deyr iz"},
+     {"q": "Are they at the library?", "qtr": "Kütüphanedeler mi?", "a": "No, they aren't. They are at the amusement park.", "atr": "Hayır, değiller. Lunaparktalar.", "say": "nou, dey arınt. dey ar et dı ımyuzmınt park"}
+    ]}
+  ],
+  "C": [
+   {"s": "I went to the bakery (buy / to buy) some bread.", "a": "to buy", "tr": "Ekmek almak için fırına gittim.", "say": "ay vent tu dı beykıri tu bay sam bred"},
+   {"s": "You can see a doctor at the (hospital / art gallery).", "a": "hospital", "tr": "Hastanede doktora görünebilirsin.", "say": "yu ken si ı daktır et dı haspitıl"},
+   {"s": "Why (does / do) you go to a music store?", "a": "do", "tr": "Müzik mağazasına neden gidersin?", "say": "vay du yu gou tu ı myuzik stor"},
+   {"s": "We (went / go) to the amusement park last Sunday.", "a": "went", "tr": "Geçen pazar lunaparka gittik.", "say": "vi vent tu dı ımyuzmınt park last sandey"},
+   {"s": "You may buy some pills at the (bakery / chemist's).", "a": "chemist's", "tr": "Eczaneden hap alabilirsin.", "say": "yu mey bay sam pilz et dı kemists"},
+   {"s": "Someone stole my bag, so I went to the (police station / fire station).", "a": "police station", "tr": "Biri çantamı çaldı, bu yüzden karakola gittim.", "say": "samvan stoul may beg, sou ay vent tu dı polis steyşın"},
+   {"s": "There is a fire next door. Call the (coffee shop / fire station)!", "a": "fire station", "tr": "Yan evde yangın var. İtfaiyeyi ara!", "say": "deyr iz ı fayır nekst dor. kol dı fayır steyşın"},
+   {"s": "Where (did / do) you go yesterday?", "a": "did", "tr": "Dün nereye gittin?", "say": "veyr did yu gou yestırdey"}
+  ],
+  "D": {
+   "ad": "Yoğun bir gün",
+   "durum": "Henry dün seni aradı ama açmadın. Dün nereye ve neden gittiğini anlat; en sonda davetine cevap ver.",
+   "satirlar": [
+    {"k": "Henry", "t": "Hello! I called you yesterday, but you didn't answer me.", "tr": "Merhaba! Dün seni aradım ama açmadın."},
+    {"k": "Sen", "ipucu": "Özür dile ve yoğun olduğunu söyle.", "ex": "Sorry. I was busy.", "extr": "Üzgünüm. Yoğundum.", "say": "sori. ay voz bizi"},
+    {"k": "Henry", "t": "What did you do?", "tr": "Ne yaptın?"},
+    {"k": "Sen", "ipucu": "Nereye ve ne için gittiğini söyle (I went to the ... to ...).", "ex": "I went to the shopping mall to buy a gift.", "extr": "Hediye almak için alışveriş merkezine gittim.", "say": "ay vent tu dı şapiŋ mol tu bay ı gift"},
+    {"k": "Henry", "t": "What did you do after that?", "tr": "Ondan sonra ne yaptın?"},
+    {"k": "Sen", "ipucu": "Başka bir yeri ve nedenini söyle.", "ex": "I went to the coffee shop to meet my friends.", "extr": "Arkadaşlarımla buluşmak için kafeye gittim.", "say": "ay vent tu dı kofi şap tu mit may frendz"},
+    {"k": "Henry", "t": "I'll go to the art gallery on Saturday to see the latest paintings. Would you like to come with me?", "tr": "Cumartesi en yeni tabloları görmek için sanat galerisine gideceğim. Benimle gelmek ister misin?"},
+    {"k": "Sen", "ipucu": "Daveti kabul et.", "ex": "Sure, why not.", "extr": "Tabii, neden olmasın.", "say": "şur, vay nat"},
+    {"k": "Henry", "t": "Great! See you on Saturday.", "tr": "Harika! Cumartesi görüşürüz."},
+    {"k": "Sen", "ipucu": "Vedalaş.", "ex": "See you.", "extr": "Görüşürüz.", "say": "si yu"}
+   ]
+  }
+ }
+}

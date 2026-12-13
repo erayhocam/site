@@ -1,0 +1,521 @@
+{
+ "kod": "8-9",
+ "sesler": {
+  "Tom": "am_puck",
+  "Carol": "af_heart",
+  "Kate": "af_bella",
+  "Pam": "af_heart",
+  "Roy": "am_fenrir",
+  "Rachel": "af_bella"
+ },
+ "anlatici": "bf_emma",
+ "dinleme": [
+  {
+   "id": "d1",
+   "tur": "kutu",
+   "ad": "Carol'ın bilim kitabı",
+   "yonerge": "Listen to Tom and Carol. Fill in the blanks with the correct words. One word is extra.",
+   "yonergeTr": "Tom'u ve Carol'ı dinle. Boşlukları doğru kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    [
+     "Tom",
+     "Hi, Carol. What kind of books are you reading these days?",
+     "Merhaba Carol. Bugünlerde ne tür kitaplar okuyorsun?"
+    ],
+    [
+     "Carol",
+     "I'm reading a book about scientists and their achievements.",
+     "Bilim insanları ve başarıları hakkında bir kitap okuyorum."
+    ],
+    [
+     "Tom",
+     "Is it a good book?",
+     "İyi bir kitap mı?"
+    ],
+    [
+     "Carol",
+     "Yes, it's amazing! You should read it.",
+     "Evet, harika! Okumalısın."
+    ],
+    [
+     "Tom",
+     "What about Thomas Edison? Is he in the book?",
+     "Peki Thomas Edison? Kitapta var mı?"
+    ],
+    [
+     "Carol",
+     "Of course. He invented the electric bulb. He was a genius.",
+     "Tabii ki. Elektrik ampulünü icat etti. Bir dâhiydi."
+    ],
+    [
+     "Tom",
+     "I admire scientists a lot. They studied under dangerous conditions in the past.",
+     "Bilim insanlarına çok hayranım. Geçmişte tehlikeli koşullarda çalıştılar."
+    ],
+    [
+     "Carol",
+     "You're right. My brother and I are preparing a science project nowadays.",
+     "Haklısın. Ağabeyim ve ben bu aralar bir fen projesi hazırlıyoruz."
+    ],
+    [
+     "Tom",
+     "What is it about?",
+     "Ne hakkında?"
+    ],
+    [
+     "Carol",
+     "It's about the invention of the telephone. Alexander Graham Bell invented it.",
+     "Telefonun icadı hakkında. Onu Alexander Graham Bell icat etti."
+    ],
+    [
+     "Tom",
+     "Do you think it was a great achievement?",
+     "Sence büyük bir başarı mıydı?"
+    ],
+    [
+     "Carol",
+     "Yes. It helped scientists develop the smart phone we're using today.",
+     "Evet. Bilim insanlarının bugün kullandığımız akıllı telefonu geliştirmesine yardım etti."
+    ]
+   ],
+   "kutu": [
+    "achievements",
+    "bulb",
+    "genius",
+    "dangerous",
+    "project",
+    "develop",
+    "fossil"
+   ],
+   "maddeler": [
+    [
+     "Carol: I'm reading a book about scientists and their ___ .",
+     "achievements"
+    ],
+    [
+     "Carol: He invented the electric ___ .",
+     "bulb"
+    ],
+    [
+     "Carol: He was a ___ .",
+     "genius"
+    ],
+    [
+     "Tom: They studied under ___ conditions in the past.",
+     "dangerous"
+    ],
+    [
+     "Carol: My brother and I are preparing a science ___ nowadays.",
+     "project"
+    ],
+    [
+     "Carol: It helped scientists ___ the smart phone we're using today.",
+     "develop"
+    ]
+   ]
+  },
+  {
+   "id": "d2",
+   "tur": "yaz",
+   "ad": "Kate'in sunumu: Alexander Graham Bell",
+   "yonerge": "Listen to Kate's speech. Fill in the blanks.",
+   "yonergeTr": "Kate'in konuşmasını dinle. Boşlukları doldur.",
+   "metin": [
+    [
+     "Kate",
+     "Hello, everyone. Today, I'm talking about Alexander Graham Bell.",
+     "Herkese merhaba. Bugün Alexander Graham Bell hakkında konuşuyorum."
+    ],
+    [
+     "Kate",
+     "He was born in Scotland in 1847.",
+     "1847'de İskoçya'da doğdu."
+    ],
+    [
+     "Kate",
+     "He was a scientist and an inventor.",
+     "Bir bilim insanı ve mucitti."
+    ],
+    [
+     "Kate",
+     "In 1876, he invented the telephone.",
+     "1876'da telefonu icat etti."
+    ],
+    [
+     "Kate",
+     "It was a great achievement because people could talk to each other from different cities.",
+     "Büyük bir başarıydı çünkü insanlar farklı şehirlerden birbirleriyle konuşabiliyordu."
+    ],
+    [
+     "Kate",
+     "The invention of the telephone led to the cell phone.",
+     "Telefonun icadı cep telefonuna yol açtı."
+    ],
+    [
+     "Kate",
+     "He died in 1922.",
+     "1922'de öldü."
+    ]
+   ],
+   "maddeler": [
+    [
+     "He was born in ___ in 1847.",
+     "Scotland"
+    ],
+    [
+     "He was a scientist and an ___ .",
+     "inventor"
+    ],
+    [
+     "In 1876, he invented the ___ .",
+     "telephone"
+    ],
+    [
+     "It was a great ___ because people could talk to each other from different cities.",
+     "achievement"
+    ],
+    [
+     "He ___ in 1922.",
+     "died"
+    ]
+   ]
+  },
+  {
+   "id": "d3",
+   "tur": "secim",
+   "ad": "Laboratuvarda bir deney",
+   "yonerge": "Listen to Pam and Roy. Choose the correct answer.",
+   "yonergeTr": "Pam'i ve Roy'u dinle. Doğru cevabı seç.",
+   "metin": [
+    [
+     "Pam",
+     "Hi, Roy. What are you doing?",
+     "Merhaba Roy. Ne yapıyorsun?"
+    ],
+    [
+     "Roy",
+     "I'm in the lab with Bill. We're doing an experiment for our science project.",
+     "Bill'le laboratuvardayım. Fen projemiz için bir deney yapıyoruz."
+    ],
+    [
+     "Pam",
+     "What's Bill doing right now?",
+     "Bill şu anda ne yapıyor?"
+    ],
+    [
+     "Roy",
+     "He's observing some substances. And I'm taking notes.",
+     "Bazı maddeleri gözlemliyor. Ben de not alıyorum."
+    ],
+    [
+     "Pam",
+     "What is your project about?",
+     "Projeniz ne hakkında?"
+    ],
+    [
+     "Roy",
+     "It's about fossils. Last week, we visited a museum and looked at some fossils.",
+     "Fosiller hakkında. Geçen hafta bir müzeyi gezdik ve bazı fosillere baktık."
+    ],
+    [
+     "Pam",
+     "That sounds interesting. Can I help you?",
+     "Kulağa ilginç geliyor. Size yardım edebilir miyim?"
+    ],
+    [
+     "Roy",
+     "Sure. Why don't you come to the library this afternoon? We need some information about the history of the Earth.",
+     "Tabii. Neden bu öğleden sonra kütüphaneye gelmiyorsun? Dünya'nın tarihi hakkında biraz bilgiye ihtiyacımız var."
+    ],
+    [
+     "Pam",
+     "Okay. I'll be there at three o'clock.",
+     "Tamam. Saat üçte orada olacağım."
+    ],
+    [
+     "Roy",
+     "Great. See you.",
+     "Harika. Görüşürüz."
+    ]
+   ],
+   "sorular": [
+    {
+     "s": "Where are Roy and Bill now?",
+     "tr": "Roy ve Bill şu anda nerede?",
+     "dogru": "In the lab.",
+     "yanlis": [
+      "In the library.",
+      "In a museum."
+     ]
+    },
+    {
+     "s": "What is Roy doing right now?",
+     "tr": "Roy şu anda ne yapıyor?",
+     "dogru": "He is writing some notes.",
+     "yanlis": [
+      "He is observing some substances.",
+      "He is visiting a museum."
+     ]
+    },
+    {
+     "s": "When did Roy and Bill visit the museum?",
+     "tr": "Roy ve Bill müzeyi ne zaman gezdi?",
+     "dogru": "Last week.",
+     "yanlis": [
+      "This afternoon.",
+      "At three o'clock."
+     ]
+    },
+    {
+     "s": "Roy wants Pam to ...",
+     "tr": "Roy, Pam'in ... istiyor.",
+     "dogru": "come to the library.",
+     "yanlis": [
+      "visit the museum.",
+      "do an experiment in the lab."
+     ]
+    },
+    {
+     "s": "Why do they need to go to the library?",
+     "tr": "Neden kütüphaneye gitmeleri gerekiyor?",
+     "dogru": "To find information about the Earth's past.",
+     "yanlis": [
+      "To look at some fossils.",
+      "To do an experiment."
+     ]
+    }
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {
+    "q": "What kind of books are you reading these days?",
+    "qtr": "Bugünlerde ne tür kitaplar okuyorsun?",
+    "frame": "I'm reading a ___ book.",
+    "ex": "I'm reading a science fiction book.",
+    "extr": "Bir bilim kurgu kitabı okuyorum.",
+    "say": "aym ridiŋ ı sayıns fikşın buk"
+   },
+   {
+    "q": "What are you doing these days?",
+    "qtr": "Bugünlerde ne yapıyorsun?",
+    "frame": "I'm ___ these days.",
+    "ex": "I'm preparing a science project these days.",
+    "extr": "Bugünlerde bir fen projesi hazırlıyorum.",
+    "say": "aym pripeıriŋ ı sayıns procekt diz deyz"
+   },
+   {
+    "q": "Do you think the invention of the telephone was a great achievement?",
+    "qtr": "Sence telefonun icadı büyük bir başarı mıydı?",
+    "frame": "Yes, I do. / No, I don't.",
+    "ex": "Yes, I do. It changed the world.",
+    "extr": "Evet, öyle düşünüyorum. Dünyayı değiştirdi.",
+    "say": "yes, ay du. it çeyncd dı vörld"
+   },
+   {
+    "q": "What famous inventors do you know?",
+    "qtr": "Hangi ünlü mucitleri biliyorsun?",
+    "frame": "I know ___.",
+    "ex": "I know Thomas Edison. He invented the electric bulb.",
+    "extr": "Thomas Edison'ı biliyorum. Elektrik ampulünü icat etti.",
+    "say": "ay nou tamıs edisın. hi inventıd di ilektrik balb"
+   },
+   {
+    "q": "Why do scientists do experiments?",
+    "qtr": "Bilim insanları neden deney yapar?",
+    "frame": "Because they ___.",
+    "ex": "Because they want to develop cures for diseases.",
+    "extr": "Çünkü hastalıklara tedavi geliştirmek isterler.",
+    "say": "bikoz dey vant tu divelıp kyurz for diziziz"
+   },
+   {
+    "q": "What is an amazing invention to you?",
+    "qtr": "Sana göre muhteşem bir icat hangisi?",
+    "frame": "To me, ___ is an amazing invention.",
+    "ex": "To me, the computer is an amazing invention.",
+    "extr": "Bana göre bilgisayar muhteşem bir icat.",
+    "say": "tu mi, dı kımpyutır iz ın ımeyziŋ invenşın"
+   }
+  ],
+  "B": [
+   {
+    "resim": "b1",
+    "istem": "Two teenage students of about fourteen do an experiment in a bright school science laboratory. The boy pours a blue liquid from one glass test tube into another, and the girl watches carefully. They wear long white lab coats over long-sleeved clothes and long trousers; the girl is wearing a simple headscarf.",
+    "model": {
+     "q": "Where are they?",
+     "qtr": "Neredeler?",
+     "a": "They are in the lab.",
+     "atr": "Laboratuvardalar.",
+     "say": "dey ar in dı leb"
+    },
+    "items": [
+     {
+      "q": "Are they doing an experiment?",
+      "qtr": "Deney mi yapıyorlar?",
+      "a": "Yes, they are.",
+      "atr": "Evet, yapıyorlar.",
+      "say": "yes, dey ar"
+     },
+     {
+      "q": "Are they playing games?",
+      "qtr": "Oyun mu oynuyorlar?",
+      "a": "No, they aren't.",
+      "atr": "Hayır, oynamıyorlar.",
+      "say": "nou, dey arınt"
+     },
+     {
+      "q": "Are they students?",
+      "qtr": "Öğrenciler mi?",
+      "a": "Yes, they are.",
+      "atr": "Evet, öğrenciler.",
+      "say": "yes, dey ar"
+     }
+    ]
+   },
+   {
+    "resim": "b2",
+    "istem": "Three teenage students of about fourteen sit at a big table in a quiet school library with tall bookshelves. They read thick books and look at an open laptop together. The boys wear long-sleeved shirts and long trousers down to the ankles; the girl wears a long-sleeved top and a long skirt.",
+    "model": {
+     "q": "What are the students doing?",
+     "qtr": "Öğrenciler ne yapıyor?",
+     "a": "They are doing some research in the library.",
+     "atr": "Kütüphanede araştırma yapıyorlar.",
+     "say": "dey ar duiŋ sam risörç in dı laybrıri"
+    },
+    "items": [
+     {
+      "q": "Are there any books?",
+      "qtr": "Hiç kitap var mı?",
+      "a": "Yes, there are.",
+      "atr": "Evet, var.",
+      "say": "yes, der ar"
+     },
+     {
+      "q": "Are they in the lab?",
+      "qtr": "Laboratuvardalar mı?",
+      "a": "No, they aren't.",
+      "atr": "Hayır, değiller.",
+      "say": "nou, dey arınt"
+     },
+     {
+      "q": "Is there a laptop?",
+      "qtr": "Dizüstü bilgisayar var mı?",
+      "a": "Yes, there is.",
+      "atr": "Evet, var.",
+      "say": "yes, der iz"
+     }
+    ]
+   }
+  ],
+  "C": [
+   {
+    "s": "Copernicus (dies / died) in 1543.",
+    "a": "died",
+    "tr": "Kopernik 1543'te öldü.",
+    "say": "kopörnikıs dayd in fiftin forti tri"
+   },
+   {
+    "s": "What kind of books (are / is) you reading these days?",
+    "a": "are",
+    "tr": "Bugünlerde ne tür kitaplar okuyorsun?",
+    "say": "vat kaynd ov buks ar yu ridiŋ diz deyz"
+   },
+   {
+    "s": "Thomas Edison (invents / invented) the electric bulb.",
+    "a": "invented",
+    "tr": "Thomas Edison elektrik ampulünü icat etti.",
+    "say": "tamıs edisın inventıd di ilektrik balb"
+   },
+   {
+    "s": "My brother is (doing / did) some research in the library right now.",
+    "a": "doing",
+    "tr": "Ağabeyim şu anda kütüphanede araştırma yapıyor.",
+    "say": "may bradır iz duiŋ sam risörç in dı laybrıri rayt nau"
+   },
+   {
+    "s": "Where (were / was) Copernicus born?",
+    "a": "was",
+    "tr": "Kopernik nerede doğdu?",
+    "say": "ver voz kopörnikıs born"
+   },
+   {
+    "s": "Scientists are (observe / observing) substances now.",
+    "a": "observing",
+    "tr": "Bilim insanları şu anda maddeleri gözlemliyor.",
+    "say": "sayıntısts ar ıbzörviŋ sabstınsız nau"
+   },
+   {
+    "s": "Tim Berners-Lee invented the World Wide Web (in / on) 1989.",
+    "a": "in",
+    "tr": "Tim Berners-Lee World Wide Web'i 1989'da icat etti.",
+    "say": "tim börnırz li inventıd dı vörld vayd veb in nayntin eyti nayn"
+   },
+   {
+    "s": "Currently, I (read / am reading) a book about scientists.",
+    "a": "am reading",
+    "tr": "Şu anda bilim insanları hakkında bir kitap okuyorum.",
+    "say": "karıntli, ay em ridiŋ ı buk ıbaut sayıntısts"
+   }
+  ],
+  "D": {
+   "ad": "Ünlü bir bilim insanı",
+   "durum": "Arkadaşın Rachel ünlü bir bilim insanı hakkında soru soruyor. Rachel'ı dinle, sırası gelince sen konuş.",
+   "satirlar": [
+    {
+     "k": "Rachel",
+     "t": "Let's talk about a famous scientist. What's his name?",
+     "tr": "Ünlü bir bilim insanı hakkında konuşalım. Adı ne?"
+    },
+    {
+     "k": "Sen",
+     "ipucu": "Bir bilim insanının adını söyle (Thomas Edison).",
+     "ex": "His name is Thomas Edison.",
+     "extr": "Adı Thomas Edison.",
+     "say": "hiz neym iz tamıs edisın"
+    },
+    {
+     "k": "Rachel",
+     "t": "What was he?",
+     "tr": "Mesleği neydi?"
+    },
+    {
+     "k": "Sen",
+     "ipucu": "Mucit olduğunu söyle.",
+     "ex": "He was an inventor.",
+     "extr": "Bir mucitti.",
+     "say": "hi voz ın inventır"
+    },
+    {
+     "k": "Rachel",
+     "t": "What is he famous for?",
+     "tr": "Ne ile ünlü?"
+    },
+    {
+     "k": "Sen",
+     "ipucu": "Elektrik ampulünü icat ettiğini söyle.",
+     "ex": "He invented the electric bulb.",
+     "extr": "Elektrik ampulünü icat etti.",
+     "say": "hi inventıd di ilektrik balb"
+    },
+    {
+     "k": "Rachel",
+     "t": "Why do people admire him?",
+     "tr": "İnsanlar ona neden hayran?"
+    },
+    {
+     "k": "Sen",
+     "ipucu": "Nedenini söyle: icadı dünyayı değiştirdi.",
+     "ex": "Because his invention changed the world.",
+     "extr": "Çünkü icadı dünyayı değiştirdi.",
+     "say": "bikoz hiz invenşın çeyncd dı vörld"
+    },
+    {
+     "k": "Rachel",
+     "t": "I agree. He was a genius!",
+     "tr": "Katılıyorum. O bir dâhiydi!"
+    }
+   ]
+  }
+ }
+}

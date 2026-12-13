@@ -1,0 +1,132 @@
+{
+ "kod": "7-10",
+ "sesler": {"Teacher": "af_sarah", "Sarah": "af_heart", "Dennis": "am_puck", "Narrator": "bm_lewis", "Jack": "am_fenrir", "Laura": "af_bella"},
+ "anlatici": "am_michael",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Gezegenler dersi",
+   "yonerge": "Listen to the teacher, Sarah and Dennis. Fill in the blanks by using the words given in the box. One word is extra.",
+   "yonergeTr": "Öğretmeni, Sarah'yı ve Dennis'i dinle. Boşlukları kutudaki kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    ["Teacher", "Today, our topic is the planets. What do you know about them?", "Bugün konumuz gezegenler. Onlar hakkında ne biliyorsunuz?"],
+    ["Sarah", "There are eight planets in our solar system. They orbit the sun.", "Güneş sistemimizde sekiz gezegen var. Güneşin etrafında dönerler."],
+    ["Teacher", "Very well, Sarah. Dennis?", "Çok iyi, Sarah. Dennis?"],
+    ["Dennis", "Jupiter is bigger than the other planets. Saturn has rings around it.", "Jüpiter diğer gezegenlerden daha büyük. Satürn'ün etrafında halkalar var."],
+    ["Teacher", "Good. What about Mercury?", "Güzel. Ya Merkür?"],
+    ["Sarah", "Mercury is closer to the sun than the other planets. It is smaller than the Earth.", "Merkür güneşe diğer gezegenlerden daha yakın. Dünya'dan daha küçük."],
+    ["Dennis", "Neptune is farther from the sun than all the other planets. It is very cold.", "Neptün güneşe bütün diğer gezegenlerden daha uzak. Çok soğuk."],
+    ["Teacher", "Is there life on Mars?", "Mars'ta yaşam var mı?"],
+    ["Sarah", "No, there isn't. But scientists found evidence of water on Mars.", "Hayır, yok. Ama bilim insanları Mars'ta su olduğuna dair kanıt buldu."],
+    ["Teacher", "Well done, class. I am proud of you!", "Aferin sınıf. Sizinle gurur duyuyorum!"]
+   ],
+   "kutu": ["solar", "orbit", "rings", "closer", "farther", "evidence", "gravity"],
+   "maddeler": [
+    ["Sarah: There are eight planets in our ___ system.", "solar"],
+    ["Sarah: They ___ the sun.", "orbit"],
+    ["Dennis: Saturn has ___ around it.", "rings"],
+    ["Sarah: Mercury is ___ to the sun than the other planets.", "closer"],
+    ["Dennis: Neptune is ___ from the sun than all the other planets.", "farther"],
+    ["Sarah: But scientists found ___ of water on Mars.", "evidence"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Uzay keşfi",
+   "yonerge": "Listen and fill in the blanks.",
+   "yonergeTr": "Dinle ve boşlukları doldur.",
+   "metin": [
+    ["Narrator", "Humankind is very interested in space.", "İnsanlık uzayla çok ilgileniyor."],
+    ["Narrator", "Scientists explore space by using robots, satellites and space shuttles.", "Bilim insanları uzayı robotlar, uydular ve uzay mekikleri kullanarak keşfeder."],
+    ["Narrator", "In 1969, Neil Armstrong landed on the moon.", "1969'da Neil Armstrong Ay'a indi."],
+    ["Narrator", "He was the first man on the moon.", "Ay'a ayak basan ilk insandı."],
+    ["Narrator", "The Mars Exploration Mission began in 2003.", "Mars Keşif Görevi 2003'te başladı."],
+    ["Narrator", "Today, scientists observe the planets through space telescopes.", "Bugün bilim insanları gezegenleri uzay teleskoplarıyla gözlemliyor."],
+    ["Narrator", "Maybe one day, people will live on other planets.", "Belki bir gün insanlar başka gezegenlerde yaşayacak."]
+   ],
+   "maddeler": [
+    ["Scientists explore space by using robots, ___ and space shuttles.", "satellites"],
+    ["In ___ , Neil Armstrong landed on the moon.", "1969"],
+    ["He was the first ___ on the moon.", "man"],
+    ["Today, scientists observe the planets through space ___ .", "telescopes"],
+    ["Maybe one day, people will live on other ___ .", "planets"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Laura'nın gecesi",
+   "yonerge": "Listen to Jack and Laura. Circle the correct option.",
+   "yonergeTr": "Jack'i ve Laura'yı dinle. Doğru seçeneği işaretle.",
+   "metin": [
+    ["Jack", "Laura, why are you so happy today?", "Laura, bugün neden bu kadar mutlusun?"],
+    ["Laura", "I watched a meteor shower last night. It was amazing!", "Dün gece bir meteor yağmuru izledim. Muhteşemdi!"],
+    ["Jack", "Where did you watch it?", "Nerede izledin?"],
+    ["Laura", "In our garden. My dad has a telescope. We observed the stars and the moon.", "Bahçemizde. Babamın bir teleskobu var. Yıldızları ve Ay'ı gözlemledik."],
+    ["Jack", "Do you think there is life on other planets?", "Sence başka gezegenlerde yaşam var mı?"],
+    ["Laura", "I don't think so. Earth is the only planet with life. But scientists found evidence of water on Mars.", "Sanmıyorum. Dünya yaşam olan tek gezegen. Ama bilim insanları Mars'ta su olduğuna dair kanıt buldu."],
+    ["Jack", "I'd like to go to space one day. I want to see Saturn's rings.", "Bir gün uzaya gitmek isterim. Satürn'ün halkalarını görmek istiyorum."],
+    ["Laura", "Saturn is very far from the Earth. Jupiter is closer.", "Satürn Dünya'dan çok uzak. Jüpiter daha yakın."],
+    ["Jack", "Really? Is Jupiter bigger than Saturn?", "Gerçekten mi? Jüpiter Satürn'den daha mı büyük?"],
+    ["Laura", "Yes, it is. It's the biggest planet in our solar system.", "Evet. Güneş sistemimizdeki en büyük gezegen."]
+   ],
+   "sorular": [
+    {"s": "Why is Laura happy?", "tr": "Laura neden mutlu?", "dogru": "She saw a meteor shower.", "yanlis": ["She went to space.", "She saw Saturn's rings."]},
+    {"s": "Where did Laura watch the stars?", "tr": "Laura yıldızları nerede izledi?", "dogru": "At home.", "yanlis": ["At school.", "In space."]},
+    {"s": "Laura thinks ...", "tr": "Laura ... düşünüyor.", "dogru": "only Earth has life.", "yanlis": ["there is life on Mars.", "there isn't any water on Mars."]},
+    {"s": "What does Jack want to see in space?", "tr": "Jack uzayda ne görmek istiyor?", "dogru": "The rings of Saturn.", "yanlis": ["The moon.", "A meteor shower."]},
+    {"s": "According to Laura, Jupiter ...", "tr": "Laura'ya göre Jüpiter ...", "dogru": "is bigger than Saturn.", "yanlis": ["is smaller than Saturn.", "is farther from the Earth than Saturn."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "Are you interested in the planets?", "qtr": "Gezegenlerle ilgilenir misin?", "frame": "Yes, I am. / No, I'm not.", "ex": "Yes, I am.", "extr": "Evet, ilgilenirim.", "say": "yes, ay em"},
+   {"q": "How many planets are there in our solar system?", "qtr": "Güneş sistemimizde kaç gezegen var?", "frame": "There are ___ planets.", "ex": "There are eight planets.", "extr": "Sekiz gezegen var.", "say": "deyr ar eyt plenıts"},
+   {"q": "Is the Earth bigger than Mars?", "qtr": "Dünya Mars'tan daha mı büyük?", "frame": "Yes, it is. / No, it isn't.", "ex": "Yes, it is. The Earth is bigger than Mars.", "extr": "Evet. Dünya Mars'tan daha büyük.", "say": "yes, it iz. dı örs iz bigır den marz"},
+   {"q": "Would you like to go to space?", "qtr": "Uzaya gitmek ister misin?", "frame": "Yes, I would. / No, I wouldn't.", "ex": "Yes, I would. I want to see the planets.", "extr": "Evet, isterim. Gezegenleri görmek istiyorum.", "say": "yes, ay vud. ay vant tu si dı plenıts"},
+   {"q": "Do you think there is life on other planets?", "qtr": "Sence başka gezegenlerde yaşam var mı?", "frame": "I think so. / I don't think so.", "ex": "I don't think so.", "extr": "Sanmıyorum.", "say": "ay dont tiŋk sou"},
+   {"q": "What can we see in space?", "qtr": "Uzayda ne görebiliriz?", "frame": "We can see ___ .", "ex": "We can see stars, planets and the moon.", "extr": "Yıldızları, gezegenleri ve Ay'ı görebiliriz.", "say": "vi ken si starz, plenıts end dı mun"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "At night in a quiet home garden, a teenage girl looks through a telescope at the sky. A big bright full moon and many stars shine in the dark blue sky. She wears a warm long-sleeved jacket and long trousers down to the ankles. Calm, peaceful scene, one person only.",
+    "model": {"q": "What is she doing?", "qtr": "Ne yapıyor?", "a": "She is looking through a telescope.", "atr": "Teleskopla bakıyor.", "say": "şi iz lukiŋ tru ı teleskoup"},
+    "items": [
+     {"q": "Is it night?", "qtr": "Gece mi?", "a": "Yes, it is.", "atr": "Evet, gece.", "say": "yes, it iz"},
+     {"q": "Can you see the moon?", "qtr": "Ay'ı görebiliyor musun?", "a": "Yes, I can.", "atr": "Evet, görebiliyorum.", "say": "yes, ay ken"},
+     {"q": "Is she in space?", "qtr": "Uzayda mı?", "a": "No, she isn't. She is in the garden.", "atr": "Hayır, değil. Bahçede.", "say": "nou, şi izınt. şi iz in dı gardın"}
+    ]},
+   {"resim": "b2",
+    "istem": "The planet Saturn with its wide, bright rings floating in black space with small stars around it. Realistic space illustration, one planet only, plain dark background.",
+    "model": {"q": "What is it?", "qtr": "Bu ne?", "a": "It's Saturn.", "atr": "Satürn.", "say": "its setörn"},
+    "items": [
+     {"q": "Does it have rings?", "qtr": "Halkaları var mı?", "a": "Yes, it does.", "atr": "Evet, var.", "say": "yes, it daz"},
+     {"q": "Is it the Earth?", "qtr": "Bu Dünya mı?", "a": "No, it isn't. It's Saturn.", "atr": "Hayır, değil. Satürn.", "say": "nou, it izınt. its setörn"},
+     {"q": "Is it in space?", "qtr": "Uzayda mı?", "a": "Yes, it is.", "atr": "Evet, uzayda.", "say": "yes, it iz"}
+    ]}
+  ],
+  "C": [
+   {"s": "Jupiter is (big / bigger) than the Earth.", "a": "bigger", "tr": "Jüpiter Dünya'dan daha büyük.", "say": "cupitır iz bigır den dı örs"},
+   {"s": "Mercury is (closer / more close) to the sun than the Earth.", "a": "closer", "tr": "Merkür güneşe Dünya'dan daha yakın.", "say": "mörkyuri iz klousır tu dı san den dı örs"},
+   {"s": "Neptune is (more cold / colder) than Mars.", "a": "colder", "tr": "Neptün Mars'tan daha soğuk.", "say": "neptyun iz kouldır den marz"},
+   {"s": "Neil Armstrong (landed / lands) on the moon in 1969.", "a": "landed", "tr": "Neil Armstrong 1969'da Ay'a indi.", "say": "nil armstroŋ lendıd on dı mun in nayntin siksti nayn"},
+   {"s": "When (do / did) the first man land on the moon?", "a": "did", "tr": "İlk insan Ay'a ne zaman indi?", "say": "ven did dı först men lend on dı mun"},
+   {"s": "The planets (orbits / orbit) the sun.", "a": "orbit", "tr": "Gezegenler güneşin etrafında döner.", "say": "dı plenıts orbit dı san"},
+   {"s": "Pluto is a (dwarf / main) planet.", "a": "dwarf", "tr": "Plüton bir cüce gezegendir.", "say": "plutou iz ı dvorf plenıt"},
+   {"s": "Venus is (colder / hotter) than the Earth.", "a": "hotter", "tr": "Venüs Dünya'dan daha sıcak.", "say": "vinıs iz hatır den dı örs"}
+  ],
+  "D": {
+   "ad": "Gezegenler dersinde",
+   "durum": "Öğretmen sınıfta gezegenler hakkında sorular soruyor. Karşılaştırma yaparak cevap ver.",
+   "satirlar": [
+    {"k": "Teacher", "t": "Today, our topic is the planets. How many planets are there in our solar system?", "tr": "Bugün konumuz gezegenler. Güneş sistemimizde kaç gezegen var?"},
+    {"k": "Sen", "ipucu": "Gezegen sayısını söyle.", "ex": "There are eight planets in our solar system.", "extr": "Güneş sistemimizde sekiz gezegen var.", "say": "deyr ar eyt plenıts in aur soulır sistım"},
+    {"k": "Teacher", "t": "Very well. Is Jupiter bigger than the other planets?", "tr": "Çok iyi. Jüpiter diğer gezegenlerden daha mı büyük?"},
+    {"k": "Sen", "ipucu": "Kısa cevap ver ve karşılaştırmayı söyle.", "ex": "Yes, it is. Jupiter is bigger than the other planets.", "extr": "Evet. Jüpiter diğer gezegenlerden daha büyük.", "say": "yes, it iz. cupitır iz bigır den dı adır plenıts"},
+    {"k": "Teacher", "t": "Good. Is Mercury closer to the sun than the Earth?", "tr": "Güzel. Merkür güneşe Dünya'dan daha mı yakın?"},
+    {"k": "Sen", "ipucu": "Kısa cevap ver.", "ex": "Yes, it is.", "extr": "Evet.", "say": "yes, it iz"},
+    {"k": "Teacher", "t": "Who was the first man on the moon?", "tr": "Ay'a ayak basan ilk insan kimdi?"},
+    {"k": "Sen", "ipucu": "Adını ve Ay'a indiği yılı söyle.", "ex": "Neil Armstrong. He landed on the moon in 1969.", "extr": "Neil Armstrong. 1969'da Ay'a indi.", "say": "nil armstroŋ. hi lendıd on dı mun in nayntin siksti nayn"},
+    {"k": "Teacher", "t": "Well done! I am proud of you.", "tr": "Aferin! Seninle gurur duyuyorum."},
+    {"k": "Sen", "ipucu": "Teşekkür et.", "ex": "Thank you.", "extr": "Teşekkür ederim.", "say": "tenk yu"}
+   ]
+  }
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "kod": "8-7",
+ "sesler": {"Anna": "af_heart", "Martin": "am_fenrir", "Sally": "af_bella", "Helen": "af_heart", "Jim": "am_puck", "Journalist": "bm_george"},
+ "anlatici": "am_michael",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Martin'in Roma tatili",
+   "yonerge": "Listen to Anna and Martin. Fill in the blanks with the correct words. One word is extra.",
+   "yonergeTr": "Anna'yı ve Martin'i dinle. Boşlukları doğru kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    ["Anna", "Hi, Martin! How was your holiday?", "Merhaba Martin! Tatilin nasıldı?"],
+    ["Martin", "Great! I was in Rome for a week.", "Harika! Bir hafta Roma'daydım."],
+    ["Anna", "Really? What do you think about Rome?", "Gerçekten mi? Roma hakkında ne düşünüyorsun?"],
+    ["Martin", "To me, it's truly an ancient and beautiful city. The architecture is amazing.", "Bana göre, gerçekten eski ve güzel bir şehir. Mimarisi muhteşem."],
+    ["Anna", "What did you do there?", "Orada ne yaptın?"],
+    ["Martin", "I visited a lot of historic sites. I imagined the gladiators fighting in the Colosseum.", "Birçok tarihi yer gezdim. Kolezyum'da dövüşen gladyatörleri hayal ettim."],
+    ["Anna", "Where did you stay?", "Nerede kaldın?"],
+    ["Martin", "We stayed in a bed and breakfast. It wasn't expensive.", "Bir pansiyonda kaldık. Pahalı değildi."],
+    ["Anna", "Have you tried local dishes?", "Yerel yemekleri denedin mi?"],
+    ["Martin", "Yes, I have. Italian pizza is the most delicious pizza in the world!", "Evet, denedim. İtalyan pizzası dünyanın en lezzetli pizzası!"],
+    ["Anna", "I'd rather go to the seaside. I want to swim and enjoy myself.", "Ben deniz kenarına gitmeyi tercih ederim. Yüzmek ve keyfime bakmak isterim."],
+    ["Martin", "I think Rome is more interesting than the seaside!", "Bence Roma deniz kenarından daha ilginç!"]
+   ],
+   "kutu": ["week", "ancient", "architecture", "historic", "breakfast", "local", "rural"],
+   "maddeler": [
+    ["Martin: I was in Rome for a ___ .", "week"],
+    ["Martin: To me, it's truly an ___ and beautiful city.", "ancient"],
+    ["Martin: The ___ is amazing.", "architecture"],
+    ["Martin: I visited a lot of ___ sites.", "historic"],
+    ["Martin: We stayed in a bed and ___ .", "breakfast"],
+    ["Anna: Have you tried ___ dishes?", "local"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Sally'nin Londra gezisi",
+   "yonerge": "Listen to Sally. Fill in the blanks.",
+   "yonergeTr": "Sally'yi dinle. Boşlukları doldur.",
+   "metin": [
+    ["Sally", "Hello, I'm Sally. Last summer, I went to London with my family.", "Merhaba, ben Sally. Geçen yaz ailemle Londra'ya gittim."],
+    ["Sally", "We travelled by plane.", "Uçakla yolculuk ettik."],
+    ["Sally", "We stayed at an all-inclusive hotel.", "Her şey dahil bir otelde kaldık."],
+    ["Sally", "London is a big and crowded city, but it's fascinating.", "Londra büyük ve kalabalık bir şehir ama büyüleyici."],
+    ["Sally", "We visited a lot of museums and Buckingham Palace.", "Birçok müzeyi ve Buckingham Sarayı'nı gezdik."],
+    ["Sally", "We bought a lot of souvenirs for our friends.", "Arkadaşlarımız için bir sürü hediyelik eşya aldık."],
+    ["Sally", "The weather was cold, but I want to visit London again.", "Hava soğuktu ama Londra'yı yeniden ziyaret etmek istiyorum."]
+   ],
+   "maddeler": [
+    ["We travelled by ___ .", "plane"],
+    ["We stayed at an all-inclusive ___ .", "hotel"],
+    ["London is a big and ___ city, but it's fascinating.", "crowded"],
+    ["We bought a lot of ___ for our friends.", "souvenirs", ["souvenir"]],
+    ["The weather was ___ , but I want to visit London again.", "cold"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Tatil tercihleri",
+   "yonerge": "Listen to Helen and Jim. Choose the correct answer.",
+   "yonergeTr": "Helen'i ve Jim'i dinle. Doğru cevabı seç.",
+   "metin": [
+    ["Helen", "Jim, where are you going on holiday this summer?", "Jim, bu yaz tatile nereye gidiyorsun?"],
+    ["Jim", "I'm going to the seaside with my family. We're staying at an all-inclusive resort.", "Ailemle deniz kenarına gidiyorum. Her şey dahil bir tatil köyünde kalıyoruz."],
+    ["Helen", "Why do you prefer the seaside?", "Neden deniz kenarını tercih ediyorsun?"],
+    ["Jim", "Because I want to relax. I like swimming and lying on the beach.", "Çünkü dinlenmek istiyorum. Yüzmeyi ve kumsalda uzanmayı severim."],
+    ["Helen", "I'd rather visit historic sites. They're usually more interesting.", "Ben tarihi yerleri gezmeyi tercih ederim. Genellikle daha ilginçler."],
+    ["Jim", "Where are you going?", "Sen nereye gidiyorsun?"],
+    ["Helen", "I'm going to Ephesus with my parents. It's an ancient city. I wonder how people built such beautiful cities.", "Ailemle Efes'e gidiyorum. Antik bir şehir. İnsanların böyle güzel şehirleri nasıl inşa ettiğini merak ediyorum."],
+    ["Jim", "Have you ever been there?", "Hiç oraya gittin mi?"],
+    ["Helen", "No, I haven't. But my brother has. He says it's incredible. We'll travel there by bus because it's cheaper.", "Hayır, gitmedim. Ama ağabeyim gitti. İnanılmaz olduğunu söylüyor. Oraya otobüsle gideceğiz çünkü daha ucuz."]
+   ],
+   "sorular": [
+    {"s": "Where is Jim staying on holiday?", "tr": "Jim tatilde nerede kalıyor?", "dogru": "At a hotel by the sea.", "yanlis": ["At a bed and breakfast.", "In an ancient city."]},
+    {"s": "Why does Jim prefer the seaside?", "tr": "Jim neden deniz kenarını tercih ediyor?", "dogru": "He wants a relaxing holiday.", "yanlis": ["He likes historic sites.", "He wants to visit his brother."]},
+    {"s": "Helen would rather ...", "tr": "Helen ... tercih eder.", "dogru": "see an ancient city.", "yanlis": ["lie on the beach.", "stay at a resort."]},
+    {"s": "Who has been to Ephesus?", "tr": "Efes'e kim gitti?", "dogru": "Helen's brother.", "yanlis": ["Helen.", "Jim."]},
+    {"s": "Why will Helen's family travel by bus?", "tr": "Helen'in ailesi neden otobüsle yolculuk edecek?", "dogru": "It isn't expensive.", "yanlis": ["It's faster.", "It's more comfortable."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "Have you ever been to a foreign country?", "qtr": "Hiç yabancı bir ülkeye gittin mi?", "frame": "Yes, I have. / No, I haven't.", "ex": "No, I haven't.", "extr": "Hayır, gitmedim.", "say": "nou, ay hevınt"},
+   {"q": "Which one do you prefer? Historic sites or the seaside?", "qtr": "Hangisini tercih edersin? Tarihi yerler mi, deniz kenarı mı?", "frame": "I prefer ___ because ___.", "ex": "I prefer the seaside because it's relaxing.", "extr": "Deniz kenarını tercih ederim çünkü rahatlatıcı.", "say": "ay prifır dı sisayd bikoz its rilaksiŋ"},
+   {"q": "What's your favourite tourist attraction?", "qtr": "En sevdiğin turistik yer hangisi?", "frame": "My favourite tourist attraction is ___.", "ex": "My favourite tourist attraction is Ephesus.", "extr": "En sevdiğim turistik yer Efes.", "say": "may feyvırıt turist ıtrekşın iz efısıs"},
+   {"q": "Would you rather stay at an all-inclusive hotel or a bed and breakfast?", "qtr": "Her şey dahil bir otelde mi, pansiyonda mı kalmayı tercih edersin?", "frame": "I'd rather stay at ___.", "ex": "I'd rather stay at an all-inclusive hotel.", "extr": "Her şey dahil bir otelde kalmayı tercih ederim.", "say": "ayd radır stey et ın ol inklusiv houtel"},
+   {"q": "What do you think about ancient architecture?", "qtr": "Antik mimari hakkında ne düşünüyorsun?", "frame": "To me, it's ___.", "ex": "To me, it's fascinating.", "extr": "Bana göre büyüleyici.", "say": "tu mi, its fesıneytiŋ"},
+   {"q": "Where did you go on your last holiday?", "qtr": "Son tatilinde nereye gittin?", "frame": "I went to ___.", "ex": "I went to the seaside with my family.", "extr": "Ailemle deniz kenarına gittim.", "say": "ay vent tu dı sisayd vid may femili"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "A family of tourists, a mother, a father and two teenage children, walk among tall ancient stone columns and old ruins at a historic site on a hot, sunny day. The father takes a photo with a camera. The mother wears a long-sleeved dress and a simple headscarf, the girl wears a long-sleeved top and a long skirt, and the father and the boy wear long-sleeved shirts and long trousers down to the ankles.",
+    "model": {"q": "Where are they?", "qtr": "Neredeler?", "a": "They are at a historic site.", "atr": "Tarihi bir yerdeler.", "say": "dey ar et ı historik sayt"},
+    "items": [
+     {"q": "Are they tourists?", "qtr": "Turistler mi?", "a": "Yes, they are.", "atr": "Evet, turistler.", "say": "yes, dey ar"},
+     {"q": "Are they at the seaside?", "qtr": "Deniz kenarındalar mı?", "a": "No, they aren't.", "atr": "Hayır, değiller.", "say": "nou, dey arınt"},
+     {"q": "Is it sunny?", "qtr": "Hava güneşli mi?", "a": "Yes, it is.", "atr": "Evet, güneşli.", "say": "yes, it iz"}
+    ]},
+   {"resim": "b2",
+    "istem": "A happy family on holiday sits under a big beach umbrella on a golden sandy beach next to a blue sea on a hot, sunny day. A large white hotel stands behind the beach. The mother wears a long-sleeved dress and a simple headscarf, the father wears a long-sleeved shirt and long trousers, and the two children wear long-sleeved tops and long trousers down to the ankles.",
+    "model": {"q": "Where are they?", "qtr": "Neredeler?", "a": "They are at the seaside.", "atr": "Deniz kenarındalar.", "say": "dey ar et dı sisayd"},
+    "items": [
+     {"q": "Are they on holiday?", "qtr": "Tatildeler mi?", "a": "Yes, they are.", "atr": "Evet, tatildeler.", "say": "yes, dey ar"},
+     {"q": "Are they visiting a museum?", "qtr": "Müze mi geziyorlar?", "a": "No, they aren't.", "atr": "Hayır, gezmiyorlar.", "say": "nou, dey arınt"},
+     {"q": "Is the weather hot?", "qtr": "Hava sıcak mı?", "a": "Yes, it is.", "atr": "Evet, sıcak.", "say": "yes, it iz"}
+    ]}
+  ],
+  "C": [
+   {"s": "To me, my town is (clean / cleaner) than Rome.", "a": "cleaner", "tr": "Bana göre kasabam Roma'dan daha temiz.", "say": "tu mi, may taun iz klinır den roum"},
+   {"s": "I'd rather visit historic sites (than / to) the seaside.", "a": "than", "tr": "Deniz kenarı yerine tarihi yerleri gezmeyi tercih ederim.", "say": "ayd radır vizit historik sayts den dı sisayd"},
+   {"s": "Have you ever (went / been) to London?", "a": "been", "tr": "Hiç Londra'ya gittin mi?", "say": "hev yu evır bin tu landın"},
+   {"s": "I (go / went) to Japan last year.", "a": "went", "tr": "Geçen yıl Japonya'ya gittim.", "say": "ay vent tu cıpen last yiır"},
+   {"s": "Rome is truly an (ancient / modern) city.", "a": "ancient", "tr": "Roma gerçekten antik bir şehir.", "say": "roum iz truli ın eynşınt siti"},
+   {"s": "What do you think (about / for) Paris?", "a": "about", "tr": "Paris hakkında ne düşünüyorsun?", "say": "vat du yu tink ıbaut peris"},
+   {"s": "Historic sites are (most / more) interesting than shopping malls.", "a": "more", "tr": "Tarihi yerler alışveriş merkezlerinden daha ilginç.", "say": "historik sayts ar mor intrestiŋ den şapiŋ molz"},
+   {"s": "We (stay / stayed) at a bed and breakfast last summer.", "a": "stayed", "tr": "Geçen yaz bir pansiyonda kaldık.", "say": "vi steyd et ı bed end brekfıst last samır"}
+  ],
+  "D": {
+   "ad": "Paris'te bir röportaj",
+   "durum": "Paris'te tatildesin. Bir gazeteci sana sorular soruyor. Gazeteciyi dinle, sırası gelince sen konuş.",
+   "satirlar": [
+    {"k": "Journalist", "t": "Hello! Are you on holiday in Paris?", "tr": "Merhaba! Paris'te tatilde misiniz?"},
+    {"k": "Sen", "ipucu": "Evet de.", "ex": "Yes, I am.", "extr": "Evet, tatildeyim.", "say": "yes, ay em"},
+    {"k": "Journalist", "t": "What do you think about Paris?", "tr": "Paris hakkında ne düşünüyorsunuz?"},
+    {"k": "Sen", "ipucu": "Fikrini söyle: güzel ve büyüleyici bir şehir.", "ex": "In my opinion, it's a beautiful and fascinating city.", "extr": "Bence güzel ve büyüleyici bir şehir.", "say": "in may ıpinyın, its ı byutıfıl end fesıneytiŋ siti"},
+    {"k": "Journalist", "t": "Where are you staying?", "tr": "Nerede kalıyorsunuz?"},
+    {"k": "Sen", "ipucu": "Bir pansiyonda kaldığını söyle.", "ex": "I'm staying at a bed and breakfast.", "extr": "Bir pansiyonda kalıyorum.", "say": "aym steyiŋ et ı bed end brekfıst"},
+    {"k": "Journalist", "t": "Have you tried local dishes?", "tr": "Yerel yemekleri denediniz mi?"},
+    {"k": "Sen", "ipucu": "Evet de ve lezzetli olduklarını söyle.", "ex": "Yes, I have. They're delicious.", "extr": "Evet, denedim. Çok lezzetliler.", "say": "yes, ay hev. deyr dilişıs"},
+    {"k": "Journalist", "t": "Great! Enjoy your holiday.", "tr": "Harika! Tatilinizin tadını çıkarın."}
+   ]
+  }
+ }
+}

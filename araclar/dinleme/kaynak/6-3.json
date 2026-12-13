@@ -1,0 +1,130 @@
+{
+ "kod": "6-3",
+ "sesler": {"Teacher": "bf_emma", "Mark": "am_puck", "Kate": "af_bella", "Lily": "af_heart", "Nancy": "af_heart", "Atlas": "am_fenrir"},
+ "anlatici": "bf_emma",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Bunlar kimin?",
+   "yonerge": "Listen to the teacher, Mark and Kate. Complete the sentences with the words. There is an extra one.",
+   "yonergeTr": "Öğretmeni, Mark'ı ve Kate'i dinle. Cümleleri kelimelerle tamamla. Bir kelime fazla.",
+   "metin": [
+    ["Teacher", "Good morning, class. There are some things on my desk. Whose wallet is this?", "Günaydın sınıf. Masamda bazı eşyalar var. Bu cüzdan kimin?"],
+    ["Mark", "I think it is Tim's wallet. He always puts his money in it.", "Sanırım Tim'in cüzdanı. Parasını hep ona koyar."],
+    ["Teacher", "And whose trainers are these?", "Peki bu spor ayakkabılar kimin?"],
+    ["Kate", "They are my trainers! My white trainers are more comfortable than my black ones.", "Onlar benim spor ayakkabılarım! Beyaz spor ayakkabılarım siyahlardan daha rahat."],
+    ["Teacher", "And this necklace?", "Peki bu kolye?"],
+    ["Mark", "It is Lily's necklace. She has got many necklaces and bracelets.", "Lily'nin kolyesi. Onun bir sürü kolyesi ve bilekliği var."],
+    ["Teacher", "And this purse?", "Peki bu para kesesi?"],
+    ["Kate", "It's Nancy's purse. She is the politest student in our class, but she sometimes forgets her things.", "Nancy'nin para kesesi. Sınıfımızın en kibar öğrencisi ama bazen eşyalarını unutur."],
+    ["Mark", "And this big kit bag? It's the biggest bag in the classroom!", "Peki bu büyük spor çantası? Sınıftaki en büyük çanta!"],
+    ["Teacher", "Oh, it's my kit bag. I carry it for swimming. Thank you, Mark and Kate. You are very helpful.", "Ah, benim spor çantam. Yüzmeye giderken taşıyorum. Teşekkürler Mark ve Kate. Çok yardımseversiniz."]
+   ],
+   "kutu": ["wallet", "trainers", "comfortable", "necklaces", "politest", "kit", "jacket"],
+   "maddeler": [
+    ["Mark: I think it is Tim's ___ .", "wallet"],
+    ["Kate: They are my ___ !", "trainers"],
+    ["Kate: My white trainers are more ___ than my black ones.", "comfortable"],
+    ["Mark: Lily has got many ___ and bracelets.", "necklaces"],
+    ["Kate: Nancy is the ___ student in our class.", "politest"],
+    ["Teacher: Oh, it's my ___ bag. I carry it for swimming.", "kit"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Lily'nin en iyi arkadaşı",
+   "yonerge": "Listen to Lily and fill in the blanks.",
+   "yonergeTr": "Lily'yi dinle ve boşlukları doldur.",
+   "metin": [
+    ["Lily", "Hi, I'm Lily. I want to tell you about my best friend, Emma.", "Merhaba, ben Lily. Size en iyi arkadaşım Emma'dan bahsetmek istiyorum."],
+    ["Lily", "Emma is my deskmate. She has got curly brown hair and blue eyes.", "Emma sıra arkadaşım. Kıvırcık kahverengi saçları ve mavi gözleri var."],
+    ["Lily", "She is taller than me, but I am older than her.", "Benden daha uzun ama ben ondan daha büyüğüm."],
+    ["Lily", "She is very clever. She can solve maths problems faster than the other students.", "Çok zeki. Matematik problemlerini diğer öğrencilerden daha hızlı çözebilir."],
+    ["Lily", "She is also caring and polite. She always helps her friends.", "Aynı zamanda şefkatli ve kibar. Arkadaşlarına hep yardım eder."],
+    ["Lily", "She prefers wearing comfortable clothes like jeans and trainers.", "Kot pantolon ve spor ayakkabı gibi rahat kıyafetler giymeyi tercih eder."],
+    ["Lily", "We live in the same building, so we walk to school together.", "Aynı binada oturuyoruz, bu yüzden okula birlikte yürüyoruz."]
+   ],
+   "maddeler": [
+    ["Emma has got ___ brown hair and blue eyes.", "curly"],
+    ["Emma is ___ than Lily.", "taller"],
+    ["She can solve ___ problems faster than the other students.", "maths", ["math"]],
+    ["She is also caring and ___ .", "polite"],
+    ["She prefers wearing comfortable clothes like ___ and trainers.", "jeans"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Atlas'ın aile fotoğrafı",
+   "yonerge": "Listen to Nancy and Atlas. Choose the correct answer.",
+   "yonergeTr": "Nancy ve Atlas'ı dinle. Doğru cevabı seç.",
+   "metin": [
+    ["Nancy", "Is this your family photo, Atlas?", "Bu senin aile fotoğrafın mı, Atlas?"],
+    ["Atlas", "Yes, it is. This is my sister, Kate. She is younger than me, but she is taller than me!", "Evet. Bu kız kardeşim Kate. Benden küçük ama benden uzun!"],
+    ["Nancy", "Wow! Who is the man with the black coat?", "Vay! Siyah paltolu adam kim?"],
+    ["Atlas", "That's my father. He is very patient, and he can draw pictures very well.", "O benim babam. Çok sabırlıdır ve çok iyi resim çizer."],
+    ["Nancy", "And who has got long wavy hair?", "Peki uzun dalgalı saçları olan kim?"],
+    ["Atlas", "That's my mum. She is the most organised person in our house. She puts everything in its right place.", "O benim annem. Evimizdeki en düzenli kişi. Her şeyi doğru yerine koyar."],
+    ["Nancy", "Who is the funniest person in your family?", "Ailendeki en komik kişi kim?"],
+    ["Atlas", "My little brother. He is sometimes naughty, but he always makes us smile.", "Küçük erkek kardeşim. Bazen yaramazdır ama bizi hep güldürür."],
+    ["Nancy", "Your family is lovely!", "Ailen çok tatlı!"]
+   ],
+   "sorular": [
+    {"s": "What is true about Atlas's sister?", "tr": "Atlas'ın kız kardeşi hakkında hangisi doğru?", "dogru": "She is taller than Atlas.", "yanlis": ["She is older than Atlas.", "She is shorter than Atlas."]},
+    {"s": "What can Atlas's father do well?", "tr": "Atlas'ın babası neyi iyi yapabilir?", "dogru": "He is good at drawing.", "yanlis": ["He is good at singing.", "He is good at maths."]},
+    {"s": "What is Atlas's mum like?", "tr": "Atlas'ın annesi nasıl biri?", "dogru": "She is very tidy.", "yanlis": ["She is naughty.", "She is lazy."]},
+    {"s": "Who wears a black coat?", "tr": "Siyah paltoyu kim giyiyor?", "dogru": "Atlas's father.", "yanlis": ["Atlas's mum.", "Atlas's sister."]},
+    {"s": "Who is the funniest person in Atlas's family?", "tr": "Atlas'ın ailesindeki en komik kişi kim?", "dogru": "His little brother.", "yanlis": ["His father.", "His sister."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "Who is the tallest person in your family?", "qtr": "Ailendeki en uzun kişi kim?", "frame": "___ is the tallest person in my family.", "ex": "My father is the tallest person in my family.", "extr": "Ailemdeki en uzun kişi babam.", "say": "may fadır iz dı tolıst pörsın in may femili"},
+   {"q": "What is your best friend like?", "qtr": "En iyi arkadaşın nasıl biri?", "frame": "My best friend is ___ .", "ex": "My best friend is very caring.", "extr": "En iyi arkadaşım çok şefkatlidir.", "say": "may best frend iz veri keriŋ"},
+   {"q": "Do you wear jewellery?", "qtr": "Takı takar mısın?", "frame": "Yes, I do. / No, I don't.", "ex": "No, I don't.", "extr": "Hayır, takmam.", "say": "nou, ay dont"},
+   {"q": "What do you prefer wearing?", "qtr": "Ne giymeyi tercih edersin?", "frame": "I prefer wearing ___ .", "ex": "I prefer wearing jeans and trainers.", "extr": "Kot pantolon ve spor ayakkabı giymeyi tercih ederim.", "say": "ay priför veriŋ cinz end treynırz"},
+   {"q": "Are you taller than your best friend?", "qtr": "En iyi arkadaşından daha uzun musun?", "frame": "Yes, I am. / No, I'm not.", "ex": "No, I'm not. My best friend is taller than me.", "extr": "Hayır, değilim. En iyi arkadaşım benden daha uzun.", "say": "nou, aym not. may best frend iz tolır den mi"},
+   {"q": "Whose hair is the longest in your family?", "qtr": "Ailende en uzun saç kimin?", "frame": "My ___ hair is the longest in my family.", "ex": "My sister's hair is the longest in my family.", "extr": "Ailemde en uzun saç kız kardeşimin.", "say": "may sistırz her iz dı loŋgıst in may femili"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "A sunny school garden. A tall girl of about twelve with long curly brown hair smiles and wears a lovely necklace, a long-sleeved top and a long skirt. Next to her stands a much shorter younger boy who wears white trainers, a long-sleeved shirt and long trousers down to the ankles. The boy's head is only at the girl's shoulder. They are both smiling.",
+    "model": {"q": "What is the girl wearing?", "qtr": "Kız ne takıyor?", "a": "She is wearing a necklace.", "atr": "Kolye takıyor.", "say": "şi iz veriŋ ı neklıs"},
+    "items": [
+     {"q": "Has she got curly hair?", "qtr": "Kıvırcık saçları var mı?", "a": "Yes, she has.", "atr": "Evet, var.", "say": "yes, şi hez"},
+     {"q": "Is the boy taller than the girl?", "qtr": "Çocuk kızdan daha uzun mu?", "a": "No, he isn't.", "atr": "Hayır, değil.", "say": "nou, hi izınt"},
+     {"q": "Is the boy wearing trainers?", "qtr": "Çocuk spor ayakkabı giyiyor mu?", "a": "Yes, he is.", "atr": "Evet, giyiyor.", "say": "yes, hi iz"}
+    ]},
+   {"resim": "b2",
+    "istem": "A green park in the morning. A girl of about twelve wearing a simple headscarf, a long-sleeved sports top and long sports trousers is running happily on a path. She wears comfortable trainers. Trees and grass are around her.",
+    "model": {"q": "What is the girl doing?", "qtr": "Kız ne yapıyor?", "a": "She is running.", "atr": "Koşuyor.", "say": "şi iz raniŋ"},
+    "items": [
+     {"q": "Is she in the park?", "qtr": "Parkta mı?", "a": "Yes, she is.", "atr": "Evet, parkta.", "say": "yes, şi iz"},
+     {"q": "Is she wearing trainers?", "qtr": "Spor ayakkabı giyiyor mu?", "a": "Yes, she is.", "atr": "Evet, giyiyor.", "say": "yes, şi iz"},
+     {"q": "Is she wearing a necklace?", "qtr": "Kolye takıyor mu?", "a": "No, she isn't.", "atr": "Hayır, takmıyor.", "say": "nou, şi izınt"}
+    ]}
+  ],
+  "C": [
+   {"s": "(Who's / Whose) trainers are these?", "a": "Whose", "tr": "Bu spor ayakkabılar kimin?", "say": "huz treynırz ar diiz"},
+   {"s": "My sister is (taller / tallest) than me.", "a": "taller", "tr": "Kız kardeşim benden daha uzun.", "say": "may sistır iz tolır den mi"},
+   {"s": "Atlas is the (cleverer / cleverest) student in the class.", "a": "cleverest", "tr": "Atlas sınıftaki en zeki öğrenci.", "say": "etlıs iz dı klevırıst styudınt in dı klas"},
+   {"s": "Lily (has got / have got) a lovely necklace.", "a": "has got", "tr": "Lily'nin çok güzel bir kolyesi var.", "say": "lili hez got ı lavli neklıs"},
+   {"s": "They (have got / has got) pretty trainers.", "a": "have got", "tr": "Onların güzel spor ayakkabıları var.", "say": "dey hev got priti treynırz"},
+   {"s": "My white trainers are (the best / better) than my black ones.", "a": "better", "tr": "Beyaz spor ayakkabılarım siyahlardan daha iyi.", "say": "may vayt treynırz ar betır den may blek vanz"},
+   {"s": "Kate is (the most organised / more organised) than Tim.", "a": "more organised", "tr": "Kate, Tim'den daha düzenli.", "say": "keyt iz mor orgınayzd den tim"},
+   {"s": "Today, there is (the worst / worse) storm of the year.", "a": "the worst", "tr": "Bugün yılın en kötü fırtınası var.", "say": "tıdey, der iz dı vörst storm ov dı yiır"}
+  ],
+  "D": {
+   "ad": "En iyi arkadaşım",
+   "durum": "Kate yeni sınıf arkadaşın. En iyi arkadaşını soruyor. Kate'i dinle, sırası gelince sen konuş.",
+   "satirlar": [
+    {"k": "Kate", "t": "Hi! Who is your best friend?", "tr": "Merhaba! En iyi arkadaşın kim?"},
+    {"k": "Sen", "ipucu": "En iyi arkadaşının adını söyle.", "ex": "My best friend is Emma.", "extr": "En iyi arkadaşım Emma.", "say": "may best frend iz emı"},
+    {"k": "Kate", "t": "What is she like?", "tr": "Nasıl biri?"},
+    {"k": "Sen", "ipucu": "Arkadaşının kişiliğini anlat (ör. zeki, yardımsever).", "ex": "She is very clever and helpful.", "extr": "Çok zeki ve yardımseverdir.", "say": "şi iz veri klevır end helpfıl"},
+    {"k": "Kate", "t": "Is she taller than you?", "tr": "Senden daha uzun mu?"},
+    {"k": "Sen", "ipucu": "Cevap ver ve karşılaştır.", "ex": "Yes, she is. She is the tallest student in our class.", "extr": "Evet. Sınıfımızın en uzun öğrencisi.", "say": "yes, şi iz. şi iz dı tolıst styudınt in auır klas"},
+    {"k": "Kate", "t": "Oh, look! Whose wallet is this on the floor?", "tr": "Aa, bak! Yerdeki bu cüzdan kimin?"},
+    {"k": "Sen", "ipucu": "Senin olduğunu söyle ve teşekkür et.", "ex": "It's my wallet. Thank you!", "extr": "Benim cüzdanım. Teşekkürler!", "say": "its may volıt. tenk yu"},
+    {"k": "Kate", "t": "No problem!", "tr": "Ne demek!"}
+   ]
+  }
+ }
+}

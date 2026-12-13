@@ -1,0 +1,135 @@
+{
+ "kod": "7-1",
+ "sesler": {"Emma": "af_heart", "Jack": "am_puck", "Kate": "af_bella", "Katie": "af_bella", "Peter": "am_fenrir"},
+ "anlatici": "bf_emma",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Emma'nın en iyi arkadaşı",
+   "yonerge": "Listen to Jack and Emma. Fill in the blanks with the given words. One word is extra.",
+   "yonergeTr": "Jack'i ve Emma'yı dinle. Boşlukları verilen kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    ["Jack", "Who's your best friend, Emma?", "En iyi arkadaşın kim, Emma?"],
+    ["Emma", "Laura. She's in my class.", "Laura. Benim sınıfımda."],
+    ["Jack", "What does she look like?", "Neye benziyor? (Dış görünüşü nasıl?)"],
+    ["Emma", "She's tall and slim. She has long curly hair and green eyes.", "Uzun boylu ve ince. Uzun kıvırcık saçları ve yeşil gözleri var."],
+    ["Jack", "What is she like?", "Nasıl biri?"],
+    ["Emma", "She's very honest and generous. She buys gifts for her friends.", "Çok dürüst ve cömert. Arkadaşlarına hediyeler alır."],
+    ["Jack", "Is she outgoing?", "Dışa dönük mü?"],
+    ["Emma", "Yes, she is. She has a lot of friends. She's more outgoing than me.", "Evet. Bir sürü arkadaşı var. Benden daha dışa dönük."],
+    ["Jack", "Is she punctual?", "Dakik mi?"],
+    ["Emma", "Yes, she always goes everywhere on time. But she can sometimes be stubborn.", "Evet, her yere hep zamanında gider. Ama bazen inatçı olabiliyor."],
+    ["Jack", "My best friend is Mike. He's funny and helpful.", "Benim en iyi arkadaşım Mike. Komik ve yardımsever."],
+    ["Emma", "So, we're lucky. Our friends are nice people.", "Demek ki şanslıyız. Arkadaşlarımız iyi insanlar."]
+   ],
+   "kutu": ["curly", "generous", "gifts", "outgoing", "punctual", "stubborn", "selfish"],
+   "maddeler": [
+    ["Emma: She has long ___ hair and green eyes.", "curly"],
+    ["Emma: She's very honest and ___ .", "generous"],
+    ["Emma: She buys ___ for her friends.", "gifts"],
+    ["Emma: She's more ___ than me.", "outgoing"],
+    ["Jack: Is she ___ ?", "punctual"],
+    ["Emma: But she can sometimes be ___ .", "stubborn"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Kate'in kardeşleri",
+   "yonerge": "Listen and fill in the blanks.",
+   "yonergeTr": "Dinle ve boşlukları doldur.",
+   "metin": [
+    ["Kate", "Hello. My name's Kate. I have a brother and a sister.", "Merhaba. Benim adım Kate. Bir erkek kardeşim ve bir kız kardeşim var."],
+    ["Kate", "My brother, Daniel, is fifteen years old.", "Erkek kardeşim Daniel on beş yaşında."],
+    ["Kate", "He is tall and handsome with short black hair.", "Kısa siyah saçlı, uzun boylu ve yakışıklı."],
+    ["Kate", "He is a hardworking boy. He always gets higher marks than me in the exams.", "Çalışkan bir çocuk. Sınavlarda hep benden yüksek not alır."],
+    ["Kate", "My sister, Lucy, is younger than me.", "Kız kardeşim Lucy benden küçük."],
+    ["Kate", "She has blue eyes and wavy blonde hair.", "Mavi gözleri ve dalgalı sarı saçları var."],
+    ["Kate", "She is funny and kind, but she is a little stubborn.", "Komik ve nazik ama biraz inatçı."]
+   ],
+   "maddeler": [
+    ["My brother, Daniel, is ___ years old.", "fifteen", ["15"]],
+    ["He is tall and ___ with short black hair.", "handsome"],
+    ["He always gets higher ___ than me in the exams.", "marks"],
+    ["She has blue eyes and wavy ___ hair.", "blonde"],
+    ["She is funny and ___ , but she is a little stubborn.", "kind"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Peter'ın ağabeyi",
+   "yonerge": "Listen to Katie and Peter. Circle the correct answer.",
+   "yonergeTr": "Katie'yi ve Peter'ı dinle. Doğru cevabı seç.",
+   "metin": [
+    ["Katie", "Hello, Peter. Do you have a brother?", "Merhaba Peter. Erkek kardeşin var mı?"],
+    ["Peter", "Yes, I do. His name is Robert. He's older than me.", "Evet, var. Adı Robert. Benden büyük."],
+    ["Katie", "What does he look like?", "Dış görünüşü nasıl?"],
+    ["Peter", "He's tall and well-built. He has short dark hair and brown eyes.", "Uzun boylu ve iri yapılı. Kısa koyu renk saçları ve kahverengi gözleri var."],
+    ["Katie", "What is he like?", "Nasıl biri?"],
+    ["Peter", "He's very helpful and patient. He always listens to my problems.", "Çok yardımsever ve sabırlı. Sorunlarımı hep dinler."],
+    ["Katie", "Is he outgoing?", "Dışa dönük mü?"],
+    ["Peter", "No, he isn't. He likes staying in his room and reading books. He doesn't like playing football.", "Hayır, değil. Odasında kalıp kitap okumayı sever. Futbol oynamayı sevmez."],
+    ["Katie", "My sister is different. She always hangs out with her friends. She's easy-going and outgoing.", "Benim kız kardeşim farklı. Hep arkadaşlarıyla takılır. Uysal ve dışa dönük."],
+    ["Peter", "That's nice.", "Bu güzel."],
+    ["Katie", "Yes, but she's always late!", "Evet ama hep geç kalır!"]
+   ],
+   "sorular": [
+    {"s": "Who is Robert?", "tr": "Robert kim?", "dogru": "Peter's brother.", "yanlis": ["Katie's brother.", "Peter's best friend."]},
+    {"s": "What does Robert look like?", "tr": "Robert'ın dış görünüşü nasıl?", "dogru": "He is tall and has dark hair.", "yanlis": ["He is short and has dark hair.", "He is tall and has curly hair."]},
+    {"s": "What is Robert like?", "tr": "Robert nasıl biri?", "dogru": "He is a patient person.", "yanlis": ["He is an outgoing person.", "He is an easy-going person."]},
+    {"s": "Robert likes ...", "tr": "Robert ... sever.", "dogru": "staying at home.", "yanlis": ["hanging out with his friends.", "playing football."]},
+    {"s": "Katie's sister ...", "tr": "Katie'nin kız kardeşi ...", "dogru": "isn't punctual.", "yanlis": ["isn't outgoing.", "has a lot of problems."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "What do you look like?", "qtr": "Dış görünüşün nasıl?", "frame": "I'm ___ . I have ___ hair.", "ex": "I'm tall and slim. I have short brown hair.", "extr": "Uzun boylu ve inceyim. Kısa kahverengi saçlarım var.", "say": "aym tol end slim. ay hev şort braun heyr"},
+   {"q": "What are you like?", "qtr": "Nasıl birisin?", "frame": "I'm ___ .", "ex": "I'm honest and hardworking.", "extr": "Dürüst ve çalışkanım.", "say": "aym onıst end hardvörkiŋ"},
+   {"q": "What is your best friend like?", "qtr": "En iyi arkadaşın nasıl biri?", "frame": "My best friend is ___ .", "ex": "My best friend is funny and generous.", "extr": "En iyi arkadaşım komik ve cömert.", "say": "may best frend iz fani end cenırıs"},
+   {"q": "Do you look like your mum or dad?", "qtr": "Annene mi babana mı benziyorsun?", "frame": "I look like my ___ .", "ex": "I look like my dad.", "extr": "Babama benziyorum.", "say": "ay luk layk may ded"},
+   {"q": "Are you punctual?", "qtr": "Dakik misin?", "frame": "Yes, I am. / No, I'm not.", "ex": "Yes, I am. I go everywhere on time.", "extr": "Evet, dakiğim. Her yere zamanında giderim.", "say": "yes, ay em. ay gou evriveyr on taym"},
+   {"q": "Why do you like your best friend?", "qtr": "En iyi arkadaşını neden seviyorsun?", "frame": "Because he / she is ___ .", "ex": "Because she is honest and helpful.", "extr": "Çünkü dürüst ve yardımsever.", "say": "bikoz şi iz onıst end helpfıl"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "A smiling teenage girl with long curly hair sits on a sofa in a cozy room and reads a book. She has a nice big smile. She wears a long-sleeved top and long trousers down to the ankles. Bright, warm light, one person only.",
+    "model": {"q": "What does she look like?", "qtr": "Dış görünüşü nasıl?", "a": "She has long curly hair.", "atr": "Uzun kıvırcık saçları var.", "say": "şi hez loŋ körli heyr"},
+    "items": [
+     {"q": "Is she reading a book?", "qtr": "Kitap mı okuyor?", "a": "Yes, she is.", "atr": "Evet, okuyor.", "say": "yes, şi iz"},
+     {"q": "Does she have straight hair?", "qtr": "Düz saçları mı var?", "a": "No, she doesn't. Her hair is curly.", "atr": "Hayır. Saçları kıvırcık.", "say": "nou, şi dazınt. hör heyr iz körli"},
+     {"q": "Does she have a nice smile?", "qtr": "Güzel bir gülümsemesi var mı?", "a": "Yes, she does.", "atr": "Evet, var.", "say": "yes, şi daz"}
+    ]},
+   {"resim": "b2",
+    "istem": "A kind old man with short grey hair and a big moustache stands in a sunny park and smiles warmly. He wears a long-sleeved shirt, a simple jacket and long trousers down to the ankles. One person only, friendly scene.",
+    "model": {"q": "What does he look like?", "qtr": "Dış görünüşü nasıl?", "a": "He is old, and he has a moustache.", "atr": "Yaşlı ve bıyığı var.", "say": "hi iz ould, end hi hez ı mustaş"},
+    "items": [
+     {"q": "Is he young?", "qtr": "Genç mi?", "a": "No, he isn't. He is old.", "atr": "Hayır, değil. Yaşlı.", "say": "nou, hi izınt. hi iz ould"},
+     {"q": "Does he have long hair?", "qtr": "Uzun saçları var mı?", "a": "No, he doesn't. He has short hair.", "atr": "Hayır. Kısa saçları var.", "say": "nou, hi dazınt. hi hez şort heyr"},
+     {"q": "Does he have a nice smile?", "qtr": "Güzel bir gülümsemesi var mı?", "a": "Yes, he does.", "atr": "Evet, var.", "say": "yes, hi daz"}
+    ]}
+  ],
+  "C": [
+   {"s": "Jim is (more tall / taller) than Mike.", "a": "taller", "tr": "Jim, Mike'tan daha uzun.", "say": "cim iz tolır den mayk"},
+   {"s": "Mike is (more outgoing / outgoing) than Jim.", "a": "more outgoing", "tr": "Mike, Jim'den daha dışa dönük.", "say": "mayk iz mor autgouiŋ den cim"},
+   {"s": "She (have / has) long straight hair.", "a": "has", "tr": "Uzun düz saçları var.", "say": "şi hez loŋ streyt heyr"},
+   {"s": "What (does / is) he look like?", "a": "does", "tr": "Dış görünüşü nasıl?", "say": "vat daz hi luk layk"},
+   {"s": "What (is / does) your sister like?", "a": "is", "tr": "Kız kardeşin nasıl biri?", "say": "vat iz yor sistır layk"},
+   {"s": "He never tells lies. He is (selfish / honest).", "a": "honest", "tr": "Asla yalan söylemez. Dürüsttür.", "say": "hi nevır telz layz. hi iz onıst"},
+   {"s": "She always goes everywhere on time. She is (punctual / stubborn).", "a": "punctual", "tr": "Her yere hep zamanında gider. Dakiktir.", "say": "şi olveyz gouz evriveyr on taym. şi iz panğçuıl"},
+   {"s": "My brother is (more old / older) than me.", "a": "older", "tr": "Erkek kardeşim benden büyük.", "say": "may bradır iz ouldır den mi"}
+  ],
+  "D": {
+   "ad": "En iyi arkadaşını anlat",
+   "durum": "Emma en iyi arkadaşını soruyor. Sırası gelince arkadaşının dış görünüşünü ve kişiliğini anlat.",
+   "satirlar": [
+    {"k": "Emma", "t": "Hello! Who's your best friend?", "tr": "Merhaba! En iyi arkadaşın kim?"},
+    {"k": "Sen", "ipucu": "En iyi arkadaşının adını söyle.", "ex": "My best friend is Lucy.", "extr": "En iyi arkadaşım Lucy.", "say": "may best frend iz lusi"},
+    {"k": "Emma", "t": "What does she look like?", "tr": "Dış görünüşü nasıl?"},
+    {"k": "Sen", "ipucu": "Dış görünüşünü anlat (boy, saç).", "ex": "She is tall and slim. She has long straight hair.", "extr": "Uzun boylu ve ince. Uzun düz saçları var.", "say": "şi iz tol end slim. şi hez loŋ streyt heyr"},
+    {"k": "Emma", "t": "What is she like?", "tr": "Nasıl biri?"},
+    {"k": "Sen", "ipucu": "Kişiliğini anlat.", "ex": "She is smart and helpful.", "extr": "Zeki ve yardımsever.", "say": "şi iz smart end helpfıl"},
+    {"k": "Emma", "t": "Why do you like her?", "tr": "Onu neden seviyorsun?"},
+    {"k": "Sen", "ipucu": "Nedenini söyle (Because ...).", "ex": "Because she is honest and generous.", "extr": "Çünkü dürüst ve cömert.", "say": "bikoz şi iz onıst end cenırıs"},
+    {"k": "Emma", "t": "So, you're lucky!", "tr": "Demek ki şanslısın!"},
+    {"k": "Sen", "ipucu": "Katıl.", "ex": "Very true.", "extr": "Çok doğru.", "say": "veri tru"}
+   ]
+  }
+ }
+}

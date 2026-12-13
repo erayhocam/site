@@ -1,0 +1,132 @@
+{
+ "kod": "5-6",
+ "sesler": {"Waiter": "am_michael", "Mr Bell": "bm_george", "Ms Bell": "af_sarah", "Lily": "af_bella", "Jack": "am_puck", "Mum": "bf_isabella"},
+ "anlatici": "bf_emma",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Restoranda",
+   "yonerge": "Listen to the waiter, Mr Bell and Ms Bell. Write the words from the box. There is an extra one.",
+   "yonergeTr": "Garsonu, Mr Bell'i ve Ms Bell'i dinle. Boşlukları kutudaki kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    ["Waiter", "Good evening. Here is the menu. What would you like to have as a starter?", "İyi akşamlar. Buyurun menü. Başlangıç olarak ne almak istersiniz?"],
+    ["Ms Bell", "I'd like some lentil soup, please.", "Biraz mercimek çorbası istiyorum, lütfen."],
+    ["Mr Bell", "A season salad for me, please.", "Bana bir mevsim salatası, lütfen."],
+    ["Waiter", "Of course. And what would you like as a main dish?", "Tabii ki. Ana yemek olarak ne istersiniz?"],
+    ["Mr Bell", "Grilled chicken with baked potatoes, please.", "Fırında patatesli ızgara tavuk, lütfen."],
+    ["Ms Bell", "I'd like the pasta with tomato sauce.", "Ben domates soslu makarna istiyorum."],
+    ["Waiter", "What would you like to drink?", "Ne içmek istersiniz?"],
+    ["Ms Bell", "Two glasses of fruit juice, please.", "İki bardak meyve suyu, lütfen."],
+    ["Waiter", "And for dessert? The lemon cheesecake is very tasty.", "Ya tatlı? Limonlu cheesecake çok lezzetli."],
+    ["Mr Bell", "Great! Two lemon cheesecakes, please.", "Harika! İki limonlu cheesecake, lütfen."]
+   ],
+   "kutu": ["menu", "soup", "potatoes", "sauce", "juice", "tasty", "beef"],
+   "maddeler": [
+    ["Waiter: Here is the ___ .", "menu"],
+    ["Ms Bell: I'd like some lentil ___ , please.", "soup"],
+    ["Mr Bell: Grilled chicken with baked ___ , please.", "potatoes"],
+    ["Ms Bell: I'd like the pasta with tomato ___ .", "sauce"],
+    ["Ms Bell: Two glasses of fruit ___ , please.", "juice"],
+    ["Waiter: The lemon cheesecake is very ___ .", "tasty"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Lily'nin omleti",
+   "yonerge": "Listen to Lily. Write the correct words.",
+   "yonergeTr": "Lily'yi dinle. Doğru kelimeleri yaz.",
+   "metin": [
+    ["Lily", "Hi, I'm Lily. My favourite dish is an omelette.", "Merhaba, ben Lily. En sevdiğim yemek omlet."],
+    ["Lily", "I need three eggs, some cheese and a bit of milk to make it.", "Onu yapmak için üç yumurta, biraz peynir ve biraz süte ihtiyacım var."],
+    ["Lily", "First, I wash my hands.", "Önce ellerimi yıkarım."],
+    ["Lily", "Second, I mix the eggs and the milk in a bowl.", "İkinci olarak yumurtaları ve sütü bir kâsede karıştırırım."],
+    ["Lily", "Then I heat some oil in a pan.", "Sonra bir tavada biraz yağ ısıtırım."],
+    ["Lily", "I cook the eggs and put the cheese on top.", "Yumurtaları pişiririm ve peyniri üstüne koyarım."],
+    ["Lily", "I have it with olives and bread for breakfast.", "Kahvaltıda onu zeytin ve ekmekle yerim."]
+   ],
+   "maddeler": [
+    ["I need three ___ , some cheese and a bit of milk to make it.", "eggs"],
+    ["First, I wash my ___ .", "hands"],
+    ["Second, I mix the eggs and the milk in a ___ .", "bowl"],
+    ["Then I heat some ___ in a pan.", "oil"],
+    ["I have it with olives and ___ for breakfast.", "bread"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Jack ve annesi",
+   "yonerge": "Listen to Jack and his mum. Choose the correct answer.",
+   "yonergeTr": "Jack'i ve annesini dinle. Doğru cevabı seç.",
+   "metin": [
+    ["Jack", "Mum, can I go to the food festival with Sara tomorrow?", "Anne, yarın Sara ile yemek festivaline gidebilir miyim?"],
+    ["Mum", "Sorry, not right now. Your room is in a mess.", "Üzgünüm, şimdi olmaz. Odan dağınık."],
+    ["Jack", "OK. I can tidy up my room today. Are you making a cake?", "Tamam. Odamı bugün toplayabilirim. Kek mi yapıyorsun?"],
+    ["Mum", "No, I'm making a pizza. How many tomatoes have we got?", "Hayır, pizza yapıyorum. Kaç domatesimiz var?"],
+    ["Jack", "We've got two tomatoes. Do you need some mushrooms?", "İki domatesimiz var. Biraz mantara ihtiyacın var mı?"],
+    ["Mum", "Yes, I do. And how much cheese is there?", "Evet, var. Peki ne kadar peynir var?"],
+    ["Jack", "There is some cheese, but there isn't any milk.", "Biraz peynir var ama hiç süt yok."],
+    ["Mum", "That's OK. We don't need milk for the pizza.", "Sorun değil. Pizza için süte ihtiyacımız yok."],
+    ["Jack", "So, can I go to the festival?", "Yani festivale gidebilir miyim?"],
+    ["Mum", "Yes, you can. But tidy up your room first!", "Evet, gidebilirsin. Ama önce odanı topla!"]
+   ],
+   "sorular": [
+    {"s": "What is Jack's mum making?", "tr": "Jack'in annesi ne yapıyor?", "dogru": "A pizza.", "yanlis": ["A cake.", "An omelette."]},
+    {"s": "How many tomatoes have they got?", "tr": "Kaç domatesleri var?", "dogru": "Two.", "yanlis": ["Three.", "Four."]},
+    {"s": "There isn't any ... in the kitchen.", "tr": "Mutfakta hiç ... yok.", "dogru": "milk", "yanlis": ["cheese", "tomatoes"]},
+    {"s": "Jack's mum needs ...", "tr": "Jack'in annesinin ... ihtiyacı var.", "dogru": "some mushrooms.", "yanlis": ["some milk.", "a cake."]},
+    {"s": "First, Jack must ...", "tr": "Önce Jack ... zorunda.", "dogru": "tidy up his room.", "yanlis": ["go to the festival.", "make a pizza."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "What is your favourite dish?", "qtr": "En sevdiğin yemek hangisi?", "frame": "My favourite dish is ___ .", "ex": "My favourite dish is pasta with tomato sauce.", "extr": "En sevdiğim yemek domates soslu makarna.", "say": "may feyvırıt diş iz pasta vid tımeytou sos"},
+   {"q": "What do you need to make an omelette?", "qtr": "Omlet yapmak için neye ihtiyacın var?", "frame": "I need ___ .", "ex": "I need some eggs and cheese.", "extr": "Biraz yumurta ve peynire ihtiyacım var.", "say": "ay nid sam egz end çiz"},
+   {"q": "Do you like ice cream?", "qtr": "Dondurma sever misin?", "frame": "Yes, I do. / No, I don't.", "ex": "Yes, I do.", "extr": "Evet, severim.", "say": "yes, ay du"},
+   {"q": "How many glasses of water do you drink every day?", "qtr": "Her gün kaç bardak su içersin?", "frame": "I drink ___ glasses of water.", "ex": "I drink six glasses of water.", "extr": "Altı bardak su içerim.", "say": "ay drink siks glasız ov votır"},
+   {"q": "Have you got a computer in your room?", "qtr": "Odanda bilgisayar var mı?", "frame": "Yes, I have. / No, I haven't.", "ex": "No, I haven't.", "extr": "Hayır, yok.", "say": "nou, ay hevınt"},
+   {"q": "What would you like to have as a starter?", "qtr": "Başlangıç olarak ne almak istersin?", "frame": "I'd like some ___ , please.", "ex": "I'd like some lentil soup, please.", "extr": "Biraz mercimek çorbası istiyorum, lütfen.", "say": "ayd layk sam lentıl sup, pliz"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "A bright, friendly restaurant. A smiling waiter in a white shirt and long black trousers brings plates of food to a family at a table. On the table there is a big bowl of salad, a basket of bread and glasses of water. The father wears a long-sleeved shirt and long trousers; the mother wears a simple headscarf and a long dress; a girl wears a long-sleeved top and long trousers.",
+    "model": {"q": "Are they in a restaurant?", "qtr": "Restoranda mı bulunuyorlar?", "a": "Yes, they are.", "atr": "Evet, öyleler.", "say": "yes, dey ar"},
+    "items": [
+     {"q": "Is there a waiter?", "qtr": "Garson var mı?", "a": "Yes, there is.", "atr": "Evet, var.", "say": "yes, der iz"},
+     {"q": "Is there a bowl of salad?", "qtr": "Bir kâse salata var mı?", "a": "Yes, there is.", "atr": "Evet, var.", "say": "yes, der iz"},
+     {"q": "Is there a pizza?", "qtr": "Pizza var mı?", "a": "No, there isn't.", "atr": "Hayır, yok.", "say": "nou, der izınt"}
+    ]},
+   {"resim": "b2",
+    "istem": "A clean, sunny kitchen. A smiling girl wearing a long-sleeved top and long trousers and an apron makes a cake at the table. On the table there are eggs, a bag of flour, a bottle of milk and a big bowl. An oven behind her.",
+    "model": {"q": "Is she making a cake?", "qtr": "Kek yapıyor mu?", "a": "Yes, she is.", "atr": "Evet, yapıyor.", "say": "yes, şi iz"},
+    "items": [
+     {"q": "Are there any eggs?", "qtr": "Hiç yumurta var mı?", "a": "Yes, there are.", "atr": "Evet, var.", "say": "yes, der ar"},
+     {"q": "Is there a bottle of milk?", "qtr": "Bir şişe süt var mı?", "a": "Yes, there is.", "atr": "Evet, var.", "say": "yes, der iz"},
+     {"q": "Is she eating ice cream?", "qtr": "Dondurma yiyor mu?", "a": "No, she isn't.", "atr": "Hayır, yemiyor.", "say": "nou, şi izınt"}
+    ]}
+  ],
+  "C": [
+   {"s": "How (many / much) apples do you need?", "a": "many", "tr": "Kaç elmaya ihtiyacın var?", "say": "hav meni epılz du yu nid"},
+   {"s": "How (much / many) flour is there?", "a": "much", "tr": "Ne kadar un var?", "say": "hav maç flauır iz der"},
+   {"s": "(Do / Can) I help you?", "a": "Can", "tr": "Yardım edebilir miyim?", "say": "ken ay help yu"},
+   {"s": "Lily (have got / has got) a guitar in her room.", "a": "has got", "tr": "Lily'nin odasında bir gitar var.", "say": "lili hez gat ı gitar in hör rum"},
+   {"s": "(Has / Have) Lily got a computer?", "a": "Has", "tr": "Lily'nin bilgisayarı var mı?", "say": "hez lili gat ı kımpyutır"},
+   {"s": "I need two (bottle / bottles) of water.", "a": "bottles", "tr": "İki şişe suya ihtiyacım var.", "say": "ay nid tu botılz ov votır"},
+   {"s": "There is (many / some) cheese on the pizza.", "a": "some", "tr": "Pizzanın üstünde biraz peynir var.", "say": "der iz sam çiz on dı pitza"},
+   {"s": "I'd like (an / a) apple pie, please.", "a": "an", "tr": "Bir elmalı turta istiyorum, lütfen.", "say": "ayd layk ın epıl pay, pliz"}
+  ],
+  "D": {
+   "ad": "Restoranda sipariş",
+   "durum": "Bir restorandasın. Garson siparişini alıyor. Garsonu dinle, sırası gelince sen konuş.",
+   "satirlar": [
+    {"k": "Waiter", "t": "Good evening. Can I help you?", "tr": "İyi akşamlar. Yardımcı olabilir miyim?"},
+    {"k": "Sen", "ipucu": "İki kişilik bir masa iste.", "ex": "I'd like a table for two, please.", "extr": "İki kişilik bir masa istiyorum, lütfen.", "say": "ayd layk ı teybıl for tu, pliz"},
+    {"k": "Waiter", "t": "Of course. Here is the menu. What would you like to have as a starter?", "tr": "Tabii ki. Buyurun menü. Başlangıç olarak ne almak istersiniz?"},
+    {"k": "Sen", "ipucu": "Mercimek çorbası iste.", "ex": "I'd like some lentil soup, please.", "extr": "Biraz mercimek çorbası istiyorum, lütfen.", "say": "ayd layk sam lentıl sup, pliz"},
+    {"k": "Waiter", "t": "And what would you like as a main dish?", "tr": "Ana yemek olarak ne istersiniz?"},
+    {"k": "Sen", "ipucu": "Ana yemek olarak ızgara tavuk iste.", "ex": "Grilled chicken, please.", "extr": "Izgara tavuk, lütfen.", "say": "grild çikın, pliz"},
+    {"k": "Waiter", "t": "What would you like to drink?", "tr": "Ne içmek istersiniz?"},
+    {"k": "Sen", "ipucu": "Bir şişe su iste.", "ex": "A bottle of water, please.", "extr": "Bir şişe su, lütfen.", "say": "ı botıl ov votır, pliz"},
+    {"k": "Waiter", "t": "Here you are. Enjoy your meal!", "tr": "Buyurun. Afiyet olsun!"},
+    {"k": "Sen", "ipucu": "Teşekkür et.", "ex": "Thank you.", "extr": "Teşekkür ederim.", "say": "tenk yu"}
+   ]
+  }
+ }
+}

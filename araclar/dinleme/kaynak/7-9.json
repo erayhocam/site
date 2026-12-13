@@ -1,0 +1,131 @@
+{
+ "kod": "7-9",
+ "sesler": {"Lucy": "af_heart", "Andy": "am_fenrir", "Gardener": "bm_george", "Jane": "af_bella", "Tom": "am_puck", "Mike": "am_puck"},
+ "anlatici": "am_michael",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Çevre için ne yapmalıyız?",
+   "yonerge": "Listen to Lucy and Andy. Fill in the blanks with the given words. One word is extra.",
+   "yonergeTr": "Lucy'yi ve Andy'yi dinle. Boşlukları verilen kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    ["Lucy", "Andy, what should we do for our environment?", "Andy, çevremiz için ne yapmalıyız?"],
+    ["Andy", "I think we must stop polluting the air and the seas.", "Bence havayı ve denizleri kirletmeyi bırakmalıyız."],
+    ["Lucy", "How can we do that?", "Bunu nasıl yapabiliriz?"],
+    ["Andy", "We have to use public transportation. Cars pollute the air.", "Toplu taşıma kullanmak zorundayız. Arabalar havayı kirletir."],
+    ["Lucy", "Right! We should also recycle waste materials like plastic, glass and metal.", "Doğru! Plastik, cam ve metal gibi atık malzemeleri de geri dönüştürmeliyiz."],
+    ["Andy", "Yes. And we have to use renewable energies like solar and wind energy.", "Evet. Bir de güneş ve rüzgâr enerjisi gibi yenilenebilir enerjileri kullanmak zorundayız."],
+    ["Lucy", "Why?", "Neden?"],
+    ["Andy", "Because they don't pollute the environment.", "Çünkü çevreyi kirletmezler."],
+    ["Lucy", "We mustn't cut down the trees, too. We need them for clean and fresh air.", "Ağaçları da kesmemeliyiz. Temiz ve taze hava için onlara ihtiyacımız var."],
+    ["Andy", "True. Let's plant more trees.", "Doğru. Daha çok ağaç dikelim."]
+   ],
+   "kutu": ["polluting", "transportation", "recycle", "solar", "cut", "fresh", "greenhouse"],
+   "maddeler": [
+    ["Andy: I think we must stop ___ the air and the seas.", "polluting"],
+    ["Andy: We have to use public ___ .", "transportation"],
+    ["Lucy: We should also ___ waste materials like plastic, glass and metal.", "recycle"],
+    ["Andy: And we have to use renewable energies like ___ and wind energy.", "solar"],
+    ["Lucy: We mustn't ___ down the trees, too.", "cut"],
+    ["Lucy: We need them for clean and ___ air.", "fresh"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Ağaç nasıl dikilir?",
+   "yonerge": "Listen and fill in the blanks.",
+   "yonergeTr": "Dinle ve boşlukları doldur.",
+   "metin": [
+    ["Gardener", "Hello everyone! Today, I'll explain how to plant a tree.", "Herkese merhaba! Bugün nasıl ağaç dikileceğini anlatacağım."],
+    ["Gardener", "First, choose your seeds and get a shovel.", "Önce tohumlarını seç ve bir kürek al."],
+    ["Gardener", "Then, dig a small hole in the soil.", "Sonra toprağa küçük bir çukur kaz."],
+    ["Gardener", "Next, put the seeds in the hole and cover them with soil.", "Ardından tohumları çukura koy ve üstlerini toprakla ört."],
+    ["Gardener", "After that, water the seeds.", "Ondan sonra tohumları sula."],
+    ["Gardener", "Finally, wait for them to grow.", "Son olarak büyümelerini bekle."],
+    ["Gardener", "We need trees for clean and fresh air.", "Temiz ve taze hava için ağaçlara ihtiyacımız var."]
+   ],
+   "maddeler": [
+    ["First, choose your seeds and get a ___ .", "shovel"],
+    ["Then, dig a small ___ in the soil.", "hole"],
+    ["Next, put the seeds in the hole and ___ them with soil.", "cover"],
+    ["After that, ___ the seeds.", "water"],
+    ["Finally, wait for them to ___ .", "grow"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Geri dönüşüm kampanyası",
+   "yonerge": "Listen to Jane and Tom. Circle the correct option.",
+   "yonergeTr": "Jane'i ve Tom'u dinle. Doğru seçeneği işaretle.",
+   "metin": [
+    ["Jane", "Tom, what are you doing with those bottles?", "Tom, o şişelerle ne yapıyorsun?"],
+    ["Tom", "I'm sorting them for recycling. Our class has a campaign about saving the environment.", "Onları geri dönüşüm için ayırıyorum. Sınıfımızın çevreyi kurtarma hakkında bir kampanyası var."],
+    ["Jane", "That's great. Why do we have to recycle?", "Bu harika. Neden geri dönüştürmek zorundayız?"],
+    ["Tom", "Because recycling protects the seas, air and land. Recycling facilities make new products from waste materials.", "Çünkü geri dönüşüm denizleri, havayı ve karayı korur. Geri dönüşüm tesisleri atık malzemelerden yeni ürünler yapar."],
+    ["Jane", "What should I do first?", "Önce ne yapmalıyım?"],
+    ["Tom", "First, collect the plastic, glass and metal goods. Then, sort them. Finally, throw them in the recycling bins.", "Önce plastik, cam ve metal eşyaları topla. Sonra onları ayır. Son olarak geri dönüşüm kutularına at."],
+    ["Jane", "Okay. I'll bring some bottles from my house tomorrow.", "Tamam. Yarın evimden birkaç şişe getireceğim."],
+    ["Tom", "Thanks. And don't forget to turn off the lights when not in use!", "Teşekkürler. Bir de kullanılmadığında ışıkları kapatmayı unutma!"],
+    ["Jane", "I always do that. My family uses solar energy at home, too.", "Bunu hep yaparım. Ailem evde güneş enerjisi de kullanıyor."]
+   ],
+   "sorular": [
+    {"s": "Why is Tom sorting the bottles?", "tr": "Tom şişeleri neden ayırıyor?", "dogru": "For a class campaign.", "yanlis": ["For a science project.", "For his family."]},
+    {"s": "According to Tom, why do we have to recycle?", "tr": "Tom'a göre neden geri dönüştürmek zorundayız?", "dogru": "To protect nature.", "yanlis": ["To use solar energy.", "To turn off the lights."]},
+    {"s": "What should Jane do first?", "tr": "Jane önce ne yapmalı?", "dogru": "Collect the waste materials.", "yanlis": ["Sort the bottles.", "Throw the bottles in the bins."]},
+    {"s": "What will Jane do tomorrow?", "tr": "Jane yarın ne yapacak?", "dogru": "Bring some bottles.", "yanlis": ["Sort the bottles at home.", "Make new products."]},
+    {"s": "Jane's family ...", "tr": "Jane'in ailesi ...", "dogru": "uses clean energy.", "yanlis": ["doesn't turn off the lights.", "has a recycling facility."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "What do you do for the environment?", "qtr": "Çevre için ne yapıyorsun?", "frame": "I ___ .", "ex": "I recycle plastic and glass bottles.", "extr": "Plastik ve cam şişeleri geri dönüştürürüm.", "say": "ay risaykıl plestik end glas batılz"},
+   {"q": "Do you use public transportation?", "qtr": "Toplu taşıma kullanır mısın?", "frame": "Yes, always. / Sometimes. / Never.", "ex": "Sometimes.", "extr": "Bazen.", "say": "samtaymz"},
+   {"q": "Do you turn off the lights when not in use?", "qtr": "Kullanılmadığında ışıkları kapatır mısın?", "frame": "Yes, always. / Sometimes. / Never.", "ex": "Yes, always.", "extr": "Evet, her zaman.", "say": "yes, olveyz"},
+   {"q": "Why should we plant more trees?", "qtr": "Neden daha çok ağaç dikmeliyiz?", "frame": "Because ___ .", "ex": "Because we need them for clean and fresh air.", "extr": "Çünkü temiz ve taze hava için onlara ihtiyacımız var.", "say": "bikoz vi nid dem for klin end freş eyr"},
+   {"q": "What do we have to do for our environment?", "qtr": "Çevremiz için ne yapmak zorundayız?", "frame": "We have to ___ .", "ex": "We have to stop polluting the seas.", "extr": "Denizleri kirletmeyi bırakmak zorundayız.", "say": "vi hev tu stap pılutiŋ dı siz"},
+   {"q": "Why must we use renewable energy?", "qtr": "Neden yenilenebilir enerji kullanmalıyız?", "frame": "Because it doesn't ___ .", "ex": "Because it doesn't pollute the environment.", "extr": "Çünkü çevreyi kirletmez.", "say": "bikoz it dazınt pılut dı envayrınmınt"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "Three smiling teenage students plant a young tree together in a sunny school garden. One boy holds a shovel, one girl waters the small tree with a watering can, another girl wearing a simple headscarf presses the soil with her hands. Boys wear long-sleeved shirts and long trousers down to the ankles, girls wear long-sleeved tops and long trousers or long skirts. Simple, clean background.",
+    "model": {"q": "What are they doing?", "qtr": "Ne yapıyorlar?", "a": "They are planting a tree.", "atr": "Ağaç dikiyorlar.", "say": "dey ar plentiŋ ı tri"},
+    "items": [
+     {"q": "Do they have a shovel?", "qtr": "Kürekleri var mı?", "a": "Yes, they do.", "atr": "Evet, var.", "say": "yes, dey du"},
+     {"q": "Are they in a garden?", "qtr": "Bahçedeler mi?", "a": "Yes, they are.", "atr": "Evet, bahçedeler.", "say": "yes, dey ar"},
+     {"q": "Are they cutting down a tree?", "qtr": "Ağaç mı kesiyorlar?", "a": "No, they aren't. They are planting a tree.", "atr": "Hayır, kesmiyorlar. Ağaç dikiyorlar.", "say": "nou, dey arınt. dey ar plentiŋ ı tri"}
+    ]},
+   {"resim": "b2",
+    "istem": "A smiling teenage boy throws an empty plastic bottle into a recycling bin with the recycling arrows symbol in a clean park. He wears a long-sleeved shirt and long trousers down to the ankles. Green trees, sunny day, one person only, plain blue recycling bin.",
+    "model": {"q": "What is he doing?", "qtr": "Ne yapıyor?", "a": "He is throwing a bottle in the recycling bin.", "atr": "Geri dönüşüm kutusuna bir şişe atıyor.", "say": "hi iz troviŋ ı batıl in dı risaykliŋ bin"},
+    "items": [
+     {"q": "Is it a plastic bottle?", "qtr": "Plastik bir şişe mi?", "a": "Yes, it is.", "atr": "Evet.", "say": "yes, it iz"},
+     {"q": "Is he helping the environment?", "qtr": "Çevreye yardım ediyor mu?", "a": "Yes, he is.", "atr": "Evet, ediyor.", "say": "yes, hi iz"},
+     {"q": "Is he polluting the park?", "qtr": "Parkı kirletiyor mu?", "a": "No, he isn't. He is recycling.", "atr": "Hayır, kirletmiyor. Geri dönüşüm yapıyor.", "say": "nou, hi izınt. hi iz risaykliŋ"}
+    ]}
+  ],
+  "C": [
+   {"s": "We (mustn't / must) destroy the rainforests.", "a": "mustn't", "tr": "Yağmur ormanlarını yok etmemeliyiz.", "say": "vi masınt distroy dı reynforısts"},
+   {"s": "We (has to / have to) recycle waste materials.", "a": "have to", "tr": "Atık malzemeleri geri dönüştürmek zorundayız.", "say": "vi hev tu risaykıl veyst mıtiriılz"},
+   {"s": "She (has to / have to) use public transportation.", "a": "has to", "tr": "Toplu taşıma kullanmak zorunda.", "say": "şi hez tu yuz pablik trensporteyşın"},
+   {"s": "(First / Finally), wait for the seeds to grow.", "a": "Finally", "tr": "Son olarak tohumların büyümesini bekle.", "say": "faynıli, veyt for dı sidz tu grou"},
+   {"s": "Solar energy doesn't (protect / pollute) the air.", "a": "pollute", "tr": "Güneş enerjisi havayı kirletmez.", "say": "soulır enırci dazınt pılut dı eyr"},
+   {"s": "We should use (renewable / waste) energies.", "a": "renewable", "tr": "Yenilenebilir enerjiler kullanmalıyız.", "say": "vi şud yuz rinyuıbıl enırciz"},
+   {"s": "Why (does / do) we have to recycle?", "a": "do", "tr": "Neden geri dönüştürmek zorundayız?", "say": "vay du vi hev tu risaykıl"},
+   {"s": "Turn (on / off) the lights when not in use.", "a": "off", "tr": "Kullanılmadığında ışıkları kapat.", "say": "törn of dı layts ven nat in yuz"}
+  ],
+  "D": {
+   "ad": "Çevreyi koruyalım",
+   "durum": "Mike çevreyi korumak için ne yapmamız gerektiğini soruyor. must / have to ile cevap ver ve ağaç dikme adımlarını sırayla anlat.",
+   "satirlar": [
+    {"k": "Mike", "t": "Hello! What should we do to protect the environment?", "tr": "Merhaba! Çevreyi korumak için ne yapmalıyız?"},
+    {"k": "Sen", "ipucu": "must ile bir zorunluluk söyle.", "ex": "We must stop polluting the air and the seas.", "extr": "Havayı ve denizleri kirletmeyi bırakmalıyız.", "say": "vi mast stap pılutiŋ dı eyr end dı siz"},
+    {"k": "Mike", "t": "How can we do that?", "tr": "Bunu nasıl yapabiliriz?"},
+    {"k": "Sen", "ipucu": "have to ile bir yol söyle.", "ex": "We have to use public transportation.", "extr": "Toplu taşıma kullanmak zorundayız.", "say": "vi hev tu yuz pablik trensporteyşın"},
+    {"k": "Mike", "t": "Why should we recycle waste materials?", "tr": "Atık malzemeleri neden geri dönüştürmeliyiz?"},
+    {"k": "Sen", "ipucu": "Nedenini söyle (Because ...).", "ex": "Because recycling protects our environment.", "extr": "Çünkü geri dönüşüm çevremizi korur.", "say": "bikoz risaykliŋ protekts aur envayrınmınt"},
+    {"k": "Mike", "t": "Can you tell me how to plant a tree?", "tr": "Bana nasıl ağaç dikileceğini anlatabilir misin?"},
+    {"k": "Sen", "ipucu": "Adımları sırayla söyle (First, Then, Finally).", "ex": "First, dig a hole. Then, put the seeds in it. Finally, water them.", "extr": "Önce bir çukur kaz. Sonra tohumları içine koy. Son olarak onları sula.", "say": "först, dig ı houl. den, put dı sidz in it. faynıli, votır dem"},
+    {"k": "Mike", "t": "Thank you. Let's plant more trees!", "tr": "Teşekkürler. Daha çok ağaç dikelim!"},
+    {"k": "Sen", "ipucu": "Öneriyi kabul et.", "ex": "Okay. That sounds like a good plan.", "extr": "Tamam. Bu iyi bir plan gibi görünüyor.", "say": "oukey. det saundz layk ı gud plen"}
+   ]
+  }
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "kod": "7-4",
+ "sesler": {"Emma": "af_heart", "Ronald": "am_fenrir", "Zoologist": "bm_george", "Katie": "af_bella", "Tom": "am_puck", "Roger": "am_puck"},
+ "anlatici": "am_michael",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Ronald'ın projesi",
+   "yonerge": "Listen to Emma and Ronald. Fill in the blanks with the given words. One word is extra.",
+   "yonergeTr": "Emma'yı ve Ronald'ı dinle. Boşlukları verilen kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    ["Emma", "What is your project about, Ronald?", "Projen ne hakkında, Ronald?"],
+    ["Ronald", "It's about endangered animals. Tigers are in danger of becoming extinct.", "Nesli tehlikedeki hayvanlar hakkında. Kaplanların nesli tükenme tehlikesinde."],
+    ["Emma", "Why?", "Neden?"],
+    ["Ronald", "Because people hunt them for their fur. They also destroyed their habitats.", "Çünkü insanlar onları kürkleri için avlıyor. Yaşam alanlarını da yok ettiler."],
+    ["Emma", "That's sad. Which animal is your favourite?", "Bu üzücü. En sevdiğin hayvan hangisi?"],
+    ["Ronald", "The eagle. Eagles fly at high altitudes. They have strong eyes.", "Kartal. Kartallar çok yükseklerde uçar. Güçlü gözleri vardır."],
+    ["Emma", "My favourite animal is the dolphin. Dolphins are intelligent mammals. They live in social groups.", "Benim en sevdiğim hayvan yunus. Yunuslar zeki memelilerdir. Sosyal gruplar hâlinde yaşarlar."],
+    ["Ronald", "What should we do to protect wildlife?", "Yaban hayatını korumak için ne yapmalıyız?"],
+    ["Emma", "We shouldn't destroy the forests. We should educate people about wildlife.", "Ormanları yok etmemeliyiz. İnsanları yaban hayatı hakkında eğitmeliyiz."],
+    ["Ronald", "True!", "Doğru!"]
+   ],
+   "kutu": ["endangered", "fur", "habitats", "strong", "intelligent", "educate", "poisonous"],
+   "maddeler": [
+    ["Ronald: It's about ___ animals.", "endangered"],
+    ["Ronald: Because people hunt them for their ___ .", "fur"],
+    ["Ronald: They also destroyed their ___ .", "habitats"],
+    ["Ronald: They have ___ eyes.", "strong"],
+    ["Emma: Dolphins are ___ mammals.", "intelligent"],
+    ["Emma: We should ___ people about wildlife.", "educate"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Filler hakkında bir konuşma",
+   "yonerge": "Listen and fill in the blanks.",
+   "yonergeTr": "Dinle ve boşlukları doldur.",
+   "metin": [
+    ["Zoologist", "Hello. Today, I'd like to talk about elephants.", "Merhaba. Bugün filler hakkında konuşmak istiyorum."],
+    ["Zoologist", "Elephants are the biggest mammals on land.", "Filler karadaki en büyük memelilerdir."],
+    ["Zoologist", "They have big ears, long tusks and a trunk.", "Büyük kulakları, uzun fildişleri ve bir hortumları vardır."],
+    ["Zoologist", "They live in family groups in forests and grasslands.", "Ormanlarda ve otlaklarda aile grupları hâlinde yaşarlar."],
+    ["Zoologist", "They are herbivores. They eat leaves and fruit.", "Otçuldurlar. Yaprak ve meyve yerler."],
+    ["Zoologist", "Sadly, people hunted them for their tusks for years.", "Ne yazık ki insanlar yıllarca onları fildişleri için avladı."],
+    ["Zoologist", "We should protect elephants and their habitats.", "Filleri ve yaşam alanlarını korumalıyız."]
+   ],
+   "maddeler": [
+    ["They have big ears, long tusks and a ___ .", "trunk"],
+    ["They live in family ___ in forests and grasslands.", "groups"],
+    ["They are herbivores. They eat ___ and fruit.", "leaves"],
+    ["Sadly, people hunted them for their ___ for years.", "tusks"],
+    ["We should ___ elephants and their habitats.", "protect"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Hayvan tahmin oyunu",
+   "yonerge": "Listen to Katie and Tom. Circle the correct answers.",
+   "yonergeTr": "Katie'yi ve Tom'u dinle. Doğru cevapları işaretle.",
+   "metin": [
+    ["Katie", "Tom, we should prepare our poster about wildlife.", "Tom, yaban hayatı posterimizi hazırlamalıyız."],
+    ["Tom", "Later. Let's play a game first. Find my favourite animal.", "Sonra. Önce bir oyun oynayalım. En sevdiğim hayvanı bul."],
+    ["Katie", "Okay. Is it a mammal?", "Tamam. Memeli mi?"],
+    ["Tom", "No, it isn't. It's a reptile. It has strong jaws, sharp teeth and short legs.", "Hayır, değil. Bir sürüngen. Güçlü çeneleri, keskin dişleri ve kısa bacakları var."],
+    ["Katie", "Does it live in the desert?", "Çölde mi yaşıyor?"],
+    ["Tom", "No, it doesn't. It can swim very well, but it also walks on land.", "Hayır. Çok iyi yüzebilir ama karada da yürür."],
+    ["Katie", "Snakes don't have legs. Is it a lizard?", "Yılanların bacakları yoktur. Kertenkele mi?"],
+    ["Tom", "No. It's bigger than a lizard.", "Hayır. Kertenkeleden daha büyük."],
+    ["Katie", "Is it a crocodile?", "Timsah mı?"],
+    ["Tom", "Yes, it is!", "Evet!"]
+   ],
+   "sorular": [
+    {"s": "What are Katie and Tom doing?", "tr": "Katie ve Tom ne yapıyor?", "dogru": "They are playing a game.", "yanlis": ["They are preparing a poster.", "They are hunting animals."]},
+    {"s": "Tom's favourite animal ...", "tr": "Tom'un en sevdiği hayvan ...", "dogru": "has short legs.", "yanlis": ["lives in the desert.", "doesn't have legs."]},
+    {"s": "Where does Tom's favourite animal live?", "tr": "Tom'un en sevdiği hayvan nerede yaşar?", "dogru": "In the water and on land.", "yanlis": ["Only in the desert.", "Only on land."]},
+    {"s": "Why isn't Tom's favourite animal a lizard?", "tr": "Tom'un en sevdiği hayvan neden kertenkele değil?", "dogru": "Because it is bigger.", "yanlis": ["Because it is a mammal.", "Because it doesn't have legs."]},
+    {"s": "What is Tom's favourite animal?", "tr": "Tom'un en sevdiği hayvan hangisi?", "dogru": "A crocodile.", "yanlis": ["A snake.", "A lizard."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "What is your favourite wild animal?", "qtr": "En sevdiğin vahşi hayvan hangisi?", "frame": "My favourite wild animal is the ___ .", "ex": "My favourite wild animal is the dolphin.", "extr": "En sevdiğim vahşi hayvan yunus.", "say": "may feyvırıt vayld enımıl iz dı dolfin"},
+   {"q": "Why do you like it?", "qtr": "Onu neden seviyorsun?", "frame": "Because it is ___ .", "ex": "Because it is intelligent and friendly.", "extr": "Çünkü zeki ve dost canlısı.", "say": "bikoz it iz intelicınt end frendli"},
+   {"q": "Where does it live?", "qtr": "Nerede yaşar?", "frame": "It lives in ___ .", "ex": "It lives in the sea.", "extr": "Denizde yaşar.", "say": "it livz in dı si"},
+   {"q": "Do you know any extinct animals?", "qtr": "Nesli tükenmiş hayvan biliyor musun?", "frame": "Yes, I do. ___ . / No, I don't.", "ex": "Yes, I do. Dodo birds.", "extr": "Evet, biliyorum. Dodo kuşları.", "say": "yes, ay du. doudou börds"},
+   {"q": "Why do some animals become extinct?", "qtr": "Bazı hayvanların nesli neden tükenir?", "frame": "Because people ___ .", "ex": "Because people hunt them and destroy their habitats.", "extr": "Çünkü insanlar onları avlıyor ve yaşam alanlarını yok ediyor.", "say": "bikoz pipıl hant dem end distroy deyr hebitets"},
+   {"q": "What should we do to protect wildlife?", "qtr": "Yaban hayatını korumak için ne yapmalıyız?", "frame": "We should ___ .", "ex": "We should stop hunting the animals.", "extr": "Hayvanları avlamayı bırakmalıyız.", "say": "vi şud stap hantiŋ dı enımılz"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "A large African elephant with big ears, long white tusks and a long trunk walks across a wide green grassland under a blue sky, a few trees in the background. Natural wildlife photo style, one animal only.",
+    "model": {"q": "Which animal is it?", "qtr": "Hangi hayvan?", "a": "It's an elephant.", "atr": "Bir fil.", "say": "its ın elıfınt"},
+    "items": [
+     {"q": "Is it a mammal?", "qtr": "Memeli mi?", "a": "Yes, it is.", "atr": "Evet.", "say": "yes, it iz"},
+     {"q": "Does it have a trunk?", "qtr": "Hortumu var mı?", "a": "Yes, it does.", "atr": "Evet, var.", "say": "yes, it daz"},
+     {"q": "Is it in a cage?", "qtr": "Kafeste mi?", "a": "No, it isn't. It is in the wild.", "atr": "Hayır, değil. Doğada.", "say": "nou, it izınt. it iz in dı vayld"}
+    ]},
+   {"resim": "b2",
+    "istem": "A big brown eagle with wide open wings flies high in a clear blue sky above rocky mountains. Natural wildlife photo style, one bird only.",
+    "model": {"q": "Which animal is it?", "qtr": "Hangi hayvan?", "a": "It's an eagle.", "atr": "Bir kartal.", "say": "its ın igıl"},
+    "items": [
+     {"q": "Is it a bird?", "qtr": "Kuş mu?", "a": "Yes, it is.", "atr": "Evet.", "say": "yes, it iz"},
+     {"q": "Does it have wings?", "qtr": "Kanatları var mı?", "a": "Yes, it does.", "atr": "Evet, var.", "say": "yes, it daz"},
+     {"q": "Is it swimming?", "qtr": "Yüzüyor mu?", "a": "No, it isn't. It is flying.", "atr": "Hayır. Uçuyor.", "say": "nou, it izınt. it iz flayiŋ"}
+    ]}
+  ],
+  "C": [
+   {"s": "We (should / shouldn't) hunt wild animals.", "a": "shouldn't", "tr": "Vahşi hayvanları avlamamalıyız.", "say": "vi şudınt hant vayld enımılz"},
+   {"s": "We should (protect / destroy) animal habitats.", "a": "protect", "tr": "Hayvanların yaşam alanlarını korumalıyız.", "say": "vi şud protekt enımıl hebitets"},
+   {"s": "Birds can fly because they (has / have) wings.", "a": "have", "tr": "Kuşlar uçabilir çünkü kanatları vardır.", "say": "börds ken flay bikoz dey hev viŋz"},
+   {"s": "Dodo birds (become / became) extinct many years ago.", "a": "became", "tr": "Dodo kuşlarının nesli yıllar önce tükendi.", "say": "doudou börds bikeym ekstinkt meni yirz ıgou"},
+   {"s": "A snake is a (mammal / reptile).", "a": "reptile", "tr": "Yılan bir sürüngendir.", "say": "ı sneyk iz ı reptayl"},
+   {"s": "An eagle is a (bird / reptile).", "a": "bird", "tr": "Kartal bir kuştur.", "say": "ın igıl iz ı börd"},
+   {"s": "(Does / Is) it live in the jungle?", "a": "Does", "tr": "Ormanda mı yaşıyor?", "say": "daz it liv in dı cangıl"},
+   {"s": "We shouldn't keep wild animals in (habitats / cages).", "a": "cages", "tr": "Vahşi hayvanları kafeslerde tutmamalıyız.", "say": "vi şudınt kip vayld enımılz in keycız"}
+  ],
+  "D": {
+   "ad": "Yaban hayatı posteri",
+   "durum": "Roger yaban hayatı hakkında bir poster hazırlıyor ve senden yardım istiyor. Sorularını cevapla, önerilerde bulun.",
+   "satirlar": [
+    {"k": "Roger", "t": "Hello! I'm preparing a poster about wildlife. Can you help me?", "tr": "Merhaba! Yaban hayatı hakkında bir poster hazırlıyorum. Bana yardım edebilir misin?"},
+    {"k": "Sen", "ipucu": "Kabul et.", "ex": "Sure.", "extr": "Tabii.", "say": "şur"},
+    {"k": "Roger", "t": "What is your favourite wild animal?", "tr": "En sevdiğin vahşi hayvan hangisi?"},
+    {"k": "Sen", "ipucu": "En sevdiğin vahşi hayvanı söyle.", "ex": "My favourite wild animal is the tiger.", "extr": "En sevdiğim vahşi hayvan kaplan.", "say": "may feyvırıt vayld enımıl iz dı taygır"},
+    {"k": "Roger", "t": "Why are tigers in danger?", "tr": "Kaplanlar neden tehlikede?"},
+    {"k": "Sen", "ipucu": "Nedenini söyle (Because ...).", "ex": "Because people hunt them for their fur.", "extr": "Çünkü insanlar onları kürkleri için avlıyor.", "say": "bikoz pipıl hant dem for deyr för"},
+    {"k": "Roger", "t": "What should we do to protect wildlife?", "tr": "Yaban hayatını korumak için ne yapmalıyız?"},
+    {"k": "Sen", "ipucu": "should / shouldn't ile iki öneri yap.", "ex": "We should protect animal habitats. We shouldn't hunt animals.", "extr": "Hayvanların yaşam alanlarını korumalıyız. Hayvanları avlamamalıyız.", "say": "vi şud protekt enımıl hebitets. vi şudınt hant enımılz"},
+    {"k": "Roger", "t": "Thank you.", "tr": "Teşekkür ederim."},
+    {"k": "Sen", "ipucu": "Rica et.", "ex": "You're welcome.", "extr": "Rica ederim.", "say": "yor velkım"}
+   ]
+  }
+ }
+}

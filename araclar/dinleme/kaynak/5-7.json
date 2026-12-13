@@ -1,0 +1,130 @@
+{
+ "kod": "5-7",
+ "sesler": {"Teacher": "af_sarah", "Sara": "af_bella", "Jack": "am_puck", "Janet": "af_heart"},
+ "anlatici": "bf_emma",
+ "dinleme": [
+  {
+   "id": "d1", "tur": "kutu", "ad": "Milli parkta gezi",
+   "yonerge": "Listen to the teacher, Sara and Jack. Write the words from the box. There is an extra one.",
+   "yonergeTr": "Öğretmeni, Sara'yı ve Jack'i dinle. Boşlukları kutudaki kelimelerle doldur. Bir kelime fazla.",
+   "metin": [
+    ["Teacher", "Look, children! We are in the national park. Which animals do you see?", "Bakın çocuklar! Milli parktayız. Hangi hayvanları görüyorsunuz?"],
+    ["Sara", "I can see an eagle. It is flying over the mountains.", "Bir kartal görebiliyorum. Dağların üstünde uçuyor."],
+    ["Teacher", "Yes. Eagles are birds. They live in the mountains.", "Evet. Kartallar kuştur. Dağlarda yaşarlar."],
+    ["Jack", "Look at the river! There is a crocodile!", "Nehre bakın! Bir timsah var!"],
+    ["Teacher", "Right. A crocodile is a reptile. It can swim very well.", "Doğru. Timsah bir sürüngendir. Çok iyi yüzebilir."],
+    ["Jack", "And there is a bear in the forest. It is huge!", "Bir de ormanda bir ayı var. Kocaman!"],
+    ["Teacher", "Yes, bears are very strong mammals. We must be careful.", "Evet, ayılar çok güçlü memelilerdir. Dikkatli olmalıyız."],
+    ["Sara", "Look! There is a bee on that flower. It's an insect, isn't it?", "Bakın! Şu çiçeğin üstünde bir arı var. Arı bir böcek, değil mi?"],
+    ["Teacher", "Yes, it is. Bees are small, but they are very important for nature.", "Evet. Arılar küçüktür ama doğa için çok önemlidir."]
+   ],
+   "kutu": ["mountains", "reptile", "swim", "forest", "careful", "insect", "jungle"],
+   "maddeler": [
+    ["Sara: It is flying over the ___ .", "mountains"],
+    ["Teacher: A crocodile is a ___ .", "reptile"],
+    ["Teacher: It can ___ very well.", "swim"],
+    ["Jack: There is a bear in the ___ .", "forest"],
+    ["Teacher: We must be ___ .", "careful"],
+    ["Sara: It's an ___ , isn't it?", "insect"]
+   ]
+  },
+  {
+   "id": "d2", "tur": "yaz", "ad": "Janet'in en sevdiği hayvan",
+   "yonerge": "Listen to Janet. Write the correct words.",
+   "yonergeTr": "Janet'i dinle. Doğru kelimeleri yaz.",
+   "metin": [
+    ["Janet", "Hi, I'm Janet. My favourite animal is the giraffe.", "Merhaba, ben Janet. En sevdiğim hayvan zürafa."],
+    ["Janet", "It is a mammal, and it lives in the savanna.", "Zürafa bir memelidir ve savanada yaşar."],
+    ["Janet", "It is the tallest animal in the world.", "Dünyanın en uzun hayvanıdır."],
+    ["Janet", "It has got a long neck and long legs.", "Uzun bir boynu ve uzun bacakları vardır."],
+    ["Janet", "It eats leaves from tall trees.", "Uzun ağaçlardan yaprak yer."],
+    ["Janet", "A giraffe can run fast, but a cheetah is faster.", "Zürafa hızlı koşabilir ama çita daha hızlıdır."]
+   ],
+   "maddeler": [
+    ["It is a ___ , and it lives in the savanna.", "mammal"],
+    ["It is the ___ animal in the world.", "tallest"],
+    ["It has got a long ___ and long legs.", "neck"],
+    ["It eats ___ from tall trees.", "leaves"],
+    ["A giraffe can run fast, but a cheetah is ___ .", "faster"]
+   ]
+  },
+  {
+   "id": "d3", "tur": "secim", "ad": "Tahmin oyunu",
+   "yonerge": "Listen to Jack and Sara. Choose the correct answer.",
+   "yonergeTr": "Jack ve Sara'yı dinle. Doğru cevabı seç.",
+   "metin": [
+    ["Jack", "OK, Sara. Can your animal fly?", "Tamam Sara. Senin hayvanın uçabilir mi?"],
+    ["Sara", "No, it can't. It isn't a bird. It's a mammal.", "Hayır, uçamaz. Kuş değil. Bir memeli."],
+    ["Jack", "Does it live in the savanna?", "Savanada mı yaşar?"],
+    ["Sara", "No, it doesn't. It lives in the jungle.", "Hayır. Ormanda, cangılda yaşar."],
+    ["Jack", "Can it climb trees?", "Ağaçlara tırmanabilir mi?"],
+    ["Sara", "Yes, it can. It climbs trees very well. It is smaller than a gorilla.", "Evet, tırmanabilir. Ağaçlara çok iyi tırmanır. Gorilden daha küçüktür."],
+    ["Jack", "Does it eat fish?", "Balık yer mi?"],
+    ["Sara", "No, it doesn't. It eats fruit.", "Hayır, yemez. Meyve yer."],
+    ["Jack", "Is it a monkey?", "Maymun mu?"],
+    ["Sara", "Yes, it is! Great!", "Evet! Harika!"]
+   ],
+   "sorular": [
+    {"s": "What type of animal is it?", "tr": "Hayvan ne tür bir hayvan?", "dogru": "A mammal.", "yanlis": ["A bird.", "A reptile."]},
+    {"s": "Where does the animal live?", "tr": "Hayvan nerede yaşar?", "dogru": "In the jungle.", "yanlis": ["In the savanna.", "In the mountains."]},
+    {"s": "The animal can ...", "tr": "Hayvan ... .", "dogru": "climb trees.", "yanlis": ["fly.", "swim in the ocean."]},
+    {"s": "The animal is ... than a gorilla.", "tr": "Hayvan gorilden daha ... .", "dogru": "smaller", "yanlis": ["bigger", "stronger"]},
+    {"s": "What does the animal eat?", "tr": "Hayvan ne yer?", "dogru": "Fruit.", "yanlis": ["Fish.", "Leaves."]}
+   ]
+  }
+ ],
+ "konusma": {
+  "A": [
+   {"q": "What is your favourite animal?", "qtr": "En sevdiğin hayvan hangisi?", "frame": "My favourite animal is the ___ .", "ex": "My favourite animal is the lion.", "extr": "En sevdiğim hayvan aslan.", "say": "may feyvırıt enimıl iz dı layın"},
+   {"q": "What type of animal is it?", "qtr": "O ne tür bir hayvan?", "frame": "It is a ___ .", "ex": "It is a mammal.", "extr": "O bir memeli.", "say": "it iz ı memıl"},
+   {"q": "Where does it live?", "qtr": "Nerede yaşar?", "frame": "It lives in the ___ .", "ex": "It lives in the savanna.", "extr": "Savanada yaşar.", "say": "it livz in dı sıvena"},
+   {"q": "Can you swim?", "qtr": "Yüzebilir misin?", "frame": "Yes, I can. / No, I can't.", "ex": "Yes, I can.", "extr": "Evet, yüzebilirim.", "say": "yes, ay ken"},
+   {"q": "Have you got a pet?", "qtr": "Evcil hayvanın var mı?", "frame": "Yes, I have. / No, I haven't.", "ex": "Yes, I have. I've got a cat.", "extr": "Evet, var. Bir kedim var.", "say": "yes, ay hev. ayv gat ı ket"},
+   {"q": "Which one is bigger, an elephant or a lion?", "qtr": "Hangisi daha büyük, fil mi aslan mı?", "frame": "___ is bigger.", "ex": "An elephant is bigger.", "extr": "Fil daha büyük.", "say": "ın elıfınt iz bigır"}
+  ],
+  "B": [
+   {"resim": "b1",
+    "istem": "A wide, sunny African savanna with dry yellow grass. A tall giraffe eats leaves from the top of a tall acacia tree. A small group of zebras with black and white stripes stands in the grass nearby. Blue sky. Peaceful, friendly animals, nothing scary.",
+    "model": {"q": "Is there a giraffe?", "qtr": "Zürafa var mı?", "a": "Yes, there is.", "atr": "Evet, var.", "say": "yes, der iz"},
+    "items": [
+     {"q": "Is the giraffe eating leaves?", "qtr": "Zürafa yaprak yiyor mu?", "a": "Yes, it is.", "atr": "Evet, yiyor.", "say": "yes, it iz"},
+     {"q": "Are there any zebras?", "qtr": "Hiç zebra var mı?", "a": "Yes, there are.", "atr": "Evet, var.", "say": "yes, der ar"},
+     {"q": "Is there a whale?", "qtr": "Balina var mı?", "a": "No, there isn't.", "atr": "Hayır, yok.", "say": "nou, der izınt"}
+    ]},
+   {"resim": "b2",
+    "istem": "A green, friendly jungle scene. A cute monkey climbs up a big tree trunk. A colourful parrot sits on a branch of the same tree. Below the tree there is a calm river, and a crocodile rests in the water with only its head and back showing. Bright, cheerful colours, nothing scary.",
+    "model": {"q": "Is the monkey climbing a tree?", "qtr": "Maymun ağaca tırmanıyor mu?", "a": "Yes, it is.", "atr": "Evet, tırmanıyor.", "say": "yes, it iz"},
+    "items": [
+     {"q": "Is there a parrot?", "qtr": "Papağan var mı?", "a": "Yes, there is.", "atr": "Evet, var.", "say": "yes, der iz"},
+     {"q": "Is there a crocodile in the river?", "qtr": "Nehirde timsah var mı?", "a": "Yes, there is.", "atr": "Evet, var.", "say": "yes, der iz"},
+     {"q": "Is the monkey swimming?", "qtr": "Maymun yüzüyor mu?", "a": "No, it isn't.", "atr": "Hayır, yüzmüyor.", "say": "nou, it izınt"}
+    ]}
+  ],
+  "C": [
+   {"s": "An elephant is (bigger / big) than a tiger.", "a": "bigger", "tr": "Fil kaplandan daha büyüktür.", "say": "ın elıfınt iz bigır den ı taygır"},
+   {"s": "The giraffe is the (taller / tallest) animal in the world.", "a": "tallest", "tr": "Zürafa dünyanın en uzun hayvanıdır.", "say": "dı cıraf iz dı tolıst enimıl in dı vörld"},
+   {"s": "(Does / Can) a parrot talk?", "a": "Can", "tr": "Papağan konuşabilir mi?", "say": "ken ı perıt tok"},
+   {"s": "Where (does / do) a zebra live?", "a": "does", "tr": "Zebra nerede yaşar?", "say": "ver daz ı zibra liv"},
+   {"s": "A snake (are / is) a reptile.", "a": "is", "tr": "Yılan bir sürüngendir.", "say": "ı sneyk iz ı reptayl"},
+   {"s": "Birds (must / mustn't) travel to find warmer habitats.", "a": "must", "tr": "Kuşlar daha sıcak yaşam alanları bulmak için yolculuk etmek zorundadır.", "say": "börds mast trevıl tu faynd vormır hebıtets"},
+   {"s": "A cheetah is (slower / faster) than a lion.", "a": "faster", "tr": "Çita aslandan daha hızlıdır.", "say": "ı çita iz festır den ı layın"},
+   {"s": "Penguins (can't / can) fly.", "a": "can't", "tr": "Penguenler uçamaz.", "say": "penguinz kent flay"}
+  ],
+  "D": {
+   "ad": "Tahmin oyunu",
+   "durum": "Jack ile tahmin oyunu oynuyorsun. Aklından bir FİL tuttun. Jack soru soruyor; sırası gelince cevap ver.",
+   "satirlar": [
+    {"k": "Jack", "t": "Let's play a guessing game. You think of an animal. Is it a bird?", "tr": "Hadi tahmin oyunu oynayalım. Sen bir hayvan tut. Kuş mu?"},
+    {"k": "Sen", "ipucu": "Hayır de; memeli olduğunu söyle.", "ex": "No, it isn't. It's a mammal.", "extr": "Hayır, değil. O bir memeli.", "say": "nou, it izınt. its ı memıl"},
+    {"k": "Jack", "t": "Does it live in the jungle?", "tr": "Cangılda mı yaşar?"},
+    {"k": "Sen", "ipucu": "Hayır de; savanada yaşadığını söyle.", "ex": "No, it doesn't. It lives in the savanna.", "extr": "Hayır. Savanada yaşar.", "say": "nou, it dazınt. it livz in dı sıvena"},
+    {"k": "Jack", "t": "Is it bigger than a lion?", "tr": "Aslandan daha büyük mü?"},
+    {"k": "Sen", "ipucu": "Evet de.", "ex": "Yes, it is.", "extr": "Evet, öyle.", "say": "yes, it iz"},
+    {"k": "Jack", "t": "Has it got tusks?", "tr": "Fildişi var mı?"},
+    {"k": "Sen", "ipucu": "Evet de.", "ex": "Yes, it has.", "extr": "Evet, var.", "say": "yes, it hez"},
+    {"k": "Jack", "t": "Is it an elephant?", "tr": "Fil mi?"},
+    {"k": "Sen", "ipucu": "Evet de ve sevincini göster.", "ex": "Yes, it is! Great!", "extr": "Evet! Harika!", "say": "yes, it iz! greyt"}
+   ]
+  }
+ }
+}
