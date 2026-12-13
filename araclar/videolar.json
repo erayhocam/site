@@ -8224,5 +8224,1111 @@
     ]
    }
   ]
+ },
+ {
+  "kod": "zamirler",
+  "ad": "Zamirler ve İyelik (I, me, my, mine, myself, 's, Whose)",
+  "kisa": "Zamirler ve İyelik",
+  "aciklama": "Zamirler ve iyelik yedi kısa videoda: kişi zamirleri (I, you, he, she …), nesne zamirleri (me, him, her …), iyelik sıfatları (my, your, his …), 's ile sahiplik ve Whose?, iyelik zamirleri (mine, yours …), dönüşlü zamirler (myself, yourself …) ve 5 soruluk alıştırma. Örnek cümlelerin Türkçesi ekranda.",
+  "liste": "PLaL1z0OdBi_Y",
+  "konular": [
+   "/ingilizce/5-sinif/school-life/kisi-zamirleri-ve-iyelik/",
+   "/ingilizce/5-sinif/classroom-life/nesne-zamirleri-me-him-her-us-them/",
+   "/ingilizce/5-sinif/personal-life/iyelik-sifatlari-my-your-his-her/",
+   "/ingilizce/5-sinif/family-life/sahiplik-eki-s/",
+   "/ingilizce/5-sinif/life-in-the-neighbourhood-and-city/sahiplik-s-ve-whose/",
+   "/ingilizce/6-sinif/school-life/kisi-zamirleri-nesne-zamirleri-ve-iyelik/",
+   "/ingilizce/6-sinif/classroom-life/iyelik-sifatlari-my-your-his-her-its-our-their/",
+   "/ingilizce/6-sinif/personal-life/kimin-whose-mine-yours-hers/",
+   "/ingilizce/6-sinif/family-life/donuslu-zamirler-myself-yourself-herself/"
+  ],
+  "videolar": [
+   {
+    "yt": "m1LX7wP7Dlo",
+    "tarih": "2026-12-13",
+    "slug": "1-kisi-zamirleri",
+    "kisa": "Kişi zamirleri: I, you, he, she, it, we, they",
+    "baslik": "Kişi Zamirleri: I, you, he, she, it, we, they | Zamirler 1",
+    "sayfa_basligi": "Kişi Zamirleri: I, you, he, she, it, we, they — Video Ders 1",
+    "aciklama": "İşi yapan kişi için kişi zamirleri: I, you, he (erkek), she (kız), it (eşya / hayvan), we, they; ismi zamire çevirme ve sonda mini soru.",
+    "maddeler": [
+     "I = ben · you = sen",
+     "he (erkek) · she (kız) · it (eşya / hayvan)",
+     "we = biz · they = onlar · you = siz",
+     "Ece likes music. She plays the guitar.",
+     "Ali and Mert are at school. They are in the library."
+    ],
+    "sure": 103,
+    "bolumler": [
+     [
+      0,
+      "Giriş: ismi tekrar etme"
+     ],
+     [
+      18,
+      "Tekil: I · you · he · she · it"
+     ],
+     [
+      43,
+      "Çoğul: we · you · they"
+     ],
+     [
+      55,
+      "İsmi zamire çevir"
+     ],
+     [
+      69,
+      "Mini soru"
+     ],
+     [
+      89,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "Ece is my best friend. ___ is in my class.",
+      "ops": [
+       "He",
+       "She",
+       "It"
+      ],
+      "a": 1,
+      "why": "Ece bir kız → She. He erkek için, It eşya / hayvan için."
+     }
+    ],
+    "resim": "zamirler-1-kisi-zamirleri",
+    "metin": [
+     [
+      "tr",
+      "Yeni seri: ZAMİRLER ve İYELİK · kim? kimin?"
+     ],
+     [
+      "tr",
+      "Ali → o benim arkadaşım →"
+     ],
+     [
+      "en",
+      "This is Ali. He is my friend."
+     ],
+     [
+      "tr",
+      "Kişi zamirleri · ben → I · sen → you"
+     ],
+     [
+      "en",
+      "I am a student. You are my friend."
+     ],
+     [
+      "tr",
+      "o (erkek) →"
+     ],
+     [
+      "en",
+      "He is my brother."
+     ],
+     [
+      "tr",
+      "o (kız) →"
+     ],
+     [
+      "en",
+      "She is my sister."
+     ],
+     [
+      "tr",
+      "o (eşya / hayvan) →"
+     ],
+     [
+      "en",
+      "It is my cat."
+     ],
+     [
+      "tr",
+      "biz → we"
+     ],
+     [
+      "en",
+      "We are in the same class."
+     ],
+     [
+      "tr",
+      "onlar → they"
+     ],
+     [
+      "en",
+      "They are my classmates."
+     ],
+     [
+      "tr",
+      "siz → you (aynı kelime)"
+     ],
+     [
+      "tr",
+      "ZAMİR + FİİL · Ece → she"
+     ],
+     [
+      "en",
+      "Ece likes music. She plays the guitar."
+     ],
+     [
+      "tr",
+      "Ali ve Mert → they"
+     ],
+     [
+      "en",
+      "Ali and Mert are at school. They are in the library."
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "Ece is my best friend. She is in my class."
+     ],
+     [
+      "tr",
+      "Evet! Ece → kız →"
+     ],
+     [
+      "en",
+      "She"
+     ],
+     [
+      "tr",
+      "He → erkek için · It → eşya / hayvan için"
+     ],
+     [
+      "tr",
+      "Özetle: I · you · he · she · it · we · you · they. Sırada: me · him · her …"
+     ]
+    ]
+   },
+   {
+    "yt": "R2y3lb348oU",
+    "tarih": "2026-12-13",
+    "slug": "2-nesne-zamirleri",
+    "kisa": "Nesne zamirleri: me, him, her, us, them",
+    "baslik": "Zamirler 2: Nesne Zamirleri me, him, her, us, them (Beni, Bana, Onu)",
+    "sayfa_basligi": "Nesne Zamirleri: me, him, her, us, them — Video Ders 2",
+    "aciklama": "Fiilden sonra gelen, işten etkilenen kişi: I → me, he → him, she → her, we → us, they → them; with ve next to'dan sonra kullanım ve sonda mini soru.",
+    "maddeler": [
+     "I → me: Ali helps me.",
+     "he → him · she → her: I help him. I help her.",
+     "we → us · they → them: The teacher helps us. We help them.",
+     "you → you · it → it (aynı)",
+     "Come with me. Sit next to her."
+    ],
+    "sure": 89,
+    "bolumler": [
+     [
+      0,
+      "Giriş: beni, bana, onu"
+     ],
+     [
+      12,
+      "I → me · he → him …"
+     ],
+     [
+      34,
+      "with · next to + me / him …"
+     ],
+     [
+      41,
+      "Özne mi, nesne mi?"
+     ],
+     [
+      53,
+      "Mini soru"
+     ],
+     [
+      76,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "These are my friends. I play with ___ every day.",
+      "ops": [
+       "they",
+       "their",
+       "them"
+      ],
+      "a": 2,
+      "why": "Arkadaşlar → çok kişi, with'ten sonra → them. they cümle başında, their isimden önce."
+     }
+    ],
+    "resim": "zamirler-2-nesne-zamirleri",
+    "metin": [
+     [
+      "tr",
+      "Geçen derste işi yapan kişiyi söylemeyi öğrendik:"
+     ],
+     [
+      "en",
+      "I help Ali."
+     ],
+     [
+      "tr",
+      "beni · bana · onu · onları?"
+     ],
+     [
+      "tr",
+      "I → me (beni / bana)"
+     ],
+     [
+      "en",
+      "Ali helps me."
+     ],
+     [
+      "tr",
+      "he → him · she → her"
+     ],
+     [
+      "en",
+      "I help him. I help her."
+     ],
+     [
+      "tr",
+      "we → us · they → them"
+     ],
+     [
+      "en",
+      "The teacher helps us. We help them."
+     ],
+     [
+      "tr",
+      "you → you · it → it (aynı)"
+     ],
+     [
+      "en",
+      "I like you. I like it."
+     ],
+     [
+      "tr",
+      "with · next to + me / him / her / us / them"
+     ],
+     [
+      "en",
+      "Come with me. Sit next to her."
+     ],
+     [
+      "tr",
+      "ÖZNE + FİİL + NESNE"
+     ],
+     [
+      "en",
+      "She helps me. I help her."
+     ],
+     [
+      "tr",
+      "Her helps me ✗ → She helps me ✓"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "These are my friends. I play with them every day."
+     ],
+     [
+      "tr",
+      "Evet! arkadaşlar → ÇOK · with'ten sonra →"
+     ],
+     [
+      "en",
+      "them"
+     ],
+     [
+      "tr",
+      "they → cümle başında · their → isimden önce"
+     ],
+     [
+      "tr",
+      "Özetle: me · you · him · her · it · us · them. Sırada: my · your · his …"
+     ]
+    ]
+   },
+   {
+    "yt": "atco47DdtJ4",
+    "tarih": "2026-12-13",
+    "slug": "3-iyelik-sifatlari",
+    "kisa": "İyelik sıfatları: my, your, his, her, its, our, their",
+    "baslik": "Zamirler 3: İyelik Sıfatları my, your, his, her, its, our, their",
+    "sayfa_basligi": "İyelik Sıfatları: my, your, his, her, its, our, their — Video Ders 3",
+    "aciklama": "Benim, senin, onun: iyelik sıfatı her zaman bir isimden önce gelir. its ile it's farkı, eşyaya değil sahibine bakma ve sonda mini soru.",
+    "maddeler": [
+     "I → my · you → your: my bag · your book",
+     "he → his · she → her: his cap · her coat",
+     "it → its: The dog loves its bed. (its = onun · it's = it is)",
+     "we → our · they → their: our school · their homework",
+     "Ahmet reads his book. Esra reads her book."
+    ],
+    "sure": 87,
+    "bolumler": [
+     [
+      0,
+      "Giriş: kimin?"
+     ],
+     [
+      11,
+      "I → my · you → your …"
+     ],
+     [
+      38,
+      "Sahibine bak: his / her"
+     ],
+     [
+      50,
+      "Mini soru"
+     ],
+     [
+      72,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "My brothers love ___ new bikes.",
+      "ops": [
+       "their",
+       "his",
+       "them"
+      ],
+      "a": 0,
+      "why": "Kardeşlerim → çok kişi, arkasından isim var → their. his tek erkek için, them fiilden sonra."
+     }
+    ],
+    "resim": "zamirler-3-iyelik-sifatlari",
+    "metin": [
+     [
+      "tr",
+      "Kimin? → benim · senin · onun …"
+     ],
+     [
+      "tr",
+      "benim çantam →"
+     ],
+     [
+      "en",
+      "This is my bag."
+     ],
+     [
+      "tr",
+      "I → my · you → your"
+     ],
+     [
+      "en",
+      "my bag · your book"
+     ],
+     [
+      "tr",
+      "he → his · she → her"
+     ],
+     [
+      "en",
+      "his cap · her coat"
+     ],
+     [
+      "tr",
+      "it → its"
+     ],
+     [
+      "en",
+      "The dog loves its bed. It's a nice bed."
+     ],
+     [
+      "tr",
+      "its = onun · it's = it is"
+     ],
+     [
+      "tr",
+      "we → our · they → their"
+     ],
+     [
+      "en",
+      "our school · their homework"
+     ],
+     [
+      "tr",
+      "sahibine bak: Ahmet → his · Esra → her"
+     ],
+     [
+      "en",
+      "Ahmet reads his book. Esra reads her book."
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "My brothers love their new bikes."
+     ],
+     [
+      "tr",
+      "Evet! kardeşlerim → ÇOK · + isim →"
+     ],
+     [
+      "en",
+      "their"
+     ],
+     [
+      "tr",
+      "his → tek erkek için · them → fiilden sonra"
+     ],
+     [
+      "tr",
+      "Özetle: my · your · his · her · its · our · their + İSİM. Sırada: 's ve Whose?"
+     ]
+    ]
+   },
+   {
+    "yt": "08llO63ZWYc",
+    "tarih": "2026-12-13",
+    "slug": "4-sahiplik-s-ve-whose",
+    "kisa": "'s ile sahiplik ve Whose?",
+    "baslik": "Zamirler 4: 's ile Sahiplik ve Whose? (Kimin?)",
+    "sayfa_basligi": "'s ile Sahiplik ve Whose? (Kimin?) — Video Ders 4",
+    "aciklama": "Ece's bag: sahibin adına 's eklenir; -s ile biten çoğul isimlerde yalnız '. Whose …? ile kimin diye sorma, Whose ile Who's farkı ve sonda mini soru.",
+    "maddeler": [
+     "SAHİP + 's: Ece's bag · This is Mike's guitar.",
+     "-s ile biten çoğul + ': my parents' car",
+     "Whose bike is this? It's Mert's.",
+     "Whose shoes are these? They're my sister's.",
+     "Whose = kimin · Who's = Who is (kim)"
+    ],
+    "sure": 81,
+    "bolumler": [
+     [
+      0,
+      "Giriş: Ece'nin çantası"
+     ],
+     [
+      10,
+      "İSİM + 's · parents'"
+     ],
+     [
+      25,
+      "Whose …? (kimin?)"
+     ],
+     [
+      46,
+      "Mini soru"
+     ],
+     [
+      66,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "A: ___ bike is this?  B: It's Mert's.",
+      "ops": [
+       "Who's",
+       "Who",
+       "Whose"
+      ],
+      "a": 2,
+      "why": "Cevap Mert'in → kimin diye soruyoruz → Whose. Who ve Who's kim demek."
+     }
+    ],
+    "resim": "zamirler-4-sahiplik-s-ve-whose",
+    "metin": [
+     [
+      "tr",
+      "Geçen derste benim, senin, onun demeyi öğrendik:"
+     ],
+     [
+      "en",
+      "This is her coat."
+     ],
+     [
+      "tr",
+      "Ece'nin çantası?"
+     ],
+     [
+      "tr",
+      "İSİM + 's"
+     ],
+     [
+      "en",
+      "Ece's bag"
+     ],
+     [
+      "en",
+      "This is Mike's guitar."
+     ],
+     [
+      "tr",
+      "-s ile biten çoğul + '"
+     ],
+     [
+      "en",
+      "my parents' car"
+     ],
+     [
+      "tr",
+      "Whose + İSİM + is this?"
+     ],
+     [
+      "en",
+      "Whose bike is this?"
+     ],
+     [
+      "tr",
+      "It's + İSİM + 's"
+     ],
+     [
+      "en",
+      "It's Mert's."
+     ],
+     [
+      "tr",
+      "Whose + İSİM-s + are these?"
+     ],
+     [
+      "en",
+      "Whose shoes are these? They're my sister's."
+     ],
+     [
+      "tr",
+      "Whose = kimin · Who's = Who is (kim)"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "Whose bike is this? It's Mert's."
+     ],
+     [
+      "tr",
+      "Evet! Mert'in → kimin? →"
+     ],
+     [
+      "en",
+      "Whose"
+     ],
+     [
+      "tr",
+      "Who · Who's → kim için"
+     ],
+     [
+      "tr",
+      "Özetle: Ece's bag · my parents' car · Whose …? Sırada: mine · yours …"
+     ]
+    ]
+   },
+   {
+    "yt": "1JEcfjTMIH0",
+    "tarih": "2026-12-13",
+    "slug": "5-iyelik-zamirleri",
+    "kisa": "İyelik zamirleri: mine, yours, hers, ours, theirs",
+    "baslik": "Zamirler 5: İyelik Zamirleri mine, yours, hers, ours, theirs",
+    "sayfa_basligi": "İyelik Zamirleri: mine, yours, hers, ours, theirs — Video Ders 5",
+    "aciklama": "Benimki, seninki: iyelik zamiri tek başına durur, arkasından isim gelmez. my bag = mine, Whose …? sorusuna kısa cevap ve sonda mini soru.",
+    "maddeler": [
+     "Whose bag is this? It's mine.",
+     "This is my bag. This bag is mine.",
+     "your → yours · her → hers · his → his (aynı)",
+     "The red car is ours. The blue car is theirs.",
+     "Whose shoes are these? They're hers."
+    ],
+    "sure": 74,
+    "bolumler": [
+     [
+      0,
+      "Giriş: benimki"
+     ],
+     [
+      10,
+      "my bag = mine (isim yok)"
+     ],
+     [
+      20,
+      "yours · hers · his · ours · theirs"
+     ],
+     [
+      35,
+      "Whose …? → It's mine"
+     ],
+     [
+      41,
+      "Mini soru"
+     ],
+     [
+      62,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "A: Is this your pen?  B: Yes, it's ___.",
+      "ops": [
+       "my",
+       "mine",
+       "me"
+      ],
+      "a": 1,
+      "why": "Arkasında isim yok → benimki → mine. my isimden önce, me fiilden sonra."
+     }
+    ],
+    "resim": "zamirler-5-iyelik-zamirleri",
+    "metin": [
+     [
+      "tr",
+      "Geçen derste kimin diye sormayı öğrendik:"
+     ],
+     [
+      "en",
+      "Whose bag is this?"
+     ],
+     [
+      "tr",
+      "benimki →"
+     ],
+     [
+      "en",
+      "It's mine."
+     ],
+     [
+      "tr",
+      "my bag = mine (isim YOK)"
+     ],
+     [
+      "en",
+      "This is my bag. This bag is mine."
+     ],
+     [
+      "tr",
+      "your → yours"
+     ],
+     [
+      "en",
+      "This book is yours."
+     ],
+     [
+      "tr",
+      "her → hers"
+     ],
+     [
+      "en",
+      "That coat is hers."
+     ],
+     [
+      "tr",
+      "his → his (aynı)"
+     ],
+     [
+      "en",
+      "This cap is his."
+     ],
+     [
+      "tr",
+      "our → ours · their → theirs"
+     ],
+     [
+      "en",
+      "The red car is ours. The blue car is theirs."
+     ],
+     [
+      "tr",
+      "Whose …? → It's mine · They're hers"
+     ],
+     [
+      "en",
+      "Whose shoes are these? They're hers."
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "Is this your pen? Yes, it's mine."
+     ],
+     [
+      "tr",
+      "Evet! isim yok → benimki →"
+     ],
+     [
+      "en",
+      "mine"
+     ],
+     [
+      "tr",
+      "my → isimden önce · me → fiilden sonra"
+     ],
+     [
+      "tr",
+      "Özetle: mine · yours · his · hers · ours · theirs (isim YOK). Sırada: myself …"
+     ]
+    ]
+   },
+   {
+    "yt": "Fs8ebAK2Byk",
+    "tarih": "2026-12-13",
+    "slug": "6-donuslu-zamirler",
+    "kisa": "Dönüşlü zamirler: myself, yourself, himself …",
+    "baslik": "Zamirler 6: Dönüşlü Zamirler myself, yourself, himself … (Kendim, Kendin)",
+    "sayfa_basligi": "Dönüşlü Zamirler: myself, yourself, himself — Video Ders 6",
+    "aciklama": "Kendim, kendin, kendisi: işi yapan ile işten etkilenen aynı kişiyse dönüşlü zamir. Tekilde + self, çoğulda + selves; him ile himself farkı ve sonda mini soru.",
+    "maddeler": [
+     "The reporter is introducing herself.",
+     "Tekil + self → myself · yourself · himself · herself · itself",
+     "Çoğul + selves → ourselves · yourselves · themselves",
+     "I can do it myself. We made the cake ourselves.",
+     "He looks at him. (başka biri) · He looks at himself. (kendisi)"
+    ],
+    "sure": 78,
+    "bolumler": [
+     [
+      0,
+      "Giriş: kendim, kendin"
+     ],
+     [
+      14,
+      "+ self · + selves"
+     ],
+     [
+      37,
+      "him mi, himself mi?"
+     ],
+     [
+      46,
+      "Mini soru"
+     ],
+     [
+      67,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "Be careful with the knife! Don't cut ___.",
+      "ops": [
+       "yourself",
+       "you",
+       "your"
+      ],
+      "a": 0,
+      "why": "Kesen de kesilen de sensin → yourself. you etkilenen başkasıysa, your isimden önce."
+     }
+    ],
+    "resim": "zamirler-6-donuslu-zamirler",
+    "metin": [
+     [
+      "tr",
+      "kendim · kendin · kendisi"
+     ],
+     [
+      "tr",
+      "yapan = etkilenen →"
+     ],
+     [
+      "en",
+      "The reporter is introducing herself."
+     ],
+     [
+      "tr",
+      "my + self → myself · your + self → yourself"
+     ],
+     [
+      "en",
+      "myself · yourself"
+     ],
+     [
+      "en",
+      "I can do it myself. Look at yourself!"
+     ],
+     [
+      "tr",
+      "himself · herself · itself"
+     ],
+     [
+      "en",
+      "He looks at himself in the mirror. The cat cleans itself."
+     ],
+     [
+      "tr",
+      "ourselves · yourselves · themselves"
+     ],
+     [
+      "en",
+      "We made the cake ourselves."
+     ],
+     [
+      "tr",
+      "başka biri →"
+     ],
+     [
+      "en",
+      "He looks at him."
+     ],
+     [
+      "tr",
+      "kendisi →"
+     ],
+     [
+      "en",
+      "He looks at himself."
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "Be careful with the knife! Don't cut yourself."
+     ],
+     [
+      "tr",
+      "Evet! yapan = etkilenen (sen) →"
+     ],
+     [
+      "en",
+      "yourself"
+     ],
+     [
+      "tr",
+      "you → etkilenen başkasıysa · your → isimden önce"
+     ],
+     [
+      "tr",
+      "Özetle: myself · yourself · himself · herself · itself · ourselves · yourselves · themselves. Sırada: alıştırma!"
+     ]
+    ]
+   },
+   {
+    "yt": "pg2IYu6mvDo",
+    "tarih": "2026-12-13",
+    "slug": "7-alistirma-ve-cozum",
+    "kisa": "5 soruluk alıştırma ve çözüm",
+    "baslik": "Zamirler ve İyelik: Alıştırma ve Çözüm | 5 Soruda Zamirler",
+    "sayfa_basligi": "Zamirler ve İyelik Alıştırma ve Çözüm: 5 Soru — Video Ders 7",
+    "aciklama": "Whose, nesne zamiri, iyelik sıfatı, iyelik zamiri ve dönüşlü zamiri 5 soruda test et. Çözümleriyle.",
+    "maddeler": [
+     "Kardeşimin → kimin? → Whose",
+     "Fiilden sonra → bana → me",
+     "Çocuklar → çok kişi + isim → their",
+     "Ayşe → kız, isim yok → hers",
+     "Yapan = biz, yardım yok → ourselves"
+    ],
+    "sure": 116,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      15,
+      "1. soru: Whose?"
+     ],
+     [
+      30,
+      "2. soru: nesne zamiri"
+     ],
+     [
+      47,
+      "3. soru: iyelik sıfatı"
+     ],
+     [
+      66,
+      "4. soru: iyelik zamiri"
+     ],
+     [
+      84,
+      "5. soru: dönüşlü zamir"
+     ],
+     [
+      102,
+      "Cevap anahtarı"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "A: ___ shoes are these?  B: They're my brother's.",
+      "ops": [
+       "Who",
+       "Who's",
+       "Whose"
+      ],
+      "a": 2,
+      "why": "Cevap kardeşimin → kimin? → Whose. Who ve Who's kim için."
+     },
+     {
+      "q": "I can't find my keys. Can you help ___?",
+      "ops": [
+       "me",
+       "I",
+       "my"
+      ],
+      "a": 0,
+      "why": "Fiilden sonra, bana → me. I cümle başında, my isimden önce."
+     },
+     {
+      "q": "The children are playing with ___ ball in the garden.",
+      "ops": [
+       "its",
+       "their",
+       "them"
+      ],
+      "a": 1,
+      "why": "Çocuklar → çok kişi, arkasından isim var → their. its eşya / hayvan için, them fiilden sonra."
+     },
+     {
+      "q": "A: Is this Ayşe's bag?  B: Yes, it's ___.",
+      "ops": [
+       "hers",
+       "her",
+       "she"
+      ],
+      "a": 0,
+      "why": "Ayşe bir kız, arkasında isim yok → hers. her isimden önce, she cümle başında."
+     },
+     {
+      "q": "We painted the room ___. Nobody helped us.",
+      "ops": [
+       "us",
+       "our",
+       "ourselves"
+      ],
+      "a": 2,
+      "why": "Boyayan biziz, kimse yardım etmemiş → ourselves. us etkilenen başkasıysa, our isimden önce."
+     }
+    ],
+    "resim": "zamirler-7-alistirma-ve-cozum",
+    "metin": [
+     [
+      "tr",
+      "Bu seride zamirleri ve sahipliği öğrendik:"
+     ],
+     [
+      "en",
+      "I · me · my · mine · myself"
+     ],
+     [
+      "tr",
+      "Şimdi sıra alıştırmada!"
+     ],
+     [
+      "tr",
+      "Beş soru var. Her soruda üç saniyen olacak; istersen videoyu durdurup düşün!"
+     ],
+     [
+      "tr",
+      "Birinci soru!"
+     ],
+     [
+      "en",
+      "Whose shoes are these? They're my brother's."
+     ],
+     [
+      "tr",
+      "kardeşimin → kimin? →"
+     ],
+     [
+      "en",
+      "Whose"
+     ],
+     [
+      "tr",
+      "Who · Who's → kim için"
+     ],
+     [
+      "tr",
+      "İkinci soru!"
+     ],
+     [
+      "en",
+      "I can't find my keys. Can you help me?"
+     ],
+     [
+      "tr",
+      "fiilden sonra → bana →"
+     ],
+     [
+      "en",
+      "me"
+     ],
+     [
+      "tr",
+      "I → cümle başında · my → isimden önce"
+     ],
+     [
+      "tr",
+      "Üçüncü soru!"
+     ],
+     [
+      "en",
+      "The children are playing with their ball in the garden."
+     ],
+     [
+      "tr",
+      "çocuklar → ÇOK · + isim →"
+     ],
+     [
+      "en",
+      "their"
+     ],
+     [
+      "tr",
+      "its → eşya / hayvan için · them → fiilden sonra"
+     ],
+     [
+      "tr",
+      "Dördüncü soru!"
+     ],
+     [
+      "en",
+      "Is this Ayşe's bag? Yes, it's hers."
+     ],
+     [
+      "tr",
+      "Ayşe → kız · isim yok →"
+     ],
+     [
+      "en",
+      "hers"
+     ],
+     [
+      "tr",
+      "her → isimden önce · she → cümle başında"
+     ],
+     [
+      "tr",
+      "Beşinci soru!"
+     ],
+     [
+      "en",
+      "We painted the room ourselves. Nobody helped us."
+     ],
+     [
+      "tr",
+      "yapan = biz · yardım yok →"
+     ],
+     [
+      "en",
+      "ourselves"
+     ],
+     [
+      "tr",
+      "us → etkilenen başkasıysa · our → isimden önce"
+     ],
+     [
+      "tr",
+      "Kaç doğru yaptın? Yanlışın varsa o dersi bir kez daha izle."
+     ],
+     [
+      "tr",
+      "Zamirler serisi burada bitti. Bir sonraki seride görüşmek üzere!"
+     ]
+    ]
+   }
+  ]
  }
 ]
