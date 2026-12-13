@@ -597,6 +597,20 @@ begin
                  from public.lgs_set z where z.ogrenci_no = v_no));
 end $$;
 
+-- Öğretmen: bir setteki tek soru, öğrencinin gördüğü hâliyle (şıklar karışıksa karışık) + doğru şık + çözüm.
+-- Yalnız öğretmen oturumuyla; cevap anahtarı öğrenci tarafına bu yoldan gitmez.
+create or replace function public.lgs_ogretmen_soru(p_token text, p_set bigint, p_sira int) returns json
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not public._ogretmen(p_token) then return null; end if;
+  return (select json_build_object(
+      'html', case when c.karisik and q.k_html is not null then q.k_html else q.html end,
+      'cevap', case when c.karisik and q.k_dogru is not null then q.k_dogru else q.dogru end,
+      'cozum', q.cozum, 'isaret', c.isaret, 'ikinci', c.ikinci)
+    from public.lgs_cevap c join public.lgs_soru q on q.id = c.soru_id
+   where c.set_id = p_set and c.sira = p_sira);
+end $$;
+
 create or replace function public.lgs_ogretmen_tema(p_token text, p_sinif int, p_tema int, p_acik boolean) returns boolean
 language plpgsql volatile security definer set search_path = public as $$
 begin
@@ -707,11 +721,11 @@ revoke all on function public._lgs_simdi(text), public._lgs_haftasi(timestamptz)
   public._lgs_set_hazirla(text, int), public._lgs_seri(text), public._lgs_harita(text, int), public._lgs_aktif_set(text) from public, anon;
 revoke all on function public.lgs_durum(text), public.lgs_katil(text), public.lgs_birak(text), public.lgs_basla(text),
   public.lgs_isaretle(text, int, text, jsonb), public.lgs_bitir(text, jsonb), public.lgs_sonuc(text, bigint), public.lgs_yeniden(text, bigint, jsonb),
-  public.lgs_ogretmen_ozet(text, int), public.lgs_ogretmen_ogrenci(text, text), public.lgs_ogretmen_tema(text, int, int, boolean),
+  public.lgs_ogretmen_ozet(text, int), public.lgs_ogretmen_ogrenci(text, text), public.lgs_ogretmen_soru(text, bigint, int), public.lgs_ogretmen_tema(text, int, int, boolean),
   public.lgs_ogretmen_ayar(text, int, boolean, int), public.lgs_ogretmen_katilimci(text, text, text), public.lgs_deneme_saat(text, int, boolean), public.lgs_deneme_sinif(text, int) from public;
 grant execute on function public.lgs_durum(text), public.lgs_katil(text), public.lgs_birak(text), public.lgs_basla(text),
   public.lgs_isaretle(text, int, text, jsonb), public.lgs_bitir(text, jsonb), public.lgs_sonuc(text, bigint), public.lgs_yeniden(text, bigint, jsonb),
-  public.lgs_ogretmen_ozet(text, int), public.lgs_ogretmen_ogrenci(text, text), public.lgs_ogretmen_tema(text, int, int, boolean),
+  public.lgs_ogretmen_ozet(text, int), public.lgs_ogretmen_ogrenci(text, text), public.lgs_ogretmen_soru(text, bigint, int), public.lgs_ogretmen_tema(text, int, int, boolean),
   public.lgs_ogretmen_ayar(text, int, boolean, int), public.lgs_ogretmen_katilimci(text, text, text), public.lgs_deneme_saat(text, int, boolean), public.lgs_deneme_sinif(text, int) to anon;
 grant all on table public.lgs_soru, public.lgs_tema, public.lgs_ayar, public.lgs_katilimci, public.lgs_set, public.lgs_cevap, public.lgs_saat, public.lgs_deneme to service_role;
 grant usage, select on sequence public.lgs_set_id_seq to service_role;

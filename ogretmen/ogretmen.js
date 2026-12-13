@@ -442,6 +442,28 @@
     $app.querySelectorAll('button[data-lks]').forEach(function (b) { b.onclick = function () { lgsKatSira = b.dataset.lks; lgs(); }; });
   }
 
+  // Öğrencinin gördüğü hâliyle soru (şıklar karışıksa karışık): doğru şık yeşil, öğrencinin yanlış işareti kırmızı, altta çözüm
+  function lgsSiklar(kok) {   // lgs.js siklar() ile aynı
+    var sec = kok.querySelector('.sec, .rsec, .usec, .ssec'); if (!sec) return [];
+    if (sec.classList.contains('ssec')) { var tr = [].slice.call(sec.querySelectorAll('tr'), 1); tr.forEach(function (x) { x.classList.add('sat'); }); return tr; }
+    return [].slice.call(sec.children);
+  }
+  function lgsSoruGoster(b) {
+    var sat = $app.querySelector('.og-soru-sat[data-yer="' + b.dataset.set + '-' + b.dataset.sira + '"]'); if (!sat) return;
+    sat.hidden = !sat.hidden; b.textContent = sat.hidden ? 'Soruyu gör ▾' : 'Soruyu gizle ▴';
+    var yer = sat.querySelector('.og-soru-yer'); if (sat.hidden || yer.dataset.dolu) return;
+    yer.innerHTML = '<p class="sol">Yükleniyor…</p>';
+    rpc('lgs_ogretmen_soru', { p_token: token, p_set: +b.dataset.set, p_sira: +b.dataset.sira }).then(function (q) {
+      if (q === null) { yer.innerHTML = '<p class="sol">Soru bulunamadı (oturum bitmiş olabilir; sayfayı yenile).</p>'; return; }
+      var html = String(q.html || '').replace(/(src=["'])g\//g, '$1/lgs/g/');
+      var ogr = q.isaret ? (q.isaret === q.cevap ? '<span style="color:#16a34a">öğrencinin cevabı: ' + esc(q.isaret) + ' ✓</span>' : '<span style="color:#e11d48">öğrencinin cevabı: ' + esc(q.isaret) + ' ✗</span>') : '<span class="sol">öğrenci boş bıraktı</span>';
+      yer.innerHTML = '<div class="lgs-soru">' + html + '</div><div class="og-cozum"><b>Doğru cevap: ' + esc(q.cevap) + '</b> · ' + ogr +
+        (q.ikinci ? ' · ikinci denemede: ' + esc(q.ikinci) : '') + (q.cozum ? '<br>' + esc(q.cozum) : '') + '</div>';
+      yer.dataset.dolu = '1';
+      lgsSiklar(yer.querySelector('.lgs-soru')).forEach(function (el, j) { var h = 'ABCD'[j]; if (h === q.cevap) el.classList.add('dogru-sik'); else if (h === q.isaret) el.classList.add('yanlis-sik'); });
+    }).catch(function () { yer.innerHTML = '<p class="sol">Yüklenemedi. Yeniden dene.</p>'; });
+  }
+
   function lgsOgrenci(no) {
     var o = (LGS && LGS.katilimcilar || []).filter(function (k) { return k.no === no; })[0] || { ad: no };
     $app.innerHTML = '<p class="cl-yukleniyor">Yükleniyor…</p>';
@@ -475,10 +497,11 @@
         var sorular = (s.sorular || []).map(function (q) {
           var sonuc = !s.bitti ? '<span class="sol">—</span>' : q.isaret == null ? '<span class="cl-rozet">boş</span>' : q.dogru ? '<b style="color:#16a34a">✓</b>' : '<b style="color:#e11d48">✗</b>';
           var ikinci = q.ikinci ? (q.ikinci_dogru ? '<span style="color:#16a34a">✓ ' + esc(q.ikinci) + '</span>' : '<span style="color:#e11d48">✗ ' + esc(q.ikinci) + '</span>') : '';
-          return '<tr><td class="sol">' + q.sira + '</td><td>' + esc(ad[q.kazanim] || q.kazanim) + '<div class="sol" style="font-size:12px">' + esc(q.soru) + (q.karisik ? ' · şıkları karışık' : '') + '</div>' + (function (g) { return g ? '<div class="og-geri" title="Bu soru ' + esc(lgsHafta(g.tarih)) + ' haftasında da sorulmuştu">↺ ' + g.hafta + '. haftada görmüştü' + (g.sonuc ? ' (' + g.sonuc + ')' : '') + '</div>' : ''; })(once[s.id + '|' + q.sira]) + '</td>' +
+          return '<tr><td class="sol">' + q.sira + '</td><td>' + esc(ad[q.kazanim] || q.kazanim) + '<div class="sol" style="font-size:12px">' + esc(q.soru) + (q.karisik ? ' · şıkları karışık' : '') + '</div><button type="button" class="og-soru-gor" data-set="' + s.id + '" data-sira="' + q.sira + '">Soruyu gör ▾</button>' + (function (g) { return g ? '<div class="og-geri" title="Bu soru ' + esc(lgsHafta(g.tarih)) + ' haftasında da sorulmuştu">↺ ' + g.hafta + '. haftada görmüştü' + (g.sonuc ? ' (' + g.sonuc + ')' : '') + '</div>' : ''; })(once[s.id + '|' + q.sira]) + '</td>' +
             '<td class="sol">' + esc(LGS_NEDEN[q.neden] || q.neden) + '</td><td>' + (q.isaret ? '<b>' + esc(q.isaret) + '</b>' : '') + '</td><td>' + sonuc + '</td><td class="sol">' + (q.sure_sn ? '<span' + (q.isaret && q.sure_sn < LGS_ESIK.hizliSn ? ' style="color:#b45309;font-weight:600" title="Çok kısa"' : '') + '>' + lgsSure(q.sure_sn) + '</span>' : '') +
               (q.cikis ? '<div style="font-size:12px;color:#b45309" title="Bu soru ekrandayken sekmeden/uygulamadan çıktı">👁 ' + q.cikis + ' kez · ' + lgsSure(q.disari_sn) + '</div>' : '') +
-              (q.degisim ? '<div style="font-size:12px" class="sol" title="İşaretini değiştirdi ya da kaldırdı">↔ ' + q.degisim + ' değişim</div>' : '') + '</td><td>' + ikinci + '</td></tr>';
+              (q.degisim ? '<div style="font-size:12px" class="sol" title="İşaretini değiştirdi ya da kaldırdı">↔ ' + q.degisim + ' değişim</div>' : '') + '</td><td>' + ikinci + '</td></tr>' +
+            '<tr class="og-soru-sat" data-yer="' + s.id + '-' + q.sira + '" hidden><td colspan="7"><div class="og-soru-yer"></div></td></tr>';
         }).join('');
         return '<div class="og-kutu eh-cam" style="padding:14px 18px"><div class="og-set-bas" data-set="' + i + '" style="cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline">' +
           '<h3 style="margin:0;color:var(--eh-lacivert)">' + haftaNo[s.id] + '. hafta · ' + lgsHafta(s.hafta) + (s.ilk ? ' <span class="cl-rozet">ilk hafta</span>' : '') + '</h3>' + bas + (function () {
@@ -496,6 +519,7 @@
       $app.querySelectorAll('.og-set-bas').forEach(function (h) {
         h.onclick = function () { var x = $app.querySelector('.og-set[data-set="' + h.dataset.set + '"]'); x.hidden = !x.hidden; h.lastChild.textContent = x.hidden ? 'aç ▾' : 'kapat ▴'; };
       });
+      $app.querySelectorAll('.og-soru-gor').forEach(function (b) { b.onclick = function () { lgsSoruGoster(b); }; });
     }).catch(function () { $app.innerHTML = '<p class="cl-yukleniyor">Yüklenemedi. Sayfayı yenile.</p>'; });
   }
 
