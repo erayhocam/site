@@ -193,6 +193,27 @@
     .giris-form { padding: 8px 4px; }
     .giris-form .alanlar { grid-template-columns: 1fr; }
   }
+
+  /* 13.12.2026 yan menü (Öneri 1): bilgisayarda bölüm simgeleri yan menüde; giriş kutusu sağ sütunda (yalnız giriş yapılmamış, misafir değilken).
+     .eh-yanli beklenmez: ana sayfa menu.js'i hep yükler, düzen ilk boyamada kurulsun (kayma olmasın) */
+  @media screen and (min-width: 1100px) {
+    .simgeler { display: none; }
+    .eh-yeni .giris { display: grid; grid-template-columns: minmax(0, 1fr) 270px; column-gap: 26px; align-items: start; }
+    .eh-yeni .giris > * { grid-column: 1; }
+    .eh-yeni .giris > .karsilama { grid-column: 2; grid-row: 1 / span 8; margin: 6px 0 0; padding: 18px; position: sticky; top: 96px; max-width: none; }
+    .eh-yeni .giris > h1 { font-size: clamp(30px, 3.6vw, 44px); }
+    .eh-yeni .giris > .duyuru { margin-top: 14px; }
+    .eh-yeni .giris > .eh-arama-yer { width: 100%; }
+    .eh-yeni .karsilama .secenekler { flex-direction: column; align-items: stretch; gap: 12px; }
+    .eh-yeni .karsilama .s-soru { font-size: 16px; font-weight: 750; color: var(--eh-lacivert); line-height: 1.35; text-align: left; }
+    .eh-yeni .karsilama .s-dugmeler { flex-direction: column; align-items: stretch; gap: 8px; }
+    .eh-yeni .karsilama .secenek { border-radius: 14px; padding: 8px 12px 8px 8px; font-size: 15px; justify-content: flex-start; }
+    .eh-yeni .karsilama .secenek .s-ikon { width: 34px; height: 34px; }
+    .eh-yeni .karsilama .secenek.misafir { justify-content: center; padding: 9px 12px; border-radius: 14px; }
+    .eh-yeni .karsilama .giris-form { padding: 4px 0; }
+    .eh-yeni .karsilama .giris-form .alanlar { grid-template-columns: 1fr; }
+    .eh-yeni .karsilama .giris-form h2 { font-size: 17px; justify-content: flex-start; }
+  }
 </style>
 <link rel="canonical" href="https://erayhocam.com/">
 <meta property="og:type" content="website">

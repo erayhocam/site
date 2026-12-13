@@ -97,3 +97,83 @@
   .eh-menu a.eh-gizle-dar { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .eh-zemin * { transition: none !important; } }
+
+/* ==========================================================================
+   Yan menü (13.12.2026, "Öneri 1"): bilgisayarda solda sabit menü, telefonda/tablette alt şerit + soldan açılan çekmece.
+   Menüyü /ortak/menu.js çizer; yeri burada, ilk boyamada ayrılır (sayfa açılırken içerik kaymasın).
+   menu.js'i yüklemeyen sayfalar (öğretmen, oyun, 404) etkilenmez. Odak: sınav kâğıtları (body.sinav-ici) eski ☰ menüyü
+   kullanır; LGS sınavı sürerken (.lg-sinav-ust) ve yazdırırken menü yoktur.
+   ========================================================================== */
+.eh-yan, .eh-altbar, .eh-perde { display: none; }
+@media screen and (min-width: 1100px) {
+  body:has(script[src^="/ortak/menu.js"]):not(.sinav-ici) { padding-left: 236px; }
+  html.eh-yanli body { padding-left: 236px; }
+  html.eh-yanli .eh-ust .eh-marka { display: none; }
+  html.eh-yanli .eh-ust { justify-content: flex-end; }
+  html.eh-yanli .eh-yan { display: flex; }
+}
+@media screen and (max-width: 1099.98px) {
+  body:has(script[src^="/ortak/menu.js"]):not(.sinav-ici) { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  html.eh-yanli body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  html.eh-yanli .eh-altbar { display: flex; }
+  html.eh-yanli .eh-yan { display: flex; transform: translateX(-105%); visibility: hidden; width: 272px; z-index: 70;
+    border-radius: 0 22px 22px 0; box-shadow: 12px 0 40px rgba(20, 38, 74, .25); background: rgba(255, 255, 255, .97);
+    transition: transform .28s ease, visibility 0s linear .28s; }
+  html.eh-yan-acik .eh-yan { transform: none; visibility: visible; transition: transform .28s ease; }
+  html.eh-yanli .eh-perde { display: block; position: fixed; inset: 0; z-index: 65; background: rgba(10, 20, 40, .38); opacity: 0;
+    pointer-events: none; transition: opacity .25s; }
+  html.eh-yan-acik .eh-perde { opacity: 1; pointer-events: auto; }
+}
+.eh-yan { position: fixed; left: 0; top: 0; bottom: 0; width: 236px; z-index: 40; flex-direction: column; padding: 16px 12px;
+  background: rgba(255, 255, 255, .6); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border-right: 1px solid rgba(255, 255, 255, .9); box-shadow: 6px 0 28px rgba(20, 38, 74, .06);
+  overflow-y: auto; scrollbar-width: none; box-sizing: border-box; font-family: var(--eh-yazitipi); }
+.eh-yan::-webkit-scrollbar { display: none; }
+.eh-yan-marka { display: flex; align-items: center; gap: 10px; padding: 0 6px 10px; text-decoration: none; }
+.eh-yan-marka img { width: 40px; height: 40px; display: block; flex: none; }
+.eh-yan-menu { display: flex; flex-direction: column; gap: 1px; }
+.eh-yan-grup { font-size: 10.5px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; color: #8b94a3; padding: 14px 10px 5px; white-space: nowrap; }
+.eh-yo { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px; color: #3c4656; text-decoration: none;
+  font-weight: 600; font-size: 14px; position: relative; white-space: nowrap; transition: background .18s, box-shadow .18s; }
+.eh-yo:hover, .eh-yo:focus-visible { background: rgba(255, 255, 255, .8); outline: none; }
+.eh-yo:focus-visible { box-shadow: 0 0 0 3px rgba(61, 138, 166, .4); }
+.eh-yo-ik { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; color: var(--r); background: var(--ra); flex: none; }
+.eh-yo-ik svg { width: 15px; height: 15px; display: block; }
+.eh-yo-ad { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.eh-yo[aria-current="page"] { background: #fff; box-shadow: 0 3px 12px rgba(20, 38, 74, .08); color: var(--eh-lacivert); font-weight: 750; }
+.eh-yo[aria-current="page"]::before { content: ""; position: absolute; left: -12px; top: 7px; bottom: 7px; width: 4px; border-radius: 0 4px 4px 0; background: var(--r); }
+.eh-yo-yeni { font-size: 9px; font-weight: 800; background: #e2553f; color: #fff; border-radius: 6px; padding: 2px 5px; letter-spacing: .05em; flex: none; }
+.eh-yan-alt { margin-top: auto; padding: 14px 10px 0; font-size: 11.5px; color: #97a0ad; }
+.eh-altbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; background: rgba(255, 255, 255, .97);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--eh-cizgi);
+  padding: 5px 2px calc(7px + env(safe-area-inset-bottom)); font-family: var(--eh-yazitipi); box-sizing: border-box; }
+.eh-altbar a, .eh-altbar button { flex: 1; min-width: 0; border: 0; background: none; display: flex; flex-direction: column; align-items: center;
+  gap: 2px; font: inherit; font-size: 10px; letter-spacing: -.01em; font-weight: 650; color: #6f7a8a; cursor: pointer; padding: 3px 0;
+  text-decoration: none; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.eh-altbar .i { width: 38px; height: 28px; border-radius: 14px; display: grid; place-items: center; }
+.eh-altbar svg { width: 19px; height: 19px; display: block; }
+.eh-altbar [aria-current="page"] { color: var(--r); }
+.eh-altbar [aria-current="page"] .i { background: var(--ra); }
+.eh-altbar a:focus-visible, .eh-altbar button:focus-visible { outline: none; }
+.eh-altbar a:focus-visible .i, .eh-altbar button:focus-visible .i { box-shadow: 0 0 0 3px rgba(61, 138, 166, .4); }
+/* üstteki küçük "Giriş" (ana sayfa dışında, giriş yapılmamışsa) */
+.eh-ust-giris { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 13px 0 5px; border-radius: 999px; flex: none;
+  border: 1px solid var(--eh-cizgi); background: rgba(255, 255, 255, .8); color: var(--eh-lacivert); font-weight: 700; font-size: 14px;
+  text-decoration: none; margin-left: auto; white-space: nowrap; }
+.eh-ust-giris img { width: 28px; height: 28px; border-radius: 24%; display: block; }
+.eh-ust-giris:hover, .eh-ust-giris:focus-visible { background: #fff; border-color: var(--eh-petrol); outline: none; }
+.eh-girisli .eh-ust-giris { display: none; }
+@media (max-width: 400px) { .eh-ust-giris { padding: 0 4px; width: 38px; justify-content: center; } .eh-ust-giris span { display: none; } }
+/* odak: LGS sınavı sürerken ve yazdırırken menü yok */
+body:has(.lg-sinav-ust) { padding-left: 0 !important; padding-bottom: 0 !important; }
+body:has(.lg-sinav-ust) .eh-yan, body:has(.lg-sinav-ust) .eh-altbar, body:has(.lg-sinav-ust) .eh-perde { display: none !important; }
+html.eh-odak body { padding-left: 0 !important; padding-bottom: 0 !important; }
+html.eh-odak .eh-yan, html.eh-odak .eh-altbar, html.eh-odak .eh-perde { display: none !important; }
+html.eh-odak .eh-ust .eh-marka { display: flex !important; }
+html.eh-odak .eh-ust { justify-content: space-between !important; }
+@media print {
+  body { padding: 0 !important; }
+  .eh-yan, .eh-altbar, .eh-perde, .eh-ust-giris { display: none !important; }
+  .eh-ust .eh-marka { display: flex !important; }
+}
+@media (prefers-reduced-motion: reduce) { .eh-yan, .eh-perde { transition: none !important; } }

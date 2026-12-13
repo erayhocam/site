@@ -1,4 +1,10 @@
-/* Eray Hocam · ortak bölüm menüsü (05.12.2026).
+/* Eray Hocam · ortak bölüm menüsü (05.12.2026; 13.12.2026'dan beri yan menü).
+   YAN MENÜ (13.12.2026, "Öneri 1"): bilgisayarda (≥1100 px) solda sabit menü; telefonda/tablette altta 7 düğmelik şerit
+   (Ana sayfa · Konular · Videolar · Alıştırma · Sınav · LGS · Menü) ve "Menü" ile soldan açılan aynı menü. Stili ve yeri
+   /ortak/tema.css'te (ilk boyamada ayrılır). Yan menülü sayfalarda üstteki ☰ düğmesi yoktur; ana sayfa dışında, giriş
+   yapılmamışsa üst çubuğa küçük "Giriş" gelir. Sınav kâğıtları (body.sinav-ici) eski ☰ menüyü kullanır (odak);
+   LGS sınavı sürerken (.lg-sinav-ust) menü gizlenir (html.eh-odak). Bölüm eklenince BOLUMLER ve YAN'ı birlikte güncelle.
+   ESKİ ☰ MENÜ (yalnız odak sayfalarında):
    Üst çubuğun (.eh-ust) sağına "☰ Menü" düğmesi ekler; açılınca bütün bölümler listelenir, bulunulan bölüm işaretlidir.
    Sayfanın kendi düğmeleri (giriş, ad düğmesi, Yazdır, Alıştırmalar…) olduğu gibi kalır; düğme onların sağına gelir.
    Telefonda (≤640 px) yalnız ☰ simgesi görünür.
@@ -102,7 +108,87 @@
     if (window.ResizeObserver) new ResizeObserver(olc).observe(ust);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(olc);
   }
+  // ---------- yan menü ----------
+  var IK = {
+    ev: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+    kitap: '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+    liste: '<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+    video: '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+    kalem: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    sinav: '<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h6"/>',
+    pusula: '<circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z"/>',
+    kamera: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+    grafik: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>'
+  };
+  function svg(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + IK[n] + '</svg>'; }
+  // [adres, ad, kısa ad (alt şerit), simge, renk, açık renk, grup, YENİ]
+  var YAN = [
+    ['/', 'Ana sayfa', 'Ana sayfa', 'ev', '#1c3563', '#e6ebf4', ''],
+    ['/ingilizce/', 'Konu Anlatımları', 'Konular', 'kitap', '#b8574c', '#fbe9e6', 'Öğren'],
+    ['/kelimeler/', 'Kelime Listeleri', 'Kelimeler', 'liste', '#1f7f86', '#ddf1f2', 'Öğren'],
+    ['/videolar/', 'Video Dersler', 'Videolar', 'video', '#2b6f88', '#e3f1f5', 'Öğren', 1],
+    ['/calisma/', 'Alıştırma ve Oyunlar', 'Alıştırma', 'kalem', '#2f7d57', '#e1f3e9', 'Çalış'],
+    ['/sinav/', 'Sınava Hazırlık', 'Sınav', 'sinav', '#a8722f', '#fbf0e2', 'Çalış', 1],
+    ['/lgs/', 'LGS Yolculuğu', 'LGS', 'pusula', '#a8722f', '#f8efdc', 'Çalış'],
+    ['/sinav/odev/', 'Ödev Gönder', 'Ödev', 'kamera', '#5a63b0', '#eceefb', 'Gönder ve takip et'],
+    ['/veli/', 'Veli Portalı', 'Veli', 'grafik', '#2b6f88', '#e3f1f5', 'Gönder ve takip et']
+  ];
+  var ALT = ['/', '/ingilizce/', '/videolar/', '/calisma/', '/sinav/', '/lgs/'];
+  function renk(b) { return ' style="--r:' + b[4] + ';--ra:' + b[5] + '"'; }
+  function girisli() { try { var o = JSON.parse(localStorage.getItem('eh-cl-oturum') || 'null'); return !!(o && o.token); } catch (e) { return false; } }
+  function yanKur() {
+    var h = document.documentElement;
+    h.classList.add('eh-yanli');
+    var grup = '', m = '';
+    YAN.forEach(function (b) {
+      if (b[6] && b[6] !== grup) m += '<div class="eh-yan-grup">' + b[6] + '</div>';
+      grup = b[6];
+      m += '<a class="eh-yo" href="' + b[0] + '"' + renk(b) + (burada(b[0]) ? ' aria-current="page"' : '') + '><span class="eh-yo-ik">' + svg(b[3]) +
+        '</span><span class="eh-yo-ad">' + b[1] + '</span>' + (b[7] ? '<span class="eh-yo-yeni">YENİ</span>' : '') + '</a>';
+    });
+    var yan = document.createElement('aside');
+    yan.className = 'eh-yan'; yan.id = 'eh-yan'; yan.setAttribute('aria-label', 'Site menüsü');
+    yan.innerHTML = '<a class="eh-yan-marka" href="/" aria-label="Eray Hocam ana sayfa"><img src="/ortak/logo/es-128.png" alt="" width="40" height="40"><span class="eh-marka-ad">Eray Hocam</span></a>' +
+      '<nav class="eh-yan-menu" aria-label="Bölümler">' + m + '</nav><div class="eh-yan-alt">© ' + new Date().getFullYear() + ' Eray Hocam</div>';
+    var alt = document.createElement('nav');
+    alt.className = 'eh-altbar'; alt.setAttribute('aria-label', 'Hızlı geçiş');
+    var digerde = true;
+    alt.innerHTML = ALT.map(function (y) {
+      var b = YAN.filter(function (x) { return x[0] === y; })[0], bu = burada(y);
+      if (bu) digerde = false;
+      return '<a href="' + y + '"' + renk(b) + (bu ? ' aria-current="page"' : '') + '><span class="i">' + svg(b[3]) + '</span>' + b[2] + '</a>';
+    }).join('') + '<button type="button" class="eh-altbar-menu" style="--r:#1c3563;--ra:#e6ebf4"' + (digerde && !burada('/') ? ' aria-current="page"' : '') +
+      ' aria-controls="eh-yan" aria-expanded="false"><span class="i">' + svg('menu') + '</span>Menü</button>';
+    var perde = document.createElement('div'); perde.className = 'eh-perde';
+    document.body.insertBefore(yan, document.body.firstChild);
+    document.body.appendChild(perde); document.body.appendChild(alt);
+    var md = alt.querySelector('.eh-altbar-menu');
+    function cekmece(ac) {
+      h.classList.toggle('eh-yan-acik', ac); md.setAttribute('aria-expanded', ac ? 'true' : 'false');
+      if (ac) { var a = yan.querySelector('[aria-current]') || yan.querySelector('a'); if (a) a.focus({ preventScroll: true }); }
+    }
+    md.addEventListener('click', function () { cekmece(!h.classList.contains('eh-yan-acik')); });
+    perde.addEventListener('click', function () { cekmece(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && h.classList.contains('eh-yan-acik')) { cekmece(false); md.focus(); } });
+    // ana sayfa dışında, giriş yapılmamışsa üst çubukta küçük "Giriş" (giriş kutusu ana sayfada; kendi girişi olan sayfalarda yok)
+    var p = location.pathname, kendiGirisi = /^\/(calisma|lgs|veli|sinav\/odev)(\/|$)/.test(p);
+    var ust = document.querySelector('header.eh-ust');
+    if (ust && !burada('/') && !kendiGirisi && !girisli()) {
+      var g = document.createElement('a'); g.className = 'eh-ust-giris'; g.href = '/#karsilama'; g.title = 'Öğrenci / veli girişi';
+      g.innerHTML = '<img src="/ortak/simge/giris-ogrenci.webp?v=2" alt="" width="28" height="28"><span>Giriş</span>';
+      ust.appendChild(g);
+    }
+    // LGS: sınav sürerken menü yok (odak); :has() desteklemeyen tarayıcılar için de
+    var lgs = document.getElementById('uygulama');
+    if (lgs && p.indexOf('/lgs') === 0 && window.MutationObserver) {
+      var bak = function () { h.classList.toggle('eh-odak', !!lgs.querySelector('.lg-sinav-ust')); };
+      new MutationObserver(bak).observe(lgs, { childList: true }); bak();
+    }
+  }
+
   function basla() {
+    if (!document.body.classList.contains('sinav-ici')) { yanKur(); return; }
     var ustler = document.querySelectorAll('header.eh-ust');
     if (!ustler.length) return;
     if (!document.getElementById('eh-bolum-stil')) {
