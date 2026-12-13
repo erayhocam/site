@@ -164,6 +164,27 @@
 .eh-ust-giris:hover, .eh-ust-giris:focus-visible { background: #fff; border-color: var(--eh-petrol); outline: none; }
 .eh-girisli .eh-ust-giris { display: none; }
 @media (max-width: 400px) { .eh-ust-giris { padding: 0 4px; width: 38px; justify-content: center; } .eh-ust-giris span { display: none; } }
+/* Üst çubukta yan menüyle tekrar eden bölüm bağlantıları gizli (13.12.2026, kullanıcı "kaldır" dedi). Sayfaya özel düğmeler
+   (Giriş, ad düğmesi, İlerlemem, Sorular, Çıkış…) kalır. Sınav kâğıtlarında (body.sinav-ici, eski ☰ menü) dokunulmaz.
+   İki ayrı kural: :has() bilmeyen tarayıcıda yalnız ikincisi (menu.js'in html.eh-yanli sınıfı) geçerli olsun. */
+body:has(script[src^="/ortak/menu.js"]):not(.sinav-ici) .eh-ust a[href="/"]:not(.eh-marka),
+body:has(script[src^="/ortak/menu.js"]):not(.sinav-ici) .eh-ust a[href^="/ingilizce/"]:not(.eh-marka),
+body:has(script[src^="/ortak/menu.js"]):not(.sinav-ici) .eh-ust a[href^="/kelimeler/"]:not(.eh-marka),
+body:has(script[src^="/ortak/menu.js"]):not(.sinav-ici) .eh-ust a[href="/videolar/"]:not(.eh-marka),
+body:has(script[src^="/ortak/menu.js"]):not(.sinav-ici) .eh-ust a[href="/calisma/"]:not(.eh-marka),
+body:has(script[src^="/ortak/menu.js"]):not(.sinav-ici) .eh-ust a[href="/sinav/"]:not(.eh-marka),
+body:has(script[src^="/ortak/menu.js"]):not(.sinav-ici) .eh-ust a[href="/lgs/"]:not(.eh-marka),
+body:has(script[src^="/ortak/menu.js"]):not(.sinav-ici) .eh-ust a[href="/sinav/odev/"]:not(.eh-marka),
+body:has(script[src^="/ortak/menu.js"]):not(.sinav-ici) .eh-ust a[href="/veli/"]:not(.eh-marka) { display: none; }
+html.eh-yanli body:not(.sinav-ici) .eh-ust a[href="/"]:not(.eh-marka),
+html.eh-yanli body:not(.sinav-ici) .eh-ust a[href^="/ingilizce/"]:not(.eh-marka),
+html.eh-yanli body:not(.sinav-ici) .eh-ust a[href^="/kelimeler/"]:not(.eh-marka),
+html.eh-yanli body:not(.sinav-ici) .eh-ust a[href="/videolar/"]:not(.eh-marka),
+html.eh-yanli body:not(.sinav-ici) .eh-ust a[href="/calisma/"]:not(.eh-marka),
+html.eh-yanli body:not(.sinav-ici) .eh-ust a[href="/sinav/"]:not(.eh-marka),
+html.eh-yanli body:not(.sinav-ici) .eh-ust a[href="/lgs/"]:not(.eh-marka),
+html.eh-yanli body:not(.sinav-ici) .eh-ust a[href="/sinav/odev/"]:not(.eh-marka),
+html.eh-yanli body:not(.sinav-ici) .eh-ust a[href="/veli/"]:not(.eh-marka) { display: none; }
 /* odak: LGS sınavı sürerken ve yazdırırken menü yok */
 body:has(.lg-sinav-ust) { padding-left: 0 !important; padding-bottom: 0 !important; }
 body:has(.lg-sinav-ust) .eh-yan, body:has(.lg-sinav-ust) .eh-altbar, body:has(.lg-sinav-ust) .eh-perde { display: none !important; }
