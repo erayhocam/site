@@ -1310,13 +1310,13 @@
       (MS_SABLON.length ? '<details class="og-ms-tur" open><summary>⭐ Kendi kaydettiklerim</summary>' + MS_SABLON.map(function (s) {
         return '<div class="og-ms-kendi"><button type="button" class="og-ms-hazir' + (MS.metin === s.metin ? ' on' : '') + '" data-mstur="" data-msm="' + esc(s.metin) + '">' + esc(msOnizle(s.metin, ornekAd)) + '</button>' +
           '<button type="button" class="og-kucuk" data-mssil="' + s.id + '" title="Kaydettiklerimden sil">✕</button></div>'; }).join('') + '</details>' : '') +
-      '<textarea id="ms-metin" maxlength="600" rows="4" placeholder="Mesajınızı yazın… Örn: Tebrikler {ad}! 🌟">' + esc(MS.metin) + '</textarea>' +
+      '<textarea id="ms-metin" rows="4" placeholder="Mesajınızı yazın… Örn: Tebrikler {ad}! 🌟">' + esc(MS.metin) + '</textarea>' +
       '<div class="og-filtre" style="margin-top:8px"><button type="button" id="ms-ad">+ {ad}</button>' + ['🌟', '👏', '💪', '📚', '🧭', '🍀', '🙂'].map(function (e) { return '<button type="button" data-mse="' + e + '">' + e + '</button>'; }).join('') +
-        '<button type="button" id="ms-kaydet">⭐ Kaydettiklerime ekle</button><span class="sol" id="ms-sayac" style="align-self:center;font-size:13px">' + MS.metin.length + '/600</span></div>' +
+        '<button type="button" id="ms-kaydet">⭐ Kaydettiklerime ekle</button>' + msSayac(MS.metin) + '</div>' +
       '<div class="og-ms-onizle" id="ms-onizle"' + (MS.metin.trim() ? '' : ' hidden') + '><span class="sol">' + (secSay > 1 ? 'Örnek: ' + esc(msAd(ornekAd)) + ' şöyle görecek (seçili ' + secSay + ' öğrencinin her biri kendi adıyla görür):' : esc(msAd(ornekAd)) + ' şöyle görecek:') + '</span><div class="kart"><b>💌 Eray Hocam</b><p id="ms-onizle-metin">' + esc(msOnizle(MS.metin, ornekAd)) + '</p></div></div>' +
       '</div>';
     var gonder = '<div class="og-ms-gonder eh-cam"><span>' + (secSay ? '<b>' + secSay + '</b> öğrenci seçili' + (secSay <= 4 ? ': ' + secAd.map(function (o) { return esc(msAd(o.ad)); }).join(', ') : '') : '<span class="sol">Kimse seçilmedi</span>') + '</span>' +
-      '<button type="button" id="ms-gonder" class="og-gz-ac"' + (secSay && MS.metin.trim() ? '' : ' disabled') + '>💌 Gönder</button></div>';
+      '<button type="button" id="ms-gonder" class="og-gz-ac"' + (secSay && MS.metin.trim() && MS.metin.trim().length <= MS_SINIR ? '' : ' disabled') + '>💌 Gönder</button></div>';
     $app.innerHTML = msAltSekme('yeni') + '<div class="cl-baslik"><h1>💌 Öğrencilere mesaj</h1><p>Öğrenci siteye girdiğinde (hangi sayfada olursa olsun) "Eray Hocam\'dan mesajın var" diye görür. Okuyup okumadığını ve tepkisini 📬 Gönderilenler\'de görürsünüz.</p></div>' +
       kime + hazir + gonder;
     msSekmeBagla();
@@ -1338,10 +1338,10 @@
     var $m = document.getElementById('ms-metin');
     var guncelle = function () {
       MS.metin = $m.value;
-      document.getElementById('ms-sayac').textContent = MS.metin.length + '/600';
+      document.getElementById('ms-sayac').outerHTML = msSayac(MS.metin);
       document.getElementById('ms-onizle').hidden = !MS.metin.trim();
       document.getElementById('ms-onizle-metin').textContent = msOnizle(MS.metin, ornekAd);
-      document.getElementById('ms-gonder').disabled = !(secSay && MS.metin.trim());
+      document.getElementById('ms-gonder').disabled = !(secSay && MS.metin.trim() && MS.metin.trim().length <= MS_SINIR);
       $app.querySelectorAll('.og-ms-hazir').forEach(function (b) { b.classList.toggle('on', b.dataset.msm === MS.metin); });
     };
     $m.oninput = function () { MS.tur = null; guncelle(); };
@@ -1351,6 +1351,7 @@
     $app.querySelectorAll('.og-ms-hazir').forEach(function (b) { b.onclick = function () { $m.value = b.dataset.msm; MS.tur = b.dataset.mstur || null; guncelle(); $m.focus(); }; });
     document.getElementById('ms-kaydet').onclick = function () {
       var t = $m.value.trim(); if (!t) return;
+      if (t.length > MS_SINIR) return alert('Mesaj çok uzun (' + t.length + ' karakter). En çok ' + MS_SINIR + ' karakter kaydedilebilir.');
       rpc('ogretmen_sablon_kaydet', { p_token: token, p_metin: t }).then(function (id) { if (id === null) throw 0; MS_SABLON = null; mesajYeni(); }).catch(function () { alert('Kaydedilemedi.'); });
     };
     $app.querySelectorAll('[data-mssil]').forEach(function (b) {
@@ -1359,6 +1360,7 @@
     document.getElementById('ms-gonder').onclick = function () {
       var nolar = Object.keys(MS.secili), t = MS.metin.trim();
       if (!nolar.length || !t) return;
+      if (t.length > MS_SINIR) return alert('Mesaj çok uzun (' + t.length + ' karakter). En çok ' + MS_SINIR + ' karakter gönderilebilir; ' + (t.length - MS_SINIR) + ' karakter kısaltın.');
       if (!confirm(nolar.length + ' öğrenciye gönderilsin mi?' + (nolar.length > 1 ? ' Her öğrenci kendi adıyla görür.\n\nÖrnek (' + msAd(ornekAd) + '):' : '') + '\n\n' + msOnizle(t, ornekAd))) return;
       var el = this; el.disabled = true; el.textContent = 'Gönderiliyor…';
       rpc('ogretmen_mesaj_gonder', { p_token: token, p_nolar: nolar, p_metin: t, p_tur: MS.tur }).then(function (n) {
@@ -1369,6 +1371,14 @@
         history.replaceState(history.state, '', adres('/mesaj/giden')); yonlendir();
       }).catch(function () { el.disabled = false; el.textContent = '💌 Gönder'; alert('Gönderilemedi. Bağlantınızı kontrol edip yeniden deneyin.'); });
     };
+  }
+  // Mesaj sınırı (sunucuda da 1200). Kutu metni KESMEZ: aşınca sayaç kırmızı uyarı olur, Gönder kapanır.
+  var MS_SINIR = 1200;
+  function msSayac(m) {
+    var n = String(m || '').trim().length, fazla = n - MS_SINIR;
+    var renk = fazla > 0 ? '#dc2626' : n > MS_SINIR - 150 ? '#b45309' : '';
+    return '<span class="sol" id="ms-sayac" style="align-self:center;font-size:13px' + (renk ? ';color:' + renk + ';font-weight:700' : '') + '">' +
+      (fazla > 0 ? '⚠️ Mesaj çok uzun: ' + fazla + ' karakter kısaltın (' + n + '/' + MS_SINIR + ')' : n + '/' + MS_SINIR) + '</span>';
   }
   function mesajGiden() {
     if (!MS_GIDEN) {

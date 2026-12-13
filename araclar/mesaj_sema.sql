@@ -20,7 +20,7 @@
 create table if not exists public.ogrenci_mesaj (
   id          bigserial primary key,
   ogrenci_no  text not null,
-  metin       text not null check (length(metin) between 1 and 600),
+  metin       text not null check (length(metin) between 1 and 1500),
   tur         text,                          -- hazır mesajın türü (tebrik, hatirlatma …) ya da null (kendi yazdığı)
   gonderildi  timestamptz not null default now(),
   okundu      timestamptz,
@@ -35,6 +35,9 @@ alter table public.ogrenci_mesaj add column if not exists cevap_goruldu timestam
 alter table public.ogrenci_mesaj add column if not exists hoca_tepki text check (hoca_tepki in ('👍', '👏', '❤️', '🌟', '💪', '😊', '😂', '🙏'));
 alter table public.ogrenci_mesaj add column if not exists hoca_tepki_zaman timestamptz;
 alter table public.ogrenci_mesaj add column if not exists hoca_tepki_goruldu timestamptz;
+-- 13.12.2026: mesaj sınırı 600 → 1200 (öğretmen yazarken). Tabloda 1500: {ad} öğrencinin adıyla değişince metin uzayabilir.
+alter table public.ogrenci_mesaj drop constraint if exists ogrenci_mesaj_metin_check;
+alter table public.ogrenci_mesaj add constraint ogrenci_mesaj_metin_check check (length(metin) between 1 and 1500);
 create index if not exists ogrenci_mesaj_no on public.ogrenci_mesaj (ogrenci_no, gonderildi desc);
 create index if not exists ogrenci_mesaj_zaman on public.ogrenci_mesaj (gonderildi desc);
 alter table public.ogrenci_mesaj enable row level security;
@@ -42,9 +45,11 @@ revoke all on table public.ogrenci_mesaj from public, anon;
 
 create table if not exists public.ogretmen_mesaj_sablon (
   id          bigserial primary key,
-  metin       text not null check (length(metin) between 1 and 600),
+  metin       text not null check (length(metin) between 1 and 1500),
   olusturma   timestamptz not null default now()
 );
+alter table public.ogretmen_mesaj_sablon drop constraint if exists ogretmen_mesaj_sablon_metin_check;
+alter table public.ogretmen_mesaj_sablon add constraint ogretmen_mesaj_sablon_metin_check check (length(metin) between 1 and 1500);
 alter table public.ogretmen_mesaj_sablon enable row level security;
 revoke all on table public.ogretmen_mesaj_sablon from public, anon;
 
@@ -69,7 +74,7 @@ declare v_n int;
 begin
   if not public._ogretmen(p_token) then return null; end if;
   p_metin := trim(coalesce(p_metin, ''));
-  if p_metin = '' or length(p_metin) > 600 or coalesce(array_length(p_nolar, 1), 0) = 0 or array_length(p_nolar, 1) > 400 then return 0; end if;
+  if p_metin = '' or length(p_metin) > 1200 or coalesce(array_length(p_nolar, 1), 0) = 0 or array_length(p_nolar, 1) > 400 then return 0; end if;
   delete from public.ogrenci_mesaj where gonderildi < now() - interval '120 days';
   insert into public.ogrenci_mesaj (ogrenci_no, metin, tur)
   select s.no, replace(p_metin, '{ad}', public._ad_duzgun(split_part(trim(s.ad), ' ', 1))), left(nullif(trim(coalesce(p_tur, '')), ''), 30)
@@ -151,7 +156,7 @@ declare v bigint;
 begin
   if not public._ogretmen(p_token) then return null; end if;
   p_metin := trim(coalesce(p_metin, ''));
-  if p_metin = '' or length(p_metin) > 600 or (select count(*) from public.ogretmen_mesaj_sablon) >= 100 then return null; end if;
+  if p_metin = '' or length(p_metin) > 1200 or (select count(*) from public.ogretmen_mesaj_sablon) >= 100 then return null; end if;
   select id into v from public.ogretmen_mesaj_sablon where metin = p_metin;
   if v is null then insert into public.ogretmen_mesaj_sablon (metin) values (p_metin) returning id into v; end if;
   return v;
