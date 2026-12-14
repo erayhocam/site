@@ -10,6 +10,10 @@
   var DK_AD = { d1: '1. dinleme (kutudan seç)', d2: '2. dinleme (eksik kelime)', d3: '3. dinleme (doğru cevap)', a: 'Kendini anlat', b: 'Resme bak, söyle', c: 'Seç ve söyle', d: 'Konuşmayı tamamla' };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // Türk kalbi (14.12.2026): mesaj metninde ve tepkide ':turkkalbi:' diye saklanır, resim olarak gösterilir
+  var TK = ':turkkalbi:', TK_IMG = '<img class="eh-emo" src="/ortak/emoji/turk-kalbi.png?v=1" alt="Türk kalbi" title="Türk kalbi">';
+  function emo(s) { return esc(s).split(TK).join(TK_IMG); }
+  function emoAd(t) { return t === TK ? 'Türk kalbi' : t; }
   function rpc(fn, g) {
     return fetch(API + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: ANON, Authorization: 'Bearer ' + ANON }, body: JSON.stringify(g || {}) })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then(function (t) { return t ? JSON.parse(t) : null; });
@@ -1124,7 +1128,7 @@
       var yeniCevap = h.filter(function (m) { return m.cevap_yeni; }).length, d = h.filter(function (m) { return new Date(m.gonderildi) > new Date(Date.now() - 7 * 864e5); });
       if (yeniCevap) setTimeout(function () { var el = document.getElementById('st-mesaj'); if (el) el.insertAdjacentHTML('afterbegin', '<span class="og-d kirmizi" style="font-size:13px">✏️ ' + yeniCevap + ' yeni cevap</span>'); }, 0);
       var ok = d.filter(function (m) { return m.okundu; }).length, tp = d.filter(function (m) { return m.tepki; });
-      yaz('st-mesaj', d.length ? sayi(d.length, 'mesaj son 7 günde') + sayi(ok, 'okundu') + (tp.length ? sayi(tp.length, 'tepki') + '<span class="sol">son: ' + esc(String(tp.sort(function (a, b) { return String(b.tepki_zaman).localeCompare(String(a.tepki_zaman)); })[0].ad || '').split(' ')[0]) + ' ' + tp[0].tepki + '</span>' : '')
+      yaz('st-mesaj', d.length ? sayi(d.length, 'mesaj son 7 günde') + sayi(ok, 'okundu') + (tp.length ? sayi(tp.length, 'tepki') + '<span class="sol">son: ' + esc(String(tp.sort(function (a, b) { return String(b.tepki_zaman).localeCompare(String(a.tepki_zaman)); })[0].ad || '').split(' ')[0]) + ' ' + emo(tp[0].tepki) + '</span>' : '')
         : '<span class="sol">son 7 günde mesaj yok</span>');
     }).catch(function () { yaz('st-mesaj', ''); });
     rpc('ogretmen_misafir', { p_token: token, p_gun: 7 }).then(function (d) {
@@ -1243,7 +1247,7 @@
       'Hafta sonu kısa bir tekrar için harika bir zaman {ad}. Kelime Tekrarı seni bekliyor! ✨',
       '{ad}, ödevini Ödev Gönder bölümünden yüklemeyi unutma. 📸'] }
   ];
-  var MS = { sinif: null, secili: {}, metin: '', tur: null, hizli: null, ara: '', kisi: null }, MS_GIDEN = null, MS_SABLON = null, MS_BILGI = '', MS_HOCA_TEPKI = ['👍', '👏', '❤️', '🌟', '💪', '😊', '😂', '🙏'];
+  var MS = { sinif: null, secili: {}, metin: '', tur: null, hizli: null, ara: '', kisi: null }, MS_GIDEN = null, MS_SABLON = null, MS_BILGI = '', MS_HOCA_TEPKI = ['👍', '👏', '❤️', '🌟', '💪', '😊', '😂', '🙏', TK];
   function msAltSekme(hangi) {
     return '<div class="og-filtre og-alt-sekme">' + [['/mesaj', 'yeni', '✍️ Yeni mesaj'], ['/mesaj/giden', 'giden', '📬 Gönderilenler']].map(function (s) {
       return '<button data-mssek="' + s[0] + '" class="' + (hangi === s[1] ? 'on' : '') + '">' + s[2] + '</button>'; }).join('') + '</div>';
@@ -1305,15 +1309,15 @@
       turler.map(function (t) {
         var uygun = MS.hizli && t.uyan.indexOf(MS.hizli) >= 0;
         return '<details class="og-ms-tur"' + (uygun || (!MS.hizli && t.tur === 'tebrik') ? ' open' : '') + '><summary>' + t.ad + (uygun ? ' <span class="og-d yesil">seçtiğiniz gruba uygun</span>' : '') + '</summary>' +
-          t.m.map(function (m) { return '<button type="button" class="og-ms-hazir' + (MS.metin === m ? ' on' : '') + '" data-mstur="' + t.tur + '" data-msm="' + esc(m) + '">' + esc(msOnizle(m, ornekAd)) + '</button>'; }).join('') + '</details>';
+          t.m.map(function (m) { return '<button type="button" class="og-ms-hazir' + (MS.metin === m ? ' on' : '') + '" data-mstur="' + t.tur + '" data-msm="' + esc(m) + '">' + emo(msOnizle(m, ornekAd)) + '</button>'; }).join('') + '</details>';
       }).join('') +
       (MS_SABLON.length ? '<details class="og-ms-tur" open><summary>⭐ Kendi kaydettiklerim</summary>' + MS_SABLON.map(function (s) {
-        return '<div class="og-ms-kendi"><button type="button" class="og-ms-hazir' + (MS.metin === s.metin ? ' on' : '') + '" data-mstur="" data-msm="' + esc(s.metin) + '">' + esc(msOnizle(s.metin, ornekAd)) + '</button>' +
+        return '<div class="og-ms-kendi"><button type="button" class="og-ms-hazir' + (MS.metin === s.metin ? ' on' : '') + '" data-mstur="" data-msm="' + esc(s.metin) + '">' + emo(msOnizle(s.metin, ornekAd)) + '</button>' +
           '<button type="button" class="og-kucuk" data-mssil="' + s.id + '" title="Kaydettiklerimden sil">✕</button></div>'; }).join('') + '</details>' : '') +
       '<textarea id="ms-metin" rows="4" placeholder="Mesajınızı yazın… Örn: Tebrikler {ad}! 🌟">' + esc(MS.metin) + '</textarea>' +
-      '<div class="og-filtre" style="margin-top:8px"><button type="button" id="ms-ad">+ {ad}</button>' + ['🌟', '👏', '💪', '📚', '🧭', '🍀', '🙂'].map(function (e) { return '<button type="button" data-mse="' + e + '">' + e + '</button>'; }).join('') +
+      '<div class="og-filtre" style="margin-top:8px"><button type="button" id="ms-ad">+ {ad}</button>' + ['🌟', '👏', '💪', '📚', '🧭', '🍀', '🙂', TK].map(function (e) { return '<button type="button" data-mse="' + e + '" aria-label="' + emoAd(e) + '">' + emo(e) + '</button>'; }).join('') +
         '<button type="button" id="ms-kaydet">⭐ Kaydettiklerime ekle</button>' + msSayac(MS.metin) + '</div>' +
-      '<div class="og-ms-onizle" id="ms-onizle"' + (MS.metin.trim() ? '' : ' hidden') + '><span class="sol">' + (secSay > 1 ? 'Örnek: ' + esc(msAd(ornekAd)) + ' şöyle görecek (seçili ' + secSay + ' öğrencinin her biri kendi adıyla görür):' : esc(msAd(ornekAd)) + ' şöyle görecek:') + '</span><div class="kart"><b>💌 Eray Hocam</b><p id="ms-onizle-metin">' + esc(msOnizle(MS.metin, ornekAd)) + '</p></div></div>' +
+      '<div class="og-ms-onizle" id="ms-onizle"' + (MS.metin.trim() ? '' : ' hidden') + '><span class="sol">' + (secSay > 1 ? 'Örnek: ' + esc(msAd(ornekAd)) + ' şöyle görecek (seçili ' + secSay + ' öğrencinin her biri kendi adıyla görür):' : esc(msAd(ornekAd)) + ' şöyle görecek:') + '</span><div class="kart"><b>💌 Eray Hocam</b><p id="ms-onizle-metin">' + emo(msOnizle(MS.metin, ornekAd)) + '</p></div></div>' +
       '</div>';
     var gonder = '<div class="og-ms-gonder eh-cam"><span>' + (secSay ? '<b>' + secSay + '</b> öğrenci seçili' + (secSay <= 4 ? ': ' + secAd.map(function (o) { return esc(msAd(o.ad)); }).join(', ') : '') : '<span class="sol">Kimse seçilmedi</span>') + '</span>' +
       '<button type="button" id="ms-gonder" class="og-gz-ac"' + (secSay && MS.metin.trim() && MS.metin.trim().length <= MS_SINIR ? '' : ' disabled') + '>💌 Gönder</button></div>';
@@ -1340,7 +1344,7 @@
       MS.metin = $m.value;
       document.getElementById('ms-sayac').outerHTML = msSayac(MS.metin);
       document.getElementById('ms-onizle').hidden = !MS.metin.trim();
-      document.getElementById('ms-onizle-metin').textContent = msOnizle(MS.metin, ornekAd);
+      document.getElementById('ms-onizle-metin').innerHTML = emo(msOnizle(MS.metin, ornekAd));
       document.getElementById('ms-gonder').disabled = !(secSay && MS.metin.trim() && MS.metin.trim().length <= MS_SINIR);
       $app.querySelectorAll('.og-ms-hazir').forEach(function (b) { b.classList.toggle('on', b.dataset.msm === MS.metin); });
     };
@@ -1398,15 +1402,15 @@
       var tepkiOzet = {}; tp.forEach(function (m) { tepkiOzet[m.tepki] = (tepkiOzet[m.tepki] || 0) + 1; });
       var siniflar = Array.from(new Set(L.map(function (m) { return m.sinif || '?'; }))).sort();
       return '<div class="og-kutu eh-cam og-ms-grup"><div class="ust"><span class="sol">' + tarih(G.zaman) + ' · ' + gunOnce(G.zaman) + '</span>' +
-          '<span><b>' + L.length + '</b> öğrenci (' + esc(siniflar.join(', ')) + ') · <b>' + ok + '</b> okudu' + (tp.length ? ' · ' + Object.keys(tepkiOzet).map(function (e) { return e + ' ' + tepkiOzet[e]; }).join(' ') : '') +
+          '<span><b>' + L.length + '</b> öğrenci (' + esc(siniflar.join(', ')) + ') · <b>' + ok + '</b> okudu' + (tp.length ? ' · ' + Object.keys(tepkiOzet).map(function (e) { return emo(e) + ' ' + tepkiOzet[e]; }).join(' ') : '') +
           (cv.length ? ' · ✏️ <b>' + cv.length + '</b> cevap' + (cvYeni ? ' <span class="og-d kirmizi">' + cvYeni + ' yeni</span>' : '') : '') + '</span></div>' +
-        '<p class="metin">' + esc(ilk.metin) + (L.length > 1 && !ayni ? ' <span class="sol" style="font-size:12.5px">(örnek: ' + esc(msAd(ilk.ad)) + '; her öğrenci kendi adıyla gördü)</span>' : '') + '</p>' +
+        '<p class="metin">' + emo(ilk.metin) + (L.length > 1 && !ayni ? ' <span class="sol" style="font-size:12.5px">(örnek: ' + esc(msAd(ilk.ad)) + '; her öğrenci kendi adıyla gördü)</span>' : '') + '</p>' +
         (cv.length ? '<div class="og-ms-cevaplar">' + cv.slice().sort(function (x, y) { return String(y.cevap_zaman).localeCompare(String(x.cevap_zaman)); }).map(function (m) {
           return '<div class="og-ms-cevap' + (m.cevap_yeni ? ' yeni' : '') + '"><div class="kim">' + foto(m.no, m.ad || m.no) + '<b>' + esc(m.ad || m.no) + '</b> <span class="sol">' + esc(m.sinif || '') +
             (m.cevap_gorunum === 'veli' ? ' · veli görünümünden' : '') + ' · ' + tarih(m.cevap_zaman) + '</span>' + (m.cevap_yeni ? ' <span class="og-d kirmizi">yeni</span>' : '') + '</div>' +
-            '<p>' + esc(m.cevap) + '</p>' +
+            '<p>' + emo(m.cevap) + '</p>' +
             '<div class="og-ms-htepki" data-mshid="' + m.id + '"><span>Emojiyle karşılık ver:</span>' + MS_HOCA_TEPKI.map(function (t) {
-              return '<button type="button" data-msht="' + t + '" class="' + (m.hoca_tepki === t ? 'on' : '') + '" aria-label="' + t + '">' + t + '</button>'; }).join('') +
+              return '<button type="button" data-msht="' + t + '" class="' + (m.hoca_tepki === t ? 'on' : '') + '" aria-label="' + emoAd(t) + '">' + emo(t) + '</button>'; }).join('') +
             '<em>' + (m.hoca_tepki ? (m.hoca_tepki_goruldu ? '✓ gördü' : 'iletildi, henüz görmedi') : '') + '</em></div>' +
             '<div class="og-filtre" style="margin-top:6px"><button type="button" data-mesajkisi="' + esc(m.no) + '">💌 Ona yeni mesaj</button>' +
             '<button type="button" data-mscvsil="' + m.id + '">🗑 Cevabı sil</button></div></div>';
@@ -1414,7 +1418,7 @@
         '<details><summary>Kim okudu?</summary><div class="og-ms-alicilar">' + L.slice().sort(function (x, y) { return (x.okundu ? 1 : 0) - (y.okundu ? 1 : 0) || String(x.sinif).localeCompare(String(y.sinif), 'tr') || String(x.ad).localeCompare(String(y.ad), 'tr'); }).map(function (m) {
           return '<div class="og-ms-alici"><span class="og-kisi">' + foto(m.no, m.ad || m.no) + '<span><b>' + esc(m.ad || m.no) + '</b> <span class="sol">' + esc(m.sinif || '') + '</span></span></span>' +
             (m.okundu ? '<span class="og-d yesil" title="' + esc(tarih(m.okundu)) + '">✓ okudu' + (m.okuyan === 'veli' ? ' (veli görünümü)' : '') + ' · ' + gunOnce(m.okundu) + '</span>' : '<span class="og-d gri">henüz görmedi</span>') +
-            (m.tepki ? '<span class="og-ms-tepki" title="' + esc(tarih(m.tepki_zaman)) + '">' + m.tepki + '</span>' : '') + (m.cevap ? '<span class="og-d mavi">✏️ cevap yazdı</span>' : '') +
+            (m.tepki ? '<span class="og-ms-tepki" title="' + esc(tarih(m.tepki_zaman)) + '">' + emo(m.tepki) + '</span>' : '') + (m.cevap ? '<span class="og-d mavi">✏️ cevap yazdı</span>' : '') +
             '<button type="button" class="og-kucuk" data-msgerial="' + m.id + '" title="Bu öğrenciden geri al">Geri al</button></div>';
         }).join('') + '</div>' + (L.length > 1 ? '<div class="og-filtre"><button type="button" data-msgrupsil="' + gi + '">🗑 Bu mesajı herkesten geri al</button></div>' : '') + '</details></div>';
     }).join('');

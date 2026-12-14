@@ -25,19 +25,24 @@ create table if not exists public.ogrenci_mesaj (
   gonderildi  timestamptz not null default now(),
   okundu      timestamptz,
   okuyan      text check (okuyan in ('ogrenci', 'veli')),
-  tepki       text check (tepki in ('👍', '❤️', '💪', '🙏', '😊')),
+  tepki       text check (tepki in ('👍', '❤️', '💪', '🙏', '😊', ':turkkalbi:')),
   tepki_zaman timestamptz
 );
 alter table public.ogrenci_mesaj add column if not exists cevap text check (length(cevap) between 1 and 300);
 alter table public.ogrenci_mesaj add column if not exists cevap_zaman timestamptz;
 alter table public.ogrenci_mesaj add column if not exists cevap_gorunum text check (cevap_gorunum in ('ogrenci', 'veli'));
 alter table public.ogrenci_mesaj add column if not exists cevap_goruldu timestamptz;
-alter table public.ogrenci_mesaj add column if not exists hoca_tepki text check (hoca_tepki in ('👍', '👏', '❤️', '🌟', '💪', '😊', '😂', '🙏'));
+alter table public.ogrenci_mesaj add column if not exists hoca_tepki text check (hoca_tepki in ('👍', '👏', '❤️', '🌟', '💪', '😊', '😂', '🙏', ':turkkalbi:'));
 alter table public.ogrenci_mesaj add column if not exists hoca_tepki_zaman timestamptz;
 alter table public.ogrenci_mesaj add column if not exists hoca_tepki_goruldu timestamptz;
 -- 13.12.2026: mesaj sınırı 600 → 1200 (öğretmen yazarken). Tabloda 1500: {ad} öğrencinin adıyla değişince metin uzayabilir.
 alter table public.ogrenci_mesaj drop constraint if exists ogrenci_mesaj_metin_check;
 alter table public.ogrenci_mesaj add constraint ogrenci_mesaj_metin_check check (length(metin) between 1 and 1500);
+-- 14.12.2026: Türk kalbi emojisi (resim: /ortak/emoji/turk-kalbi.png). Metinde ve tepkide ':turkkalbi:' olarak saklanır.
+alter table public.ogrenci_mesaj drop constraint if exists ogrenci_mesaj_tepki_check;
+alter table public.ogrenci_mesaj add constraint ogrenci_mesaj_tepki_check check (tepki in ('👍', '❤️', '💪', '🙏', '😊', ':turkkalbi:'));
+alter table public.ogrenci_mesaj drop constraint if exists ogrenci_mesaj_hoca_tepki_check;
+alter table public.ogrenci_mesaj add constraint ogrenci_mesaj_hoca_tepki_check check (hoca_tepki in ('👍', '👏', '❤️', '🌟', '💪', '😊', '😂', '🙏', ':turkkalbi:'));
 create index if not exists ogrenci_mesaj_no on public.ogrenci_mesaj (ogrenci_no, gonderildi desc);
 create index if not exists ogrenci_mesaj_zaman on public.ogrenci_mesaj (gonderildi desc);
 alter table public.ogrenci_mesaj enable row level security;
@@ -118,7 +123,7 @@ language plpgsql volatile security definer set search_path = public as $$
 begin
   if not public._ogretmen(p_token) then return null; end if;
   p_tepki := nullif(trim(coalesce(p_tepki, '')), '');
-  if p_tepki is not null and p_tepki not in ('👍', '👏', '❤️', '🌟', '💪', '😊', '😂', '🙏') then return false; end if;
+  if p_tepki is not null and p_tepki not in ('👍', '👏', '❤️', '🌟', '💪', '😊', '😂', '🙏', ':turkkalbi:') then return false; end if;
   update public.ogrenci_mesaj set hoca_tepki = p_tepki, hoca_tepki_zaman = case when p_tepki is null then null else now() end, hoca_tepki_goruldu = null,
          cevap_goruldu = coalesce(cevap_goruldu, now())
    where id = p_id and cevap is not null and hoca_tepki is distinct from p_tepki;
@@ -203,7 +208,7 @@ language plpgsql volatile security definer set search_path = public as $$
 declare v_no text := public._ogrenci(p_token);
 begin
   if v_no is null then return null; end if;
-  if p_tepki is not null and p_tepki not in ('👍', '❤️', '💪', '🙏', '😊') then return false; end if;
+  if p_tepki is not null and p_tepki not in ('👍', '❤️', '💪', '🙏', '😊', ':turkkalbi:') then return false; end if;
   update public.ogrenci_mesaj set tepki = nullif(p_tepki, ''), tepki_zaman = case when nullif(p_tepki, '') is null then null else now() end,
          okundu = coalesce(okundu, now()), okuyan = coalesce(okuyan, case when p_gorunum = 'veli' then 'veli' else 'ogrenci' end)
    where ogrenci_no = v_no and id = p_id;

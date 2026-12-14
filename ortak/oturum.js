@@ -223,6 +223,7 @@
     '.eh-mp-c .ac{background:none;color:#5a63b0;padding:4px 2px;font-size:14px;text-decoration:underline}' +
     '.eh-mp-cv{margin-top:10px;padding:9px 12px;border-radius:12px;background:#fff;border:1px dashed rgba(90,99,176,.35);font-size:14.5px;color:#334155;white-space:pre-line;overflow-wrap:anywhere}.eh-mp-cv b{display:block;font-size:12px;color:#5a63b0}' +
     '.eh-mp-ht{display:flex;align-items:center;gap:8px;margin-top:8px;padding:7px 12px;border-radius:12px;background:#fef9c3;border:1px solid #fde68a;font-size:13.5px;font-weight:700;color:#713f12}' +
+    '.eh-emo{height:2.2em;width:auto;vertical-align:-.7em;display:inline-block;margin:-.15em .05em}.eh-mp-t button .eh-emo{height:1.7em;vertical-align:-.45em;margin:-.2em 0}.eh-mp-bas .zarf .eh-emo{height:1.6em;margin:0}.eh-mp-ht .e .eh-emo{height:1.6em}' +
     '.eh-mp-ht .e{font-size:26px;line-height:1}.eh-mp-ht.yeni .e{animation:ehMpZ .9s ease 2}' +
     '.eh-mp-alt{padding:4px 18px 18px;text-align:center}.eh-mp-alt button{font:inherit;font-size:16px;font-weight:800;border:0;cursor:pointer;border-radius:999px;padding:12px 28px;background:#5a63b0;color:#fff}' +
     '.eh-mp-alt button:hover,.eh-mp-alt button:focus-visible{background:#474f99;outline:none}' +
@@ -320,7 +321,11 @@
   // ---------------- 💌 Eray Hocam'dan mesaj (araclar/mesaj_sema.sql; öğretmen sayfası › Mesajlar) ----------------
   // Girişli kişi her sayfada: okunmamış mesaj varsa pencere açılır. Kapatınca / tepki verince "okundu" yazılır.
   // Okunmamış yoksa 3 dakikada bir sorulur (sessionStorage). Simülasyonda okundu kaydedilmez; aynı oturumda yeniden açılmasın diye gösterilenler saklanır.
-  var MESAJ = null, KMY = 'eh-mesaj-yokla', KMG = 'eh-mesaj-gosterilen', TEPKI = ['👍', '❤️', '💪', '🙏', '😊'];
+  var MESAJ = null, KMY = 'eh-mesaj-yokla', KMG = 'eh-mesaj-gosterilen', TEPKI = ['👍', '❤️', '💪', '🙏', '😊', ':turkkalbi:'];
+  // Türk kalbi (14.12.2026): metinde ve tepkide ':turkkalbi:' diye saklanır, resim olarak gösterilir
+  var TK = ':turkkalbi:', TK_IMG = '<img class="eh-emo" src="/ortak/emoji/turk-kalbi.png?v=1" alt="Türk kalbi" title="Türk kalbi">';
+  function emo(s) { return esc(s).split(TK).join(TK_IMG); }
+  function emoAd(t) { return t === TK ? 'Türk kalbi' : t; }
   function gosterilen() { try { return JSON.parse(sessionStorage.getItem(KMG) || '[]'); } catch (e) { return []; } }
   function okunmamis() { var g = gozlemde() ? gosterilen() : []; return (MESAJ || []).filter(function (m) { return (!m.okundu || m.hoca_yeni) && g.indexOf(m.id) < 0; }); }
   function mesajYokla(zorla) {
@@ -346,8 +351,8 @@
   }
   // Yazılı cevap: her mesaja bir kez, en çok 300 karakter (sunucu da denetler); önce "Cevap yaz" bağlantısı, dokununca kutu açılır
   function cevapHtml(m, veli) {
-    if (m.cevaplandi) return m.cevap ? '<div class="eh-mp-cv"><b>' + (veli ? 'Cevabınız' : 'Cevabın') + '</b>' + esc(m.cevap) + '</div>' +
-      (m.hoca_tepki ? '<div class="eh-mp-ht' + (m.hoca_yeni ? ' yeni' : '') + '"><span class="e" aria-hidden="true">' + esc(m.hoca_tepki) + '</span><span>Eray Hocam ' + (veli ? 'cevabınıza' : 'cevabına') + ' ' + esc(m.hoca_tepki) + ' ile karşılık verdi</span></div>' : '') : '';
+    if (m.cevaplandi) return m.cevap ? '<div class="eh-mp-cv"><b>' + (veli ? 'Cevabınız' : 'Cevabın') + '</b>' + emo(m.cevap) + '</div>' +
+      (m.hoca_tepki ? '<div class="eh-mp-ht' + (m.hoca_yeni ? ' yeni' : '') + '"><span class="e" aria-hidden="true">' + emo(m.hoca_tepki) + '</span><span>Eray Hocam ' + (veli ? 'cevabınıza' : 'cevabına') + ' ' + emo(m.hoca_tepki) + ' ile karşılık verdi</span></div>' : '') : '';
     return '<div class="eh-mp-c"><button type="button" class="ac" data-cac>✏️ ' + (veli ? 'Eray Hocam\'a cevap yazın' : 'Eray Hocam\'a cevap yaz') + '</button>' +
       '<div data-ckutu hidden><textarea maxlength="300" rows="2" placeholder="' + (veli ? 'Cevabınızı yazın…' : 'Cevabını yaz…') + '"></textarea>' +
       '<div class="sat"><small>Her mesaja bir kez cevap yazılabilir · <span data-csay>0</span>/300</small><button type="button" data-cgonder disabled>Gönder</button></div></div></div>';
@@ -359,14 +364,14 @@
     if (!yeni && MESAJ === null) { rpc('ogrenci_mesajlar', { p_token: o.token }).then(function (l) { MESAJ = l || []; mesajPencere(null); }).catch(function () {}); return; }
     var L = yeni || MESAJ || [], veli = gorunumu(o) === 'veli', ad = String(o.ad || '').split(' ')[0];
     var yalnizTepki = yeni && L.every(function (m) { return m.okundu && m.hoca_yeni; });   // yeni mesaj yok, yalnız hocanın emojisi
-    var baslik = yalnizTepki ? (L.length === 1 ? 'Eray Hocam ' + (veli ? esc(ad) + '\'nın cevabına' : 'cevabına') + ' ' + esc(L[0].hoca_tepki) + ' dedi!' : 'Eray Hocam cevaplarına karşılık verdi!')
+    var baslik = yalnizTepki ? (L.length === 1 ? 'Eray Hocam ' + (veli ? esc(ad) + '\'nın cevabına' : 'cevabına') + ' ' + emo(L[0].hoca_tepki) + ' dedi!' : 'Eray Hocam cevaplarına karşılık verdi!')
       : yeni ? (veli ? 'Eray Hocam\'dan ' + esc(ad) + ' için mesaj var!' : 'Eray Hocam\'dan mesajın var!') : 'Eray Hocam\'dan mesajlar';
     var alt = yalnizTepki ? '' : yeni ? (L.length > 1 ? L.length + ' yeni mesaj' : (veli ? 'Öğretmeninin mesajı' : 'Sana özel bir mesaj')) : (L.length ? 'Son mesajlar' : '');
     $mp = document.createElement('div'); $mp.className = 'eh-mp'; $mp.setAttribute('role', 'dialog'); $mp.setAttribute('aria-modal', 'true'); $mp.setAttribute('aria-label', 'Eray Hocam\'dan mesaj');
-    $mp.innerHTML = '<div class="eh-mp-kutu"><div class="eh-mp-bas"><button type="button" class="eh-mp-kapat" aria-label="Kapat">✕</button><span class="zarf" aria-hidden="true">' + (yalnizTepki && L.length === 1 ? esc(L[0].hoca_tepki) : '💌') + '</span><h2>' + baslik + '</h2>' + (alt ? '<p>' + alt + '</p>' : '') + '</div>' +
+    $mp.innerHTML = '<div class="eh-mp-kutu"><div class="eh-mp-bas"><button type="button" class="eh-mp-kapat" aria-label="Kapat">✕</button><span class="zarf" aria-hidden="true">' + (yalnizTepki && L.length === 1 ? emo(L[0].hoca_tepki) : '💌') + '</span><h2>' + baslik + '</h2>' + (alt ? '<p>' + alt + '</p>' : '') + '</div>' +
       '<div class="eh-mp-liste">' + (L.length ? L.map(function (m) {
-        return '<div class="eh-mp-m' + (!yeni && m.okundu ? ' eski' : '') + '" data-id="' + m.id + '"><div class="z"><b>Eray Hocam</b> · ' + esc(mesajTarih(m.gonderildi)) + '</div><p>' + esc(m.metin) + '</p>' +
-          '<div class="eh-mp-t"><span>' + (veli ? 'Tepki:' : 'Hocana tepki ver:') + '</span>' + TEPKI.map(function (t) { return '<button type="button" data-t="' + t + '" class="' + (m.tepki === t ? 'on' : '') + '" aria-label="' + t + '">' + t + '</button>'; }).join('') + '<em class="iletildi"></em></div>' +
+        return '<div class="eh-mp-m' + (!yeni && m.okundu ? ' eski' : '') + '" data-id="' + m.id + '"><div class="z"><b>Eray Hocam</b> · ' + esc(mesajTarih(m.gonderildi)) + '</div><p>' + emo(m.metin) + '</p>' +
+          '<div class="eh-mp-t"><span>' + (veli ? 'Tepki:' : 'Hocana tepki ver:') + '</span>' + TEPKI.map(function (t) { return '<button type="button" data-t="' + t + '" class="' + (m.tepki === t ? 'on' : '') + '" aria-label="' + emoAd(t) + '">' + emo(t) + '</button>'; }).join('') + '<em class="iletildi"></em></div>' +
           cevapHtml(m, veli) + '</div>';
       }).join('') : '<p style="text-align:center;color:#64748b;margin:10px 0 18px">Henüz mesaj yok.</p>') + '</div>' +
       '<div class="eh-mp-alt"><button type="button" data-tamam>' + (yalnizTepki ? 'Gördüm ✓' : yeni ? 'Okudum, teşekkürler ✓' : 'Kapat') + '</button></div></div>';
