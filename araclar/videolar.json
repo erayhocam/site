@@ -1,5 +1,340 @@
 [
  {
+  "kod": "site-rehberi",
+  "ad": "erayhocam.com Kullanım Rehberi (Öğrenciler ve Veliler İçin)",
+  "kisa": "Site kullanım rehberi",
+  "aciklama": "Siteye bilgisayardan ve telefondan nasıl girilir, öğrenci ve veli girişi, her bölümde neler var, LGS Yolculuğu'na nasıl katılınır ve ödev nasıl gönderilir: hepsi tek videoda, adım adım.",
+  "liste": "",
+  "konular": [],
+  "oge": "Rehber videosu",
+  "oge_kisa": "Video",
+  "seri_baslik": "erayhocam.com Nasıl Kullanılır? Öğrenci ve Veli Rehberi — Eray Hocam",
+  "seri_not": "Yaklaşık 7 dakika; bölümlerden istediğin yere atla. Veliler için ayrı bir bölüm var.",
+  "basla": "▶ Videoyu izle",
+  "videolar": [
+   {
+    "yt": "9dq61qJ4BcE",
+    "tarih": "2026-12-14",
+    "slug": "siteyi-nasil-kullanirim",
+    "kisa": "Siteyi nasıl kullanırım?",
+    "baslik": "erayhocam.com Nasıl Kullanılır? Öğrenci ve Veli Rehberi (Giriş, Bölümler, LGS Yolculuğu)",
+    "sayfa_basligi": "erayhocam.com Nasıl Kullanılır? Öğrenci ve Veli Rehberi",
+    "aciklama": "erayhocam.com'u bilgisayarda ve telefonda adım adım tanıtan rehber: öğrenci girişi ve PIN, menü, konular, kelimeler, videolar, alıştırmalar, sınava hazırlık, LGS Yolculuğu, ödev gönderme ve veliler için sonuçlar.",
+    "maddeler": [
+     "Siteye ulaşma: adres çubuğu ve telefonda ana ekrana ekleme",
+     "Öğrenci girişi: okul numarası + velinin 6 haneli PIN'i; ortak cihazda çıkış",
+     "Bölümler: konular, kelime listeleri, videolar, alıştırma ve oyunlar, sınava hazırlık",
+     "LGS Yolculuğu: katıl, her hafta 20 soru, 35 dakika, tek hak; yanlışları yeniden dene, açıklamaları oku",
+     "Ödev gönder: fotoğraf çek ya da galeriden seç",
+     "Veliler için: veli girişi, dönem raporu, LGS ilerlemesi, çalışma takibi, mesajlar"
+    ],
+    "sure": 406,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      21,
+      "Siteye ulaşma (bilgisayar ve telefon)"
+     ],
+     [
+      37,
+      "Giriş yapma: öğrenci girişi, PIN, çıkış"
+     ],
+     [
+      98,
+      "Menü"
+     ],
+     [
+      121,
+      "Konular, kelimeler, videolar"
+     ],
+     [
+      148,
+      "Alıştırma ve oyunlar"
+     ],
+     [
+      169,
+      "Sınava hazırlık"
+     ],
+     [
+      198,
+      "LGS Yolculuğu: katılma ve haftalık sınav"
+     ],
+     [
+      317,
+      "Ödev gönder"
+     ],
+     [
+      329,
+      "Veliler için"
+     ],
+     [
+      379,
+      "Özet"
+     ]
+    ],
+    "sorular": [],
+    "resim": "rehber-siteyi-nasil-kullanirim",
+    "metin": [
+     [
+      "tr",
+      "Sevgili öğrenciler, değerli veliler, merhaba! Ben Eray Hoca."
+     ],
+     [
+      "tr",
+      "Bu videoda erayhocam.com'u baştan sona birlikte gezeceğiz: nasıl giriş yapılır, hangi bölümde neler var, LGS Yolculuğu nasıl çalışır."
+     ],
+     [
+      "tr",
+      "Videonun altındaki bölümlerden istediğin yere atlayabilirsin. Veliler için ayrı bir bölüm de var."
+     ],
+     [
+      "tr",
+      "Tarayıcının adres satırına erayhocam.com yazman yeterli."
+     ],
+     [
+      "tr",
+      "Telefonda her seferinde yazmak istemiyorsan, tarayıcının menüsünden \"Ana ekrana ekle\"yi seç."
+     ],
+     [
+      "tr",
+      "Site, bir uygulama gibi telefonunun ana ekranına gelir."
+     ],
+     [
+      "tr",
+      "Ana sayfada seni bir soru karşılıyor: \"Eray Hoca'nın öğrencisi ya da velisi misin?\""
+     ],
+     [
+      "tr",
+      "Öğrenciysen \"Öğrenci girişi\" düğmesine bas."
+     ],
+     [
+      "tr",
+      "Okul numaranı ve PIN kodunu yaz."
+     ],
+     [
+      "tr",
+      "PIN kodu, velinin 6 haneli kodudur; Veli Portalı'na girerken kullanılan kodun aynısı. Bilmiyorsan velinden ya da benden iste."
+     ],
+     [
+      "tr",
+      "PIN kodun sana özeldir; arkadaşlarınla paylaşma."
+     ],
+     [
+      "tr",
+      "\"Giriş yap\" düğmesine bastığında artık kendi sayfandasın. Üstteki şeritte adını ve sınıfını görürsün."
+     ],
+     [
+      "tr",
+      "Bir kez giriş yaptın mı, o cihaz seni hatırlar; bir dahaki sefere yeniden yazman gerekmez."
+     ],
+     [
+      "tr",
+      "Okulda ya da başkasının telefonunda girdiysen, sağ üstteki adına bas ve \"Çıkış yap\"ı seç."
+     ],
+     [
+      "tr",
+      "Giriş yapmadan da gezebilirsin: \"Misafir olarak gez\" dersen bütün konulara ve alıştırmalara ulaşırsın."
+     ],
+     [
+      "tr",
+      "Ama o zaman çalışmaların bana ulaşmaz ve LGS Yolculuğu'na katılamazsın. Bu yüzden her zaman öğrenci girişiyle gir."
+     ],
+     [
+      "tr",
+      "Bilgisayarda bütün bölümler solda, sabit bir menüde durur."
+     ],
+     [
+      "tr",
+      "Telefonda ise menü ekranın altındadır: Ana sayfa, Konular, Videolar, Alıştırma, Sınav ve LGS."
+     ],
+     [
+      "tr",
+      "Diğer bölümler için en sağdaki \"Menü\" düğmesine bas."
+     ],
+     [
+      "tr",
+      "Giriş yaptığında site sana yalnızca kendi sınıfının içeriklerini gösterir."
+     ],
+     [
+      "tr",
+      "\"Konu Anlatımları\"nda her temanın dil bilgisi konuları var: örnek cümleler, sık yapılan hatalar ve kısa kontrol soruları."
+     ],
+     [
+      "tr",
+      "\"Kelime Listeleri\"nde temanın kelimelerini Türkçe anlamları ve okunuşlarıyla bulursun. İstersen PDF olarak indirip yazdırabilirsin."
+     ],
+     [
+      "tr",
+      "\"Video Dersler\"de konuları 1-2 dakikalık videolarla anlatıyorum. Yazılı sınav sorularının çözüm videoları da burada."
+     ],
+     [
+      "tr",
+      "\"Alıştırma ve Oyunlar\"da önce temanı seç."
+     ],
+     [
+      "tr",
+      "Kelime alıştırmaları, ekranda çözebileceğin çalışma kâğıtları, dinleme ve konuşma çalışmaları, bir de oyunlar seni bekliyor."
+     ],
+     [
+      "tr",
+      "Öğrenci girişiyle çalıştığında hangi konuya ne kadar çalıştığını ben de görürüm. Böylece nerede zorlandığını anlayıp sana yardım edebilirim."
+     ],
+     [
+      "tr",
+      "\"Sınava Hazırlık\"ta önce sınıfını seç. Yazılı sınav biçiminde hazırlık soruları var."
+     ],
+     [
+      "tr",
+      "Sorular yazılı kâğıdı gibi görünür ama cevabını doğrudan ekrandaki kutulara yazabilirsin."
+     ],
+     [
+      "tr",
+      "\"Kontrol et\" düğmesine basınca cevabın doğru mu hemen görürsün; en sonda \"Sonucumu gör\" düğmesiyle toplam sonucunu öğrenirsin."
+     ],
+     [
+      "tr",
+      "İstersen kâğıdı yazdırıp kalemle de çözebilirsin. Önce kendin çöz, sonra çözüm videosunu izle."
+     ],
+     [
+      "tr",
+      "Şimdi gelelim en önemli bölüme: LGS Yolculuğu."
+     ],
+     [
+      "tr",
+      "LGS Yolculuğu, her hafta sana özel hazırlanan 20 soruluk bir settir. Sorular LGS tarzında, beceri temelli sorulardır."
+     ],
+     [
+      "tr",
+      "Sana özel diyorum, çünkü sorular senin sonuçlarına göre seçilir. Yanlış yaptığın konular sonraki haftalarda yeniden karşına çıkar."
+     ],
+     [
+      "tr",
+      "Bir konuyu iki hafta üst üste doğru yaparsan öğrenmiş sayılırsın; o konu ara sıra yoklama için yeniden gelir."
+     ],
+     [
+      "tr",
+      "Katılmak için menüden \"LGS\" bölümüne gir ve \"Yolculuğa katıl\" düğmesine bas. Bu kadar."
+     ],
+     [
+      "tr",
+      "Her pazartesi yeni soruların hazır olur. Pazar gecesi saat 23.59'da o haftanın seti kapanır."
+     ],
+     [
+      "tr",
+      "Kaçırdığın hafta bir sonraki haftaya devretmez; o yüzden her hafta çözmeye çalış."
+     ],
+     [
+      "tr",
+      "\"Başla\" düğmesine basmadan önce dikkat et: başladığında 35 dakikan olur ve her setin tek hakkı vardır."
+     ],
+     [
+      "tr",
+      "Sayfayı kapatsan bile süre işlemeye devam eder. Süre bitince cevapların kendiliğinden teslim edilir."
+     ],
+     [
+      "tr",
+      "Bu yüzden \"Başla\" düğmesine ancak hazır olduğunda bas. Sessiz bir yer seç, yanına kâğıt kalem al."
+     ],
+     [
+      "tr",
+      "Soruları çözerken başka sayfalara geçme; sadece sorulara odaklan."
+     ],
+     [
+      "tr",
+      "Üstteki numaralardan sorular arasında gidip gelebilirsin. Bütün soruları işaretleyince \"Bitir\" düğmesine bas. Teslim ettikten sonra cevaplarını değiştiremezsin."
+     ],
+     [
+      "tr",
+      "Teslim ettikten sonra önce kaç doğru yaptığını görürsün."
+     ],
+     [
+      "tr",
+      "Sonra sana bir şans daha verilir: yanlışlarını bir kez daha dene. Bu deneme puanını değiştirmez; sadece öğrenmen için."
+     ],
+     [
+      "tr",
+      "En sonunda her sorunun doğru cevabını ve Türkçe açıklamasını görürsün. Açıklamaları mutlaka oku; asıl öğrenme orada."
+     ],
+     [
+      "tr",
+      "Sayfanın altında geçmiş haftaların ve kaç hafta üst üste çözdüğünü gösteren serin var. Serini bozma!"
+     ],
+     [
+      "tr",
+      "Hedefimiz belli: LGS'de İngilizcede 10 soruda 10 doğru."
+     ],
+     [
+      "tr",
+      "Ödevini ya da zorlandığın bir soruyu bana fotoğrafla gönderebilirsin."
+     ],
+     [
+      "tr",
+      "\"Ödev Gönder\"e gir, fotoğrafını çek ya da galeriden seç ve gönder. Ben inceleyip sana geri bildirim yazarım."
+     ],
+     [
+      "tr",
+      "Değerli veliler, bu bölüm sizin için."
+     ],
+     [
+      "tr",
+      "Ana sayfada \"Veli girişi\" düğmesine basın. Çocuğunuzun okul numarasını ve size verilen 6 haneli PIN kodunu yazın. Öğrenciyle aynı numara ve aynı PIN."
+     ],
+     [
+      "tr",
+      "Girdiğinizde şeritte, hangi öğrencinin velisi olarak görüntülediğiniz yazar."
+     ],
+     [
+      "tr",
+      "Burada çocuğunuzun sınav sonuçlarını, konu konu analizini ve dönem raporunu görürsünüz."
+     ],
+     [
+      "tr",
+      "Çocuğunuz LGS Yolculuğu'na katıldıysa, haftalık sonuçlarını ve ilerleme haritasını da buradan takip edebilirsiniz."
+     ],
+     [
+      "tr",
+      "Bir de çalışma takibi var: çocuğunuzun bu hafta sitede kaç gün, hangi konulara çalıştığını görebilirsiniz."
+     ],
+     [
+      "tr",
+      "Size bir mesaj gönderdiğimde, girişte karşınıza çıkar; isterseniz cevap da yazabilirsiniz."
+     ],
+     [
+      "tr",
+      "PIN kodunuzu bilmiyorsanız benimle iletişime geçin."
+     ],
+     [
+      "tr",
+      "Kısaca toparlayalım:"
+     ],
+     [
+      "tr",
+      "Her zaman öğrenci girişiyle gir."
+     ],
+     [
+      "tr",
+      "Her hafta LGS soruların seni bekliyor; pazar gecesine bırakma."
+     ],
+     [
+      "tr",
+      "Konuları, kelimeleri, videoları ve alıştırmaları dilediğin kadar kullan."
+     ],
+     [
+      "tr",
+      "Velilerimiz de çocuklarının gelişimini aynı yerden takip edebilir."
+     ],
+     [
+      "tr",
+      "Takıldığın bir yer olursa bana sor. Hepinize iyi çalışmalar!"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "kod": "yazili-hazirlik",
   "ad": "Yazılıya Hazırlık (İngilizce Ortak Yazılı Soru Çözümleri)",
   "kisa": "Yazılıya Hazırlık",

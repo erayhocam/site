@@ -323,8 +323,8 @@ def video_govde(S, v, n, konular):
              'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
              'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
              f'<p class="vd-bilgi"><span>⏱ {sure_yazi(v["sure"])}</span>'
-             f'<a href="https://www.youtube.com/watch?v={e(v["yt"])}&amp;list={e(S["liste"])}" target="_blank" rel="noopener">▶ YouTube\'da izle</a>'
-             f'<a href="https://www.youtube.com/playlist?list={e(S["liste"])}" target="_blank" rel="noopener">📃 Oynatma listesi</a>'
+             f'<a href="https://www.youtube.com/watch?v={e(v["yt"])}{"&amp;list=" + e(S["liste"]) if S["liste"] else ""}" target="_blank" rel="noopener">▶ YouTube\'da izle</a>'
+             + (f'<a href="https://www.youtube.com/playlist?list={e(S["liste"])}" target="_blank" rel="noopener">📃 Oynatma listesi</a>' if S["liste"] else "")
              + (f'<a href="{e(v["sinav"])}">📄 Sınavı aç</a>' if v.get("sinav") else "") + '</p></div>')
     p.append(kart("📑", "Bölümler", '<ol class="vd-bolumler">' + "".join(
         f'<li><a href="{e(yol)}?t={t}" data-t="{t}"><span class="vd-zaman">{sure_yazi(t)}</span>{e(ad)}</a></li>' for t, ad in v["bolumler"]) + "</ol>"))
@@ -356,7 +356,7 @@ def seri_govde(S, konular):
          f'{e(S.get("seri_not", "Her video 1-1,5 dakika; istediğin yerde durdurup tekrar izleyebilirsin."))}</p>'
          '<div class="cl-dugmeler">'
          + dugme(video_yol(S, S["videolar"][0]), S.get("basla", "▶ 1. dersten başla"), "petrol kucuk")
-         + f'<a class="cl-dugme ikincil kucuk" href="https://www.youtube.com/playlist?list={e(S["liste"])}" target="_blank" rel="noopener">📃 YouTube oynatma listesi</a>'
+         + (f'<a class="cl-dugme ikincil kucuk" href="https://www.youtube.com/playlist?list={e(S["liste"])}" target="_blank" rel="noopener">📃 YouTube oynatma listesi</a>' if S["liste"] else "")
          + "</div></div>",
          '<section class="ig-bolum"><h2>Videolar</h2><div class="vd-liste vd-buyuk">'
          + "".join(video_kucuk(S, v, n + 1) for n, v in enumerate(S["videolar"])) + "</div></section>"]

@@ -126,6 +126,9 @@
   .karsilama { max-width: 760px; margin: 16px auto 18px; padding: 10px 14px; text-align: left; border-radius: 18px; }
   .secenekler { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; font-size: 15px; color: var(--eh-soluk); }
   .secenekler .s-dugmeler { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; }
+  .s-rehber { flex-basis: 100%; text-align: center; font-size: 14px; font-weight: 750; color: var(--eh-petrol-koyu); text-decoration: none; }
+  .s-rehber:hover { text-decoration: underline; }
+  .s-rehber span { font-weight: 500; color: var(--eh-soluk); }
   .secenek { font: inherit; font-size: 14.5px; font-weight: 750; cursor: pointer; border: 1px solid var(--eh-cizgi); border-radius: 999px; padding: 5px 14px 5px 5px;
              display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.85); color: var(--renk); white-space: nowrap;
              transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
@@ -272,6 +275,7 @@
           <button type="button" class="secenek turuncu" data-rol="veli"><img class="s-ikon" src="/ortak/simge/giris-veli.webp?v=2" alt="" width="30" height="30">Veli girişi</button>
           <button type="button" class="secenek misafir" data-rol="misafir">Misafir olarak gez</button>
         </span>
+        <a class="s-rehber" href="/videolar/site-rehberi/siteyi-nasil-kullanirim/">▶ Siteyi nasıl kullanırım? <span>(7 dk video)</span></a>
       </div>
       <form class="giris-form" id="giris-form" hidden novalidate>
         <h2 id="gf-baslik"></h2>
@@ -336,9 +340,9 @@
 
   <h2 class="grup-baslik">Son eklenenler</h2>
   <div class="kartlar son">
+    <a class="kart eh-cam mor" href="/videolar/site-rehberi/siteyi-nasil-kullanirim/"><span class="tarih">14 Aralık</span><h3>Siteyi nasıl kullanırım?</h3><p>Öğrenci ve veliler için 7 dakikalık rehber video: giriş, bölümler, LGS Yolculuğu.</p><span class="git">Videoyu izle <span aria-hidden="true">→</span></span></a>
     <a class="kart eh-cam petrol" href="/videolar/zamirler/"><span class="tarih">13 Aralık</span><h3>Zamirler ve İyelik</h3><p>7 derslik yeni video serisi: özne, nesne ve iyelik zamirleri.</p><span class="git">Videoları izle <span aria-hidden="true">→</span></span></a>
     <a class="kart eh-cam yesil" href="/calisma/"><span class="tarih">13 Aralık</span><h3>Dinleme ve Konuşma</h3><p>Alıştırmalara yeni sekmeler: dinle, tekrar et, kendini dene.</p><span class="git">Alıştırmaya git <span aria-hidden="true">→</span></span></a>
-    <a class="kart eh-cam bronz" href="/sinav/"><span class="tarih">6 Aralık</span><h3>2. Yazılı hazırlık sınavları</h3><p>5–8. sınıf, 20 senaryo sınavı; ekranda cevapla, videolu çözümler.</p><span class="git">Sınavlara git <span aria-hidden="true">→</span></span></a>
   </div>
   </div><!-- /genel -->
 
