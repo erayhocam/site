@@ -124,6 +124,11 @@
   /* ---- karşılama: Öğrenci / Veli / Misafir (perde değil: altındaki içerik sayfada durur, Google görür) ---- */
   /* 08.12.2026 (D tasarımı): Google'dan gelen bölümleri hemen görsün diye seçenekler büyük kutu değil, tek satır; dokununca form bu kutuda açılır */
   .karsilama { max-width: 760px; margin: 16px auto 18px; padding: 10px 14px; text-align: left; border-radius: 18px; }
+  /* 14.12.2026: giriş kutusu sayfadan ayrışsın, dikkat çeksin (sıcak krem-şeftali zemin, turuncu kenar ve üst şerit) */
+  .karsilama.eh-cam { background: linear-gradient(160deg, #fff7e8 0%, #ffeedd 55%, #fde3cf 100%); border: 1.5px solid #f2b77e;
+                      box-shadow: 0 10px 28px rgba(196, 84, 31, .16), 0 2px 6px rgba(196, 84, 31, .08); position: relative; overflow: hidden; }
+  .karsilama.eh-cam::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, #f59e0b, #e8692b, #3d8aa6); }
+  .karsilama .secenek.misafir { border-color: #e9b58a; }
   .secenekler { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; font-size: 15px; color: var(--eh-soluk); }
   .secenekler .s-dugmeler { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; }
   .s-rehber { flex-basis: 100%; text-align: center; font-size: 14px; font-weight: 750; color: var(--eh-petrol-koyu); text-decoration: none; }
