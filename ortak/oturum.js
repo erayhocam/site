@@ -89,6 +89,49 @@
     } catch (e) {}
   }
 
+  // ⏱ Sayfada geçen ETKİN süre + sayfanın en fazla nereye kadar kaydırıldığı (araclar/sure_sema.sql → oturum_iz.sure_sn, kaydirma).
+  // Sayım: sayfa ekrandayken ve son 3 dakikada dokunma / kaydırma / tuş / fare hareketi varken (açık bırakılan sayfa sayılmaz).
+  // Gönderim: sayfadan çıkınca, sekme gizlenince, adres (#) değişince ve 5 dakikada bir; süre o sayfanın son açılış kaydına eklenir.
+  // iz() ile aynı kişiler yazmaz (misafir, simülasyon, öğretmen cihazı, LGS deneme kipi, otomasyon).
+  var SURE = { yol: '', ms: 0, kay: 0, son: Date.now(), tik: Date.now() }, BOSTA = 180e3;
+  function sureYol() { return (location.pathname + (location.hash || '').replace(/\?.*$/, '')).slice(0, 160); }
+  function sureSay() {
+    var s = Date.now(), d = s - SURE.tik; SURE.tik = s;
+    if (document.visibilityState === 'visible' && s - SURE.son < BOSTA) SURE.ms += Math.min(Math.max(d, 0), 60e3);
+  }
+  function sureKay() {
+    try {
+      var h = document.documentElement, t = Math.max(h.scrollHeight, document.body ? document.body.scrollHeight : 0);
+      var p = t > 0 ? Math.round(100 * Math.min(1, ((window.scrollY || h.scrollTop || 0) + window.innerHeight) / t)) : 100;
+      if (p > SURE.kay) SURE.kay = p;
+    } catch (e) {}
+  }
+  function sureGonder() {
+    try {
+      sureSay(); sureKay();
+      var sn = Math.round(SURE.ms / 1000), o = oku();
+      if (sn < 2 || !SURE.yol) return;
+      SURE.ms = 0;
+      if (!o || o.gozlem || denemeKipi() || localStorage.getItem('eh-sayma') === '1' || navigator.webdriver) return;
+      fetch(API + 'oturum_sure_kaydet', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: ANON, Authorization: 'Bearer ' + ANON },
+        body: JSON.stringify({ p_token: o.token, p_gorunum: gorunumu(o), p_yol: SURE.yol, p_sn: sn, p_kaydirma: SURE.kay }) }).catch(function () {});
+    } catch (e) {}
+  }
+  function sureBasla() { SURE.yol = sureYol(); SURE.ms = 0; SURE.kay = 0; SURE.son = SURE.tik = Date.now(); sureKay(); }
+  function sureEtkin() {
+    var s = Date.now();
+    if (s - SURE.son >= BOSTA) SURE.tik = s;   // uzun boşluktan dönüş: aradaki süre sayılmaz
+    SURE.son = s;
+  }
+  ['pointerdown', 'keydown', 'wheel', 'touchstart', 'mousemove'].forEach(function (e) { window.addEventListener(e, sureEtkin, { passive: true, capture: true }); });
+  window.addEventListener('scroll', function () { sureEtkin(); sureKay(); }, { passive: true });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') sureGonder();
+    else { SURE.tik = SURE.son = Date.now(); }
+  });
+  window.addEventListener('pagehide', sureGonder);
+  setInterval(function () { sureSay(); if (SURE.ms >= 300e3) sureGonder(); }, 15e3);
+
   // 🙋 Misafir adı ve kimliği (bu tarayıcıda kalıcı). Ad isteğe bağlı; kimlik rastgele (24 hex), kişiyi tanımlamaz.
   // misafirKaydet: Alıştırmalar'daki misafir çalışmasını öğretmen için sunucuya yazar (araclar/misafir_sema.sql). Öğretmen cihazı yazmaz.
   var KAD = 'eh-misafir-ad', KKIM = 'eh-misafir-kimlik';
@@ -164,7 +207,7 @@
     setTimeout(function () { location.href = '/'; }, 1500);
     return bitti;
   }
-  function gorunum(g) { var o = oku(); if (!o) return; var eski = gorunumu(o); o.gorunum = g === 'veli' ? 'veli' : 'ogrenci'; yaz(o); duyur(); if (o.gorunum !== eski) iz('gorunum'); }
+  function gorunum(g) { var o = oku(); if (!o) return; sureGonder(); var eski = gorunumu(o); o.gorunum = g === 'veli' ? 'veli' : 'ogrenci'; yaz(o); duyur(); if (o.gorunum !== eski) iz('gorunum'); }
   function misafir(v) { misafirYaz(v !== false); duyur(); }
 
   // ---------------- görünüm: ad düğmesi, şerit, alt bilgi ----------------
@@ -438,7 +481,7 @@
                       gorunumu: function () { return gorunumu(oku()); }, sinifNo: function () { return sinifNo(oku()); }, ilgi: ilgi, rpc: rpc,
                       misafirAd: misafirAd, misafirAdYaz: misafirAdYaz, misafirKaydet: misafirKaydet, gozlemde: function () { return gozlemde(); } };
   siniflar();
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { hazirla(); ciz(); iz('sayfa'); mesajYokla(); });
-  else { hazirla(); ciz(); iz('sayfa'); mesajYokla(); }
-  window.addEventListener('hashchange', function () { iz('sayfa'); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { hazirla(); ciz(); iz('sayfa'); sureBasla(); mesajYokla(); });
+  else { hazirla(); ciz(); iz('sayfa'); sureBasla(); mesajYokla(); }
+  window.addEventListener('hashchange', function () { sureGonder(); iz('sayfa'); sureBasla(); });
 })();
