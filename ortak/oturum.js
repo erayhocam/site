@@ -130,6 +130,16 @@
     else { SURE.tik = SURE.son = Date.now(); }
   });
   window.addEventListener('pagehide', sureGonder);
+  // 🎬 video izleme (araclar/video_sema.sql): ingilizce.js ölçer, buradan gönderilir (iz() ile aynı kişiler yazmaz)
+  function videoKaydet(v) {
+    try {
+      var o = oku();
+      if (!v || !o || o.gozlem || denemeKipi() || localStorage.getItem('eh-sayma') === '1' || navigator.webdriver) return;
+      fetch(API + 'video_izleme_kaydet', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: ANON, Authorization: 'Bearer ' + ANON },
+        body: JSON.stringify({ p_token: o.token, p_gorunum: gorunumu(o), p_video: v.video, p_yol: (location.pathname || '').slice(0, 160),
+          p_sure: v.sure, p_izlenen: v.izlenen, p_oynatma: v.oynatma, p_son: v.son }) }).catch(function () {});
+    } catch (e) {}
+  }
   setInterval(function () { sureSay(); if (SURE.ms >= 300e3) sureGonder(); }, 15e3);
 
   // 🙋 Misafir adı ve kimliği (bu tarayıcıda kalıcı). Ad isteğe bağlı; kimlik rastgele (24 hex), kişiyi tanımlamaz.
@@ -479,7 +489,8 @@
 
   window.EHOturum = { yenile: duyur, oku: oku, giris: giris, cikis: cikis, gorunum: gorunum, misafir: misafir, misafirMi: misafirMi,
                       gorunumu: function () { return gorunumu(oku()); }, sinifNo: function () { return sinifNo(oku()); }, ilgi: ilgi, rpc: rpc,
-                      misafirAd: misafirAd, misafirAdYaz: misafirAdYaz, misafirKaydet: misafirKaydet, gozlemde: function () { return gozlemde(); } };
+                      misafirAd: misafirAd, misafirAdYaz: misafirAdYaz, misafirKaydet: misafirKaydet, gozlemde: function () { return gozlemde(); },
+                      etkin: sureEtkin, videoKaydet: videoKaydet };   // etkin(): video oynarken süre sayımı durmasın
   siniflar();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { hazirla(); ciz(); iz('sayfa'); sureBasla(); mesajYokla(); });
   else { hazirla(); ciz(); iz('sayfa'); sureBasla(); mesajYokla(); }
