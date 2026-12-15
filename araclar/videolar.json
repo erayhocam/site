@@ -9665,5 +9665,756 @@
     ]
    }
   ]
+ },
+ {
+  "kod": "question-tags",
+  "ad": "'Değil mi?' Soruları (Question Tags: isn't it? don't you? didn't they? won't it?)",
+  "kisa": "'Değil mi?' Soruları",
+  "aciklama": "'Değil mi?' soruları (question tags) beş kısa videoda: nasıl kurulur ve 4 kural (aren't I? dahil), geniş zaman (don't / doesn't), geçmiş zaman (wasn't / didn't), gelecek zaman (won't / aren't) ve 5 soruluk alıştırma. Örnek cümlelerin Türkçesi ekranda.",
+  "liste": "PLTG21jO1Uoew",
+  "konular": [
+   "/ingilizce/5-sinif/personal-life/onay-sorulari-question-tags/",
+   "/ingilizce/5-sinif/family-life/onay-sorulari-arent-you-is-he/",
+   "/ingilizce/6-sinif/classroom-life/onay-sorulari-question-tags/",
+   "/ingilizce/6-sinif/life-in-the-neighbourhood-and-city/gecmis-zamanda-onay-sorulari-wasnt-it-were-there/",
+   "/ingilizce/6-sinif/life-in-the-world-and-culture/gecmis-zamanda-onay-sorulari-didnt-they-did-she/",
+   "/ingilizce/6-sinif/life-in-nature-and-global-problems/gecmis-zaman-onay-sorulari-duzensiz-fiiller/",
+   "/ingilizce/6-sinif/life-in-the-universe-and-future/gelecek-zamanda-onay-sorulari-wont-it-arent-we/"
+  ],
+  "videolar": [
+   {
+    "yt": "EOQ6Cj3A2X4",
+    "tarih": "2026-12-15",
+    "slug": "1-nasil-kurulur",
+    "kisa": "Nasıl kurulur? isn't it? aren't you? aren't I?",
+    "baslik": "'Değil mi?' Soruları 1 (Question Tags): Nasıl Kurulur? isn't it? aren't I?",
+    "sayfa_basligi": "'Değil mi?' Soruları (Question Tags): Nasıl Kurulur? — Video Ders 1",
+    "aciklama": "Cümlenin sonuna eklenen 'değil mi?' sorusu: yardımcı fiil + zamir. Olumlu cümleye olumsuz, olumsuz cümleye olumlu soru; isim yerine zamir; özne I ise aren't I? Sonda mini soru.",
+    "maddeler": [
+     "Your bag is new, isn't it?",
+     "Olumlu cümle → olumsuz soru: She is happy, isn't she?",
+     "Olumsuz cümle → olumlu soru: He isn't playing golf, is he?",
+     "İsim yerine zamir: My mother is cooking, isn't she?",
+     "Özne I → aren't I? I'm late, aren't I?"
+    ],
+    "sure": 126,
+    "bolumler": [
+     [
+      0,
+      "Giriş: Çantan yeni, değil mi?"
+     ],
+     [
+      25,
+      "Formül: yardımcı fiil + zamir"
+     ],
+     [
+      54,
+      "İsim yerine zamir"
+     ],
+     [
+      72,
+      "Özne I → aren't I?"
+     ],
+     [
+      90,
+      "Mini soru"
+     ],
+     [
+      110,
+      "Özet: 4 kural"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "Your sister is a doctor, ___?",
+      "ops": [
+       "is she",
+       "doesn't she",
+       "isn't she"
+      ],
+      "a": 2,
+      "why": "Yardımcı fiil is, cümle olumlu → olumsuz soru; Your sister yerine she → isn't she?"
+     }
+    ],
+    "resim": "question-tags-1-nasil-kurulur",
+    "metin": [
+     [
+      "tr",
+      "Yeni seri: 'DEĞİL Mİ?' SORULARI (Question Tags)"
+     ],
+     [
+      "tr",
+      "İngilizcede: 'değil mi?' soruları"
+     ],
+     [
+      "en",
+      "Question tags."
+     ],
+     [
+      "tr",
+      "Önce sade bir cümle:"
+     ],
+     [
+      "en",
+      "Your bag is new."
+     ],
+     [
+      "tr",
+      "Sonuna değil mi sorusunu ekleyelim:"
+     ],
+     [
+      "en",
+      "Your bag is new, isn't it?"
+     ],
+     [
+      "tr",
+      "'DEĞİL Mİ?' SORUSU = YARDIMCI FİİL + ZAMİR"
+     ],
+     [
+      "tr",
+      "1) olumlu cümle → olumsuz 'değil mi?' sorusu"
+     ],
+     [
+      "en",
+      "She is happy, isn't she?"
+     ],
+     [
+      "tr",
+      "2) olumsuz cümle → olumlu 'değil mi?' sorusu"
+     ],
+     [
+      "en",
+      "He isn't playing golf, is he?"
+     ],
+     [
+      "tr",
+      "Türkçe: hep 'değil mi?' · İngilizce: cümleye göre değişir"
+     ],
+     [
+      "tr",
+      "3) isim → zamir (My mother → she)"
+     ],
+     [
+      "en",
+      "My mother is cooking, isn't she?"
+     ],
+     [
+      "tr",
+      "Çoğul öznelerde de aynı kurallar geçerli:"
+     ],
+     [
+      "en",
+      "You are having fun, aren't you?"
+     ],
+     [
+      "en",
+      "They aren't at home, are they?"
+     ],
+     [
+      "tr",
+      "4) I am … → aren't I?"
+     ],
+     [
+      "en",
+      "I'm late, aren't I?"
+     ],
+     [
+      "en",
+      "I'm your friend, aren't I?"
+     ],
+     [
+      "tr",
+      "I → aren't I? (ezberle)"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "Your sister is a doctor, isn't she?"
+     ],
+     [
+      "tr",
+      "Evet! olumlu cümle → olumsuz 'değil mi?' sorusu · Your sister → she →"
+     ],
+     [
+      "en",
+      "isn't she?"
+     ],
+     [
+      "tr",
+      "Özetle: olumlu → olumsuz · olumsuz → olumlu · isim → zamir · I → aren't I? Sırada: geniş zaman"
+     ]
+    ]
+   },
+   {
+    "yt": "PK_cL0YvC_0",
+    "tarih": "2026-12-15",
+    "slug": "2-genis-zaman",
+    "kisa": "Geniş zaman: don't you? doesn't she?",
+    "baslik": "'Değil mi?' Soruları 2 (Question Tags): Geniş Zaman don't you? doesn't she?",
+    "sayfa_basligi": "Geniş Zamanda 'Değil mi?' Soruları: don't you? doesn't she? — Video Ders 2",
+    "aciklama": "Geniş zamanda yardımcı fiil gizlidir; değil mi sorusunda do / does olarak ortaya çıkar. Fiil -s aldıysa doesn't, olumsuz cümleye do / does. Sonda mini soru.",
+    "maddeler": [
+     "You like football, don't you?",
+     "Fiil -s aldıysa doesn't: Your sister wears glasses, doesn't she?",
+     "Olumsuz cümle → olumlu soru: They don't eat meat, do they?",
+     "He doesn't live here, does he?"
+    ],
+    "sure": 76,
+    "bolumler": [
+     [
+      0,
+      "Giriş: yardımcı fiil görünmüyorsa?"
+     ],
+     [
+      12,
+      "Gizli yardımcı fiil: do / does"
+     ],
+     [
+      35,
+      "Olumsuz cümle → do / does"
+     ],
+     [
+      45,
+      "Mini soru"
+     ],
+     [
+      64,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "Your brother plays the guitar, ___?",
+      "ops": [
+       "doesn't he",
+       "isn't he",
+       "does he"
+      ],
+      "a": 0,
+      "why": "plays (fiil + s) ve cümle olumlu → doesn't he?"
+     }
+    ],
+    "resim": "question-tags-2-genis-zaman",
+    "metin": [
+     [
+      "tr",
+      "Geçen derste değil mi sorularını öğrendik:"
+     ],
+     [
+      "en",
+      "Your bag is new, isn't it?"
+     ],
+     [
+      "tr",
+      "Yardımcı fiil görünmüyorsa?"
+     ],
+     [
+      "en",
+      "You like football."
+     ],
+     [
+      "tr",
+      "geniş zaman → gizli yardımcı fiil: do / does"
+     ],
+     [
+      "en",
+      "You like football, don't you?"
+     ],
+     [
+      "tr",
+      "he / she / it → doesn't"
+     ],
+     [
+      "en",
+      "Your sister wears glasses, doesn't she?"
+     ],
+     [
+      "tr",
+      "İpucu: fiil + s (wears) → doesn't"
+     ],
+     [
+      "en",
+      "doesn't she?"
+     ],
+     [
+      "tr",
+      "olumsuz cümle → olumlu 'değil mi?' sorusu"
+     ],
+     [
+      "en",
+      "They don't eat meat, do they?"
+     ],
+     [
+      "en",
+      "He doesn't live here, does he?"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "Your brother plays the guitar, doesn't he?"
+     ],
+     [
+      "tr",
+      "Evet! plays (+s) · olumlu cümle →"
+     ],
+     [
+      "en",
+      "doesn't he?"
+     ],
+     [
+      "tr",
+      "Özetle: don't / doesn't · do / does + ZAMİR. Sırada: geçmiş zaman"
+     ]
+    ]
+   },
+   {
+    "yt": "7F-332trLtE",
+    "tarih": "2026-12-15",
+    "slug": "3-gecmis-zaman",
+    "kisa": "Geçmiş zaman: wasn't it? didn't they?",
+    "baslik": "'Değil mi?' Soruları 3 (Question Tags): Geçmiş Zaman wasn't it? didn't they?",
+    "sayfa_basligi": "Geçmiş Zamanda 'Değil mi?' Soruları: wasn't it? didn't they? — Video Ders 3",
+    "aciklama": "Geçmiş zamanda iki durum: cümlede was / were varsa onunla (wasn't it?), başka fiil varsa did ile (didn't they?); düzensiz fiillerde de aynı. Sonda mini soru.",
+    "maddeler": [
+     "The festival was amazing, wasn't it?",
+     "They weren't late, were they?",
+     "They visited Rome, didn't they?",
+     "Düzensiz fiil: You went to Antalya, didn't you?",
+     "You didn't swim in the sea, did you?"
+    ],
+    "sure": 76,
+    "bolumler": [
+     [
+      0,
+      "Giriş: iki durum"
+     ],
+     [
+      5,
+      "1) was / were → wasn't / weren't"
+     ],
+     [
+      18,
+      "2) fiil (V2) → didn't / did"
+     ],
+     [
+      44,
+      "Mini soru"
+     ],
+     [
+      62,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "It was spicy, ___?",
+      "ops": [
+       "didn't it",
+       "wasn't it",
+       "was it"
+      ],
+      "a": 1,
+      "why": "Cümlede was var, başka fiil yok; cümle olumlu → wasn't it?"
+     }
+    ],
+    "resim": "question-tags-3-gecmis-zaman",
+    "metin": [
+     [
+      "tr",
+      "Geçmiş zamanda 'değil mi?' soruları: 2 durum"
+     ],
+     [
+      "tr",
+      "1) was / were → wasn't / weren't"
+     ],
+     [
+      "en",
+      "The festival was amazing, wasn't it?"
+     ],
+     [
+      "en",
+      "They weren't late, were they?"
+     ],
+     [
+      "tr",
+      "2) fiil (V2) → didn't / did"
+     ],
+     [
+      "en",
+      "They visited Rome."
+     ],
+     [
+      "tr",
+      "Sonuna değil mi sorusunu ekleyelim:"
+     ],
+     [
+      "en",
+      "They visited Rome, didn't they?"
+     ],
+     [
+      "tr",
+      "düzensiz fiil (went) → yine didn't"
+     ],
+     [
+      "en",
+      "You went to Antalya, didn't you?"
+     ],
+     [
+      "tr",
+      "olumsuz cümle → olumlu 'değil mi?' sorusu"
+     ],
+     [
+      "en",
+      "You didn't swim in the sea, did you?"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "It was spicy, wasn't it?"
+     ],
+     [
+      "tr",
+      "Evet! was · başka fiil yok · olumlu cümle →"
+     ],
+     [
+      "en",
+      "wasn't it?"
+     ],
+     [
+      "tr",
+      "Özetle: was / were → wasn't / weren't · V2 → didn't. Sırada: gelecek zaman"
+     ]
+    ]
+   },
+   {
+    "yt": "259P5JyxqAc",
+    "tarih": "2026-12-15",
+    "slug": "4-gelecek-zaman",
+    "kisa": "Gelecek zaman: won't it? aren't we?",
+    "baslik": "'Değil mi?' Soruları 4 (Question Tags): Gelecek Zaman won't it? aren't we?",
+    "sayfa_basligi": "Gelecek Zamanda 'Değil mi?' Soruları: won't it? aren't we? — Video Ders 4",
+    "aciklama": "will ile kurulan cümleye won't, won't ile kurulana will; be going to kalıbında am / is / are ile (aren't we?, isn't she?). Sonda mini soru.",
+    "maddeler": [
+     "People will use flying cars, won't they?",
+     "The Earth will become warmer, won't it?",
+     "We won't live on Mars, will we?",
+     "We are going to win, aren't we?",
+     "She is going to visit us, isn't she?"
+    ],
+    "sure": 72,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      7,
+      "1) will → won't · won't → will"
+     ],
+     [
+      27,
+      "2) be going to → aren't / isn't"
+     ],
+     [
+      42,
+      "Mini soru"
+     ],
+     [
+      61,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "We are going to travel by train, ___?",
+      "ops": [
+       "aren't we",
+       "won't we",
+       "don't we"
+      ],
+      "a": 0,
+      "why": "be going to kalıbında yardımcı fiil are; cümle olumlu → aren't we?"
+     }
+    ],
+    "resim": "question-tags-4-gelecek-zaman",
+    "metin": [
+     [
+      "tr",
+      "Gelecek zamanda 'değil mi?' soruları"
+     ],
+     [
+      "en",
+      "People will use flying cars."
+     ],
+     [
+      "tr",
+      "1) will → won't"
+     ],
+     [
+      "en",
+      "People will use flying cars, won't they?"
+     ],
+     [
+      "en",
+      "The Earth will become warmer, won't it?"
+     ],
+     [
+      "tr",
+      "won't → will"
+     ],
+     [
+      "en",
+      "We won't live on Mars, will we?"
+     ],
+     [
+      "tr",
+      "2) be going to → am / is / are → aren't / isn't"
+     ],
+     [
+      "en",
+      "We are going to win, aren't we?"
+     ],
+     [
+      "en",
+      "She is going to visit us, isn't she?"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "We are going to travel by train, aren't we?"
+     ],
+     [
+      "tr",
+      "Evet! are going to · olumlu cümle →"
+     ],
+     [
+      "en",
+      "aren't we?"
+     ],
+     [
+      "tr",
+      "Özetle: will → won't · won't → will · are going to → aren't. Sırada: alıştırma!"
+     ]
+    ]
+   },
+   {
+    "yt": "jZES28ohfww",
+    "tarih": "2026-12-15",
+    "slug": "5-alistirma",
+    "kisa": "Alıştırma ve çözüm (5 soru)",
+    "baslik": "'Değil mi?' Soruları 5 (Question Tags): Alıştırma ve Çözüm",
+    "sayfa_basligi": "'Değil mi?' Soruları (Question Tags) Alıştırma ve Çözüm — Video Ders 5",
+    "aciklama": "Dört zamanı karıştıran 5 soru: her soruda 3 saniye düşün, sonra cevap ve kısa gerekçe.",
+    "maddeler": [
+     "They don't eat meat, do they?",
+     "Your mother is reading a book, isn't she?",
+     "Your friends came to the party, didn't they?",
+     "You won't forget, will you?",
+     "The weather wasn't cold, was it?"
+    ],
+    "sure": 104,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      15,
+      "1. soru"
+     ],
+     [
+      30,
+      "2. soru"
+     ],
+     [
+      46,
+      "3. soru"
+     ],
+     [
+      61,
+      "4. soru"
+     ],
+     [
+      75,
+      "5. soru"
+     ],
+     [
+      90,
+      "Cevaplar"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "They don't eat meat, ___?",
+      "ops": [
+       "don't they",
+       "do they",
+       "are they"
+      ],
+      "a": 1,
+      "why": "olumsuz cümle → olumlu 'değil mi?' sorusu →"
+     },
+     {
+      "q": "Your mother is reading a book, ___?",
+      "ops": [
+       "doesn't she",
+       "is she",
+       "isn't she"
+      ],
+      "a": 2,
+      "why": "is reading · olumlu · Your mother → she →"
+     },
+     {
+      "q": "Your friends came to the party, ___?",
+      "ops": [
+       "didn't they",
+       "weren't they",
+       "don't they"
+      ],
+      "a": 0,
+      "why": "came (V2) · olumlu · Your friends → they →"
+     },
+     {
+      "q": "You won't forget, ___?",
+      "ops": [
+       "won't you",
+       "do you",
+       "will you"
+      ],
+      "a": 2,
+      "why": "won't · olumsuz cümle → olumlu 'değil mi?' sorusu →"
+     },
+     {
+      "q": "The weather wasn't cold, ___?",
+      "ops": [
+       "wasn't it",
+       "was it",
+       "didn't it"
+      ],
+      "a": 1,
+      "why": "wasn't · başka fiil yok · olumsuz cümle →"
+     }
+    ],
+    "resim": "question-tags-5-alistirma",
+    "metin": [
+     [
+      "tr",
+      "Bu seride değil mi sorularını dört zamanda öğrendik:"
+     ],
+     [
+      "en",
+      "isn't it? don't you? didn't they? won't it?"
+     ],
+     [
+      "tr",
+      "Şimdi sıra alıştırmada!"
+     ],
+     [
+      "tr",
+      "Beş soru var. Her soruda üç saniyen olacak; istersen videoyu durdurup düşün!"
+     ],
+     [
+      "tr",
+      "Birinci soru!"
+     ],
+     [
+      "en",
+      "They don't eat meat, do they?"
+     ],
+     [
+      "tr",
+      "olumsuz cümle → olumlu 'değil mi?' sorusu →"
+     ],
+     [
+      "en",
+      "do they?"
+     ],
+     [
+      "tr",
+      "İkinci soru!"
+     ],
+     [
+      "en",
+      "Your mother is reading a book, isn't she?"
+     ],
+     [
+      "tr",
+      "is reading · olumlu · Your mother → she →"
+     ],
+     [
+      "en",
+      "isn't she"
+     ],
+     [
+      "tr",
+      "Üçüncü soru!"
+     ],
+     [
+      "en",
+      "Your friends came to the party, didn't they?"
+     ],
+     [
+      "tr",
+      "came (V2) · olumlu · Your friends → they →"
+     ],
+     [
+      "en",
+      "didn't they?"
+     ],
+     [
+      "tr",
+      "Dördüncü soru!"
+     ],
+     [
+      "en",
+      "You won't forget, will you?"
+     ],
+     [
+      "tr",
+      "won't · olumsuz cümle → olumlu 'değil mi?' sorusu →"
+     ],
+     [
+      "en",
+      "will you?"
+     ],
+     [
+      "tr",
+      "Beşinci soru!"
+     ],
+     [
+      "en",
+      "The weather wasn't cold, was it?"
+     ],
+     [
+      "tr",
+      "wasn't · başka fiil yok · olumsuz cümle →"
+     ],
+     [
+      "en",
+      "was it?"
+     ],
+     [
+      "tr",
+      "Kaç doğru yaptın? Yanlışın varsa o dersi bir kez daha izle."
+     ],
+     [
+      "tr",
+      "Değil mi soruları serisi burada bitti. Bir sonraki seride görüşmek üzere!"
+     ]
+    ]
+   }
+  ]
  }
 ]
