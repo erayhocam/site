@@ -633,7 +633,7 @@
   // ---------- ziyaretler (görünmeyen sayaç) ----------
   var SAYFA_AD = [[/^\/$/, 'Ana sayfa'], [/^\/veli\/?$/, 'Veli Portalı'], [/^\/sinav\/odev/, 'Ödev Gönder'], [/^\/sinav\/?(#\/?)?$/, 'Sınava Hazırlık · giriş'],
     [/^\/sinav\/#\/sinav\//, 'Sınava Hazırlık · deneme'], [/^\/sinav\//, 'Sınava Hazırlık'], [/^\/ingilizce\/?$/, 'Konu Anlatımları · ana liste'], [/^\/ingilizce\/\d-sinif\/?$/, 'Konu Anlatımları · sınıf'], [/^\/ingilizce\/\d-sinif\/[^/]+\/?$/, 'Konu Anlatımları · tema (kelime listesi)'], [/^\/ingilizce\//, 'Konu Anlatımları · dil bilgisi konusu'], [/^\/calisma\/?(#\/?)?$/, 'Alıştırmalar · giriş'],
-    [/^\/lgs/, '🧭 LGS Yolculuğu'], [/^\/kelimeler/, 'Kelime Listeleri'], [/^\/calisma\/#\/ilerleme/, 'Alıştırmalar · çalışma takibi (ilerleme)'], [/^\/calisma\/#\/tekrar/, 'Alıştırmalar · kelime tekrarı'],
+    [/^\/lgs/, '🧭 LGS Yolculuğu'], [/^\/kelimeler/, 'Kelime Listeleri'], [/^\/videolar\/?$/, '🎬 Videolar · ana liste'], [/^\/videolar\/yazili-hazirlik/, '🎬 Yazılı hazırlık videosu'], [/^\/videolar\//, '🎬 Ders videosu'], [/^\/#karsilama/, 'Ana sayfa'], [/^\/calisma\/#\/ilerleme/, 'Alıştırmalar · çalışma takibi (ilerleme)'], [/^\/calisma\/#\/tekrar/, 'Alıştırmalar · kelime tekrarı'],
     [/^\/calisma\/#\/s/, 'Alıştırmalar · sınıf/tema seçimi'], [/^\/calisma\/#\/t\/[^/]+\/(oyun|kagit|gramer)$/, 'Alıştırmalar · tema sekmesi'],
     [/^\/calisma\/#\/t\/[^/]+\/ks\//, 'Çalışma kâğıdı'], [/^\/calisma\/#\/t\/[^/]+\/g\//, 'Dil bilgisi (eski bağlantı)'], [/^\/calisma\/#\/t\/[^/]+\/k\//, 'Kelime çalışması'],
     [/^\/calisma\/#\/t\//, 'Alıştırmalar · tema'], [/^\/calisma/, 'Alıştırmalar']];
@@ -1060,16 +1060,18 @@
     analiz: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
     lgs: '<circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z"/>',
     son: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    sitede: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
     ziyaret: '<path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/>',
     gozlem: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
     mesaj: '<path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/>'
   };
   function svg(ad) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SVG[ad] + '</svg>'; }
-  var BOLUMLER = [['/alistirma', 'alistirma', 'Alıştırmalar'], ['/veli', 'veli', 'Veli girişleri'], ['/analiz', 'analiz', 'Sınav analizi'], ['/lgs', 'lgs', 'LGS Yolculuğu'], ['/mesaj', 'mesaj', 'Mesajlar'], ['/gozlem', 'gozlem', 'Gözünden gör']];
+  var BOLUMLER = [['/sitede', 'sitede', 'Bugün sitede'], ['/alistirma', 'alistirma', 'Alıştırmalar'], ['/veli', 'veli', 'Veli girişleri'], ['/analiz', 'analiz', 'Sınav analizi'], ['/lgs', 'lgs', 'LGS Yolculuğu'], ['/mesaj', 'mesaj', 'Mesajlar'], ['/gozlem', 'gozlem', 'Gözünden gör']];
   var AYRINTILAR = [['/son', 'son', 'Son etkinlikler'], ['/ziyaret', 'ziyaret', 'Ziyaretler']];
   function bolumAc(r) {   // bölüme her girişte taze veri (ayrıntı ekranından Geri ile dönüşte önbellekteki kullanılır)
     if (r === '/lgs') LGS = null;
     if (r === '/veli') GT_VERI = null;
+    if (r === '/sitede') SD_VERI = null;
     if (r === '/mesaj') { ST = null; MS_SABLON = null; }
     git(r);
   }
@@ -1088,6 +1090,85 @@
     $s.querySelectorAll('[data-bolum]').forEach(function (b) { b.onclick = function () { bolumAc(b.dataset.bolum); }; });
   }
 
+  // ---------- 🟢 Bugün sitede (sunucuda araclar/sitede_sema.sql → ogretmen_sitede) ----------
+  // Şifreyle giren HER kişi: alıştırma yapmasa, LGS'ye girmese de. Kim ne zaman girdi, nerelere baktı, ne kadar kaldı, ne yaptı.
+  var SD = { gun: 1, geri: 0, sinif: 'hepsi', durum: 'hepsi', sira: 'son' }, SD_VERI = null;
+  var SD_ARALIK = [['bugun', 1, 0, 'Bugün'], ['dun', 1, 1, 'Dün'], ['7', 7, 0, 'Son 7 gün'], ['30', 30, 0, 'Son 30 gün']];
+  var SD_DURUM = { calisti: ['yesil', 'Çalıştı'], yarim: ['mavi', 'LGS\'yi yarım bıraktı'], bakti: ['sari', 'Girdi, yalnız baktı'], kisa: ['turuncu', 'Girdi, hemen çıktı'] };
+  function sureYaz(sn) { sn = +sn || 0; return sn < 60 ? (sn ? sn + ' sn' : '') : sn < 3600 ? Math.round(sn / 60) + ' dk' : Math.floor(sn / 3600) + ' sa ' + Math.round((sn % 3600) / 60) + ' dk'; }
+  function sdDurum(k) {
+    if (k.alistirma > 0 || k.lgs_bitti > 0 || k.video_sn >= 60) return 'calisti';
+    if (k.lgs_basladi > 0) return 'yarim';
+    var bolum = (k.bolumler || []).filter(function (b) { return b.yol && b.yol !== '/' && b.yol !== '/#karsilama'; }).length;
+    return bolum >= 2 || k.sure_sn >= 120 ? 'bakti' : 'kisa';
+  }
+  function sitede(degis) {
+    if (degis) Object.keys(degis).forEach(function (k) { SD[k] = degis[k]; });
+    if (!SD_VERI || (degis && 'gun' in degis)) {
+      $app.innerHTML = '<p class="cl-yukleniyor">Yükleniyor…</p>';
+      return rpc('ogretmen_sitede', { p_token: token, p_gun: SD.gun, p_geri: SD.geri }).then(function (d) {
+        if (d === null) return oturumBitti();
+        SD_VERI = d; sitede();
+      }).catch(function () { $app.innerHTML = '<p class="cl-yukleniyor">Yüklenemedi. Sayfayı yenile.</p>'; });
+    }
+    var hepsi = (SD_VERI.kisiler || []).map(function (k) { k.durum = sdDurum(k); return k; });
+    var tekGun = SD.gun === 1;
+    var siniflar = Array.from(new Set(hepsi.map(function (k) { return k.sinif; }).filter(Boolean))).sort();
+    var S = hepsi.filter(function (k) { return SD.sinif === 'hepsi' || k.sinif === SD.sinif; });
+    var say = { calisti: 0, yarim: 0, bakti: 0, kisa: 0 }; S.forEach(function (k) { say[k.durum]++; });
+    var L = S.filter(function (k) { return SD.durum === 'hepsi' || k.durum === SD.durum || (SD.durum === 'bakti' && k.durum === 'yarim'); });
+    L.sort(function (a, b) {
+      if (SD.sira === 'ad') return String(a.ad || a.no).localeCompare(String(b.ad || b.no), 'tr');
+      if (SD.sira === 'sinif') return String(a.sinif || '').localeCompare(String(b.sinif || ''), 'tr') || String(a.ad || '').localeCompare(String(b.ad || ''), 'tr');
+      if (SD.sira === 'sure') return (b.sure_sn || 0) - (a.sure_sn || 0) || (b.sayfa || 0) - (a.sayfa || 0);
+      return String(b.son).localeCompare(String(a.son));
+    });
+    var saat = function (z) { return z ? new Date(z).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) : ''; };
+    var th = function (o, ad) { return '<th' + (o ? ' data-sds="' + o + '"' + (SD.sira === o ? ' style="color:var(--eh-lacivert)"' : '') : '') + '>' + ad + (SD.sira === o ? ' ▾' : '') + '</th>'; };
+    var cip = function (ic, baslik) { return '<span class="og-cip"' + (baslik ? ' title="' + esc(baslik) + '"' : '') + '>' + ic + '</span>'; };
+    var aralikAd = SD_ARALIK.filter(function (a) { return a[1] === SD.gun && a[2] === SD.geri; })[0];
+    var ozet = function (d, n, ad) { return '<div class="eh-cam' + (SD.durum === d ? ' on' : '') + '" data-sdd="' + d + '" style="cursor:pointer' + (SD.durum === d ? ';outline:2px solid var(--eh-lacivert)' : '') + '"><b>' + n + '</b><span>' + ad + '</span></div>'; };
+
+    $app.innerHTML =
+      '<div class="cl-baslik"><h1>🟢 ' + (aralikAd ? aralikAd[3] : '') + ' sitede</h1><p>Okul no + PIN ile giren herkes; alıştırma yapmasa, LGS\'ye girmese de. En son hareket eden en üstte. Satıra dokununca o kişinin gün gün baktığı sayfalar açılır.</p></div>' +
+      '<div class="og-filtre">' + SD_ARALIK.map(function (a) { return '<button data-sdg="' + a[0] + '" class="' + (a[1] === SD.gun && a[2] === SD.geri ? 'on' : '') + '">' + a[3] + '</button>'; }).join('') +
+        ['hepsi'].concat(siniflar).map(function (s) { return '<button data-sdc="' + esc(s) + '" class="' + (SD.sinif === s ? 'on' : '') + '">' + (s === 'hepsi' ? 'Bütün sınıflar' : esc(s)) + '</button>'; }).join('') +
+        '<button id="sd-yenile">↻ Yenile</button></div>' +
+      '<div class="og-ozet">' + ozet('hepsi', S.length, 'kişi girdi') + ozet('calisti', say.calisti, 'çalıştı (alıştırma, LGS, video)') +
+        ozet('bakti', say.bakti + say.yarim, 'girdi, yalnız baktı') + ozet('kisa', say.kisa, 'girdi, hemen çıktı') + '</div>' +
+      '<p class="cl-not" style="margin:8px 4px 0">Giriş yapmadan gezenler (misafirler) kim olduklarını bildirmediği için burada yok; sitenin toplam ziyaret sayısı onları da sayar. ' +
+        'Sayfada geçen süre 16 Aralık 2026 akşamından beri ölçülüyor. "Çalıştı" = alıştırma yaptı, LGS setini bitirdi ya da en az 1 dk video izledi.</p>' +
+      '<div class="og-kutu eh-cam">' + (L.length ? '<table class="og-tablo"><thead><tr>' + th('ad', 'Öğrenci') + th('sinif', 'Sınıf') + th('son', tekGun ? 'Saat' : 'Son giriş') +
+        '<th>Durum</th><th>Ne yaptı, nerelere baktı</th>' + th('sure', 'Süre') + '</tr></thead><tbody>' +
+        L.map(function (k) {
+          var ne = [];
+          if (k.alistirma) ne.push(cip('✏️ <b>' + k.alistirma + '</b> alıştırma' + (k.al_toplam ? ' · ' + k.al_dogru + '/' + k.al_toplam : ''), (k.al_neler || []).join(', ')));
+          if (k.lgs_bitti) ne.push(cip('🧭 LGS seti bitti' + (k.lgs_dogru != null ? ' · <b>' + k.lgs_dogru + '</b> doğru' : '')));
+          else if (k.lgs_basladi) ne.push(cip('🧭 LGS setine başladı'));
+          if (k.video) ne.push(cip('🎬 ' + k.video + ' video' + (k.video_sn ? ' · ' + sureYaz(k.video_sn) : '')));
+          var goru = {};
+          (k.bolumler || []).forEach(function (b) {
+            var a = sayfaAdi(b.yol), x = goru[a] || (goru[a] = { n: 0, sn: 0, yol: b.yol }); x.n += b.n; x.sn += b.sn || 0;
+          });
+          Object.keys(goru).slice(0, 7).forEach(function (a) { var x = goru[a]; ne.push(cip(esc(a) + (x.sn >= 30 ? ' <b>' + sureYaz(x.sn) + '</b>' : x.n > 1 ? ' <b>' + x.n + '</b>' : ''), x.yol)); });
+          var d = SD_DURUM[k.durum], gor = (k.gorunumler || []).length > 1 || (k.gorunumler || [])[0] === 'veli' ? ' ' + (k.gorunumler || []).map(gBadge).join(' ') : '';
+          var zaman = tekGun ? saat(k.ilk || k.son) + (k.ilk && saat(k.ilk) !== saat(k.son) ? '–' + saat(k.son) : '') : tarih(k.son);
+          return '<tr class="tik" data-sdno="' + esc(k.no) + '"><td>' + kisi(k.no, k.ad, '<b>' + esc(k.ad || '—') + '</b> <span class="sol">' + esc(k.no) + '</span>' + gor) + '</td>' +
+            '<td>' + (esc(k.sinif) || '<span class="sol">—</span>') + '</td><td style="white-space:nowrap">' + zaman + '</td>' +
+            '<td><span class="og-d ' + d[0] + '">' + d[1] + '</span></td><td><div class="og-cipler">' + (ne.join('') || '<span class="sol">—</span>') + '</div></td>' +
+            '<td style="white-space:nowrap">' + (sureYaz(k.sure_sn) || '<span class="sol">—</span>') + '</td></tr>';
+        }).join('') + '</tbody></table>'
+        : '<p class="sol" style="padding:10px 12px">Bu sürede ' + (SD.sinif === 'hepsi' ? '' : esc(SD.sinif) + ' sınıfından ') + 'bu durumda giriş yapan yok.</p>') + '</div>';
+    document.getElementById('sd-yenile').onclick = function () { SD_VERI = null; sitede(); };
+    $app.querySelectorAll('button[data-sdg]').forEach(function (b) {
+      b.onclick = function () { var a = SD_ARALIK.filter(function (x) { return x[0] === b.dataset.sdg; })[0]; sitede({ gun: a[1], geri: a[2] }); };
+    });
+    $app.querySelectorAll('button[data-sdc]').forEach(function (b) { b.onclick = function () { sitede({ sinif: b.dataset.sdc }); }; });
+    $app.querySelectorAll('[data-sdd]').forEach(function (b) { b.onclick = function () { sitede({ durum: SD.durum === b.dataset.sdd ? 'hepsi' : b.dataset.sdd }); }; });
+    $app.querySelectorAll('th[data-sds]').forEach(function (h) { h.onclick = function () { sitede({ sira: h.dataset.sds }); }; });
+    $app.querySelectorAll('tr[data-sdno]').forEach(function (t) { t.onclick = function (e) { if (e.target.closest('a,button')) return; git('/veli/' + t.dataset.sdno); }; });
+  }
+
   function panel() {
     var calisan = OGRENCI.filter(function (o) { return o.hafta > 0; }).length, son = OGRENCI.map(function (o) { return o.son; }).filter(Boolean).sort().pop();
     var bugun = new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -1099,6 +1180,7 @@
     var bekle = '<span class="sol">yükleniyor…</span>';
     $app.innerHTML = '<div class="cl-baslik"><h1>Öğretmen paneli</h1><p>' + esc(bugun.charAt(0).toLocaleUpperCase('tr') + bugun.slice(1)) + '</p></div>' +
       '<div class="og-kartlar">' +
+        kart('/sitede', 'sitede', 'mavi', 'Bugün sitede', 'Şifreyle giren herkes, alıştırma yapmasa da: kim ne zaman girdi, nerelere baktı, ne kadar kaldı, çalıştı mı.', bekle) +
         kart('/alistirma', 'alistirma', 'yesil', 'Alıştırma takibi', 'Öğrencilerin kelime etkinlikleri ve çalışma kâğıtları; öğrenci öğrenci sonuçlar, beceri özeti ve misafir çalışmaları.',
           sayi(calisan, 'öğrenci bu hafta çalıştı') + sayi(OGRENCI.reduce(function (s, o) { return s + (o.kayit || 0); }, 0), 'etkinlik') + (son ? '<span class="sol">son: ' + tarih(son) + '</span>' : '')) +
         kart('/veli', 'veli', 'turuncu', 'Veli girişleri', 'Hangi veli ne zaman girdi, sitede nerelere baktı; hiç girmeyen veliler.', bekle) +
@@ -1118,6 +1200,11 @@
     $app.querySelectorAll('[data-bolum]').forEach(function (b) { b.onclick = function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); bolumAc(b.dataset.bolum); }; });
     // kartlardaki canlı sayılar (arka planda; bu arada başka ekrana geçildiyse yazılmaz)
     var yaz = function (id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; };
+    rpc('ogretmen_sitede', { p_token: token, p_gun: 1, p_geri: 0 }).then(function (d) {
+      if (!d) return yaz('st-sitede', '');
+      var k = d.kisiler || [], c = k.filter(function (x) { return sdDurum(x) === 'calisti'; }).length;
+      yaz('st-sitede', sayi(k.length, 'kişi bugün girdi') + sayi(c, 'çalıştı') + sayi(k.length - c, 'yalnız baktı') + (k[0] ? '<span class="sol">son: ' + esc(k[0].ad || k[0].no) + ', ' + tarih(k[0].son) + '</span>' : ''));
+    }).catch(function () { yaz('st-sitede', ''); });
     rpc('ogretmen_giris_takip', { p_token: token, p_gun: 7, p_gorunum: 'veli' }).then(function (d) {
       if (!d) return yaz('st-veli', '');
       var k = d.kisiler || [];
@@ -1631,6 +1718,7 @@
     else if ((m = /^\/ogrenci\/(\w+)$/.exec(r))) ogrenci(m[1]);
     else if ((m = /^\/veli\/(\w+)$/.exec(r))) girisKisi(m[1]);
     else if (r === '/veli') girisTakip();
+    else if (r === '/sitede') sitede();
     else if (r === '/son') sonEtkinlikler();
     else if (r === '/ziyaret') ziyaretler(30);
     else if (r === '/analiz') analiz();

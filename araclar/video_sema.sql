@@ -53,3 +53,4 @@ end $$;
 
 revoke all on function public.video_izleme_kaydet(text, text, text, text, int, int, int, int) from public;
 grant execute on function public.video_izleme_kaydet(text, text, text, text, int, int, int, int) to anon, service_role;
+notify pgrst, 'reload schema';   -- yeni işlevi PostgREST görsün (16.12.2026: unutulunca canlıda 404 döndü)
