@@ -148,7 +148,7 @@
       '</div>' +
       '<div class="og-kutu eh-cam"><table class="og-tablo"><thead><tr><th data-o="ad">Öğrenci</th><th>Sınıf</th><th data-o="son">Son çalışma</th><th>Bu hafta</th><th data-o="kayit">Toplam</th><th data-o="ort">Ort. başarı</th><th>Tema</th><th data-o="pdf" title="Kâğıt üzerinde çalışmak için PDF olarak kaydettiği çalışma kâğıdı sayısı">📄 PDF</th></tr></thead><tbody>' +
       l.map(function (o) {
-        return '<tr class="tik" data-no="' + esc(o.no) + '"><td>' + kisi(o.no, o.ad, '<b>' + esc(o.ad) + '</b> <span class="sol">' + esc(o.no) + '</span>' + msDugme(o.no)) + '</td><td>' + (esc(o.sinif) || '<span class="sol">—</span>') + '</td><td>' + tarih(o.son) + '</td>' +
+        return '<tr class="tik" data-no="' + esc(o.no) + '"><td>' + kisi(o.no, o.ad, '<b>' + esc(o.ad) + '</b> <span class="sol">' + esc(o.no) + '</span>' + msDugme(o.no, o.ad, o.sinif)) + '</td><td>' + (esc(o.sinif) || '<span class="sol">—</span>') + '</td><td>' + tarih(o.son) + '</td>' +
           '<td>' + (o.hafta || '') + '</td><td>' + (o.kayit || '') + '</td><td>' + (o.ort != null ? '%' + o.ort : '') + '</td><td>' + (o.tema_sayisi || '') + '</td><td>' + (o.pdf || '') + '</td></tr>';
       }).join('') + '</tbody></table></div>';
     $app.querySelectorAll('.og-filtre button[data-s]').forEach(function (b) { b.onclick = function () { sinifFiltre = b.dataset.s; liste(); }; });
@@ -368,7 +368,7 @@
         if (isa.length) supheSay++;
         return '<span style="display:inline-flex;align-items:center;gap:6px;margin-right:14px"><span title="' + esc(lgsHafta(s.hafta)) + (s.bos ? ' · ' + s.bos + ' boş' : '') + (s.sure_sn != null ? ' · ' + lgsSure(s.sure_sn) + (doldu ? ' (süre doldu)' : '') : '') + '" style="display:inline-flex;align-items:center;gap:6px"><b>' + s.dogru + '</b>' +
           (s.sure_sn != null ? '<span style="font-size:11.5px;line-height:1;padding:3px 7px;border-radius:999px;' + (doldu ? 'background:#fef3c7;color:#92400e' : 'background:#e8edf5;color:#475569') + '">' + (doldu ? '⏱ ' : '') + lgsDk(s.sure_sn) + '</span>' : '') + '</span>' + lgsIsaretHtml(isa) + '</span>'; }).join('');
-      return '<tr class="tik" data-lgs="' + esc(k.no) + '"' + (k.durum === 'aktif' ? '' : ' style="opacity:.6"') + '><td>' + kisi(k.no, k.ad, '<b>' + esc(k.ad || '—') + '</b> <span class="sol">' + esc(k.no) + '</span>' + (k.no === '9999' ? ' <span class="cl-rozet">🧪 deneme</span>' : msDugme(k.no))) + '</td>' +
+      return '<tr class="tik" data-lgs="' + esc(k.no) + '"' + (k.durum === 'aktif' ? '' : ' style="opacity:.6"') + '><td>' + kisi(k.no, k.ad, '<b>' + esc(k.ad || '—') + '</b> <span class="sol">' + esc(k.no) + '</span>' + (k.no === '9999' ? ' <span class="cl-rozet">🧪 deneme</span>' : msDugme(k.no, k.ad, k.sube))) + '</td>' +
         '<td>' + esc(k.sube || '') + '</td><td style="white-space:nowrap">' + hareket + '</td><td><b>' + k.ogrendi + '</b><span class="sol">/' + KZ.length + '</span></td><td>' + (k.seri ? '🔥 ' + k.seri : '<span class="sol">—</span>') + '</td>' +
         '<td>' + (k.bu_hafta ? LGS_HAFTA[k.bu_hafta] : '<span class="sol">set yok</span>') + '</td><td style="white-space:nowrap">' + (son || '<span class="sol">—</span>') + '</td><td style="white-space:nowrap">' + durum + '</td></tr>';
     }).join('') + '</tbody></table>' : '<p class="sol">Henüz katılan yok. Katılımı açınca öğrenciler kendileri katılır.</p>';
@@ -1015,7 +1015,7 @@
       : '<th>Durum</th><th>En son ne yaptı</th><th>Ne zaman</th><th class="og-gizle-dar">Bitirdiği hafta</th><th class="og-gizle-dar">Seri</th><th class="og-gizle-dar">Siteye son giriş</th>';
     var satirHtml = G.map(function (x) {
       var o = x.o, d = x.d, tik = bolum !== 'lgs' || o.lgs;
-      var ad = '<td>' + kisi(o.no, o.ad, '<b>' + esc(o.ad) + '</b> <span class="sol">' + esc(noSade(o.no)) + '</span>' + msDugme(o.no)) + '</td>';
+      var ad = '<td>' + kisi(o.no, o.ad, '<b>' + esc(o.ad) + '</b> <span class="sol">' + esc(noSade(o.no)) + '</span>' + msDugme(o.no, o.ad, o.sinif)) + '</td>';
       var ic = bolum === 'alistirma' ? '<td>' + stRozet(d) + '</td><td>' + d.ne + '</td><td>' + stZaman(o.cal_son && o.cal_son.zaman) + '</td><td class="og-gizle-dar">' + (o.cal_hafta || '<span class="sol">0</span>') + '</td>' +
           '<td class="og-gizle-dar">' + (o.cal_kayit || '<span class="sol">0</span>') + '</td><td class="og-gizle-dar">' + (o.cal_ort != null ? '%' + o.cal_ort : '') + '</td><td class="og-gizle-dar">' + stZaman(o.giris_son) + '</td>'
         : bolum === 'veli' ? '<td>' + stRozet(d) + '</td><td>' + stZaman(o.veli_son) + '</td><td class="og-gizle-dar">' + stZaman(o.ogr_son) + '</td><td>' + d.ne + '</td><td class="og-gizle-dar">' + (o.giris_gun || '<span class="sol">0</span>') + '</td>'
@@ -1161,13 +1161,86 @@
   // Öğretmen anahtarıyla seçilen öğrencinin 4 saatlik "gözlem" oturumu açılır, site yeni sekmede o öğrenci/velisi olarak açılır.
   // Giriş kaydına (Veli girişleri) yazılmaz; çalışma, LGS, tekrar kayıtları sunucuda geri alınır; ödev gönderilemez.
   var GZ = { sinif: 'hepsi', ara: '' };
-  // 💌 listelerde öğrencinin yanında: mesaj ekranı o öğrenci seçili açılır (satıra tıklamadan önce yakalanır)
-  function msDugme(no) { return '<button type="button" class="og-kucuk og-ms-dugme" data-mesajkisi="' + esc(noSade(no)) + '" title="Mesaj gönder" aria-label="Mesaj gönder">💌</button>'; }
+  // 💌 listelerde öğrencinin yanında: küçük pencerede o öğrenciye mesaj (16.12.2026; satıra tıklamadan önce yakalanır).
+  // Toplu mesaj ve Gönderilenler ayrı: Mesajlar bölümü.
+  function msDugme(no, ad, sinif) { return '<button type="button" class="og-kucuk og-ms-dugme" data-mesajkisi="' + esc(noSade(no)) + '"' + (ad ? ' data-msad="' + esc(ad) + '"' : '') + (sinif ? ' data-mssinif="' + esc(sinif) + '"' : '') + ' title="Mesaj gönder" aria-label="Mesaj gönder">💌</button>'; }
   $app.addEventListener('click', function (e) {
     var mk = e.target.closest && e.target.closest('[data-mesajkisi]');
     if (!mk) return;
-    e.preventDefault(); e.stopPropagation(); MS.kisi = null; git('/mesaj/kisi/' + mk.dataset.mesajkisi);
+    e.preventDefault(); e.stopPropagation(); mpAc(mk.dataset.mesajkisi, mk.dataset.msad, mk.dataset.mssinif);
   }, true);
+  function mpKisiBul(no) {
+    var l = (OGRENCI || []).concat(ST && ST.ogrenciler || []);
+    for (var i = 0; i < l.length; i++) if (noSade(l[i].no) === noSade(no)) return l[i];
+    return null;
+  }
+  var MP = null;
+  function mpYe(ad) {   // yönelme eki: Elvin'e, Sümeyye'ye, Mustafa'ya, Oğuz'a
+    var v = (String(ad).toLocaleLowerCase('tr').match(/[aeıioöuü]/g) || ['e']).pop(), son = /[aeıioöuü]$/.test(String(ad).toLocaleLowerCase('tr'));
+    return ad + "'" + (son ? 'y' : '') + ('aıou'.indexOf(v) >= 0 ? 'a' : 'e');
+  }
+  function mpKapat() { if (!MP) return; document.removeEventListener('keydown', MP.tus); MP.el.remove(); if (MP.odak && MP.odak.focus) try { MP.odak.focus(); } catch (x) {} MP = null; }
+  function mpBilgi(t) {
+    var b = document.createElement('div'); b.className = 'og-mp-bilgi'; b.setAttribute('role', 'status'); b.textContent = t;
+    document.body.appendChild(b); setTimeout(function () { b.classList.add('git'); }, 2600); setTimeout(function () { b.remove(); }, 3200);
+  }
+  function mpAc(no, ad, sinif) {
+    mpKapat();
+    var o = mpKisiBul(no);
+    if (!ad) ad = o && o.ad || (document.querySelector('.cl-baslik h1 span') || {}).textContent || '';
+    if (!sinif && o) sinif = o.sinif || o.sube || '';
+    var kisa = msAd(ad) || 'öğrenci';
+    var el = document.createElement('div'); el.className = 'og-mp-zemin';
+    el.innerHTML = '<div class="og-mp" role="dialog" aria-modal="true" aria-labelledby="mp-baslik">' +
+      '<div class="og-mp-ust">' + foto(no, ad) + '<div class="ad"><b id="mp-baslik">💌 ' + esc(ad || ('No ' + no)) + '</b><span class="sol">' + (sinif ? esc(sinif) + ' · ' : '') + 'No ' + esc(no) + '</span></div>' +
+        '<button type="button" class="og-mp-x" data-mpx aria-label="Kapat">✕</button></div>' +
+      '<div class="og-mp-turler" id="mp-turler"></div><div class="og-mp-hazirlar" id="mp-hazirlar"></div>' +
+      '<textarea id="mp-metin" rows="4" placeholder="' + esc(mpYe(kisa)) + ' mesajınızı yazın…"></textarea>' +
+      '<div class="og-mp-emo">' + ['🌟', '👏', '💪', '📚', '🧭', '🍀', '🙂', TK].map(function (e) { return '<button type="button" data-mpe="' + e + '" aria-label="' + emoAd(e) + '">' + emo(e) + '</button>'; }).join('') + '</div>' +
+      '<div class="og-mp-alt"><a href="' + adres('/mesaj') + '" data-mptoplu class="sol">Toplu mesaj · Gönderilenler</a><span id="mp-sayac-yer"></span>' +
+        '<button type="button" class="og-mp-iptal" data-mpx>Vazgeç</button><button type="button" class="og-gz-ac" id="mp-gonder" disabled>💌 Gönder</button></div></div>';
+    document.body.appendChild(el);
+    MP = { el: el, odak: document.activeElement, tur: null, sekme: 'tebrik', tus: function (e) { if (e.key === 'Escape') mpKapat(); } };
+    document.addEventListener('keydown', MP.tus);
+    fotoDoldur();
+    var $m = el.querySelector('#mp-metin'), $g = el.querySelector('#mp-gonder');
+    var guncelle = function () {
+      var t = $m.value.trim();
+      el.querySelector('#mp-sayac-yer').innerHTML = t.length > MS_SINIR - 150 ? msSayac($m.value).replace('id="ms-sayac"', '') : '';
+      $g.disabled = !t || t.length > MS_SINIR;
+      el.querySelectorAll('[data-mpm]').forEach(function (b) { b.classList.toggle('on', msOnizle(b.dataset.mpm, ad) === $m.value); });
+    };
+    var hazirCiz = function () {
+      var sek = MESAJ_HAZIR.map(function (t) { return [t.tur, t.ad]; });
+      if (MS_SABLON && MS_SABLON.length) sek.push(['kendi', '⭐ Kaydettiklerim']);
+      el.querySelector('#mp-turler').innerHTML = sek.map(function (s) { return '<button type="button" data-mpt="' + s[0] + '" class="' + (MP.sekme === s[0] ? 'on' : '') + '">' + s[1] + '</button>'; }).join('');
+      var liste = MP.sekme === 'kendi' ? (MS_SABLON || []).map(function (x) { return { m: x.metin, tur: '' }; })
+        : (MESAJ_HAZIR.filter(function (t) { return t.tur === MP.sekme; })[0] || { m: [] }).m.map(function (m) { return { m: m, tur: MP.sekme }; });
+      el.querySelector('#mp-hazirlar').innerHTML = liste.map(function (x) { return '<button type="button" class="og-ms-hazir" data-mpm="' + esc(x.m) + '" data-mptur="' + x.tur + '">' + emo(msOnizle(x.m, ad)) + '</button>'; }).join('');
+      el.querySelectorAll('[data-mpt]').forEach(function (b) { b.onclick = function () { MP.sekme = b.dataset.mpt; hazirCiz(); }; });
+      el.querySelectorAll('[data-mpm]').forEach(function (b) { b.onclick = function () { $m.value = msOnizle(b.dataset.mpm, ad); MP.tur = b.dataset.mptur || null; guncelle(); $m.focus(); }; });
+      guncelle();
+    };
+    hazirCiz();
+    if (MS_SABLON === null) rpc('ogretmen_sablonlar', { p_token: token }).then(function (r) { if (r) { MS_SABLON = r; if (MP && MP.el === el) hazirCiz(); } }).catch(function () {});
+    $m.oninput = function () { MP.tur = null; guncelle(); };
+    el.querySelectorAll('[data-mpe]').forEach(function (b) { b.onclick = function () {
+      var s = b.dataset.mpe, p = $m.selectionStart == null ? $m.value.length : $m.selectionStart, q = $m.selectionEnd == null ? p : $m.selectionEnd;
+      $m.value = $m.value.slice(0, p) + s + $m.value.slice(q); $m.focus(); $m.setSelectionRange(p + s.length, p + s.length); guncelle(); }; });
+    el.querySelectorAll('[data-mpx]').forEach(function (b) { b.onclick = mpKapat; });
+    el.querySelector('[data-mptoplu]').onclick = function (e) { e.preventDefault(); mpKapat(); MS.kisi = null; git('/mesaj'); };
+    el.addEventListener('mousedown', function (e) { if (e.target === el && !$m.value.trim()) mpKapat(); });   // boşken dışına tıklayınca kapanır
+    $g.onclick = function () {
+      var t = $m.value.trim(); if (!t || t.length > MS_SINIR) return;
+      $g.disabled = true; $g.textContent = 'Gönderiliyor…';
+      rpc('ogretmen_mesaj_gonder', { p_token: token, p_nolar: [no], p_metin: t, p_tur: MP.tur }).then(function (n) {
+        if (n === null) { mpKapat(); return oturumBitti(); }
+        if (!n) throw 0;
+        MS_GIDEN = null; mpKapat(); mpBilgi('✓ ' + mpYe(kisa) + ' mesaj gönderildi');
+      }).catch(function () { if (MP && MP.el === el) { $g.disabled = false; $g.textContent = '💌 Gönder'; } alert('Gönderilemedi. Bağlantınızı kontrol edip yeniden deneyin.'); });
+    };
+    setTimeout(function () { $m.focus(); }, 30);
+  }
   function gozlemDugmeleri(no) {
     return '<div class="og-filtre og-gozlem-dugme"><button type="button" data-mesajkisi="' + esc(noSade(no)) + '">💌 Mesaj gönder</button><button type="button" data-gozlem="veli" data-no="' + esc(no) + '">👨‍👩‍👧 Veli gözünden gör ↗</button>' +
       '<button type="button" data-gozlem="ogrenci" data-no="' + esc(no) + '">🎒 Öğrenci gözünden gör ↗</button></div>';
