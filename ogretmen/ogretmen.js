@@ -1564,7 +1564,11 @@
     if (MS.gs && siniflar.indexOf(MS.gs) < 0) MS.gs = null;
     var T = MS_GIDEN.filter(function (m) { return !MS.gs || (m.sinif || '?') === MS.gs; });
     var CV = T.filter(function (m) { return m.cevap; }), OKM = T.filter(function (m) { return !m.okundu; });
-    var cvYeni = CV.filter(function (m) { return m.cevap_yeni; }).length, cvBekle = CV.filter(function (m) { return !m.hoca_tepki; }).length;
+    // Cevaptan SONRA aynı öğrenciye yeni mesaj gönderildiyse o da karşılık sayılır (emoji şart değil).
+    var sonMesaj = {}; MS_GIDEN.forEach(function (m) { var t = Date.parse(m.gonderildi) || 0; if (!sonMesaj[m.no] || t > sonMesaj[m.no]) sonMesaj[m.no] = t; });
+    var sonraYazdi = function (m) { return (sonMesaj[m.no] || 0) > (Date.parse(m.cevap_zaman) || Infinity); };
+    var karsilik = function (m) { return !!m.hoca_tepki || sonraYazdi(m); };
+    var cvYeni = CV.filter(function (m) { return m.cevap_yeni; }).length, cvBekle = CV.filter(function (m) { return !karsilik(m); }).length;
     var okmKisi = {}; OKM.forEach(function (m) { (okmKisi[m.no] = okmKisi[m.no] || []).push(m); });
     // aynı anda gönderilenler bir grup (sunucuda aynı işlemde: aynı zaman damgası)
     var gruplar = [], g = {};
@@ -1580,7 +1584,7 @@
         '<p class="og-ms-cevap-metin">✏️ ' + emo(m.cevap) + '</p>' +
         '<div class="og-ms-htepki" data-mshid="' + m.id + '"><span>Emojiyle karşılık ver:</span>' + MS_HOCA_TEPKI.map(function (t) {
           return '<button type="button" data-msht="' + t + '" class="' + (m.hoca_tepki === t ? 'on' : '') + '" aria-label="' + emoAd(t) + '">' + emo(t) + '</button>'; }).join('') +
-        '<em>' + (m.hoca_tepki ? (m.hoca_tepki_goruldu ? '✓ gördü' : 'iletildi, henüz görmedi') : '') + '</em></div>' +
+        '<em>' + (m.hoca_tepki ? (m.hoca_tepki_goruldu ? '✓ gördü' : 'iletildi, henüz görmedi') : (sonraYazdi(m) ? '✓ ardından ona yeni mesaj gönderdiniz' : '')) + '</em></div>' +
         '<div class="og-filtre" style="margin-top:6px"><button type="button" data-mesajkisi="' + esc(m.no) + '">💌 Ona yeni mesaj</button>' +
         '<button type="button" data-mscvsil="' + m.id + '">🗑 Cevabı sil</button></div></div>';
     };
@@ -1592,10 +1596,10 @@
     if (gv === 'cevap') {
       var yeniSira = function (x, y) { return String(y.cevap_zaman).localeCompare(String(x.cevap_zaman)); };
       var Y = CV.filter(function (m) { return m.cevap_yeni; }).sort(yeniSira);
-      var B = CV.filter(function (m) { return !m.cevap_yeni && !m.hoca_tepki; }).sort(yeniSira);
-      var V = CV.filter(function (m) { return !m.cevap_yeni && m.hoca_tepki; }).sort(yeniSira);
+      var B = CV.filter(function (m) { return !m.cevap_yeni && !karsilik(m); }).sort(yeniSira);
+      var V = CV.filter(function (m) { return !m.cevap_yeni && karsilik(m); }).sort(yeniSira);
       html = CV.length ? bolum('🔴 Yeni cevaplar', 'bu ekranı açınca görüldü sayılır', Y, cevapKart) +
-          bolum('⏳ Karşılık vermedikleriniz', 'bir emojiye dokunmanız yeter', B, cevapKart) +
+          bolum('⏳ Karşılık vermedikleriniz', 'bir emojiye dokunmanız ya da ona yeni mesaj göndermeniz yeter', B, cevapKart) +
           (V.length ? '<details class="og-ms-katla"' + (Y.length || B.length ? '' : ' open') + '><summary>✅ Karşılık verdikleriniz <span class="og-d gri">' + V.length + '</span></summary><div class="og-ms-cevaplar">' + V.sort(yeniSira).map(cevapKart).join('') + '</div></details>' : '')
         : '<div class="cl-panel eh-cam" style="margin-top:14px">Henüz cevap yazan öğrenci yok.</div>';
     } else if (gv === 'okunmadi') {
