@@ -502,18 +502,33 @@
       var t = K.t, kaynak = sadece && sadece.length ? sadece : K.kelimeler;
       var sorular = karistir(kaynak).slice(0, Math.min(SORU_SAYISI, kaynak.length));
       var i = 0, dogru = 0, yanlislar = [], bas = Date.now();
-      var norm = function (s) { return String(s).toLowerCase().replace(/[’`]/g, "'").replace(/\(.*?\)/g, '').replace(/[.!?,;:]+/g, '').replace(/\s+/g, ' ').trim(); };
+      // "How often …?" → "how often": üç nokta (…), ok (→), tire (– — -) ve noktalama yazılmaz; Türkçe/aksanlı harf (Türkiye, café,
+      // İstanbul) düz harfle de kabul. Öğrenci klavyeden yazamayacağı işarete takılmasın (17.12.2026: 6.1 "How often" hatalı sayılıyordu).
+      var norm = function (s) {
+        return String(s).replace(/İ/g, 'i').replace(/ı/g, 'i').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+          .replace(/[’‘`´]/g, "'").replace(/\(.*?\)/g, '').replace(/…|\.\.\./g, ' ').replace(/[→—–-]/g, ' ')
+          .replace(/[.!?,;:"“”]+/g, '').replace(/\s+/g, ' ').trim();
+      };
       var tanimsiz = function (s) { return norm(s).replace(/^(a|an|the|to) /, ''); };   // "a library" ↔ "library", "to run" ↔ "run"
+      var varyant = function (s) {   // "don't" = "do not" = "dont"
+        var n = tanimsiz(s), v = {};
+        [n, gAc(n, false), gAc(n, true)].forEach(function (x) { v[x] = 1; v[x.replace(/'/g, '')] = 1; });
+        return v;
+      };
       function kabul(w, girdi) {
-        var g = tanimsiz(girdi);
-        return w[0].split('/').concat([w[0]]).some(function (x) { return tanimsiz(x) === g; });
+        var g = Object.keys(varyant(girdi));
+        return w[0].split('/').concat([w[0]]).some(function (x) { var v = varyant(x); return g.some(function (y) { return v[y]; }); });
+      }
+      function ipucu(e) {   // ilk seçeneğin harf sayısı (boşluk, işaret sayılmaz); birden çok kelimeyse kelime sayısı da
+        var k = norm(e.split('/')[0]).split(' ').filter(Boolean), h = k.join('').replace(/[^a-z]/g, '').length;
+        return (k.length > 1 ? k.length + ' kelime · ' : '') + h + ' harf';
       }
       function soru() {
         if (i >= sorular.length) return sonucGoster(kod, ki, 'yaz', K, dogru, sorular.length, yanlislar, (Date.now() - bas) / 1000);
         var w = sorular[i], ilk = w[0].trim()[0] || '';
         $app.querySelector('.cl-oyun').innerHTML = ilerlemeCubugu(i, sorular.length, dogru) +
           '<div class="cl-soru"><div class="yonerge">İngilizcesini yaz</div><div class="metin">' + esc(ipucusuz(w[1], w[0])) + '</div>' +
-          '<div class="yonerge" style="margin-top:8px">İpucu: “' + esc(ilk) + '” ile başlıyor · ' + w[0].replace(/\(.*?\)/g, '').replace(/\s+/g, ' ').trim().length + ' harf</div></div>' +
+          '<div class="yonerge" style="margin-top:8px">İpucu: “' + esc(ilk) + '” ile başlıyor · ' + ipucu(w[0]) + '</div></div>' +
           '<form class="cl-yaz" id="yaz-f" autocomplete="off"><input id="yaz-i" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Cevabın">' +
           '<button class="cl-dugme" type="submit">Kontrol</button></form><div class="cl-cevap" id="yaz-c"></div>' +
           '<div class="cl-dugmeler" style="justify-content:center"><button class="cl-dugme ikincil kucuk" id="yaz-bil">Bilmiyorum, göster</button></div>';
