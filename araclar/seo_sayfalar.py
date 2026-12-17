@@ -605,7 +605,7 @@ def tema_govde(t, K, G, kyollar, onceki, sonraki):
             if f'{kod}/{x["id"]}' in pdfler:
                 dosya = re.sub(r'\s+', " ", re.sub(r'[\/:*?"<>|]+', " ", f'Eray Hocam - {t["sinif"]}. Sınıf {t["title"]} - {x["baslik"]}'
                                                    + (f' - {x["ad"]}' if x.get("ad") else "")))[:150].strip() + ".pdf"
-                pdf = (f'<a class="ig-ks-pdf" href="/calisma/pdf/{kod}/{e(x["id"])}.pdf?v=6" download="{e(dosya)}" '
+                pdf = (f'<a class="ig-ks-pdf" href="/calisma/pdf/{kod}/{e(x["id"])}.pdf" download="{e(dosya)}" '
                        f'aria-label="{e(x.get("ad") or x["baslik"])} — PDF indir">📄 PDF</a>')
             p.append(f'<div class="ig-konu ig-ks eh-cam"><a class="ig-ks-ana" href="/calisma/#/t/{kod}/ks/{e(x["id"])}"><span style="font-size:22px">📝</span>'
                      + (f'<span><small class="ig-etiket">{e(x.get("etiket") or x["baslik"])}</small><strong>{e(x["ad"])}</strong>'
@@ -638,9 +638,9 @@ def kelime_ozet(t, K):
 
 
 def pdf_bag(t, metin="📄 PDF"):
-    """Kelime listesinin hazır PDF'ine indirme bağlantısı (?v= içerik özeti: liste değişince yeni dosya)."""
+    """Kelime listesinin hazır PDF'ine indirme bağlantısı (?v= yok: PDF no-cache verilir, ek Google'da kopya sayılıyordu)."""
     ad = f'Eray Hocam - {t["sinif"]}. Sınıf {baslik_harf(t["title"])} Kelimeleri.pdf'
-    return (f'<a class="ig-ks-pdf" href="/kelimeler/pdf/{kelime_pdf_ad(t)}.pdf?v={t["_kozet"]}" download="{e(ad)}" '
+    return (f'<a class="ig-ks-pdf" href="/kelimeler/pdf/{kelime_pdf_ad(t)}.pdf" download="{e(ad)}" '
             f'aria-label="{e(baslik_harf(t["title"]))} kelimeleri — PDF indir">{metin}</a>')
 
 
@@ -798,7 +798,7 @@ def kelime_govde(t, K, onceki, sonraki, konu_yol):
              f'<h1>{e(ad)} Kelimeleri <small>({e(t["titleTr"])})</small></h1>'
              f'<p class="kl-ozet">{kelime_say} kelime ve kalıp, Türkçe anlamlarıyla; konularına göre {len(K)} grup. 🔊 düğmesine basarak okunuşunu dinleyebilirsin.</p>'
              '<div class="cl-dugmeler">'
-             f'<a class="cl-dugme petrol kucuk" href="/kelimeler/pdf/{kelime_pdf_ad(t)}.pdf?v={t["_kozet"]}" download="{e(pdf_ad)}">📄 PDF olarak kaydet</a>'
+             f'<a class="cl-dugme petrol kucuk" href="/kelimeler/pdf/{kelime_pdf_ad(t)}.pdf" download="{e(pdf_ad)}">📄 PDF olarak kaydet</a>'
              '<button class="cl-dugme ikincil kucuk" type="button" data-yazdir>🖨 Yazdır</button>'
              + dugme(f"/calisma/#/t/{kod}/kelime", "🔤 Kelime alıştırmaları", "ikincil kucuk")
              + dugme(konu_yol, "📘 Konu anlatımı", "ikincil kucuk")
