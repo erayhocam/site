@@ -10416,5 +10416,1084 @@
     ]
    }
   ]
+ },
+ {
+  "kod": "soru-kelimeleri",
+  "ad": "Soru Kelimeleri (Wh- Questions: What? Where? When? Who? Why? How? Which?)",
+  "kisa": "Soru Kelimeleri",
+  "aciklama": "Soru kelimeleri altı kısa videoda: hangi soru kelimesi neyi sorar, soru cümlesi nasıl kurulur (soru kelimesi + yardımcı fiil + özne + fiil), iki kelimelik sorular (What time? How old? How often?), Which ve Who (Who + fiil?), What is she like? / What does she look like? ve 5 soruluk alıştırma. Örnek cümlelerin Türkçesi ekranda.",
+  "liste": "PLJr9yf_RoR8s",
+  "konular": [
+   "/ingilizce/5-sinif/school-life/soru-kelimeleri-who-what-where/",
+   "/ingilizce/5-sinif/life-in-nature/nerede-where/",
+   "/ingilizce/5-sinif/classroom-life/saat-sorma-ve-soyleme/",
+   "/ingilizce/5-sinif/personal-life/dis-gorunus-look-like-have-got/",
+   "/ingilizce/6-sinif/school-life/soru-kelimeleri/",
+   "/ingilizce/6-sinif/family-life/hangisi-which/",
+   "/ingilizce/7-sinif/appearance-and-personality/dis-gorunus-mu-kisilik-mi-look-like-be-like/",
+   "/ingilizce/7-sinif/biographies/biyografi-sorulari-wh-did/",
+   "/ingilizce/7-sinif/wild-animals/soru-sormak-where-which-what-how/"
+  ],
+  "videolar": [
+   {
+    "yt": "q8W1uSl006g",
+    "tarih": "2026-12-17",
+    "slug": "1-hangisi-neyi-sorar",
+    "kisa": "What? Where? When? Who? Why? How?",
+    "baslik": "Soru Kelimeleri 1 (Wh- Questions): What? Where? When? Who? Why? How?",
+    "sayfa_basligi": "İngilizce Soru Kelimeleri: What, Where, When, Who, Why, How — Video Ders 1",
+    "aciklama": "Bilgi isteyen sorular soru kelimesiyle başlar. What → şey, Where → yer, When → zaman, Who → kişi, Why → sebep (Because …), How → nasıl. Sonda mini soru.",
+    "maddeler": [
+     "What is your favourite subject? — Science.",
+     "Where do you live? — I live in Bursa.",
+     "When is your birthday? — It's in May.",
+     "Who is your English teacher? — Mrs. Green.",
+     "Why are you happy? — Because it's my birthday!",
+     "How do you go to school? — By bus."
+    ],
+    "sure": 114,
+    "bolumler": [
+     [
+      0,
+      "Giriş: evet / hayır mı, bilgi mi?"
+     ],
+     [
+      26,
+      "What? → şey"
+     ],
+     [
+      35,
+      "Where? → yer"
+     ],
+     [
+      44,
+      "When? → zaman"
+     ],
+     [
+      52,
+      "Who? → kişi"
+     ],
+     [
+      61,
+      "Why? → sebep"
+     ],
+     [
+      72,
+      "How? → nasıl"
+     ],
+     [
+      81,
+      "Özet"
+     ],
+     [
+      89,
+      "Mini soru"
+     ],
+     [
+      105,
+      "Kapanış"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "___ do you live? — I live in Bursa.",
+      "ops": [
+       "When",
+       "Where",
+       "Who"
+      ],
+      "a": 1,
+      "why": "Cevapta yer var (Bursa) → Where?"
+     }
+    ],
+    "resim": "soru-kelimeleri-1-hangisi-neyi-sorar",
+    "metin": [
+     [
+      "tr",
+      "Yeni seri: SORU KELİMELERİ (Wh- Questions)"
+     ],
+     [
+      "tr",
+      "Evet ya da hayır diye cevap verdiğimiz soruları biliyoruz:"
+     ],
+     [
+      "en",
+      "Do you like pizza?"
+     ],
+     [
+      "en",
+      "Yes, I do."
+     ],
+     [
+      "tr",
+      "Bilgi isteyen soru → SORU KELİMESİ ile başlar"
+     ],
+     [
+      "en",
+      "What do you like?"
+     ],
+     [
+      "en",
+      "I like pizza."
+     ],
+     [
+      "tr",
+      "Bu kelimelerin İngilizce adı:"
+     ],
+     [
+      "en",
+      "Question words."
+     ],
+     [
+      "tr",
+      "What? = Ne? → bir şey"
+     ],
+     [
+      "en",
+      "What?"
+     ],
+     [
+      "en",
+      "What is your favourite subject?"
+     ],
+     [
+      "en",
+      "Science."
+     ],
+     [
+      "tr",
+      "Where? = Nerede? Nereye? → yer"
+     ],
+     [
+      "en",
+      "Where?"
+     ],
+     [
+      "en",
+      "Where do you live?"
+     ],
+     [
+      "en",
+      "I live in Bursa."
+     ],
+     [
+      "tr",
+      "When? = Ne zaman? → zaman"
+     ],
+     [
+      "en",
+      "When?"
+     ],
+     [
+      "en",
+      "When is your birthday?"
+     ],
+     [
+      "en",
+      "It's in May."
+     ],
+     [
+      "tr",
+      "Who? = Kim? → kişi"
+     ],
+     [
+      "en",
+      "Who?"
+     ],
+     [
+      "en",
+      "Who is your English teacher?"
+     ],
+     [
+      "en",
+      "Mrs. Green."
+     ],
+     [
+      "tr",
+      "Why? = Neden? → sebep · cevap: Because …"
+     ],
+     [
+      "en",
+      "Why?"
+     ],
+     [
+      "en",
+      "Why are you happy?"
+     ],
+     [
+      "en",
+      "Because it's my birthday!"
+     ],
+     [
+      "tr",
+      "How? = Nasıl? → yol, durum"
+     ],
+     [
+      "en",
+      "How?"
+     ],
+     [
+      "en",
+      "How do you go to school?"
+     ],
+     [
+      "en",
+      "By bus."
+     ],
+     [
+      "tr",
+      "What → şey · Where → yer · When → zaman · Who → kişi · Why → sebep · How → nasıl"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "Where do you live? I live in Bursa."
+     ],
+     [
+      "tr",
+      "Evet! cevapta yer var (Bursa) →"
+     ],
+     [
+      "en",
+      "Where?"
+     ],
+     [
+      "tr",
+      "Sırada: soru cümlesi nasıl kurulur?"
+     ]
+    ]
+   },
+   {
+    "yt": "pQ6ZNbws61o",
+    "tarih": "2026-12-17",
+    "slug": "2-soru-cumlesi-kurma",
+    "kisa": "Soru cümlesi nasıl kurulur? Where do you live?",
+    "baslik": "Soru Kelimeleri 2 (Wh- Questions): Soru Cümlesi Nasıl Kurulur? Where do you live?",
+    "sayfa_basligi": "İngilizce Soru Cümlesi Nasıl Kurulur? Wh- Questions — Video Ders 2",
+    "aciklama": "Adım adım: You live in Bursa → Do you live in Bursa? → Where do you live? Formül: soru kelimesi + yardımcı fiil + özne + fiil; am/is/are, do/does, did, will/can ile örnekler. Sonda mini soru.",
+    "maddeler": [
+     "SORU KELİMESİ + YARDIMCI FİİL + ÖZNE + FİİL?",
+     "Where is the library? · What are you doing?",
+     "Where does your cousin live? · What do you do at weekends?",
+     "Where did you go last summer?",
+     "What will you do tomorrow? · Where can you find lions?"
+    ],
+    "sure": 109,
+    "bolumler": [
+     [
+      0,
+      "Giriş: düz cümle"
+     ],
+     [
+      8,
+      "Adım adım: Where do you live?"
+     ],
+     [
+      26,
+      "Formül"
+     ],
+     [
+      32,
+      "am / is / are"
+     ],
+     [
+      45,
+      "Geniş zaman: do / does"
+     ],
+     [
+      57,
+      "Geçmiş zaman: did"
+     ],
+     [
+      67,
+      "will, can …"
+     ],
+     [
+      76,
+      "Mini soru"
+     ],
+     [
+      95,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "Where ___ your brother work?",
+      "ops": [
+       "is",
+       "do",
+       "does"
+      ],
+      "a": 2,
+      "why": "Fiil var (work), geniş zaman, your brother = he → does"
+     }
+    ],
+    "resim": "soru-kelimeleri-2-soru-cumlesi-kurma",
+    "metin": [
+     [
+      "tr",
+      "Soru cümlesi nasıl kurulur?"
+     ],
+     [
+      "en",
+      "You live in Bursa."
+     ],
+     [
+      "tr",
+      "1. adım: evet / hayır sorusu → yardımcı fiil öne"
+     ],
+     [
+      "en",
+      "Do you live in Bursa?"
+     ],
+     [
+      "tr",
+      "2. adım: Bursa → yer → en başa Where"
+     ],
+     [
+      "en",
+      "Where do you live?"
+     ],
+     [
+      "tr",
+      "SORU KELİMESİ + YARDIMCI FİİL + ÖZNE + FİİL?"
+     ],
+     [
+      "tr",
+      "Cümlede am / is / are varsa → soru kelimesinden sonra"
+     ],
+     [
+      "en",
+      "am, is, are,"
+     ],
+     [
+      "tr",
+      "varsa, soru kelimesinden hemen sonra gelir:"
+     ],
+     [
+      "en",
+      "Where is the library?"
+     ],
+     [
+      "en",
+      "What are you doing?"
+     ],
+     [
+      "tr",
+      "geniş zaman → do / does"
+     ],
+     [
+      "en",
+      "do, does,"
+     ],
+     [
+      "tr",
+      "özne o ise ikincisi:"
+     ],
+     [
+      "en",
+      "Where does your cousin live?"
+     ],
+     [
+      "en",
+      "What do you do at weekends?"
+     ],
+     [
+      "tr",
+      "geçmiş zaman → did + yalın fiil (went → go)"
+     ],
+     [
+      "en",
+      "did,"
+     ],
+     [
+      "tr",
+      "Yardımcı fiil geçmiş olduğu için ana fiil yalın hâliyle gelir:"
+     ],
+     [
+      "en",
+      "Where did you go last summer?"
+     ],
+     [
+      "tr",
+      "will, can … → aynı düzen"
+     ],
+     [
+      "en",
+      "What will you do tomorrow?"
+     ],
+     [
+      "en",
+      "Where can you find lions?"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "Where does your brother work?"
+     ],
+     [
+      "tr",
+      "Evet! fiil var (work) · geniş zaman · your brother = he →"
+     ],
+     [
+      "en",
+      "Where does your brother work?"
+     ],
+     [
+      "tr",
+      "Özetle: SORU KELİMESİ + YARDIMCI FİİL + ÖZNE + FİİL? Sırada: iki kelimelik sorular"
+     ]
+    ]
+   },
+   {
+    "yt": "_KuYSP7lBfU",
+    "tarih": "2026-12-17",
+    "slug": "3-iki-kelimelik-sorular",
+    "kisa": "What time? How old? How often?",
+    "baslik": "Soru Kelimeleri 3 (Wh- Questions): What time? How old? How often?",
+    "sayfa_basligi": "İki Kelimelik Sorular: What time, What kind of, How old, How many, How often — Video Ders 3",
+    "aciklama": "Soru kelimesi yanına bir kelime alınca daha belirli bilgi sorar: What time → saat, What kind of → tür, How old → yaş, How many / How much → miktar, How often → sıklık. Sonda mini soru.",
+    "maddeler": [
+     "What time is it? — It's three o'clock.",
+     "What kind of music do you like? — I like pop music.",
+     "How old are you? — I'm twelve.",
+     "How many apples do you need? · How much sugar do you need?",
+     "How often do you go swimming? — Twice a week."
+    ],
+    "sure": 80,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      6,
+      "What time? → saat"
+     ],
+     [
+      16,
+      "What kind of? → tür"
+     ],
+     [
+      24,
+      "How old? → yaş"
+     ],
+     [
+      30,
+      "How many / How much? → miktar"
+     ],
+     [
+      40,
+      "How often? → sıklık"
+     ],
+     [
+      46,
+      "Özet"
+     ],
+     [
+      53,
+      "Mini soru"
+     ],
+     [
+      70,
+      "Kapanış"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "___ is your sister? — She is nine.",
+      "ops": [
+       "How old",
+       "What time",
+       "How many"
+      ],
+      "a": 0,
+      "why": "Cevapta yaş var (nine) → How old?"
+     }
+    ],
+    "resim": "soru-kelimeleri-3-iki-kelimelik-sorular",
+    "metin": [
+     [
+      "tr",
+      "İki kelimelik sorular → daha belirli bilgi"
+     ],
+     [
+      "tr",
+      "What time? = Saat kaç? / Saat kaçta? → saat"
+     ],
+     [
+      "en",
+      "What time is it?"
+     ],
+     [
+      "en",
+      "It's three o'clock."
+     ],
+     [
+      "tr",
+      "Bir şeyin saatini de sorabiliriz:"
+     ],
+     [
+      "en",
+      "What time does the English class start?"
+     ],
+     [
+      "tr",
+      "What kind of …? = Ne tür …? → tür"
+     ],
+     [
+      "en",
+      "What kind of music do you like?"
+     ],
+     [
+      "en",
+      "I like pop music."
+     ],
+     [
+      "tr",
+      "How old? = Kaç yaşında? → yaş"
+     ],
+     [
+      "en",
+      "How old are you?"
+     ],
+     [
+      "en",
+      "I'm twelve."
+     ],
+     [
+      "tr",
+      "How many …? → sayılabilen (apples)"
+     ],
+     [
+      "en",
+      "How many apples do you need?"
+     ],
+     [
+      "tr",
+      "How much …? → sayılamayan (sugar)"
+     ],
+     [
+      "en",
+      "How much sugar do you need?"
+     ],
+     [
+      "tr",
+      "How often? = Ne sıklıkla? → sıklık"
+     ],
+     [
+      "en",
+      "How often do you go swimming?"
+     ],
+     [
+      "en",
+      "Twice a week."
+     ],
+     [
+      "tr",
+      "What time → saat · What kind of → tür · How old → yaş · How many / much → miktar · How often → sıklık"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "How old is your sister? She is nine."
+     ],
+     [
+      "tr",
+      "Evet! cevapta yaş var (nine) →"
+     ],
+     [
+      "en",
+      "How old?"
+     ],
+     [
+      "tr",
+      "Sırada: Which? ve Who?"
+     ]
+    ]
+   },
+   {
+    "yt": "OOyvnKPGNXA",
+    "tarih": "2026-12-17",
+    "slug": "4-which-who",
+    "kisa": "Which? ve Who? Who + fiil?",
+    "baslik": "Soru Kelimeleri 4 (Wh- Questions): Which? ve Who? Who + fiil?",
+    "sayfa_basligi": "Which ve Who: Hangisi? Kim? Who + fiil — Video Ders 4",
+    "aciklama": "Which seçenekler arasından seçimi sorar (Which + isim = hangi …?), Who kişiyi sorar. Who işi yapanı sorarsa do / does / did kullanılmaz: Who invented the telephone? Sonda mini soru.",
+    "maddeler": [
+     "Which do you prefer, tea or coffee? — I prefer tea.",
+     "Which bag is yours?",
+     "Who is your best friend?",
+     "Who invented the telephone? — Bell invented the telephone.",
+     "Who wants ice cream?"
+    ],
+    "sure": 80,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      4,
+      "Which? → seçim"
+     ],
+     [
+      21,
+      "Who? → kişi"
+     ],
+     [
+      27,
+      "Who + fiil? (işi yapan)"
+     ],
+     [
+      45,
+      "Mini soru"
+     ],
+     [
+      63,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "___ bag is yours, the red one or the blue one?",
+      "ops": [
+       "Who",
+       "What",
+       "Which"
+      ],
+      "a": 2,
+      "why": "İki seçenek var (red / blue) → Which?"
+     }
+    ],
+    "resim": "soru-kelimeleri-4-which-who",
+    "metin": [
+     [
+      "tr",
+      "Which? ve Who?"
+     ],
+     [
+      "tr",
+      "Which? = Hangisi? Hangi? → seçenekler arasından"
+     ],
+     [
+      "en",
+      "Which?"
+     ],
+     [
+      "en",
+      "Which do you prefer, tea or coffee?"
+     ],
+     [
+      "en",
+      "I prefer tea."
+     ],
+     [
+      "tr",
+      "Which + isim = Hangi …?"
+     ],
+     [
+      "en",
+      "Which bag is yours?"
+     ],
+     [
+      "tr",
+      "Who? = Kim? → kişi"
+     ],
+     [
+      "en",
+      "Who?"
+     ],
+     [
+      "en",
+      "Who is your best friend?"
+     ],
+     [
+      "tr",
+      "KURAL: Who işi yapanı sorarsa → do / does / did YOK · Who + fiil?"
+     ],
+     [
+      "en",
+      "Who invented the telephone?"
+     ],
+     [
+      "en",
+      "Bell invented the telephone."
+     ],
+     [
+      "en",
+      "Who wants ice cream?"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "Which bag is yours, the red one or the blue one?"
+     ],
+     [
+      "tr",
+      "Evet! iki seçenek var (red / blue) →"
+     ],
+     [
+      "en",
+      "Which?"
+     ],
+     [
+      "tr",
+      "Özetle: Which → seçenekler · Who → kişi · Who + fiil? (işi yapan). Sırada: kişiyi tarif eden sorular"
+     ]
+    ]
+   },
+   {
+    "yt": "bwSp_zOcHeo",
+    "tarih": "2026-12-17",
+    "slug": "5-what-like-look-like",
+    "kisa": "What is she like? / What does she look like?",
+    "baslik": "Soru Kelimeleri 5 (Wh- Questions): What is she like? / What does she look like?",
+    "sayfa_basligi": "What is she like? / What does she look like? Kişilik mi Görünüş mü — Video Ders 5",
+    "aciklama": "What does … look like? dış görünüşü (boy, saç, göz), What is … like? kişiliği (huy) sorar. like = gibi; look like'ta do / does, be like'ta am / is / are. Sonda mini soru.",
+    "maddeler": [
+     "What does she look like? — She is tall and she has curly hair.",
+     "What is she like? — She is friendly and funny.",
+     "like = gibi · look like → do / does · be like → am / is / are"
+    ],
+    "sure": 77,
+    "bolumler": [
+     [
+      0,
+      "Giriş: bir kişiyi sormak"
+     ],
+     [
+      6,
+      "Dış görünüş: look like"
+     ],
+     [
+      19,
+      "Kişilik: be like"
+     ],
+     [
+      30,
+      "Fark: do / does mı, am / is / are mı?"
+     ],
+     [
+      45,
+      "Mini soru"
+     ],
+     [
+      66,
+      "Özet"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "___ — He is kind and hardworking.",
+      "ops": [
+       "What is your brother like?",
+       "What does your brother look like?",
+       "How old is your brother?"
+      ],
+      "a": 0,
+      "why": "Cevapta kişilik var (kind, hardworking) → What is your brother like?"
+     }
+    ],
+    "resim": "soru-kelimeleri-5-what-like-look-like",
+    "metin": [
+     [
+      "tr",
+      "Bir kişiyi sormak: 1) dış görünüş · 2) kişilik"
+     ],
+     [
+      "tr",
+      "1) DIŞ GÖRÜNÜŞ → What does … look like?"
+     ],
+     [
+      "en",
+      "What does she look like?"
+     ],
+     [
+      "tr",
+      "Cevapta boy, saç, göz gibi görünüşü anlatırız:"
+     ],
+     [
+      "en",
+      "She is tall and she has curly hair."
+     ],
+     [
+      "tr",
+      "2) KİŞİLİK → What is … like?"
+     ],
+     [
+      "en",
+      "What is she like?"
+     ],
+     [
+      "tr",
+      "Cevapta huyunu anlatırız:"
+     ],
+     [
+      "en",
+      "She is friendly and funny."
+     ],
+     [
+      "tr",
+      "like = gibi · look like → do / does · like → am / is / are"
+     ],
+     [
+      "en",
+      "do, does,"
+     ],
+     [
+      "tr",
+      "gelir; kişilik kalıbında ise"
+     ],
+     [
+      "en",
+      "am, is, are,"
+     ],
+     [
+      "tr",
+      "gelir."
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Bu cevabın sorusu hangisi?"
+     ],
+     [
+      "en",
+      "What is your brother like? He is kind and hardworking."
+     ],
+     [
+      "tr",
+      "Evet! cevapta kişilik var (kind, hardworking) →"
+     ],
+     [
+      "en",
+      "What is your brother like?"
+     ],
+     [
+      "tr",
+      "Özetle: look like → görünüş · be like → kişilik. Sırada: alıştırma!"
+     ]
+    ]
+   },
+   {
+    "yt": "3aMOJmNoPYg",
+    "tarih": "2026-12-17",
+    "slug": "6-alistirma",
+    "kisa": "Alıştırma ve çözüm (5 soru)",
+    "baslik": "Soru Kelimeleri 6 (Wh- Questions): Alıştırma ve Çözüm",
+    "sayfa_basligi": "Soru Kelimeleri (Wh- Questions) Alıştırma ve Çözüm — Video Ders 6",
+    "aciklama": "Seriden 5 soru: soru kelimesi seçme, yardımcı fiil, iki kelimelik soru, Which ve look like. Her soruda 3 saniye düşün, sonra cevap ve kısa gerekçe.",
+    "maddeler": [
+     "When is your birthday? — It's in June.",
+     "Where did you go last summer? — To Antalya.",
+     "How often do you go to the cinema? — Once a month.",
+     "Which do you prefer, football or basketball?",
+     "What does your father look like? — He is tall with short hair."
+    ],
+    "sure": 104,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      17,
+      "1. soru"
+     ],
+     [
+      30,
+      "2. soru"
+     ],
+     [
+      44,
+      "3. soru"
+     ],
+     [
+      58,
+      "4. soru"
+     ],
+     [
+      72,
+      "5. soru"
+     ],
+     [
+      90,
+      "Kapanış"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "___ is your birthday? — It's in June.",
+      "ops": [
+       "Where",
+       "Who",
+       "When"
+      ],
+      "a": 2,
+      "why": "cevapta zaman var (June) →"
+     },
+     {
+      "q": "Where ___ you go last summer? — To Antalya.",
+      "ops": [
+       "did",
+       "do",
+       "are"
+      ],
+      "a": 0,
+      "why": "last summer → geçmiş zaman · go (yalın) →"
+     },
+     {
+      "q": "___ do you go to the cinema? — Once a month.",
+      "ops": [
+       "How many",
+       "How often",
+       "What time"
+      ],
+      "a": 1,
+      "why": "cevapta sıklık var (once a month) →"
+     },
+     {
+      "q": "___ do you prefer, football or basketball?",
+      "ops": [
+       "Which",
+       "Who",
+       "Where"
+      ],
+      "a": 0,
+      "why": "iki seçenek var (football / basketball) →"
+     },
+     {
+      "q": "What does your father look like? — ___",
+      "ops": [
+       "He is funny.",
+       "He is tall with short hair.",
+       "He is forty."
+      ],
+      "a": 1,
+      "why": "look like → görünüş (boy, saç) →"
+     }
+    ],
+    "resim": "soru-kelimeleri-6-alistirma",
+    "metin": [
+     [
+      "tr",
+      "Bu seride soru kelimelerini ve soru cümlesi kurmayı öğrendik:"
+     ],
+     [
+      "en",
+      "What, Where, When, Who, Why, How, Which?"
+     ],
+     [
+      "tr",
+      "Şimdi sıra alıştırmada!"
+     ],
+     [
+      "tr",
+      "Beş soru var. Her soruda üç saniyen olacak; istersen videoyu durdurup düşün!"
+     ],
+     [
+      "tr",
+      "Birinci soru!"
+     ],
+     [
+      "en",
+      "When is your birthday? It's in June."
+     ],
+     [
+      "tr",
+      "cevapta zaman var (June) →"
+     ],
+     [
+      "en",
+      "When"
+     ],
+     [
+      "tr",
+      "İkinci soru!"
+     ],
+     [
+      "en",
+      "Where did you go last summer? To Antalya."
+     ],
+     [
+      "tr",
+      "last summer → geçmiş zaman · go (yalın) →"
+     ],
+     [
+      "en",
+      "did"
+     ],
+     [
+      "tr",
+      "Üçüncü soru!"
+     ],
+     [
+      "en",
+      "How often do you go to the cinema? Once a month."
+     ],
+     [
+      "tr",
+      "cevapta sıklık var (once a month) →"
+     ],
+     [
+      "en",
+      "How often"
+     ],
+     [
+      "tr",
+      "Dördüncü soru!"
+     ],
+     [
+      "en",
+      "Which do you prefer, football or basketball?"
+     ],
+     [
+      "tr",
+      "iki seçenek var (football / basketball) →"
+     ],
+     [
+      "en",
+      "Which"
+     ],
+     [
+      "tr",
+      "Beşinci soru!"
+     ],
+     [
+      "en",
+      "What does your father look like? He is tall with short hair."
+     ],
+     [
+      "tr",
+      "look like → görünüş (boy, saç) →"
+     ],
+     [
+      "en",
+      "He is tall with short hair."
+     ],
+     [
+      "tr",
+      "Kaç doğru yaptın? Yanlışın varsa o dersi bir kez daha izle."
+     ],
+     [
+      "tr",
+      "Soru kelimeleri serisi burada bitti. Bir sonraki seride görüşmek üzere!"
+     ]
+    ]
+   }
+  ]
  }
 ]
