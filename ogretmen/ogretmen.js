@@ -1156,7 +1156,7 @@
           Object.keys(goru).slice(0, 7).forEach(function (a) { var x = goru[a]; ne.push(cip(esc(a) + (x.sn >= 30 ? ' <b>' + sureYaz(x.sn) + '</b>' : x.n > 1 ? ' <b>' + x.n + '</b>' : ''), x.yol)); });
           var d = SD_DURUM[k.durum], gor = (k.gorunumler || []).length > 1 || (k.gorunumler || [])[0] === 'veli' ? ' ' + (k.gorunumler || []).map(gBadge).join(' ') : '';
           var zaman = tekGun ? saat(k.ilk || k.son) + (k.ilk && saat(k.ilk) !== saat(k.son) ? '–' + saat(k.son) : '') : tarih(k.son);
-          return '<tr class="tik" data-sdno="' + esc(k.no) + '"><td>' + kisi(k.no, k.ad, '<b>' + esc(k.ad || '—') + '</b> <span class="sol">' + esc(k.no) + '</span>' + gor) + '</td>' +
+          return '<tr class="tik" data-sdno="' + esc(k.no) + '"><td>' + kisi(k.no, k.ad, '<b>' + esc(k.ad || '—') + '</b> <span class="sol">' + esc(k.no) + '</span>' + msDugme(k.no, k.ad, k.sinif) + gor) + '</td>' +
             '<td>' + (esc(k.sinif) || '<span class="sol">—</span>') + '</td><td style="white-space:nowrap">' + zaman + '</td>' +
             '<td><span class="og-d ' + d[0] + '">' + d[1] + '</span></td><td><div class="og-cipler">' + (ne.join('') || '<span class="sol">—</span>') + '</div></td>' +
             '<td style="white-space:nowrap">' + (sureYaz(k.sure_sn) || '<span class="sol">—</span>') + '</td></tr>';
