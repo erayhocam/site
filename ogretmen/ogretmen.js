@@ -1094,9 +1094,11 @@
   // Şifreyle giren HER kişi: alıştırma yapmasa, LGS'ye girmese de. Kim ne zaman girdi, nerelere baktı, ne kadar kaldı, ne yaptı.
   var SD = { gun: 1, geri: 0, sinif: 'hepsi', durum: 'hepsi', sira: 'son' }, SD_VERI = null;
   var SD_ARALIK = [['bugun', 1, 0, 'Bugün'], ['dun', 1, 1, 'Dün'], ['7', 7, 0, 'Son 7 gün'], ['30', 30, 0, 'Son 30 gün']];
-  var SD_DURUM = { calisti: ['yesil', 'Çalıştı'], yarim: ['mavi', 'LGS\'yi yarım bıraktı'], bakti: ['sari', 'Girdi, yalnız baktı'], kisa: ['turuncu', 'Girdi, hemen çıktı'] };
+  var SD_DURUM = { sinavda: ['mavi', '⏳ Şu an LGS sınavında'], calisti: ['yesil', 'Çalıştı'], yarim: ['turuncu', 'LGS\'yi bitirmeden çıktı'], bakti: ['sari', 'Girdi, yalnız baktı'], kisa: ['turuncu', 'Girdi, hemen çıktı'] };
   function sureYaz(sn) { sn = +sn || 0; return sn < 60 ? (sn ? sn + ' sn' : '') : sn < 3600 ? Math.round(sn / 60) + ' dk' : Math.floor(sn / 3600) + ' sa ' + Math.round((sn % 3600) / 60) + ' dk'; }
   function sdDurum(k) {
+    // süresi dolmamış açık LGS seti: öğrenci hâlâ sınavda (yarım bırakmış sayılmaz)
+    if (k.lgs_kalan_sn > 0) return 'sinavda';
     if (k.alistirma > 0 || k.lgs_bitti > 0 || k.video_sn >= 60) return 'calisti';
     if (k.lgs_basladi > 0) return 'yarim';
     var bolum = (k.bolumler || []).filter(function (b) { return b.yol && b.yol !== '/' && b.yol !== '/#karsilama'; }).length;
@@ -1115,8 +1117,8 @@
     var tekGun = SD.gun === 1;
     var siniflar = Array.from(new Set(hepsi.map(function (k) { return k.sinif; }).filter(Boolean))).sort();
     var S = hepsi.filter(function (k) { return SD.sinif === 'hepsi' || k.sinif === SD.sinif; });
-    var say = { calisti: 0, yarim: 0, bakti: 0, kisa: 0 }; S.forEach(function (k) { say[k.durum]++; });
-    var L = S.filter(function (k) { return SD.durum === 'hepsi' || k.durum === SD.durum || (SD.durum === 'bakti' && k.durum === 'yarim'); });
+    var say = { sinavda: 0, calisti: 0, yarim: 0, bakti: 0, kisa: 0 }; S.forEach(function (k) { say[k.durum]++; });
+    var L = S.filter(function (k) { return SD.durum === 'hepsi' || k.durum === SD.durum || (SD.durum === 'bakti' && k.durum === 'yarim') || (SD.durum === 'calisti' && k.durum === 'sinavda'); });
     L.sort(function (a, b) {
       if (SD.sira === 'ad') return String(a.ad || a.no).localeCompare(String(b.ad || b.no), 'tr');
       if (SD.sira === 'sinif') return String(a.sinif || '').localeCompare(String(b.sinif || ''), 'tr') || String(a.ad || '').localeCompare(String(b.ad || ''), 'tr');
@@ -1134,7 +1136,7 @@
       '<div class="og-filtre">' + SD_ARALIK.map(function (a) { return '<button data-sdg="' + a[0] + '" class="' + (a[1] === SD.gun && a[2] === SD.geri ? 'on' : '') + '">' + a[3] + '</button>'; }).join('') +
         ['hepsi'].concat(siniflar).map(function (s) { return '<button data-sdc="' + esc(s) + '" class="' + (SD.sinif === s ? 'on' : '') + '">' + (s === 'hepsi' ? 'Bütün sınıflar' : esc(s)) + '</button>'; }).join('') +
         '<button id="sd-yenile">↻ Yenile</button></div>' +
-      '<div class="og-ozet">' + ozet('hepsi', S.length, 'kişi girdi') + ozet('calisti', say.calisti, 'çalıştı (alıştırma, LGS, video)') +
+      '<div class="og-ozet">' + ozet('hepsi', S.length, 'kişi girdi') + ozet('calisti', say.calisti + say.sinavda, 'çalıştı (alıştırma, LGS, video)') +
         ozet('bakti', say.bakti + say.yarim, 'girdi, yalnız baktı') + ozet('kisa', say.kisa, 'girdi, hemen çıktı') + '</div>' +
       '<p class="cl-not" style="margin:8px 4px 0">Giriş yapmadan gezenler (misafirler) kim olduklarını bildirmediği için burada yok; sitenin toplam ziyaret sayısı onları da sayar. ' +
         'Sayfada geçen süre 16 Aralık 2026 akşamından beri ölçülüyor. "Çalıştı" = alıştırma yaptı, LGS setini bitirdi ya da en az 1 dk video izledi.</p>' +
@@ -1144,7 +1146,8 @@
           var ne = [];
           if (k.alistirma) ne.push(cip('✏️ <b>' + k.alistirma + '</b> alıştırma' + (k.al_toplam ? ' · ' + k.al_dogru + '/' + k.al_toplam : ''), (k.al_neler || []).join(', ')));
           if (k.lgs_bitti) ne.push(cip('🧭 LGS seti bitti' + (k.lgs_dogru != null ? ' · <b>' + k.lgs_dogru + '</b> doğru' : '')));
-          else if (k.lgs_basladi) ne.push(cip('🧭 LGS setine başladı'));
+          else if (k.lgs_kalan_sn > 0) ne.push(cip('🧭 LGS sınavı sürüyor · <b>' + Math.ceil(k.lgs_kalan_sn / 60) + ' dk</b> kaldı', 'Sayfa yüklendiği andaki kalan süre'));
+          else if (k.lgs_basladi) ne.push(cip('🧭 LGS setine başladı, bitirmedi'));
           if (k.video) ne.push(cip('🎬 ' + k.video + ' video' + (k.video_sn ? ' · ' + sureYaz(k.video_sn) : '')));
           var goru = {};
           (k.bolumler || []).forEach(function (b) {
