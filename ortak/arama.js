@@ -39,7 +39,11 @@
       var hepsi = [];
       T.forEach(function (t) { hepsi.push({ tur: 'tema', b: t.ad, a: t.tr + ' · ' + t.sinif + '. sınıf', yol: t.yol, s: t.sinif, n1: duz(t.ad + ' ' + t.tr), n2: '' }); });
       j.K.forEach(function (k) { var t = T[k[2]]; hepsi.push({ tur: 'konu', b: k[0], a: k[1], yol: t.yol + k[3], s: t.sinif, tema: t.ad, n1: duz(k[0]), n2: duz(k[1]) }); });
-      (j.V || []).forEach(function (x) { hepsi.push({ tur: 'video', b: x[0], a: x[1], yol: x[2], s: 0, n1: duz(x[0]), n2: duz(x[1] + ' ' + (x[3] || '') + ' video ders izle youtube') }); });
+      // V: video dersler; "🎵 " ile başlayanlar şarkı (/sarkilar/, 18.12.2026) — aynı grupta, simgesi 🎵
+      (j.V || []).forEach(function (x) {
+        var sarki = x[0].indexOf('🎵 ') === 0, b = sarki ? x[0].slice(3) : x[0];
+        hepsi.push({ tur: 'video', ik: sarki ? '🎵' : '🎬', b: b, a: x[1], yol: x[2], s: 0, n1: duz(b), n2: duz(x[1] + ' ' + (x[3] || '') + (sarki ? ' sarki muzik dinle soyle karaoke' : ' video ders izle youtube')) });
+      });
       // yeni: sonra eklenen sınav dizisi (ör. y2s1…5) eski dizilerden (s2d…) önce gelir; dizi içinde sıra (Senaryo 1, 2, …) korunur.
       // Dizi adı sınıftan bağımsızdır: '/sinav/7-y2s3/' → 'y2s'.
       var dizi = {};
@@ -107,12 +111,12 @@
   }
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  var BASLIK = { konu: '📖 Konu anlatımları', video: '🎬 Video dersler', tema: '🗂️ Temalar', sinav: '✏️ Deneme sınavları', kagit: '📝 Çalışma kâğıtları', kelime: '🔤 Kelimeler' };
+  var BASLIK = { konu: '📖 Konu anlatımları', video: '🎬 Video dersler ve 🎵 şarkılar', tema: '🗂️ Temalar', sinav: '✏️ Deneme sınavları', kagit: '📝 Çalışma kâğıtları', kelime: '🔤 Kelimeler' };
   var SIRA = ['konu', 'video', 'tema', 'sinav', 'kagit', 'kelime'];
   function satir(o) {
     var alt = o.tur === 'tema' || o.tur === 'sinav' || o.tur === 'video' ? o.a : o.tur === 'konu' || o.tur === 'kagit' ? (o.a ? o.a + ' · ' : '') + o.tema
       : o.tema + ' kelimeleri' + (o.diger && o.diger.length ? ' · ayrıca ' + o.diger.slice(0, 2).join(', ') + (o.diger.length > 2 ? ' ve ' + (o.diger.length - 2) + ' temada daha' : '') : '');
-    return '<a class="ar-sonuc" href="' + esc(o.yol) + '"><span class="ar-sinif ar-s' + o.s + '">' + (o.tur === 'video' ? '🎬' : o.s) + '</span><span class="ar-metin"><b>' + esc(o.b) +
+    return '<a class="ar-sonuc" href="' + esc(o.yol) + '"><span class="ar-sinif ar-s' + o.s + '">' + (o.tur === 'video' ? o.ik : o.s) + '</span><span class="ar-metin"><b>' + esc(o.b) +
       (o.tur === 'kelime' ? '</b> — ' + esc(o.a) : '</b>') + '<small>' + esc(alt) + '</small></span></a>';
   }
 

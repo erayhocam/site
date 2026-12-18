@@ -19,6 +19,7 @@
     ['/ingilizce/', '📘', 'Konu Anlatımları'],
     ['/kelimeler/', '📖', 'Kelime Listeleri'],
     ['/videolar/', '🎬', 'Video Dersler'],
+    ['/sarkilar/', '🎵', 'Şarkılarla Öğren'],
     ['/calisma/', '📝', 'Alıştırmalar'],
     ['/sinav/', '✏️', 'Sınava Hazırlık'],
     ['/lgs/', '🧭', 'LGS Yolculuğu'],
@@ -119,6 +120,7 @@
     pusula: '<circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z"/>',
     kamera: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
     grafik: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+    nota: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>'
   };
   // 3B renkli simgeler (13.12.2026): tek resim /ortak/ikon/menu-ikon.webp, 9 simge yan yana bu sırayla; "menu" SVG kalır
@@ -131,6 +133,7 @@
     ['/ingilizce/', 'Konu Anlatımları', 'Konular', 'kitap', '#b8574c', '#fbe9e6', 'Öğren'],
     ['/kelimeler/', 'Kelime Listeleri', 'Kelimeler', 'liste', '#1f7f86', '#ddf1f2', 'Öğren'],
     ['/videolar/', 'Video Dersler', 'Videolar', 'video', '#2b6f88', '#e3f1f5', 'Öğren', 1],
+    ['/sarkilar/', 'Şarkılarla Öğren', 'Şarkılar', 'nota', '#8a4fb0', '#f1e8f8', 'Öğren', 1],   // 18.12.2026; 3B simge yok, SVG nota
     ['/calisma/', 'Alıştırma ve Oyunlar', 'Alıştırma', 'kalem', '#2f7d57', '#e1f3e9', 'Çalış'],
     ['/sinav/', 'Sınava Hazırlık', 'Sınav', 'sinav', '#a8722f', '#fbf0e2', 'Çalış', 1],
     ['/lgs/', 'LGS Yolculuğu', 'LGS', 'pusula', '#a8722f', '#f8efdc', 'Çalış'],

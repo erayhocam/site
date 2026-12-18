@@ -16,6 +16,10 @@
   /videolar/<seri>/<video>/                     izleme sayfası: video (YouTube, youtube-nocookie), bölümler, mini soru, metin;
                                                 VideoObject + Clip yapısal verisi, site haritasında video:video. Serinin "konular"ındaki
                                                 konu anlatımı sayfalarına da 🎬 video kartı konur.
+  /sarkilar/                                    🎵 Şarkılarla Öğren (18.12.2026): dil bilgisi şarkıları; araclar/sarkilar.json'dan
+                                                (önce python -I araclar/sarki_aktar.py)
+  /sarkilar/<şarkı>/                            karaoke oynatıcı (sözler kelime kelime renklenir, altında Türkçesi), sözler, konu bağlantıları;
+                                                şarkının "konular"ındaki konu anlatımı sayfalarına da 🎵 kart konur.
 Kelime sayfaları değişince SONRA: python -I araclar/kelime_pdf.py (yalnız değişen PDF'leri yeniden üretir).
 Burası ÖĞRENME bölümü (konu anlatımı + kelime listesi, giriş yok). PRATİK /calisma/ ("Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar")
 uygulamasındadır; iki bölüm birbirini tekrar etmez, düğmelerle birbirine bağlanır.
@@ -32,6 +36,9 @@ KELIME_PDF_SURUM = "2"   # kelime sayfasının yazdırma düzeni (seo_ek/ingiliz
 EK = os.path.join(KOK, "araclar", "seo_ek")
 VCIKTI = os.path.join(KOK, "videolar")   # 🎬 Video Dersler: sayfalar her seferinde yeniden kurulur, resim/ (küçük resimler) korunur
 VIDEO_VERI = os.path.join(KOK, "araclar", "videolar.json")   # "Ders Videolari" projesindeki araclar/site_veri.py üretir (resimlerle birlikte)
+SCIKTI = os.path.join(KOK, "sarkilar")   # 🎵 Şarkılarla Öğren: sayfalar her seferinde yeniden kurulur; ses/, sarki.css, sarki.js korunur
+SARKI_VERI = os.path.join(KOK, "araclar", "sarkilar.json")   # araclar/sarki_aktar.py üretir (İnteraktif Ders Kitapları/Songs'tan)
+SARKI_SURUM = "1"   # /sarkilar/sarki.css ve sarki.js değişince artır
 SITE = "https://erayhocam.com"
 # 🖼 Paylaşım görseli (09.12.2026): WhatsApp/sosyal medyada bağlantı önizlemesi. Kaynak araclar/paylasim_gorseli.png,
 # JPG'ye çeviren araclar/paylasim_gorseli.ps1. Görsel değişince ?v= artır (WhatsApp eski önizlemeyi önbellekte tutar);
@@ -387,6 +394,117 @@ def video_site_haritasi(S, v):
             f"<video:duration>{int(v['sure'])}</video:duration>"
             f"<video:publication_date>{v['tarih']}T12:00:00+03:00</video:publication_date>"
             "</video:video>")
+
+
+# ---------------------------------------------------------------- 🎵 Şarkılarla Öğren (18.12.2026)
+# Ses dosyası sitede (/sarkilar/ses/), oynatıcı /sarkilar/sarki.js; sözler sayfada düz metin (Google okusun), Türkçesiyle.
+
+def sarki_yol(s):
+    return f"/sarkilar/{s['slug']}/"
+
+
+def sarki_karti(s, kucuk=False):
+    return (f'<a class="sr-kart{" sr-kucuk" if kucuk else ""}" style="--h:{int(s["renk"])}" href="{e(sarki_yol(s))}">'
+            f'<small>{e(s["konu"])}</small><strong lang="en">{e(s["ad"])}</strong><i lang="en">{e(s["altbaslik"])}</i>'
+            f'<span class="sr-cal">▶ Dinle ve söyle <span>{sure_yazi(s["sure"])}</span></span></a>')
+
+
+def sarki_konu_karti(ss):
+    """Konu anlatımı sayfalarına konan 🎵 kart: bu konunun şarkısı."""
+    return kart("🎵", "Şarkıyla öğren" if len(ss) == 1 else "Şarkılarla öğren",
+                '<p class="vd-not">Bu konunun şarkısını dinle, sözleri ekranda kelime kelime renklenirken sen de söyle. Her satırın Türkçesi altında.</p>'
+                '<div class="sr-izgara">' + "".join(sarki_karti(s, True) for s in ss) + "</div>")
+
+
+def sarki_stil():
+    return f'<link rel="stylesheet" href="/sarkilar/sarki.css?v={SARKI_SURUM}">'
+
+
+def sarki_govde(s, sarkilar, konular):
+    p = [sarki_stil(), '<article class="gr-ders sr-ders">',
+         '<div class="gr-ust eh-cam">'
+         '<span class="gr-kucuk">🎵 Şarkılarla Öğren</span>'   # konu adı buraya konmaz: büyük harfe çevrilince did → DİD olur
+         f'<h1><span lang="en">{e(s["ad"])}</span> şarkısı</h1><p class="gr-giris"><b>Konu: {e(s["konu"])}.</b> {e(s["aciklama"])}</p></div>',
+         f'<section class="sr-oyn" style="--h:{int(s["renk"])}" aria-label="Şarkı oynatıcı: {e(s["ad"])}">'
+         '<div class="sr-ust"><span class="sr-bolum" lang="en" aria-hidden="true"></span><span class="sr-bosluk"></span>'
+         '<button type="button" class="sr-d sr-trd" aria-pressed="true" title="Satırların Türkçesini göster / gizle">TR Türkçesi</button>'
+         '<button type="button" class="sr-d sr-kucult sr-gizle" title="Yazıyı küçült" aria-label="Yazıyı küçült">A−</button>'
+         '<button type="button" class="sr-d sr-buyut sr-gizle" title="Yazıyı büyüt" aria-label="Yazıyı büyüt">A+</button>'
+         '<button type="button" class="sr-d sr-tam" title="Tam ekran (tahtada söylemek için)" aria-label="Tam ekran">⛶</button></div>'
+         '<div class="sr-ekran"><div class="sr-satirlar" aria-hidden="true"></div>'
+         f'<div class="sr-giris"><div><b lang="en">{e(s["ad"])}</b><i lang="en">{e(s["altbaslik"])}</i></div></div></div>'
+         '<div class="sr-alt"><button type="button" class="sr-d sr-onceki" title="Önceki satır" aria-label="Önceki satır">⏮</button>'
+         '<button type="button" class="sr-cal-d" aria-label="Çal">▶</button>'
+         '<button type="button" class="sr-d sr-sonraki" title="Sonraki satır" aria-label="Sonraki satır">⏭</button>'
+         f'<div class="sr-cubuk" tabindex="0" role="slider" aria-label="Şarkının yeri" aria-valuemin="0" aria-valuemax="{int(s["sure"])}" aria-valuenow="0"><i></i></div>'
+         f'<span class="sr-zaman">0:00 / {sure_yazi(s["sure"])}</span></div></section>',
+         f'<p class="sr-not">🎧 Süre {sure_yazi(s["sure"])} · tür: {e(s["tur"])}. Bir satıra tıklayınca şarkı oradan çalar. '
+         'Tahtada söylemek için ⛶ tam ekran.</p>']
+    p.append(kart("📌", "Bu şarkıda", '<ul class="vd-maddeler">' + "".join(f'<li>{e(x)}</li>' for x in s["maddeler"]) + "</ul>"))
+    soz, b = [], None
+    for i, l in enumerate(s["satirlar"]):
+        if l["b"] and l["b"] != b:
+            b = l["b"]
+            soz.append(f'<h3 lang="en">{e(b)}</h3>')
+        soz.append(f'<button type="button" class="sr-soz" data-i="{i}"><span class="en" lang="en">{e(" ".join(w[0] for w in l["w"]))}</span>'
+                   f'<span class="tr">{e(l["tr"])}</span></button>')
+    p.append(kart("📝", "Sözleri ve Türkçesi", '<div class="sr-sozler">' + "".join(soz) + "</div>"))
+    ks = [k for k in (konular.get(y) for y in s["konular"]) if k]
+    if ks or s.get("video"):
+        p.append(kart("📘", "Bu konuyu öğren",
+                      '<p class="vd-not">Kurallar, örnek cümleler ve hızlı kontrol soruları:</p><div class="ig-izgara">'
+                      + "".join(f'<a class="ig-konu eh-cam" href="{e(k["yol"])}"><span class="gr-no" style="--renk:{e(k["renk"])}">{k["sinif"]}</span>'
+                                f'<span><strong>{e(k["ad"])}</strong><small>{k["sinif"]}. Sınıf · {e(k["tema"])}</small></span></a>' for k in ks)
+                      + "</div>" + (f'<div class="cl-dugmeler">{dugme(s["video"], "🎬 Bu konunun video dersleri", "ikincil kucuk")}</div>' if s.get("video") else "")))
+    digerleri = [x for x in sarkilar if x is not s]
+    if digerleri:
+        p.append(kart("🎵", "Diğer şarkılar", '<div class="sr-izgara">' + "".join(sarki_karti(x, True) for x in digerleri) + "</div>"))
+    p.append(f'<p class="sr-not">Sözler Eray Hocam\'ın; müzik ve ses yapay zekâyla ({e(s["uretim"])}) üretildi.</p>')
+    p.append('<div class="gr-gezin">' + dugme("/sarkilar/", "← Bütün şarkılar", "ikincil") + "</div></article>")
+    veri = {"ses": s["ses"], "sure": s["sure"], "satirlar": s["satirlar"]}
+    p.append('<script type="application/json" id="sr-veri">' + json.dumps(veri, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>")
+    p.append(f'<script src="/sarkilar/sarki.js?v={SARKI_SURUM}" defer></script>')
+    return "\n".join(p)
+
+
+def sarki_ld(s):
+    return {"@context": "https://schema.org", "@type": "MusicRecording", "name": s["ad"], "url": SITE + sarki_yol(s),
+            "duration": sure_iso(s["sure"]), "inLanguage": "en", "description": s["aciklama"],
+            "audio": {"@type": "AudioObject", "contentUrl": SITE + s["ses"], "encodingFormat": "audio/mpeg", "duration": sure_iso(s["sure"])},
+            "recordingOf": {"@type": "MusicComposition", "name": s["ad"], "lyricist": {"@type": "Person", "name": "Eray Hocam"},
+                            "lyrics": {"@type": "CreativeWork", "text": "\n".join(" ".join(w[0] for w in l["w"]) for l in s["satirlar"])}}}
+
+
+def sarkilari_yaz(sarkilar, konular, adresler, arama):
+    os.makedirs(SCIKTI, exist_ok=True)
+    for d in os.listdir(SCIKTI):   # yalnız üretilen sayfalar silinir
+        y = os.path.join(SCIKTI, d)
+        if d == "index.html" or (os.path.isdir(y) and d != "ses"):
+            shutil.rmtree(y) if os.path.isdir(y) else os.remove(y)
+    for s in sarkilar:
+        assert os.path.isfile(os.path.join(KOK, s["ses"].strip("/"))), "ses dosyası yok: " + s["ses"]
+        eksik = [y for y in s["konular"] if y not in konular]
+        assert not eksik, f"{s['id']}: konu sayfası yok: {eksik}"
+        yol = sarki_yol(s)
+        yaz(yol, sayfa(yol, f"{s['ad']} Şarkısı: {s['konu']} | Eray Hocam",
+                       kisalt(f"{s['konu']} şarkısı ({s['ad']}): sözler ekranda kelime kelime renklenir, her satırın Türkçesi altında. " + s["aciklama"]),
+                       [("Ana sayfa", "/"), ("Şarkılarla Öğren", "/sarkilar/"), (s["ad"], yol)],
+                       sarki_govde(s, sarkilar, konular), ld_ek=[sarki_ld(s)]))
+        adresler.append((yol, "0.6"))
+        arama["V"].append([f"🎵 {s['ad']} şarkısı", f"{s['konu']} · şarkı · {sure_yazi(s['sure'])}", yol, " ".join(s["maddeler"])])
+    govde = (sarki_stil() + '<div class="ig-bas eh-cam"><h1>🎵 Şarkılarla Öğren</h1>'
+             '<p>Dil bilgisi konularını şarkıyla öğren: şarkıyı dinle, sözler ekranda kelime kelime renklenirken sen de söyle. '
+             'Her satırın Türkçesi altında; istersen gizleyebilirsin. Tahtada sınıfça söylemek için tam ekran düğmesi var.</p>'
+             '<div class="cl-dugmeler">' + dugme("/ingilizce/", "📘 Konu anlatımları", "ikincil kucuk")
+             + dugme("/videolar/", "🎬 Video dersler", "ikincil kucuk") + "</div></div>"
+             '<div class="sr-izgara">' + "".join(sarki_karti(s) for s in sarkilar) + "</div>"
+             '<p class="sr-not">Sözler Eray Hocam\'ın; müzik ve ses yapay zekâyla üretildi. Yeni şarkılar eklendikçe burada.</p>')
+    yaz("/sarkilar/", sayfa("/sarkilar/", "İngilizce Dil Bilgisi Şarkıları — Eray Hocam",
+                            kisalt("İngilizce dil bilgisi şarkıları: question tags, have got, iyelik zamirleri, geçmiş zaman. "
+                                   "Sözler ekranda kelime kelime renklenir, her satırın Türkçesi altında; karaoke gibi birlikte söyle."),
+                            [("Ana sayfa", "/"), ("Şarkılarla Öğren", "/sarkilar/")], govde))
+    adresler.append(("/sarkilar/", "0.8"))
+    return len(sarkilar)
 
 
 def videolari_yaz(seriler, konular, adresler, arama, video_ek):
@@ -859,6 +977,12 @@ def main():
     # 🎬 video dersler: konu adresi → seri (konu sayfasına video kartı), konu adresi → bilgi (izleme sayfasında "Konu anlatımı sayfaları")
     seriler = json.load(open(VIDEO_VERI, encoding="utf-8")) if os.path.isfile(VIDEO_VERI) else []
     konu_video = {y: S for S in seriler for y in S["konular"]}
+    # 🎵 şarkılar: konu adresi → şarkılar (konu sayfasına şarkı kartı)
+    sarkilar = json.load(open(SARKI_VERI, encoding="utf-8")) if os.path.isfile(SARKI_VERI) else []
+    konu_sarki = {}
+    for s in sarkilar:
+        for y in s["konular"]:
+            konu_sarki.setdefault(y, []).append(s)
     konular = {}
 
     # Aynı sınıfta birden çok temada geçen konu adları (ör. 5. sınıf "There is / There are" iki temada):
@@ -941,7 +1065,9 @@ def main():
                 kyollar[i], konu_baslik(k, sinif, ad if konu_sayisi[(sinif, k['tr'])] > 1 else None),
                 konu_aciklama(k, sinif, kyollar[i] in konu_video),
                 kir + [(k["tr"], kyollar[i])],
-                konu_govde(t, G, i, k, tyol[kod], kyollar, video_konu_karti(konu_video[kyollar[i]]) if kyollar[i] in konu_video else "")))
+                konu_govde(t, G, i, k, tyol[kod], kyollar,
+                           (video_konu_karti(konu_video[kyollar[i]]) if kyollar[i] in konu_video else "")
+                           + (sarki_stil() + sarki_konu_karti(konu_sarki[kyollar[i]]) if kyollar[i] in konu_sarki else ""))))
             konular[kyollar[i]] = {"yol": kyollar[i], "ad": k["tr"], "sinif": sinif, "tema": ad, "renk": t["color"]}
             adresler.append((kyollar[i], "0.6")); say["konu"] += 1
 
@@ -1036,6 +1162,7 @@ def main():
     assert not eksik, f"videolar.json'daki konu sayfası yok: {eksik}"
     video_ek = {}
     say["video"] = videolari_yaz(seriler, konular, adresler, arama, video_ek)
+    say["sarki"] = sarkilari_yaz(sarkilar, konular, adresler, arama)
     # 🔍 aramaya deneme sınavları (yalnız sayfası üretilmiş olanlar)
     for x in denemeler:
         arama["S"].append([x["ad"], x["temalar"], x["sinif"], x["adres"]])
@@ -1046,7 +1173,7 @@ def main():
     satirlar = [f"  <url><loc>{SITE}{y}</loc><lastmod>{BUGUN}</lastmod><priority>{p}</priority>{video_ek.get(y, '')}</url>" for y, p in SABIT + adresler]
     with open(os.path.join(KOK, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n' + "\n".join(satirlar) + "\n</urlset>\n")
-    print(f"tema {say['tema']}, konu {say['konu']}, kelime listesi {say['kelime']}, video {say['video']}, sınıf {len(siniflar)}; site haritasında {len(SABIT) + len(adresler)} adres")
+    print(f"tema {say['tema']}, konu {say['konu']}, kelime listesi {say['kelime']}, video {say['video']}, şarkı {say['sarki']}, sınıf {len(siniflar)}; site haritasında {len(SABIT) + len(adresler)} adres")
 
 
 if __name__ == "__main__":
