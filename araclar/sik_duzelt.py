@@ -1,6 +1,6 @@
 """Hızlı kontrol: yapay / var olmayan seçenekleri ("cans", "gooder", "should to"...) ve iki doğrusu olan soruları
-gerçek karşıtlıklarla düzeltir (19.12.2026). Kaynak (İnteraktif Ders Kitapları gramer.js) değişmez; calisma_aktar.py
-her aktarımdan sonra bunu kendiliğinden çalıştırır. Zaten düzeltilmiş veride bir şey yapmaz.
+gerçek karşıtlıklarla düzeltir (19.12.2026). Aynı düzeltmeler kitabın kaynağına (_kaynak_metin/gramer) de uygulandı; calisma_aktar.py
+yine de her aktarımdan sonra bunu çalıştırır. Zaten düzeltilmiş veride bir şey yapmaz.
 Kullanım: python -I -X utf8 araclar/sik_duzelt.py [veri klasörü] [--yaz]
 Her satır: (anahtar "kod:konu:soru", eski, yeni). eski == "Q" ise soru metni değişir.
 """
@@ -12,7 +12,7 @@ D = [
     ("5-1:5:0", "You open", "Opening"),
     ("5-1:5:1", "Not", "Aren't"),
     ("5-1:5:2", "Lets to", "Are"),
-    ("5-1:7:0", "Q", "My sister ___ sing. She has a beautiful voice."),
+    ("5-1:7:0", "Q", "My sister ___ sing. She is in the music club."),
     ("5-1:7:0", "cans", "can't"),
     ("5-1:7:0", "can to", "isn't"),
     ("5-1:8:1", "is want", "wanting"),
@@ -39,9 +39,9 @@ D = [
     ("5-5:1:1", "more good", "the best"),
     ("5-5:1:2", "crowdeder", "crowded"),
     ("5-5:1:2", "more crowdeder", "the most crowded"),
-    ("5-5:3:0", "opposite of", "among"),
+    ("5-5:3:0", "opposite of", "on"),
     ("5-5:3:2", "next", "between"),
-    ("5-5:3:2", "near to of", "among"),
+    ("5-5:3:2", "near to of", "in front"),
     ("5-5:6:0", "is got", "are"),
     ("5-6:0:2", "tomatos", "a tomato"),
     ("5-6:4:0", "is got", "are"),
@@ -50,7 +50,7 @@ D = [
     ("5-7:0:0", "cans", "isn't"),
     ("5-7:1:0", "musts", "is"),
     ("5-7:1:0", "must to", "does"),
-    ("5-7:2:2", "Q", "Polar bears live ___ the Arctic."),
+    ("5-7:2:2", "Q", "Fish live ___ water."),
     ("5-7:3:1", "dangerouser", "dangerous"),
     ("5-7:3:1", "more dangerouser", "the most dangerous"),
     ("5-7:3:2", "heavyer", "heavy"),
@@ -91,7 +91,7 @@ D = [
     ("6-3:2:2", "patienter", "patient"),
     ("6-3:3:1", "the politest most", "polite"),
     ("6-3:3:2", "lazyest", "lazier"),
-    ("6-3:3:2", "most lazy", "laziness"),
+    ("6-3:3:2", "most lazy", "the laziest"),
     ("6-3:4:0", "badder", "badly"),
     ("6-3:4:0", "the worst", "worst"),
     ("6-3:4:1", "the goodest", "good"),
@@ -118,10 +118,10 @@ D = [
     ("6-6:0:3", "Q", "travel → ___ (geçmiş hâli)"),
     ("6-6:0:3", "traveled", "travels"),
     ("6-6:0:3", "travelld", "travelling"),
-    ("6-6:3:0", "a German", "Berlin"),
+    ("6-6:3:0", "a German", "Spanish"),
     ("6-6:3:0", "Germany", "Germany"),
-    ("6-6:3:1", "Japanish", "Tokyo"),
-    ("6-6:3:2", "Frenchish", "Paris"),
+    ("6-6:3:1", "Japanish", "Chinese"),
+    ("6-6:3:2", "Frenchish", "Spanish"),
     ("6-6:4:0", "cans", "was"),
     ("6-6:4:0", "coulded", "is"),
     ("6-7:0:0", "goed", "goes"),
