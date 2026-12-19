@@ -146,7 +146,7 @@ def main():
             for en, tr in c["words"]:
                 bas = bas_temizle(en)
                 if not bas or not re.search(r"[a-z]", bas, re.I) or re.search(r"[/→0-9]|[^\x00-\x7f’]", bas): continue
-                k = bas.lower().rstrip(".!?")
+                k = bas.lower().rstrip(".!?").replace("’", "'")
                 m = M.setdefault(k, {"k": k, "en": bas, "tr": [], "tur": "", "sinif": set(), "tema": [], "kat": set()})
                 for parca in re.split(r"\s*[;,]\s*", tr):
                     if parca and parca.lower() not in (x.lower() for x in m["tr"]): m["tr"].append(parca)
@@ -154,7 +154,7 @@ def main():
                 m["sinif"].add(t["sinif"]); m["kat"].add(c["cat"])
                 if kod not in m["tema"]: m["tema"].append(kod)
     # 📕 kitapta geçtiği sayfalar
-    sayfalar = {s: kitap_sayfalari(s) for s in siniflar}
+    sayfalar = {s: kitap_sayfalari(s) for s in (5, 6, 7, 8)}   # kelime hangi sınıfın listesinde olursa olsun, dört kitapta da aranır
     for k0, m in M.items():
         k = k0.replace("’", "'")
         if " " in k:
@@ -162,7 +162,7 @@ def main():
         else:
             desen = re.compile(r"(?<![a-z'])(" + "|".join(sorted(map(re.escape, bicimler(k, v2)), key=len, reverse=True)) + r")(?![a-z])")
         m["kitap"] = []
-        for s in sorted(m["sinif"]):
+        for s in sorted(sayfalar):
             yer = collections.defaultdict(list)
             for tema, sf, metin in sayfalar[s]:
                 if desen.search(metin): yer[str(tema)].append(sf)
@@ -174,10 +174,12 @@ def main():
     # 💬 örnek cümle (Tatoeba): öteki kelimelerin hepsi sınıfın kitabında geçmeli
     C = tatoeba()
     if C:
-        bilinen = set()
-        for s in siniflar:
-            for _, _, metin in sayfalar[s]: bilinen |= set(re.findall(r"[a-z]+(?:'[a-z]+)?", metin))
-        bilinen |= {"i", "a"}
+        # öğrencinin bildiği kelimeler: kelimenin ilk geçtiği sınıfa kadarki kitaplar (6. sınıf kelimesi → 5 + 6. sınıf kitabı)
+        bilinen_s = {}
+        b = {"i", "a"}
+        for s in (5, 6, 7, 8):
+            for _, _, metin in sayfalar[s]: b |= set(re.findall(r"[a-z]+(?:'[a-z]+)?", metin))
+            bilinen_s[s] = set(b)
         UYGUNSUZ = re.compile(r"\b(kill\w*|die[sd]?|dying|dead|death|gun|guns|blood\w*|drunk|beer|wine|alcohol\w*|cigarette\w*|smok\w+|hate[sd]?|stupid|idiot\w*|"
                               r"sex\w*|kiss\w*|naked|war|murder\w*|suicide|prison|steal\w*|stole|lie|lies|lied|ugly|fat|crazy|shut|damn|hell|attack\w*|fight\w*|"
                               r"in love|girlfriend|boyfriend|marr(y|ied|iage)|religio\w*|pray\w*|god|danger\w*)\b", re.I)
@@ -202,6 +204,7 @@ def main():
         for k, m in M.items():
             if k in yok: continue
             kk = kokler(m)
+            bilinen = bilinen_s[min(m["sinif"])]
             parca = k.split()
             bic = {k} if len(parca) > 1 else bicimler(k, v2)
             aday = []

@@ -1240,7 +1240,7 @@ def kelime_govde(t, K, onceki, sonraki, konu_yol):
     return "\n".join(p)
 
 
-# 📖 Sözlük (19.12.2026, deneme: 5. sınıf): araclar/sozluk_veri.py → araclar/sozluk.json → /sozluk/ ve /sozluk/<kelime>/.
+# 📖 Sözlük (19.12.2026; 5. sınıf, aynı gün 5–8): araclar/sozluk_veri.py → araclar/sozluk.json → /sozluk/ ve /sozluk/<kelime>/.
 #    Kelime sayfası yalnız kitapta sayfası ya da örnek cümlesi olan maddeye açılır; ötekiler yalnız dizinde görünür.
 SOZLUK_YOL = "/sozluk/"
 SOZLUK_VERI = os.path.join(KOK, "araclar", "sozluk.json")
@@ -1252,7 +1252,7 @@ def soz_anahtar(en):
     s = re.sub(r"\([^)]*\)", " ", en).split("…")[0].split("...")[0]
     s = re.sub(r"\s+", " ", s).strip(" ,;:")
     if not re.match(r"an? (lot|little|few|bit|lot of)\b", s): s = re.sub(r"^(a|an) ", "", s)
-    return s.lower().rstrip(".!?")
+    return s.lower().rstrip(".!?").replace("’", "'")
 
 
 def sozluk_hazirla():
@@ -1323,6 +1323,10 @@ def soz_govde(m, temalar_kod, tyol, onceki, sonraki, kardes):
     return "\n".join(p)
 
 
+def sinif_yazi(siniflar):
+    return "5–8." if siniflar == [5, 6, 7, 8] else " ve ".join(f"{s}." for s in siniflar)
+
+
 def sozluk_dizin_govde(M):
     harfler = collections.OrderedDict()
     for m in sorted(M, key=lambda x: x["en"].lower()):
@@ -1332,9 +1336,12 @@ def sozluk_dizin_govde(M):
     siniflar = sorted({s for m in M for s in m["sinif"]})
     p = ['<div class="ig-bas eh-cam kl-bas sz-dizin-bas"><span class="gr-kucuk">Ortaokul İngilizce</span><span class="kl-rozet">erayhocam.com</span>'
          '<h1>İngilizce–Türkçe Okul Sözlüğü</h1>'
-         f'<p class="kl-ozet">{" ve ".join(f"{s}." for s in siniflar)} sınıf İngilizce ders kitabındaki {len(M)} kelime ve kalıp: Türkçe anlamı, okunuşu ve '
+         f'<p class="kl-ozet">{sinif_yazi(siniflar)} sınıf İngilizce ders kitaplarındaki {len(M)} kelime ve kalıp: Türkçe anlamı, okunuşu ve '
          'ders kitabında geçtiği sayfa. İngilizce ya da Türkçe yaz, hemen bul.</p></div>',
-         '<div class="df-suzgec sz-suzgec"><input type="search" class="df-ara sz-ara" placeholder="Kelime ara: borrow, ödünç, dondurma…" aria-label="Sözlükte ara" autocomplete="off"></div>',
+         '<div class="df-suzgec sz-suzgec"><input type="search" class="df-ara sz-ara" placeholder="Kelime ara: borrow, ödünç, dondurma…" aria-label="Sözlükte ara" autocomplete="off">'
+         + (('<button type="button" class="df-sec sz-sec" data-s="" aria-pressed="true">Hepsi</button>'
+             + "".join(f'<button type="button" class="df-sec sz-sec" data-s="{s}" aria-pressed="false">{s}. sınıf</button>' for s in siniflar))
+            if len(siniflar) > 1 else "") + '</div>',
          '<nav class="sz-harfler" aria-label="Harfler">' + "".join(f'<a href="#harf-{e(h)}">{e(h)}</a>' for h in harfler) + '</nav>',
          '<div class="eh-cam df-kutu sz-liste">']
     for h, L in harfler.items():
@@ -1342,19 +1349,21 @@ def sozluk_dizin_govde(M):
         for m in L:
             ara = (m["en"] + " " + " ".join(m["tr"])).lower()
             ad = f'<a href="{m["yol"]}">{e(m["en"])}</a>' if m["sayfa_var"] else f'<span>{e(m["en"])}</span>'
-            p.append(f'<li data-ara="{e(ara)}"><span lang="en">{ad}</span><span class="sz-tr">{e("; ".join(m["tr"]))}</span></li>')
+            p.append(f'<li data-ara="{e(ara)}" data-s="{" ".join(map(str, m["sinif"]))}"><span lang="en">{ad}</span><span class="sz-tr">{e("; ".join(m["tr"]))}</span></li>')
         p.append('</ul></section>')
     p.append('<p class="df-yok" hidden>Bu kelime sözlükte yok. Başka bir yazılışla dene.</p></div>')
     p.append(hakkinda(
         "ℹ️ Sözlük hakkında",
-        [f"Bu sözlük, ortaokul İngilizce ders kitaplarında geçen kelimeleri içerir; şimdilik {' ve '.join(f'{s}.' for s in siniflar)} sınıf var, öteki sınıflar eklenecek. "
+        [f"Bu sözlük, {sinif_yazi(siniflar)} sınıf ortaokul İngilizce ders kitaplarında geçen kelimeleri içerir"
+         + ("; şimdilik bu sınıflar var, öteki sınıflar eklenecek. " if siniflar != [5, 6, 7, 8] else ". Sınıf düğmeleriyle yalnız kendi sınıfının kelimelerini görebilirsin. ")
+         + 
          "Her kelimenin sayfasında Türkçe anlamı, okunuşu, ders kitabında hangi temada ve kaçıncı sayfada geçtiği ve o temanın kelime alıştırmaları bulunur.",
          "Okunuşlar İngiliz İngilizcesine göredir. Örnek cümleler <a href=\"https://tatoeba.org\" rel=\"nofollow noopener\" target=\"_blank\">Tatoeba</a> "
-         "projesinden (CC BY 2.0 FR) seçildi; cümledeki öteki kelimelerin hepsi o sınıfın kitabında geçer."],
+         "projesinden (CC BY 2.0 FR) seçildi; cümledeki öteki kelimelerin hepsi, kelimenin öğretildiği sınıfa kadarki ders kitaplarında geçer."],
         "",
         [("Kitapta sayfa numarası neden yazıyor?",
           "Öğrenci kelimeyi kitapta nerede gördüğünü bulsun, o sayfadaki etkinliğe dönüp kelimeyi bağlamıyla hatırlasın diye. "
-          "Sayılar MEB İngilizce ders kitabının ünite sayfalarıdır; kitabın arkasındaki dijital hikâye ve dinleme metinleri sayılmadı."),
+          "Sayılar MEB İngilizce ders kitaplarının ünite sayfalarıdır; kelime başka sınıfın kitabında da geçiyorsa o da yazılır; kitabın arkasındaki dijital hikâye ve dinleme metinleri sayılmadı."),
          ("Bazı kelimelerin neden ayrı sayfası yok?",
           "Ders kitabının ünite sayfalarında geçmeyen (yalnız resimde, dinleme metninde ya da dijital hikâyede geçen) kelimelerin şimdilik ayrı sayfası yok; "
           "anlamları bu listede yazıyor."),
@@ -1372,7 +1381,7 @@ def sozlugu_yaz(M, temalar, tyol, adresler):
     govde, n_sayfa = sozluk_dizin_govde(M)
     siniflar = sorted({s for m in M for s in m["sinif"]})
     yaz(SOZLUK_YOL, sayfa(
-        SOZLUK_YOL, f"İngilizce–Türkçe Okul Sözlüğü ({', '.join(f'{s}.' for s in siniflar)} Sınıf): Anlam, Okunuş, Kitap Sayfası — Eray Hocam",
+        SOZLUK_YOL, f"İngilizce–Türkçe Okul Sözlüğü ({sinif_yazi(siniflar)} Sınıf): Anlam, Okunuş, Kitap Sayfası — Eray Hocam",
         kisalt(f"Ortaokul İngilizce ders kitabındaki {len(M)} kelimenin Türkçe anlamı, okunuşu ve kitapta geçtiği sayfa. İngilizce ya da Türkçe ara; "
                "her kelimeye örnek cümle ve kelime alıştırması."),
         [("Ana sayfa", "/"), ("Sözlük", SOZLUK_YOL)], govde, govde_sinif="sz-sayfa"))
@@ -1398,6 +1407,13 @@ def sozlugu_yaz(M, temalar, tyol, adresler):
             soz_govde(m, temalar_kod, tyol, sayfali[i - 1] if i else None, sayfali[i + 1] if i + 1 < len(sayfali) else None, kardes),
             govde_sinif="sz-sayfa", ld_ek=[ld]))
         adresler.append((m["yol"], "0.5"))
+    # yayından sonra adresi değişen kelimeler (19.12.2026: ’ ile ' yazılışı birleşti) → eski adres yenisine yönlendirir
+    eski = os.path.join(KOK, "araclar", "sozluk_eski_adres.json")
+    for y0, y1 in (json.load(open(eski, encoding="utf-8")).items() if os.path.exists(eski) else []):
+        if os.path.exists(os.path.join(KOK, y0.strip("/").replace("/", os.sep), "index.html")): continue
+        yaz(y0, f'<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Yönlendiriliyor…</title>'
+                f'<meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{y1}">'
+                f'<meta http-equiv="refresh" content="0;url={y1}"></head><body><a href="{y1}">{y1}</a></body></html>')
     return n_sayfa
 
 
