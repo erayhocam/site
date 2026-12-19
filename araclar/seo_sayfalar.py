@@ -37,6 +37,7 @@ EK = os.path.join(KOK, "araclar", "seo_ek")
 VCIKTI = os.path.join(KOK, "videolar")   # 🎬 Video Dersler: sayfalar her seferinde yeniden kurulur, resim/ (küçük resimler) korunur
 VIDEO_VERI = os.path.join(KOK, "araclar", "videolar.json")   # "Ders Videolari" projesindeki araclar/site_veri.py üretir (resimlerle birlikte)
 SCIKTI = os.path.join(KOK, "sarkilar")   # 🎵 Şarkılarla Öğren: sayfalar her seferinde yeniden kurulur; ses/, sarki.css, sarki.js korunur
+DIZIN_VERI = os.path.join(KOK, "araclar", "dil_bilgisi_dizini.json")   # 📚 Dil Bilgisi Dizini (elle gruplanır)
 SARKI_VERI = os.path.join(KOK, "araclar", "sarkilar.json")   # araclar/sarki_aktar.py üretir (İnteraktif Ders Kitapları/Songs'tan)
 SARKI_SURUM = "1"   # /sarkilar/sarki.css ve sarki.js değişince artır
 SITE = "https://erayhocam.com"
@@ -46,7 +47,7 @@ SITE = "https://erayhocam.com"
 PAYLASIM_GORSELI = "/ortak/paylasim.jpg?v=1"
 PAYLASIM_OLCU = ('<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                  '<meta property="og:image:alt" content="Eray Hocam · 5–8. sınıf İngilizce">\n')
-SURUM = "10"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
+SURUM = "11"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
 ARAMA_SURUM = "5"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()
@@ -642,7 +643,95 @@ def sik_sirala(sorular, tohum):
     return sonuc
 
 
-def konu_govde(t, G, i, k, tyol, kyollar, ek=""):
+# ---------------------------------------------------------------- 📚 Dil Bilgisi Dizini (19.12.2026)
+# /ingilizce/dil-bilgisi/: 235 konu sınıftan bağımsız dil bilgisi başlıkları altında (araclar/dil_bilgisi_dizini.json, elle
+# gruplanır; konu anahtarı "<tema kodu>:<konu sırası>"). Search Console'da "have to konu anlatımı", "dönüşlü zamir" gibi genel
+# aramalar vardı; konular sınıf/tema içinde dağınıktı. Konu sayfalarına da "📚 Bu konu diğer sınıflarda" kartı konur.
+# YENİ KONU EKLENİNCE: json'a ekle; eklenmezse main() hata verir (her konu en az bir başlıkta olmalı).
+DIZIN_YOL = "/ingilizce/dil-bilgisi/"
+
+
+def konu_yollari(G, tema_yolu):
+    """Konu adresleri (tema içinde benzersiz; "en" alanı örnek cümle, adres Türkçe konu adından)."""
+    kyollar, kullanilan = [], set()
+    for k in G["topics"]:
+        s = slug(k["tr"]) or "konu"
+        s0, n = s, 2
+        while s in kullanilan:
+            s, n = f"{s0}-{n}", n + 1
+        kullanilan.add(s)
+        kyollar.append(tema_yolu + s + "/")
+    return kyollar
+
+
+def dizin_hazirla(temalar, tyol):
+    D = json.load(open(DIZIN_VERI, encoding="utf-8"))
+    bilgi = {}
+    for t in temalar:
+        G = json.load(open(os.path.join(VERI, t["kod"], "gramer.json"), encoding="utf-8"))
+        for i, (k, y) in enumerate(zip(G["topics"], konu_yollari(G, tyol[t["kod"]]))):
+            bilgi[f"{t['kod']}:{i}"] = {"yol": y, "ad": k["tr"], "sinif": t["sinif"], "no": t["no"], "i": i,
+                                        "kod": t["kod"], "tema": baslik_harf(t["title"]), "renk": t["color"]}
+    uyelik, idler = {}, set()
+    for b in D:
+        for c in b["kavramlar"]:
+            c["id"] = s = c.get("id") or slug(c["ad"]) or "konu"
+            assert s not in idler and s != b["id"], f"dizin kimliği tekrar ediyor: {s}"
+            idler.add(s)
+            bilinmeyen = [x for x in c["konular"] if x not in bilgi]
+            assert not bilinmeyen, f"dil_bilgisi_dizini.json'da olmayan konu: {bilinmeyen}"
+            c["konular"] = sorted(set(c["konular"]), key=lambda x: (bilgi[x]["sinif"], bilgi[x]["no"], bilgi[x]["i"]))
+            for x in c["konular"]:
+                uyelik.setdefault(x, []).append(c)
+    eksik = [f"{x} {bilgi[x]['ad']}" for x in bilgi if x not in uyelik]
+    assert not eksik, f"Dil Bilgisi Dizini'nde yeri olmayan konular (araclar/dil_bilgisi_dizini.json): {eksik}"
+    return D, bilgi, uyelik
+
+
+def dizin_govde(D, bilgi, konu_video):
+    say = sum(len(b["kavramlar"]) for b in D)
+    p = ['<div class="ig-bas eh-cam"><h1>İngilizce Dil Bilgisi Konuları</h1>'
+         f'<p>5, 6, 7 ve 8. sınıfta işlenen bütün İngilizce dil bilgisi konuları, sınıftan bağımsız olarak tek sayfada: {say} başlık, '
+         f'{len(bilgi)} konu anlatımı. Bir konu bul; hangi sınıfta, hangi temada anlatıldığını gör ve tıkla. Aynı konu birden çok sınıfta '
+         'geçiyorsa önce küçük sınıfınkini oku, sonra büyüğe geç.</p>' + ARAMA_KUTUSU
+         + '<nav class="db-git" aria-label="Bölümler">'
+         + "".join(f'<a href="#{b["id"]}">{b["ikon"]} {e(b["bolum"])}</a>' for b in D) + "</nav></div>"]
+    for b in D:
+        p.append(f'<section class="ig-bolum" id="{b["id"]}"><h2>{b["ikon"]} {e(b["bolum"])}</h2>')
+        for c in b["kavramlar"]:
+            p.append(f'<div class="ig-kat eh-cam db-kavram" id="{c["id"]}"><h3>{e(c["ad"])} <small lang="en">{e(c["en"])}</small></h3>'
+                     f'<p class="db-aciklama">{md(c["aciklama"])}</p><div class="db-konular">'
+                     + "".join(f'<a class="db-konu" href="{e(x["yol"])}"><span class="gr-no" style="--renk:{e(x["renk"])}">{x["sinif"]}</span>'
+                               f'<span><strong>{e(x["ad"])}</strong><small>{x["sinif"]}. sınıf · {x["no"]}. Tema: <span lang="en">{e(x["tema"])}</span>'
+                               + (" · 🎬 video" if x["yol"] in konu_video else "") + "</small></span></a>"
+                               for x in (bilgi[k] for k in c["konular"]))
+                     + "</div></div>")
+        p.append("</section>")
+    return "\n".join(p)
+
+
+def dizin_konu_karti(anahtar, bilgi, uyelik):
+    """Konu sayfasında: aynı başlıktaki öteki konular (başka tema / sınıf) + dizindeki başlık(lar)ına bağlantı."""
+    ben = bilgi[anahtar]
+    kavramlar = uyelik[anahtar]
+    diger, gor = [], set()
+    for c in kavramlar:
+        for x in c["konular"]:
+            if bilgi[x]["kod"] != ben["kod"] and bilgi[x]["yol"] not in gor:
+                gor.add(bilgi[x]["yol"]); diger.append(bilgi[x])
+    diger.sort(key=lambda x: (x["sinif"] == ben["sinif"], x["sinif"], x["no"], x["i"]))   # önce öteki sınıflar
+    diger = sorted(diger[:8], key=lambda x: (x["sinif"], x["no"], x["i"]))
+    bas = "Bu konu başka temalarda da var" if diger else "Dil Bilgisi Dizini"
+    return kart("📚", bas,
+                ('<div class="db-konular db-kucuk">' + "".join(
+                    f'<a class="db-konu" href="{e(x["yol"])}"><span class="gr-no" style="--renk:{e(x["renk"])}">{x["sinif"]}</span>'
+                    f'<span><strong>{e(x["ad"])}</strong><small>{x["sinif"]}. sınıf · <span lang="en">{e(x["tema"])}</span></small></span></a>'
+                    for x in diger) + "</div>" if diger else "")
+                + '<p class="db-bag">Dil Bilgisi Dizini’nde: '
+                + " · ".join(f'<a href="{DIZIN_YOL}#{c["id"]}">{e(c["ad"])}</a>' for c in kavramlar) + "</p>")
+
+
+def konu_govde(t, G, i, k, tyol, kyollar, ek="", son=""):
     sinif, no = t["sinif"], t["no"]
     ad = baslik_harf(t["title"])
     ks = next((x for x in t.get("kagitlar", []) if k.get("ws") and x["id"] == f"gr{k['ws']}"), None)
@@ -683,6 +772,8 @@ def konu_govde(t, G, i, k, tyol, kyollar, ek=""):
             + "".join(f'<button type="button" class="cl-secenek"{" data-d" if oi == a else ""}>{e(o)}</button>' for oi, o in enumerate(ops))
             + f'</div><div class="gr-neden" hidden><span></span>{md(q.get("why", ""))}</div></div>'
             for q, (ops, a) in zip(k["quick"], sik_sirala(k["quick"], f'{t["kod"]}-{i}')))))
+    if son:
+        p.append(son)   # 📚 bu konu diğer sınıflarda (Dil Bilgisi Dizini)
     onceki = (G["topics"][i - 1], kyollar[i - 1]) if i else None
     sonraki = (G["topics"][i + 1], kyollar[i + 1]) if i + 1 < len(G["topics"]) else None
     p.append('<div class="gr-gezin">'
@@ -983,6 +1074,8 @@ def main():
 
     tyol = {t["kod"]: f"/ingilizce/{t['sinif']}-sinif/{slug(t['title'])}/" for t in temalar}
     assert len(set(tyol.values())) == len(tyol), "tema adresi çakışıyor"
+    assert DIZIN_YOL not in tyol.values()
+    dizin, dbilgi, duyelik = dizin_hazirla(temalar, tyol)   # 📚 Dil Bilgisi Dizini
     adresler = []
     siniflar = sorted({t["sinif"] for t in temalar})
     say = {"tema": 0, "konu": 0, "kelime": 0}
@@ -1016,15 +1109,8 @@ def main():
         K = json.load(open(os.path.join(VERI, kod, "kelime.json"), encoding="utf-8"))
         G = json.load(open(os.path.join(VERI, kod, "gramer.json"), encoding="utf-8"))
         ad = baslik_harf(t["title"])
-        # konu adresleri (tema içinde benzersiz)
-        kyollar, kullanilan = [], set()
-        for k in G["topics"]:
-            s = slug(k["tr"]) or "konu"  # "en" alanı örnek cümle; adres Türkçe konu adından (ör. simdiki-zaman-present-continuous)
-            s0, n = s, 2
-            while s in kullanilan:
-                s, n = f"{s0}-{n}", n + 1
-            kullanilan.add(s)
-            kyollar.append(tyol[kod] + s + "/")
+        kyollar = konu_yollari(G, tyol[kod])   # konu adresleri (tema içinde benzersiz)
+        assert DIZIN_YOL not in kyollar
         gr = {}
         for k, y in zip(G["topics"], kyollar):
             if k.get("ws"):
@@ -1086,7 +1172,8 @@ def main():
                 kir + [(k["tr"], kyollar[i])],
                 konu_govde(t, G, i, k, tyol[kod], kyollar,
                            (video_konu_karti(konu_video[kyollar[i]]) if kyollar[i] in konu_video else "")
-                           + (sarki_stil() + sarki_konu_karti(konu_sarki[kyollar[i]]) if kyollar[i] in konu_sarki else ""))))
+                           + (sarki_stil() + sarki_konu_karti(konu_sarki[kyollar[i]]) if kyollar[i] in konu_sarki else ""),
+                           dizin_konu_karti(f"{kod}:{i}", dbilgi, duyelik))))
             konular[kyollar[i]] = {"yol": kyollar[i], "ad": k["tr"], "sinif": sinif, "tema": ad, "renk": t["color"]}
             adresler.append((kyollar[i], "0.6")); say["konu"] += 1
 
@@ -1098,7 +1185,8 @@ def main():
         govde = (f'<div class="ig-bas eh-cam"><h1>{s}. Sınıf İngilizce</h1>'
                  f'<p>{s}. sınıf İngilizce temalarının dil bilgisi konu anlatımları. Bir tema seç.</p>' + ARAMA_KUTUSU
                  + '<div class="cl-dugmeler">' + dugme(f"/kelimeler/{s}-sinif/", "📖 Bu sınıfın kelime listeleri", "kucuk")
-                 + dugme(f"/calisma/#/s/{s}", "✏️ Bu sınıfın alıştırmaları", "ikincil kucuk") + "</div></div>"
+                 + dugme(f"/calisma/#/s/{s}", "✏️ Bu sınıfın alıştırmaları", "ikincil kucuk")
+                 + dugme(DIZIN_YOL, "📚 Dil Bilgisi Dizini", "ikincil kucuk") + "</div></div>"
                  + '<div class="cl-izgara ig-iki">'
                  + "".join(f'<a class="cl-kart eh-cam ig-renkli" style="{renk(t["color"], 0.2)}" href="{e(tyol[t["kod"]])}">'
                            f'<span class="gr-kucuk">{t["no"]}. Tema</span><h2>{e(baslik_harf(t["title"]))}</h2>'
@@ -1155,7 +1243,8 @@ def main():
     # genel sayfa
     govde = ('<div class="ig-bas eh-cam"><h1>İngilizce Konu Anlatımları</h1>'
              '<p>5, 6, 7 ve 8. sınıf İngilizce temalarının dil bilgisi konu anlatımları. Sınıfını seç. '
-             'Kelimeler için <a href="/kelimeler/">Kelime Listeleri</a> bölümüne bak; öğrendiklerini pekiştirmek için <a href="/calisma/">Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</a> bölümüne geç.</p>' + ARAMA_KUTUSU + '</div>'
+             'Kelimeler için <a href="/kelimeler/">Kelime Listeleri</a> bölümüne bak; öğrendiklerini pekiştirmek için <a href="/calisma/">Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</a> bölümüne geç.</p>' + ARAMA_KUTUSU
+             + '<div class="cl-dugmeler">' + dugme(DIZIN_YOL, "📚 Dil Bilgisi Dizini: bütün konular tek sayfada", "petrol kucuk") + '</div></div>'
              '<div class="cl-izgara ig-dort">'
              + "".join(f'<a class="cl-kart cl-sinif eh-cam ig-renkli" style="{renk(SINIF_RENK.get(s, "#3d8aa6"), 0.24)}" href="/ingilizce/{s}-sinif/">'
                        f'<span class="rakam">{s}</span><h2>{s}. Sınıf</h2>'
@@ -1166,6 +1255,14 @@ def main():
                              "5, 6, 7 ve 8. sınıf İngilizce dil bilgisi konu anlatımları: kurallar, örnek cümleler, sık yapılan hatalar, video dersler ve temaların kelime listeleri.",
                              [("Ana sayfa", "/"), ("İngilizce", "/ingilizce/")], govde))
     adresler.insert(0, ("/ingilizce/", "0.9"))
+    # 📚 Dil Bilgisi Dizini
+    yaz(DIZIN_YOL, sayfa(
+        DIZIN_YOL, "İngilizce Dil Bilgisi Konuları (5–8. Sınıf): Konu Dizini — Eray Hocam",
+        kisalt(f"5–8. sınıf İngilizce dil bilgisi konuları tek sayfada: zamanlar, can, must, have to, should, zamirler, karşılaştırma, "
+               f"there is / are ve daha fazlası. {len(dbilgi)} konu anlatımı, sınıf ve temalarıyla."),
+        [("Ana sayfa", "/"), ("İngilizce", "/ingilizce/"), ("Dil Bilgisi Dizini", DIZIN_YOL)], dizin_govde(dizin, dbilgi, konu_video)))
+    adresler.insert(1, (DIZIN_YOL, "0.8"))
+    say["dizin"] = sum(len(b["kavramlar"]) for b in dizin)
 
     # uygulamanın (/calisma/) bu sayfalara bağlanması için adres listesi
     with open(os.path.join(VERI, "ingilizce_yollar.json"), "w", encoding="utf-8", newline="\n") as f:
@@ -1192,7 +1289,7 @@ def main():
     satirlar = [f"  <url><loc>{SITE}{y}</loc><lastmod>{BUGUN}</lastmod><priority>{p}</priority>{video_ek.get(y, '')}</url>" for y, p in SABIT + adresler]
     with open(os.path.join(KOK, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n' + "\n".join(satirlar) + "\n</urlset>\n")
-    print(f"tema {say['tema']}, konu {say['konu']}, kelime listesi {say['kelime']}, video {say['video']}, şarkı {say['sarki']}, sınıf {len(siniflar)}; site haritasında {len(SABIT) + len(adresler)} adres")
+    print(f"dil bilgisi dizini {say['dizin']} başlık, tema {say['tema']}, konu {say['konu']},kelime listesi {say['kelime']}, video {say['video']}, şarkı {say['sarki']}, sınıf {len(siniflar)}; site haritasında {len(SABIT) + len(adresler)} adres")
 
 
 if __name__ == "__main__":
