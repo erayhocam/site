@@ -344,3 +344,14 @@ a.sz-bag { color: inherit; text-decoration: underline dotted rgba(28,53,99,.35);
   .tt-hafta { margin: 8px 0 4px; font-size: 15px; }
   .tt-bag a { color: #000; text-decoration: none; }
 }
+
+/* 📋 Yönergeler (/yonergeler/, 19.12.2026) */
+.yn-git { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.yn-git a { padding: 6px 12px; border-radius: 999px; background: rgba(61,138,166,.12); color: var(--eh-petrol-koyu); font-weight: 700; font-size: 14px; text-decoration: none; }
+.yn-git a:hover { background: rgba(61,138,166,.22); }
+.yn-tablo td small { color: var(--eh-soluk); font-size: 13.5px; }
+.yn-tablo td:last-child { color: var(--eh-metin, #24324a); }
+.yn-ornek { font-size: 17px; }
+.gr-kart[id] { scroll-margin-top: 90px; }
+.sz-aksan { font-size: 12.5px; font-weight: 700; color: var(--eh-soluk); background: rgba(61,138,166,.1); padding: 2px 8px; border-radius: 999px; }
+.sz-ipa small { font-size: 11.5px; color: var(--eh-soluk); font-family: inherit; }

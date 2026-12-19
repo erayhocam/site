@@ -7,7 +7,13 @@ import soundfile as sf
 from kokoro_onnx import Kokoro
 
 M = 'D:/DevCache/kokoro-model/'
-K = Kokoro(M + 'kokoro-v1.0.onnx', M + 'voices-v1.0.bin')
+import os
+if os.environ.get('KOKORO_IS'):   # paralel üretimde (sozluk_ses.py --parca) her süreç az iş parçacığı kullanır, yoksa işlemci boğulur
+    import onnxruntime as ort
+    so = ort.SessionOptions(); so.intra_op_num_threads = int(os.environ['KOKORO_IS']); so.inter_op_num_threads = 1; so.add_session_config_entry('session.intra_op.allow_spinning', '0')
+    K = Kokoro.from_session(ort.InferenceSession(M + 'kokoro-v1.0.onnx', so, providers=['CPUExecutionProvider']), M + 'voices-v1.0.bin')
+else:
+    K = Kokoro(M + 'kokoro-v1.0.onnx', M + 'voices-v1.0.bin')
 for i in json.load(open(sys.argv[1], encoding='utf-8')):
     a, sr = K.create(i['t'], voice=i['v'], speed=i['hiz'], lang=i['l'])
     sf.write(i['yol'], a, sr)

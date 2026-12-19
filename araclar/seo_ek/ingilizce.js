@@ -56,7 +56,15 @@
     }
     if (e.target.closest('[data-yazdir]')) { window.print(); return; }   // 📖 kelime listesi: 🖨 Yazdır (sıkı düzen: ingilizce.css @media print)
     var b = e.target.closest('[data-soyle]');
-    if (b) { soyle(b.getAttribute('data-soyle')); return; }
+    if (b) {   // 🔊 data-ses: sözlükteki Kokoro kaydı (19.12.2026); çalmazsa tarayıcının sesi
+      var mp3 = b.getAttribute('data-ses'), metin = b.getAttribute('data-soyle');
+      if (!mp3) { soyle(metin); return; }
+      try { if (window.speechSynthesis) speechSynthesis.cancel(); if (window._ehSes) window._ehSes.pause(); } catch (x) {}
+      var au = window._ehSes = new Audio(mp3), dustu = false;
+      var yedek = function () { if (!dustu) { dustu = true; soyle(metin); } };
+      au.onerror = yedek; var pr = au.play(); if (pr && pr.catch) pr.catch(yedek);
+      return;
+    }
     var s = e.target.closest('.gr-soru .cl-secenek');
     if (!s || s.disabled) return;
     var sd = s.closest('.gr-soru'), ok = s.hasAttribute('data-d'), neden = sd.querySelector('.gr-neden');

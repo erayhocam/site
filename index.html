@@ -31,6 +31,24 @@
   @media (max-width: 340px) { .eh-slogan { display: none; } }
   .giris p { margin: 0 auto; max-width: 40em; font-size: 17px; line-height: 1.6; color: var(--eh-soluk); }
 
+  /* 📅 Günün kelimesi */
+  .gk { margin: 26px auto 0; max-width: 640px; padding: 18px 22px 16px; border-left: 5px solid var(--eh-bronz); }
+  .gk[hidden] { display: none; }
+  .gk-ust { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--eh-soluk); }
+  .gk-etiket { color: var(--eh-bronz); }
+  .gk-kelime { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0 2px; }
+  .gk-kelime a { font-size: 30px; font-weight: 800; color: var(--eh-lacivert); text-decoration: none; letter-spacing: -.01em; }
+  .gk-kelime a:hover { text-decoration: underline; }
+  .gk-ses { border: 0; background: #eef6f9; border-radius: 12px; font-size: 20px; width: 42px; height: 42px; cursor: pointer; align-self: center; }
+  .gk-ses:hover { background: #dcedf3; }
+  .gk-ipa { color: var(--eh-soluk); font-size: 16px; }
+  .gk-anlam { margin: 0 0 10px; font-size: 18px; font-weight: 700; color: var(--eh-petrol-koyu); }
+  .gk-anlam small { font-weight: 500; color: var(--eh-soluk); font-size: 14px; }
+  .gk-ornek { margin: 0 0 10px; padding: 10px 14px; background: rgba(255,255,255,.6); border-radius: 12px; font-size: 16px; line-height: 1.45; }
+  .gk-ornek small { display: block; color: var(--eh-soluk); font-size: 14px; }
+  .gk-alt { margin: 0; font-size: 13.5px; color: var(--eh-soluk); }
+  .gk-alt a { color: var(--eh-petrol-koyu); font-weight: 700; }
+
   .grup-baslik { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 800; letter-spacing: .12em;
                  text-transform: uppercase; color: var(--eh-lacivert); margin: 34px 4px 14px; }
   .grup-baslik::after { content: ""; flex: 1; height: 1px; background: var(--eh-cizgi); }
@@ -320,6 +338,9 @@
   <!-- giriş yapana: kişisel kartlar (aşağıdaki betik çizer); genel bölümler gizlenir -->
   <section id="kisisel" aria-live="polite"></section>
 
+  <!-- 📅 Günün kelimesi (/ortak/gunun-kelimesi.js; veri /sozluk/gunluk-<sınıf>.json) -->
+  <aside class="gk eh-cam" id="gunun-kelimesi" aria-label="Günün kelimesi" hidden></aside>
+
   <div class="genel">
   <h2 class="grup-baslik">Sitede neler var?</h2>
   <div class="tanitim eh-cam">
@@ -536,7 +557,8 @@
     ciz();
   })();
 </script>
-<script src="/ortak/arama.js?v=5" defer></script>
+<script src="/ortak/arama.js?v=6" defer></script>
+<script src="/ortak/gunun-kelimesi.js?v=1" defer></script>
 <script src="/ortak/sayac.js?v=1" defer></script>
 <script src="/ortak/menu.js?v=1" defer></script>
 </body>

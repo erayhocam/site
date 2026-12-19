@@ -1,5 +1,6 @@
 /* 🔍 Eray Hocam · site içi arama — sayfadaki her [data-arama] kutusunu doldurur.
    Dizin: /ingilizce/arama.json (araclar/seo_sayfalar.py üretir): konular, temalar, kelimeler, çalışma kâğıtları, deneme sınavları, video dersler.
+   Sözlük (19.12.2026): /sozluk/arama.json da yüklenir; sözlükte sayfası olan kelime sözlük sayfasına gider, tema listelerinde olmayanlar da bulunur.
    Arama tamamen tarayıcıda yapılır; ne arandığı hiçbir yere gönderilmez ve kaydedilmez.
    Türkçe karakter ve büyük/küçük harf farkı aramayı etkilemez ("gecmis" → "Geçmiş Zaman"); İngilizce dil bilgisi adları da bulunur ("past simple").
    Eski Safari için ES5 (?. ve ?? yok). */
@@ -31,10 +32,13 @@
 
   function yukle() {
     if (DIZIN) return Promise.resolve(DIZIN);
-    if (!yukleniyor) yukleniyor = fetch('/ingilizce/arama.json', { cache: 'no-cache' }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    }).then(function (j) {
+    function al(u, zorunlu) {
+      return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .catch(function (e) { if (zorunlu) throw e; return []; });
+    }
+    if (!yukleniyor) yukleniyor = Promise.all([al('/ingilizce/arama.json', true), al('/sozluk/arama.json', false)]).then(function (iki) {
+      var j = iki[0], SZ = {};
+      (iki[1] || []).forEach(function (x) { var k = duz(x[0]); if (!SZ[k]) SZ[k] = x; });
       var T = j.T.map(function (t) { return { ad: t[0], tr: t[1], sinif: t[2], yol: t[3], k: t[4] || t[3] }; });   // t[4]: 📖 kelime listesi sayfası (/kelimeler/…)
       var hepsi = [];
       T.forEach(function (t) { hepsi.push({ tur: 'tema', b: t.ad, a: t.tr + ' · ' + t.sinif + '. sınıf', yol: t.yol, s: t.sinif, n1: duz(t.ad + ' ' + t.tr), n2: '' }); });
@@ -50,7 +54,15 @@
       (j.S || []).forEach(function (x, n) { var d = x[3].replace(/^\/sinav\/[0-9]+-/, '').replace(/[0-9]+\/$/, ''); if (!(d in dizi)) dizi[d] = n;
         hepsi.push({ tur: 'sinav', b: x[0], a: x[1], yol: x[3], s: x[2], yeni: dizi[d] / 50, n1: duz(x[0]), n2: duz(x[1] + ' yazili sinav deneme hazirlik sorulari exam test') }); });
       (j.C || []).forEach(function (c) { var t = T[c[2]]; hepsi.push({ tur: 'kagit', b: c[0], a: c[1], yol: '/calisma/#/t/' + c[3] + '/ks/' + c[4], s: t.sinif, tema: t.ad, n1: duz(c[0]), n2: duz(c[1] + ' calisma kagit worksheet ' + t.ad + ' ' + t.tr) }); });
-      j.W.forEach(function (w) { var t = T[w[2]]; hepsi.push({ tur: 'kelime', b: w[0], a: w[1], yol: t.k + '#kelime-' + w[3], s: t.sinif, tema: t.ad, n1: duz(w[0]), n2: duz(w[1]) }); });
+      var listede = {};
+      j.W.forEach(function (w) {
+        var t = T[w[2]], sz = SZ[duz(w[0])];
+        if (sz) listede[duz(w[0])] = 1;
+        hepsi.push({ tur: 'kelime', b: w[0], a: w[1], yol: sz ? '/sozluk/' + sz[2] + '/' : t.k + '#kelime-' + w[3], s: t.sinif, tema: t.ad, n1: duz(w[0]), n2: duz(w[1]) });
+      });
+      // yalnız sözlükte olan kelimeler (kitap metninde geçen, tema listesinde olmayan)
+      Object.keys(SZ).forEach(function (k) { if (listede[k]) return; var x = SZ[k];
+        hepsi.push({ tur: 'kelime', b: x[0], a: x[1], yol: '/sozluk/' + x[2] + '/', s: x[3], tema: '', sozluk: 1, n1: k, n2: duz(x[1]) }); });
       DIZIN = hepsi;
       return hepsi;
     }).catch(function (e) { yukleniyor = null; throw e; });
@@ -102,7 +114,7 @@
         var k = o.n1 + '|' + o.n2;
         if (ayni[k]) { ayni[k].diger.push(o.s + '. sınıf ' + o.tema); return; }
         if (g.length >= sinir.kelime) return;
-        ayni[k] = { b: o.b, a: o.a, yol: o.yol, s: o.s, tema: o.tema, tur: 'kelime', diger: [] };
+        ayni[k] = { b: o.b, a: o.a, yol: o.yol, s: o.s, tema: o.tema, sozluk: o.sozluk, tur: 'kelime', diger: [] };
         g.push(ayni[k]); return;
       }
       if (g.length < sinir[o.tur]) g.push(o);
@@ -111,11 +123,11 @@
   }
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  var BASLIK = { konu: '📖 Konu anlatımları', video: '🎬 Video dersler ve 🎵 şarkılar', tema: '🗂️ Temalar', sinav: '✏️ Deneme sınavları', kagit: '📝 Çalışma kâğıtları', kelime: '🔤 Kelimeler' };
+  var BASLIK = { konu: '📖 Konu anlatımları', video: '🎬 Video dersler ve 🎵 şarkılar', tema: '🗂️ Temalar', sinav: '✏️ Deneme sınavları', kagit: '📝 Çalışma kâğıtları', kelime: '🔤 Kelimeler ve sözlük' };
   var SIRA = ['konu', 'video', 'tema', 'sinav', 'kagit', 'kelime'];
   function satir(o) {
     var alt = o.tur === 'tema' || o.tur === 'sinav' || o.tur === 'video' ? o.a : o.tur === 'konu' || o.tur === 'kagit' ? (o.a ? o.a + ' · ' : '') + o.tema
-      : o.tema + ' kelimeleri' + (o.diger && o.diger.length ? ' · ayrıca ' + o.diger.slice(0, 2).join(', ') + (o.diger.length > 2 ? ' ve ' + (o.diger.length - 2) + ' temada daha' : '') : '');
+      : (o.sozluk ? 'Sözlük · ders kitabında geçiyor' : o.tema + ' kelimeleri') + (o.diger && o.diger.length ? ' · ayrıca ' + o.diger.slice(0, 2).join(', ') + (o.diger.length > 2 ? ' ve ' + (o.diger.length - 2) + ' temada daha' : '') : '');
     return '<a class="ar-sonuc" href="' + esc(o.yol) + '"><span class="ar-sinif ar-s' + o.s + '">' + (o.tur === 'video' ? o.ik : o.s) + '</span><span class="ar-metin"><b>' + esc(o.b) +
       (o.tur === 'kelime' ? '</b> — ' + esc(o.a) : '</b>') + '<small>' + esc(alt) + '</small></span></a>';
   }

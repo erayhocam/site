@@ -47,8 +47,8 @@ SITE = "https://erayhocam.com"
 PAYLASIM_GORSELI = "/ortak/paylasim.jpg?v=1"
 PAYLASIM_OLCU = ('<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                  '<meta property="og:image:alt" content="Eray Hocam · 5–8. sınıf İngilizce">\n')
-SURUM = "15"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
-ARAMA_SURUM = "5"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
+SURUM = "16"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
+ARAMA_SURUM = "6"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()
 
@@ -753,6 +753,73 @@ def veli_rehber_govde():
     return "\n".join(p)
 
 
+YONERGE_YOL = "/yonergeler/"   # 📋 Ders kitabı ve sınav yönergeleri (19.12.2026; veri araclar/yonergeler.py)
+
+
+def yonerge_govde():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import yonergeler as Y
+    def ses(en):
+        return f'<button class="ig-ses" type="button" data-soyle="{e(en)}" aria-label="{e(en)}: dinle">🔊</button>'
+    def bag(en):   # yönerge fiili sözlükte varsa sözlük sayfasına
+        k = re.sub(r"\s*\(.*?\)", "", en).strip()
+        # yalnız tam eşleşme (Cross out → "cross" yanlış anlam); sözlükte yalnız isim/sıfat anlamı olanlar bağlanmaz (number = sayı, correct = doğru)
+        y = None if k.lower() in ("number", "correct") else SOZ.get(soz_anahtar(k.lower()))
+        return f'<a class="sz-bag" href="{y}">{e(en)}</a>' if y else e(en)
+    def tablo(satirlar):
+        return '<table class="ig-kelimeler yn-tablo"><tbody>' + "".join(satirlar) + "</tbody></table>"
+    p = ['<div class="ig-bas eh-cam"><span class="gr-kucuk">5–8. Sınıf İngilizce</span>'
+         '<h1>İngilizce Yönergeler Ne Demek? Ders Kitabı ve Sınav Yönergeleri</h1>'
+         '<p>“Listen and fill in the blanks”, “Match the words with their definitions”, “Correct the false ones”… Ders kitabında ve yazılı '
+         'sınavda bir etkinliğin ne istediğini anlamak, soruyu çözmenin yarısıdır. Bu sayfada 5–8. sınıf ders kitaplarında en sık geçen '
+         'yönergelerin Türkçe anlamlarını bulacaksın. 🔊 düğmesiyle okunuşunu da dinleyebilirsin.</p>'
+         '<nav class="yn-git" aria-label="Bu sayfada">'
+         '<a href="#fiiller">Yönerge fiilleri</a><a href="#kucuk">Küçük ama önemli kelimeler</a><a href="#kitap">Kitaptaki yönergeler</a>'
+         '<a href="#sinav">Sınav yönergeleri</a><a href="#ornek">Bir yönergeyi çözmek</a></nav></div>']
+    p.append(kart("🔑", "Yönerge fiilleri: ne yapmalıyım?",
+        "<p>Yönergeler çoğunlukla bir <strong>emir fiiliyle</strong> başlar. Önce bu fiili bul: ne yapacağını o söyler. "
+        "İki fiil <em>and</em> ile bağlanmışsa (Listen <em>and</em> repeat) ikisini de sırayla yaparsın.</p>"
+        + tablo(f'<tr><td lang="en">{ses(en)}{bag(en)}</td><td><strong>{e(tr)}</strong><br><small>{e(ac)}</small></td></tr>' for en, tr, ac in Y.FIILLER))
+        .replace('<section class="gr-kart', '<section id="fiiller" class="gr-kart', 1))
+    p.append(kart("🔎", "Yönergelerdeki küçük ama önemli kelimeler",
+        "<p>Fiili anladıktan sonra yönergenin geri kalanı <em>nasıl</em> yapacağını söyler: eşinle mi, metne göre mi, verilen kelimelerle mi?</p>"
+        + tablo(f'<tr><td lang="en">{ses(en)}{e(en)}</td><td>{e(tr)}</td></tr>' for en, tr in Y.KUCUK))
+        .replace('<section class="gr-kart', '<section id="kucuk" class="gr-kart', 1))
+    p.append(kart("📕", "Ders kitabında sık geçen yönergeler",
+        "<p>5, 6, 7 ve 8. sınıf ders kitaplarında en çok karşılaşacağın yönerge kalıpları. Etkinlikteki kelimeler biraz farklı olabilir "
+        "(ör. <em>words</em> yerine <em>phrases</em>), ama kalıp aynıdır.</p>"
+        + tablo(f'<tr><td lang="en">{ses(en)}{e(en)}</td><td>{e(tr)}</td></tr>' for en, tr in Y.KITAP))
+        .replace('<section class="gr-kart', '<section id="kitap" class="gr-kart', 1))
+    p.append(kart("✏️", "Yazılı sınavlarda sık yönergeler",
+        '<p>Sınavda yönergeyi okumadan cevap yazma: “Write <strong>questions</strong>” diyorsa cevap değil soru yazarsın; '
+        '“<strong>Correct</strong> the false ones” diyorsa yalnız D/Y yazmak yetmez. Kendini denemek için '
+        '<a href="/sinav/">Sınava Hazırlık</a> bölümüne bak.</p>'
+        + tablo(f'<tr><td lang="en">{ses(en)}{e(en)}</td><td>{e(tr)}</td></tr>' for en, tr in Y.SINAV))
+        .replace('<section class="gr-kart', '<section id="sinav" class="gr-kart', 1))
+    en, parcalar, tr, orn = Y.ORNEK
+    p.append(kart("🧩", "Bir yönergeyi parça parça çözmek",
+        f'<p>Örnek yönerge:</p><p class="yn-ornek" lang="en">{ses(en)}<strong>{e(en)}</strong></p>'
+        '<ol class="gr-kurallar">' + "".join(f'<li><span lang="en"><strong>{e(a)}</strong></span> → {e(b)}</li>' for a, b in parcalar) + "</ol>"
+        f'<p><strong>Türkçesi:</strong> {e(tr)}</p>'
+        '<p><strong>Ne yaparsın?</strong> 5. etkinliğe dön, oradaki kuralları oku. Her kural için <em>must</em> (zorunlu) ya da '
+        "<em>can't</em> (yasak) ile bir cümle yaz:</p>"
+        + "".join(ornek(x, "") for x in orn)
+        + '<p>Konuyu tekrar etmek istersen: <a href="/ingilizce/5-sinif/school-life/yasaklar-mustnt-cant/">Yasaklar: mustn’t / can’t</a>.</p>')
+        .replace('<section class="gr-kart', '<section id="ornek" class="gr-kart', 1))
+    p.append(hakkinda(
+        "❓ Sık sorulan sorular", [], "",
+        [("Yönergedeki bir kelimeyi bilmiyorum, ne yapmalıyım?",
+          'Önce fiili bul (Read, Write, Match…): ne yapacağını o söyler. Bilmediğin diğer kelimeleri <a href="/sozluk/">İngilizce–Türkçe Okul Sözlüğü</a>’nde arayabilirsin; '
+          "sözlük her kelimenin ders kitabında hangi sayfada geçtiğini de gösterir."),
+         ("“In pairs” ne demek?", "Eşinle, ikili çalışarak demek. “In groups of 4” ise dörderli gruplar hâlinde demektir."),
+         ("“Fill in the blanks” ile “Complete” arasında fark var mı?",
+          "İkisi de boş kalan yerleri doldurmanı ister. “Fill in the blanks” genelde tek kelimelik boşluklar içindir; “Complete” bir cümlenin, tablonun ya da diyaloğun eksik kısmını tamamlamayı da kapsar."),
+         ("“Correct the false ones” ne demek?",
+          "“Yanlış olanları düzelt” demek. Doğru/Yanlış etkinliğinde Y (F) dediğin cümleleri, metne göre doğru olacak biçimde yeniden yazarsın."),
+         ("“Give reasons” ne demek?", "“Nedenlerini söyle” demek. Cevabını “because …” ile açıklarsın: I like summer because I can swim.")],
+        kimlik="sss"))
+    return "\n".join(p)
+
+
 def calisma_hakkinda(temalar, tyol):
     return hakkinda(
         "ℹ️ Alıştırmalar hakkında",
@@ -1229,7 +1296,7 @@ def kelime_govde(t, K, onceki, sonraki, konu_yol):
     for ci, c in enumerate(K):
         p.append(f'<section class="ig-kat eh-cam" id="kelime-{ci}"><h2><span class="kl-ikon">{e(c.get("icon", ""))}</span> {e(c["cat"])} <small>{e(c["tr"])} · {len(c["words"])}</small>'
                  f'<a href="/calisma/#/t/{kod}/k/{ci}">Alıştırma yap →</a></h2><table class="ig-kelimeler"><tbody>'
-                 + "".join(f'<tr><td><button class="ig-ses" type="button" data-soyle="{e(w[0])}" aria-label="{e(w[0])} — dinle">🔊</button>{soz_bag(w[0])}</td><td>{e(w[1])}</td></tr>'
+                 + "".join(f'<tr><td><button class="ig-ses" type="button" data-soyle="{e(w[0])}"{soz_ses(w[0])} aria-label="{e(w[0])} — dinle">🔊</button>{soz_bag(w[0])}</td><td>{e(w[1])}</td></tr>'
                            for w in c["words"])
                  + "</tbody></table></section>")
     p.append("</div>")
@@ -1268,6 +1335,19 @@ def sozluk_hazirla():
     return M
 
 
+SOZ_SES = os.path.join(KOK, "sozluk-ses")   # 🔊 Kokoro sesleri (araclar/sozluk_ses.py; 19.12.2026)
+
+
+def ses_att(ad):
+    """mp3 varsa düğmeye data-ses ekler (ingilizce.js önce onu çalar, olmazsa tarayıcının sesi)"""
+    return f' data-ses="/sozluk-ses/{ad}.mp3"' if ad and os.path.exists(os.path.join(SOZ_SES, ad + ".mp3")) else ""
+
+
+def soz_ses(en):
+    y = SOZ.get(soz_anahtar(en))
+    return ses_att(y[len(SOZLUK_YOL):-1]) if y else ""
+
+
 def soz_bag(en):
     """kelime listesindeki kelimeyi sözlük sayfasına bağlar (sayfası yoksa düz yazı)"""
     y = SOZ.get(soz_anahtar(en))
@@ -1291,8 +1371,10 @@ def soz_govde(m, temalar_kod, tyol, onceki, sonraki, kardes):
          f'<span class="gr-kucuk">İngilizce–Türkçe Sözlük · {sinif}</span>'
          f'<h1 lang="en">{e(m["en"])}</h1>'
          '<p class="sz-okunus">'
-         f'<button class="ig-ses" type="button" data-soyle="{e(m["en"])}" aria-label="{e(m["en"])}: dinle">🔊</button>'
-         + (f'<span class="sz-ipa" title="Okunuşu (İngiliz İngilizcesi)">/{e(m["ipa"])}/</span>' if m["ipa"] else "")
+         f'<button class="ig-ses" type="button" data-soyle="{e(m["en"])}"{ses_att(m["yol"][len(SOZLUK_YOL):-1])} aria-label="{e(m["en"])}: dinle">🔊</button>'
+         # 19.12.2026 kullanıcı: ses Amerikan (af_bella), yazılı okunuş İngiliz; ikisi de belirtilir
+         + ('<span class="sz-aksan">Amerikan okunuşu</span>' if ses_att(m["yol"][len(SOZLUK_YOL):-1]) else "")
+         + (f'<span class="sz-ipa" title="Okunuşu (İngiliz İngilizcesi)">/{e(m["ipa"])}/<small> İngiliz</small></span>' if m["ipa"] else "")
          + (f'<span class="sz-tur">{e(m["tur"])}</span>' if m["tur"] else "") + '</p>'
          f'<p class="sz-anlam">{e(tr)}</p></div>']
     if m["kitap"]:
@@ -1303,7 +1385,7 @@ def soz_govde(m, temalar_kod, tyol, onceki, sonraki, kardes):
     if m.get("ornek"):
         o = m["ornek"]
         p.append('<section class="ig-bolum"><h2>💬 Örnek cümle</h2><div class="eh-cam sz-kart sz-ornek">'
-                 f'<p lang="en"><button class="ig-ses" type="button" data-soyle="{e(o["en"])}" aria-label="Cümleyi dinle">🔊</button>{e(o["en"])}</p>'
+                 f'<p lang="en"><button class="ig-ses" type="button" data-soyle="{e(o["en"])}"{ses_att("o" + str(o["id"]))} aria-label="Cümleyi dinle">🔊</button>{e(o["en"])}</p>'
                  f'<p class="sz-ceviri">{e(o["tr"])}</p>'
                  f'<p class="sz-kaynak">Kaynak: <a href="https://tatoeba.org/tr/sentences/show/{o["id"]}" rel="nofollow noopener" target="_blank">Tatoeba #{o["id"]}</a> (CC BY 2.0 FR)</p></div></section>')
     calis = []
@@ -1337,7 +1419,8 @@ def sozluk_dizin_govde(M):
     p = ['<div class="ig-bas eh-cam kl-bas sz-dizin-bas"><span class="gr-kucuk">Ortaokul İngilizce</span><span class="kl-rozet">erayhocam.com</span>'
          '<h1>İngilizce–Türkçe Okul Sözlüğü</h1>'
          f'<p class="kl-ozet">{sinif_yazi(siniflar)} sınıf İngilizce ders kitaplarındaki {len(M)} kelime ve kalıp: Türkçe anlamı, okunuşu ve '
-         'ders kitabında geçtiği sayfa. İngilizce ya da Türkçe yaz, hemen bul.</p></div>',
+         'ders kitabında geçtiği sayfa. İngilizce ya da Türkçe yaz, hemen bul.</p>'
+         f'<p class="kl-ozet">📋 Etkinliklerdeki “Listen and fill in the blanks” gibi yönergeler için: <a href="{YONERGE_YOL}">Yönergeler ne demek?</a></p></div>',
          '<div class="df-suzgec sz-suzgec"><input type="search" class="df-ara sz-ara" placeholder="Kelime ara: borrow, ödünç, dondurma…" aria-label="Sözlükte ara" autocomplete="off">'
          + (('<button type="button" class="df-sec sz-sec" data-s="" aria-pressed="true">Hepsi</button>'
              + "".join(f'<button type="button" class="df-sec sz-sec" data-s="{s}" aria-pressed="false">{s}. sınıf</button>' for s in siniflar))
@@ -1407,6 +1490,25 @@ def sozlugu_yaz(M, temalar, tyol, adresler):
             soz_govde(m, temalar_kod, tyol, sayfali[i - 1] if i else None, sayfali[i + 1] if i + 1 < len(sayfali) else None, kardes),
             govde_sinif="sz-sayfa", ld_ek=[ld]))
         adresler.append((m["yol"], "0.5"))
+    # 🔍 site araması için küçük sözlük dizini (19.12.2026): [kelime, kısa anlam, adres parçası, ilk sınıf]; /ortak/arama.js okur
+    with open(os.path.join(SOZLUK_CIKTI, "arama.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump([[m["en"], "; ".join(m["tr"][:3]), m["yol"][len(SOZLUK_YOL):-1], min(m["sinif"]) if m["sinif"] else 0] for m in sayfali],
+                  f, ensure_ascii=False, separators=(",", ":"))
+    # 📅 Günün kelimesi (ana sayfa, /ortak/gunun-kelimesi.js; 19.12.2026): her sınıfa kitabında geçen, örnek cümleli kelimeler, karışık sırada
+    import hashlib
+    for gs in (5, 6, 7, 8):
+        L = []
+        for m in sayfali:
+            o = m.get("ornek"); kk = [k for k in m["kitap"] if k["sinif"] == gs and k["tema"] != "R"]
+            if not o or not kk or m["tur"] not in ("isim", "sıfat", "fiil", "kalıp", "ifade") or len(m["en"]) > 24 or len(o["en"]) > 70: continue
+            k0 = kk[0]
+            L.append([min(m["sinif"]) != gs] + [m["en"], "; ".join(m["tr"][:2]), m["yol"][len(SOZLUK_YOL):-1], m["ipa"] or "", m["tur"], o["en"], o.get("tr", ""),
+                      f"{gs}. sınıf {tema_adi(temalar_kod, gs, k0['tema'])}, s. {k0['sayfa'][0]}"])
+        L.sort(key=lambda x: (x[0], hashlib.md5((str(gs) + x[1]).encode()).hexdigest()))   # önce o sınıfta ilk kez görülen kelimeler
+        L = [x[1:] for x in L[:240]]
+        L.sort(key=lambda x: hashlib.md5((str(gs) + x[0]).encode()).hexdigest())
+        with open(os.path.join(SOZLUK_CIKTI, f"gunluk-{gs}.json"), "w", encoding="utf-8", newline="\n") as f:
+            json.dump(L, f, ensure_ascii=False, separators=(",", ":"))
     # yayından sonra adresi değişen kelimeler (19.12.2026: ’ ile ' yazılışı birleşti) → eski adres yenisine yönlendirir
     eski = os.path.join(KOK, "araclar", "sozluk_eski_adres.json")
     for y0, y1 in (json.load(open(eski, encoding="utf-8")).items() if os.path.exists(eski) else []):
@@ -1844,6 +1946,13 @@ def main():
     say["fiil"] = len(fiiller)
     say["sozluk"] = sozlugu_yaz(sozluk, temalar, tyol, adresler)
     say["tatil"] = len(tatili_yaz(temalar, yollar, adresler))
+    # 📋 Yönergeler (19.12.2026)
+    yaz(YONERGE_YOL, sayfa(
+        YONERGE_YOL, "İngilizce Yönergeler Ne Demek? Ders Kitabı ve Sınav Yönergeleri (5–8. Sınıf) — Eray Hocam",
+        "Listen and repeat, Fill in the blanks, Match the words with their definitions, Correct the false ones… 5–8. sınıf İngilizce ders kitabı "
+        "ve yazılı sınav yönergelerinin Türkçe anlamları, okunuşları ve örnekleri.",
+        [("Ana sayfa", "/"), ("Yönergeler", YONERGE_YOL)], yonerge_govde()))
+    adresler.append((YONERGE_YOL, "0.7"))
     # 👨‍👩‍👧 Veli rehberi
     yaz(VELI_REHBER_YOL, sayfa(
         VELI_REHBER_YOL, "Veliler İçin Rehber: Çocuğunuza İngilizcede Evde Nasıl Destek Olursunuz? — Eray Hocam",
