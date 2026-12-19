@@ -56,26 +56,29 @@ begin
     'yakin', (select min(sonraki) from public.kelime_tekrar where ogrenci_no = v_no and kutu <= 5 and sonraki > public._bugun()));
 end $$;
 
--- tekrar testinin sonuçları: [{tema, kelime, dogru}] (yalnız bugün sırası gelmiş kelimeler işlenir)
+-- tekrar testinin sonuçları: [{tema, kelime, dogru, yakin}] (yalnız bugün sırası gelmiş kelimeler işlenir)
 create or replace function public.tekrar_sonuc(p_token text, p_sonuclar jsonb) returns json
 language plpgsql volatile security definer set search_path = public as $$
-declare v_no text := public._ogrenci(p_token); r record; ilerledi int := 0; geri int := 0; ogrenildi int := 0; k int;
+declare v_no text := public._ogrenci(p_token); r record; ilerledi int := 0; geri int := 0; ogrenildi int := 0; yakin int := 0; k int;
 begin
   if v_no is null then return null; end if;
-  for r in select x->>'tema' as tema, x->>'kelime' as kelime, coalesce(x->>'dogru', 'false') = 'true' as dogru
+  -- yakin = "neredeyse doğru" (yazma sorusunda tek harf hatası, 19.12.2026): kutu değişmez, yarın yeniden sorulur
+  for r in select x->>'tema' as tema, x->>'kelime' as kelime, coalesce(x->>'dogru', 'false') = 'true' as dogru,
+                  coalesce(x->>'yakin', 'false') = 'true' as yakin
              from (select x from jsonb_array_elements(public._dizi(p_sonuclar)) x limit 40) y loop
     update public.kelime_tekrar set
-        kutu = case when r.dogru then least(kutu + 1, 6) else 1 end,
+        kutu = case when r.dogru then least(kutu + 1, 6) when r.yakin then kutu else 1 end,
         sonraki = public._bugun() + case when not r.dogru then 1
                     else case least(kutu + 1, 6) when 2 then 3 when 3 then 7 when 4 then 14 when 5 then 30 else 3650 end end,
         guncel = now()
      where ogrenci_no = v_no and tema = r.tema and kelime = r.kelime and kutu <= 5 and sonraki <= public._bugun()
      returning kutu into k;
     if found then
-      if not r.dogru then geri := geri + 1; elsif k = 6 then ogrenildi := ogrenildi + 1; else ilerledi := ilerledi + 1; end if;
+      if r.dogru then if k = 6 then ogrenildi := ogrenildi + 1; else ilerledi := ilerledi + 1; end if;
+      elsif r.yakin then yakin := yakin + 1; else geri := geri + 1; end if;
     end if;
   end loop;
-  return json_build_object('ilerledi', ilerledi, 'geri', geri, 'ogrenildi', ogrenildi);
+  return json_build_object('ilerledi', ilerledi, 'geri', geri, 'ogrenildi', ogrenildi, 'yakin', yakin);
 end $$;
 
 revoke all on function public._bugun(), public._dizi(jsonb) from public, anon;

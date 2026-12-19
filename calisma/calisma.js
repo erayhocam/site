@@ -496,33 +496,55 @@
   }
 
   // ---------- yazma ----------
+  // ✍️ Yazma kontrolü (Yazarak öğren + kelime tekrarının yazma soruları ortak kullanır).
+  // "How often …?" → "how often": üç nokta (…), ok (→), tire (– — -) ve noktalama yazılmaz; Türkçe/aksanlı harf (Türkiye, café,
+  // İstanbul) düz harfle de kabul. Öğrenci klavyeden yazamayacağı işarete takılmasın (17.12.2026: 6.1 "How often" hatalı sayılıyordu).
+  function yzNorm(s) {
+    return String(s).replace(/İ/g, 'i').replace(/ı/g, 'i').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[’‘`´]/g, "'").replace(/\(.*?\)/g, '').replace(/…|\.\.\./g, ' ').replace(/[→—–-]/g, ' ')
+      .replace(/[.!?,;:"“”]+/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function yzTanimsiz(s) { return yzNorm(s).replace(/^(a|an|the|to) /, ''); }   // "a library" ↔ "library", "to run" ↔ "run"
+  function yzVaryant(s) {   // "don't" = "do not" = "dont"
+    var n = yzTanimsiz(s), v = {};
+    [n, gAc(n, false), gAc(n, true)].forEach(function (x) { v[x] = 1; v[x.replace(/'/g, '')] = 1; });
+    return v;
+  }
+  function yzSecenekler(cevap) { return cevap.split('/').concat([cevap]); }   // "rubbish / garbage": ikisi de doğru
+  function yzKabul(cevap, girdi) {
+    var g = Object.keys(yzVaryant(girdi));
+    return yzSecenekler(cevap).some(function (x) { var v = yzVaryant(x); return g.some(function (y) { return v[y]; }); });
+  }
+  function yzIpucu(e) {   // ilk seçeneğin harf sayısı (boşluk, işaret sayılmaz); birden çok kelimeyse kelime sayısı da
+    var k = yzNorm(e.split('/')[0]).split(' ').filter(Boolean), h = k.join('').replace(/[^a-z]/g, '').length;
+    return (k.length > 1 ? k.length + ' kelime · ' : '') + h + ' harf';
+  }
+  function yzMesafe(a, b) {   // harf ekleme/silme/değiştirme ve yan yana iki harfin yer değiştirmesi (freind) birer hata
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) { d[i] = [i]; }
+    for (j = 0; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[a.length][b.length];
+  }
+  // Neredeyse doğru: en az 4 harflik cevapta tek harf hatası (beautifull, freind). Kelime tekrarında kutu ne ilerler ne geri düşer.
+  function yzYakin(cevap, girdi) {
+    var g = yzTanimsiz(girdi).replace(/'/g, '');
+    return yzSecenekler(cevap).some(function (x) {
+      var c = yzTanimsiz(x).replace(/'/g, '');
+      return c.replace(/[^a-z]/g, '').length >= 4 && yzMesafe(c, g) === 1;
+    });
+  }
   function yazGoster(kod, ki, sadece) {
     return kategoriVerisi(kod, ki).then(function (K) {
       if (!K) return bulunamadi();
       var t = K.t, kaynak = sadece && sadece.length ? sadece : K.kelimeler;
       var sorular = karistir(kaynak).slice(0, Math.min(SORU_SAYISI, kaynak.length));
       var i = 0, dogru = 0, yanlislar = [], bas = Date.now();
-      // "How often …?" → "how often": üç nokta (…), ok (→), tire (– — -) ve noktalama yazılmaz; Türkçe/aksanlı harf (Türkiye, café,
-      // İstanbul) düz harfle de kabul. Öğrenci klavyeden yazamayacağı işarete takılmasın (17.12.2026: 6.1 "How often" hatalı sayılıyordu).
-      var norm = function (s) {
-        return String(s).replace(/İ/g, 'i').replace(/ı/g, 'i').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
-          .replace(/[’‘`´]/g, "'").replace(/\(.*?\)/g, '').replace(/…|\.\.\./g, ' ').replace(/[→—–-]/g, ' ')
-          .replace(/[.!?,;:"“”]+/g, '').replace(/\s+/g, ' ').trim();
-      };
-      var tanimsiz = function (s) { return norm(s).replace(/^(a|an|the|to) /, ''); };   // "a library" ↔ "library", "to run" ↔ "run"
-      var varyant = function (s) {   // "don't" = "do not" = "dont"
-        var n = tanimsiz(s), v = {};
-        [n, gAc(n, false), gAc(n, true)].forEach(function (x) { v[x] = 1; v[x.replace(/'/g, '')] = 1; });
-        return v;
-      };
-      function kabul(w, girdi) {
-        var g = Object.keys(varyant(girdi));
-        return w[0].split('/').concat([w[0]]).some(function (x) { var v = varyant(x); return g.some(function (y) { return v[y]; }); });
-      }
-      function ipucu(e) {   // ilk seçeneğin harf sayısı (boşluk, işaret sayılmaz); birden çok kelimeyse kelime sayısı da
-        var k = norm(e.split('/')[0]).split(' ').filter(Boolean), h = k.join('').replace(/[^a-z]/g, '').length;
-        return (k.length > 1 ? k.length + ' kelime · ' : '') + h + ' harf';
-      }
+      function kabul(w, girdi) { return yzKabul(w[0], girdi); }
+      var ipucu = yzIpucu;
       function soru() {
         if (i >= sorular.length) return sonucGoster(kod, ki, 'yaz', K, dogru, sorular.length, yanlislar, (Date.now() - bas) / 1000);
         var w = sorular[i], ilk = w[0].trim()[0] || '';
@@ -1359,10 +1381,11 @@
   }
   function tekrarSonuc(sonuclar) {
     if (oturum.tur === 'misafir') {
-      var m = oku('eh-cl-tekrar', {}), b = gunStr(0), s = { ilerledi: 0, geri: 0, ogrenildi: 0 };
+      var m = oku('eh-cl-tekrar', {}), b = gunStr(0), s = { ilerledi: 0, geri: 0, ogrenildi: 0, yakin: 0 };
       sonuclar.forEach(function (r) {
         var x = m[r.tema + '|' + r.kelime]; if (!x || x.kutu > 5 || x.sonraki > b) return;
         if (r.dogru) { x.kutu = Math.min(x.kutu + 1, 6); x.sonraki = gunStr(TK_ARALIK[x.kutu]); if (x.kutu === 6) s.ogrenildi++; else s.ilerledi++; }
+        else if (r.yakin) { x.sonraki = gunStr(1); s.yakin++; }   // neredeyse doğru: kutuda kalır, yarın yeniden
         else { x.kutu = 1; x.sonraki = gunStr(1); s.geri++; }
       });
       yaz('eh-cl-tekrar', m); return Promise.resolve(s);
@@ -1388,7 +1411,7 @@
   }
   function tekrarGoster() {
     tkStil();
-    var ust = yol([['Sınıflar', '#/s'], ['Kelime tekrarı']]) + '<div class="cl-baslik"><h1>🧠 Kelime tekrarı</h1><p>Yanlış yaptığın kelimeler, unutmadan hemen önce yeniden sorulur. Bildikçe daha seyrek gelir.</p></div>';
+    var ust = yol([['Sınıflar', '#/s'], ['Kelime tekrarı']]) + '<div class="cl-baslik"><h1>🧠 Kelime tekrarı</h1><p>Yanlış yaptığın kelimeler, unutmadan hemen önce yeniden sorulur. Bildikçe daha seyrek gelir ve sorular zorlaşır: önce tanırsın, sonra dinleyip anlarsın, en sonunda kendin yazarsın.</p></div>';
     return tekrarListesi().then(function (r) {
       if (!r) { if (oturum && oturum.tur === 'ogrenci') { oturumKapat(true); location.hash = '#/'; } else ciz(ust + '<div class="cl-panel eh-cam">Yüklenemedi. Sayfayı yenile.</div>'); return; }
       if (!r.sira.length) {
@@ -1405,29 +1428,78 @@
           return x;
         }).filter(function (x) { return x.anlam; });
         var i = 0, dogru = 0, sonuclar = [];
-        function secenekler(x) {
-          var gor = {}, sec = [x.anlam]; gor[ipucusuz(x.anlam, x.kelime).toLowerCase()] = 1;
-          karistir((havuz[x.tema] || []).concat(hepsi)).some(function (w) { var a = w[1], k = ipucusuz(a, x.kelime).toLowerCase(); if (a && !gor[k] && w[0] !== x.kelime) { gor[k] = 1; sec.push(a); } return sec.length >= 4; });
+        // Seçenekler: Türkçe (yon 'tr') ya da İngilizce (yon 'en'); aynı görünen iki seçenek olmaz.
+        function secenekler(x, yon) {
+          var dogrusu = yon === 'en' ? x.kelime : x.anlam, gos = function (w) { return yon === 'en' ? ipucusuz(w[0], w[1]) : ipucusuz(w[1], x.kelime); };
+          var gor = {}, sec = [dogrusu]; gor[gos([x.kelime, x.anlam]).toLowerCase()] = 1;
+          karistir((havuz[x.tema] || []).concat(hepsi)).some(function (w) {
+            var a = yon === 'en' ? w[0] : w[1], k = a && gos(w).toLowerCase();
+            if (a && !gor[k] && w[0] !== x.kelime) { gor[k] = 1; sec.push(a); }
+            return sec.length >= 4;
+          });
           return karistir(sec);
+        }
+        // 🪜 Kutu ilerledikçe soru zorlaşır (19.12.2026): 1 İngilizce → Türkçe seç · 2 yalnız dinle → Türkçe seç ·
+        // 3 Türkçe → İngilizce seç · 4 Türkçe → İngilizce yaz · 5 dinle → yaz. Tarayıcıda ses yoksa 2 → 1, 5 → 4.
+        var SES_VAR = !!window.speechSynthesis;
+        function bicim(x) { var b = x.kutu; if (!SES_VAR && (b === 2 || b === 5)) b = b === 2 ? 1 : 4; return b; }
+        var YONERGE = { 1: 'Bu kelimenin Türkçesi hangisi?', 2: '🎧 Dinle: bu kelimenin Türkçesi hangisi?', 3: 'Bu kelimenin İngilizcesi hangisi?',
+          4: '✍️ İngilizcesini yaz', 5: '🎧 Dinle ve İngilizcesini yaz' };
+        function kaydet(x, ok, yakin) {
+          if (ok) dogru++;
+          sonuclar.push({ tema: x.tema, kelime: x.kelime, dogru: ok, yakin: !!yakin });
         }
         function soru() {
           if (i >= sorular.length) return bitir();
-          var x = sorular[i], ops = secenekler(x);
-          $app.querySelector('.cl-oyun').innerHTML = ilerlemeCubugu(i, sorular.length, dogru) +
-            '<div class="cl-soru"><div class="yonerge">Bu kelimenin Türkçesi hangisi? <span style="opacity:.7">· ' + TK_AD[x.kutu] + '</span></div><div class="metin">' + esc(ipucusuz(x.kelime, x.anlam)) + '</div>' +
-            '<button class="cl-ses" id="dinle-k" aria-label="Dinle" style="margin:10px auto 0">🔊</button></div><div class="cl-secenekler">' +
-            ops.map(function (o, j) { return '<button class="cl-secenek" data-j="' + j + '">' + esc(ipucusuz(o, x.kelime)) + '</button>'; }).join('') + '</div>';
-          document.getElementById('dinle-k').onclick = function () { soyle(x.kelime); };
-          setTimeout(function () { soyle(x.kelime); }, 250);
-          $app.querySelectorAll('.cl-secenek').forEach(function (b) {
-            b.onclick = function () {
-              var ok = ops[+b.dataset.j] === x.anlam;
-              $app.querySelectorAll('.cl-secenek').forEach(function (y) { y.disabled = true; if (ops[+y.dataset.j] === x.anlam) y.classList.add('dogru'); });
-              if (!ok) b.classList.add('yanlis'); else dogru++;
-              sonuclar.push({ tema: x.tema, kelime: x.kelime, dogru: ok });
-              bip(ok); i++; setTimeout(soru, ok ? 850 : 1800);
-            };
-          });
+          var x = sorular[i], b = bicim(x), dinlet = b === 2 || b === 5, tr = esc(ipucusuz(x.anlam, x.kelime));
+          var metin = b === 1 ? esc(ipucusuz(x.kelime, x.anlam)) : b === 3 || b === 4 ? tr : '<span id="tk-gizli" style="opacity:.35">? ? ?</span>';
+          var ust = ilerlemeCubugu(i, sorular.length, dogru) +
+            '<div class="cl-soru"><div class="yonerge">' + YONERGE[b] + ' <span style="opacity:.7">· ' + TK_AD[x.kutu] + '</span></div><div class="metin">' + metin + '</div>' +
+            (b === 1 || dinlet ? '<button class="cl-ses" id="dinle-k" aria-label="Dinle" style="margin:10px auto 0">🔊</button>' : '') +
+            (b === 4 ? '<div class="yonerge" style="margin-top:8px">İpucu: “' + esc(x.kelime.trim()[0] || '') + '” ile başlıyor · ' + yzIpucu(x.kelime) + '</div>' : '') +
+            (b === 5 ? '<div class="yonerge" style="margin-top:8px">İpucu: ' + yzIpucu(x.kelime) + '</div>' : '') + '</div>';
+          var dk = function () { var d = document.getElementById('dinle-k'); if (d) d.onclick = function () { soyle(x.kelime); }; };
+          var acik = function () { var g = document.getElementById('tk-gizli'); if (g) g.outerHTML = esc(ipucusuz(x.kelime, x.anlam)) + '<div style="font-size:16px;opacity:.75;margin-top:4px">' + tr + '</div>'; };
+          if (b <= 3) {   // seçmeli
+            var yon = b === 3 ? 'en' : 'tr', ops = secenekler(x, yon), dogrusu = yon === 'en' ? x.kelime : x.anlam;
+            $app.querySelector('.cl-oyun').innerHTML = ust + '<div class="cl-secenekler">' +
+              ops.map(function (o, j) { return '<button class="cl-secenek" data-j="' + j + '"' + (yon === 'en' ? ' lang="en"' : '') + '>' + esc(yon === 'en' ? ipucusuz(o, '') : ipucusuz(o, x.kelime)) + '</button>'; }).join('') + '</div>';
+            dk();
+            if (b !== 3) setTimeout(function () { soyle(x.kelime); }, 250);   // 3'te ses cevabı ele verir: cevaptan sonra
+            $app.querySelectorAll('.cl-secenek').forEach(function (bt) {
+              bt.onclick = function () {
+                var ok = ops[+bt.dataset.j] === dogrusu;
+                $app.querySelectorAll('.cl-secenek').forEach(function (y) { y.disabled = true; if (ops[+y.dataset.j] === dogrusu) y.classList.add('dogru'); });
+                if (!ok) bt.classList.add('yanlis');
+                kaydet(x, ok); acik(); if (b === 3) soyle(x.kelime);
+                bip(ok); i++; setTimeout(soru, ok ? 850 : 1800);
+              };
+            });
+            return;
+          }
+          // yazmalı (4, 5)
+          $app.querySelector('.cl-oyun').innerHTML = ust +
+            '<form class="cl-yaz" id="yaz-f" autocomplete="off"><input id="yaz-i" lang="en" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Cevabın">' +
+            '<button class="cl-dugme" type="submit">Kontrol</button></form><div class="cl-cevap" id="yaz-c"></div>' +
+            '<div class="cl-dugmeler" style="justify-content:center"><button class="cl-dugme ikincil kucuk" id="yaz-bil">Bilmiyorum, göster</button></div>';
+          dk();
+          var inp = document.getElementById('yaz-i'), c = document.getElementById('yaz-c'), bitti = false;
+          inp.focus();
+          if (dinlet) setTimeout(function () { soyle(x.kelime); }, 250);
+          function sonuc(ok, yakin) {
+            if (bitti) return; bitti = true;
+            inp.disabled = true; inp.classList.add(ok ? 'dogru' : 'yanlis');
+            c.className = 'cl-cevap ' + (ok ? 'dogru' : 'yanlis');
+            if (yakin) { c.style.color = '#b45309'; c.innerHTML = '≈ Neredeyse! Doğrusu: <b lang="en">' + esc(x.kelime) + '</b><br><small>Kelime kutusunda kalıyor, yarın yeniden sorulacak.</small>'; }
+            else c.innerHTML = ok ? '✓ Doğru!' : 'Doğrusu: <b lang="en">' + esc(x.kelime) + '</b>';
+            kaydet(x, ok, yakin); acik();
+            bip(ok); soyle(x.kelime); i++; setTimeout(soru, ok ? 1000 : yakin ? 2800 : 2200);
+          }
+          document.getElementById('yaz-f').onsubmit = function (e) {
+            e.preventDefault(); if (!inp.value.trim()) return;
+            var ok = yzKabul(x.kelime, inp.value); sonuc(ok, !ok && yzYakin(x.kelime, inp.value));
+          };
+          document.getElementById('yaz-bil').onclick = function () { sonuc(false, false); };
         }
         function bitir() {
           $app.querySelector('.cl-oyun').innerHTML = '<div class="cl-sonuc"><div class="yuzde">' + dogru + ' / ' + sorular.length + '</div><p id="tk-d">Kaydediliyor…</p></div>';
@@ -1436,6 +1508,7 @@
             var kalan = r.bekleyen - sorular.length;
             document.getElementById('tk-d').innerHTML = (s.ilerledi ? '⬆️ <b>' + s.ilerledi + '</b> kelime bir sonraki kutuya geçti, daha seyrek sorulacak.<br>' : '') +
               (s.ogrenildi ? '🎓 <b>' + s.ogrenildi + '</b> kelimeyi artık öğrendin!<br>' : '') +
+              (s.yakin ? '≈ <b>' + s.yakin + '</b> kelimeyi neredeyse doğru yazdın; kutusunda kaldı, yarın yeniden sorulacak.<br>' : '') +
               (s.geri ? '🔁 <b>' + s.geri + '</b> kelime yarın yeniden sorulacak.' : '') ;
             $app.querySelector('.cl-oyun').insertAdjacentHTML('beforeend', '<div class="cl-dugmeler" style="justify-content:center">' +
               (kalan > 0 ? '<button class="cl-dugme petrol" id="tk-devam">Devam et (' + kalan + ' kelime daha)</button>' : '') +
