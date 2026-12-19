@@ -89,3 +89,25 @@
   window.addEventListener('beforeprint', function () { satirlar.forEach(function (r) { r.dataset.gizli = r.hidden ? '1' : ''; r.hidden = false; }); });
   window.addEventListener('afterprint', function () { satirlar.forEach(function (r) { r.hidden = r.dataset.gizli === '1'; }); });
 })();
+/* 📖 Sözlük dizini: İngilizce ya da Türkçe arama */
+(function () {
+  var ara = document.querySelector('.sz-ara'); if (!ara) return;
+  var bolumler = [].slice.call(document.querySelectorAll('.sz-harf')), yok = document.querySelector('.sz-liste .df-yok'),
+      harfler = document.querySelector('.sz-harfler');
+  function trk(x) { return x.toLocaleLowerCase('tr').replace(/[âî]/g, function (c) { return c === 'â' ? 'a' : 'i'; }); }
+  var satirlar = bolumler.map(function (b) { return [].slice.call(b.querySelectorAll('li')).map(function (li) { return [li, trk(li.getAttribute('data-ara'))]; }); });
+  function uygula() {
+    var q = trk(ara.value.trim()), n = 0;
+    bolumler.forEach(function (b, i) {
+      var k = 0;
+      satirlar[i].forEach(function (x) {
+        var g = !q || (' ' + x[1]).indexOf(' ' + q) >= 0;
+        x[0].hidden = !g; if (g) k++;
+      });
+      b.hidden = !k; n += k;
+    });
+    yok.hidden = n > 0; harfler.hidden = !!q;
+  }
+  ara.addEventListener('input', uygula);
+  var q0 = new URLSearchParams(location.search).get('q'); if (q0) { ara.value = q0; uygula(); }
+})();

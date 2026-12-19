@@ -26,7 +26,7 @@ uygulamasındadır; iki bölüm birbirini tekrar etmez, düğmelerle birbirine b
 calisma/veri/ingilizce_yollar.json: uygulamanın bu sayfalara bağlanması için adresler (kod → tema, konular, gr kâğıdı → konu).
 sitemap.xml de buradan yeniden yazılır (SABIT listesi + üretilen sayfalar).
 """
-import datetime, html, json, os, re, shutil, sys
+import collections, datetime, html, json, os, re, shutil, sys
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERI = os.path.join(KOK, "calisma", "veri")
@@ -47,7 +47,7 @@ SITE = "https://erayhocam.com"
 PAYLASIM_GORSELI = "/ortak/paylasim.jpg?v=1"
 PAYLASIM_OLCU = ('<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                  '<meta property="og:image:alt" content="Eray Hocam · 5–8. sınıf İngilizce">\n')
-SURUM = "13"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
+SURUM = "14"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
 ARAMA_SURUM = "5"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()
@@ -1229,7 +1229,7 @@ def kelime_govde(t, K, onceki, sonraki, konu_yol):
     for ci, c in enumerate(K):
         p.append(f'<section class="ig-kat eh-cam" id="kelime-{ci}"><h2><span class="kl-ikon">{e(c.get("icon", ""))}</span> {e(c["cat"])} <small>{e(c["tr"])} · {len(c["words"])}</small>'
                  f'<a href="/calisma/#/t/{kod}/k/{ci}">Alıştırma yap →</a></h2><table class="ig-kelimeler"><tbody>'
-                 + "".join(f'<tr><td><button class="ig-ses" type="button" data-soyle="{e(w[0])}" aria-label="{e(w[0])} — dinle">🔊</button>{e(w[0])}</td><td>{e(w[1])}</td></tr>'
+                 + "".join(f'<tr><td><button class="ig-ses" type="button" data-soyle="{e(w[0])}" aria-label="{e(w[0])} — dinle">🔊</button>{soz_bag(w[0])}</td><td>{e(w[1])}</td></tr>'
                            for w in c["words"])
                  + "</tbody></table></section>")
     p.append("</div>")
@@ -1238,6 +1238,167 @@ def kelime_govde(t, K, onceki, sonraki, konu_yol):
              + (dugme(sonraki[1], f"{sonraki[0]['no']}. tema: {e(baslik_harf(sonraki[0]['title']))} →") if sonraki else dugme(f"/kelimeler/{sinif}-sinif/", f"{sinif}. sınıf kelime listeleri"))
              + "</div>")
     return "\n".join(p)
+
+
+# 📖 Sözlük (19.12.2026, deneme: 5. sınıf): araclar/sozluk_veri.py → araclar/sozluk.json → /sozluk/ ve /sozluk/<kelime>/.
+#    Kelime sayfası yalnız kitapta sayfası ya da örnek cümlesi olan maddeye açılır; ötekiler yalnız dizinde görünür.
+SOZLUK_YOL = "/sozluk/"
+SOZLUK_VERI = os.path.join(KOK, "araclar", "sozluk.json")
+SOZLUK_CIKTI = os.path.join(KOK, "sozluk")
+SOZ = {}   # küçük harfli madde başı → kelime sayfasının adresi (kelime listeleri buradan bağlanır)
+
+
+def soz_anahtar(en):
+    s = re.sub(r"\([^)]*\)", " ", en).split("…")[0].split("...")[0]
+    s = re.sub(r"\s+", " ", s).strip(" ,;:")
+    if not re.match(r"an? (lot|little|few|bit|lot of)\b", s): s = re.sub(r"^(a|an) ", "", s)
+    return s.lower().rstrip(".!?")
+
+
+def sozluk_hazirla():
+    if not os.path.exists(SOZLUK_VERI): return []
+    M = json.load(open(SOZLUK_VERI, encoding="utf-8"))
+    kullanilan = set()
+    for m in M:
+        m["sayfa_var"] = bool(m["kitap"] or m.get("ornek"))
+        y = slug(m["en"]) or "kelime"; n = 2
+        while y in kullanilan: y = f"{slug(m['en'])}-{n}"; n += 1
+        kullanilan.add(y); m["yol"] = f"{SOZLUK_YOL}{y}/"
+        if m["sayfa_var"]: SOZ[m["k"]] = m["yol"]
+    return M
+
+
+def soz_bag(en):
+    """kelime listesindeki kelimeyi sözlük sayfasına bağlar (sayfası yoksa düz yazı)"""
+    y = SOZ.get(soz_anahtar(en))
+    return f'<a class="sz-bag" href="{y}">{e(en)}</a>' if y else e(en)
+
+
+def tema_adi(temalar_kod, s, tema):
+    if tema == "R": return "Tekrar sayfaları"
+    t = temalar_kod.get(f"{s}-{tema}")
+    return f"{tema}. Tema: {baslik_harf(t['title'])}" if t else f"{tema}. Tema"
+
+
+def soz_kitap(m, temalar_kod):
+    return [f"{k['sinif']}. sınıf {tema_adi(temalar_kod, k['sinif'], k['tema'])}: s. {', '.join(map(str, k['sayfa']))}" for k in m["kitap"]]
+
+
+def soz_govde(m, temalar_kod, tyol, onceki, sonraki, kardes):
+    tr = "; ".join(m["tr"])
+    sinif = " · ".join(f"{s}. Sınıf" for s in m["sinif"])
+    p = ['<div class="ig-bas eh-cam sz-bas">'
+         f'<span class="gr-kucuk">İngilizce–Türkçe Sözlük · {sinif}</span>'
+         f'<h1 lang="en">{e(m["en"])}</h1>'
+         '<p class="sz-okunus">'
+         f'<button class="ig-ses" type="button" data-soyle="{e(m["en"])}" aria-label="{e(m["en"])}: dinle">🔊</button>'
+         + (f'<span class="sz-ipa" title="Okunuşu (İngiliz İngilizcesi)">/{e(m["ipa"])}/</span>' if m["ipa"] else "")
+         + (f'<span class="sz-tur">{e(m["tur"])}</span>' if m["tur"] else "") + '</p>'
+         f'<p class="sz-anlam">{e(tr)}</p></div>']
+    if m["kitap"]:
+        p.append('<section class="ig-bolum"><h2>📕 Ders kitabında</h2><div class="eh-cam sz-kart"><ul class="sz-kitap">'
+                 + "".join(f'<li><a href="{tyol.get(str(k["sinif"]) + "-" + k["tema"], "/ingilizce/")}">{e(k["sinif"])}. Sınıf · {e(tema_adi(temalar_kod, k["sinif"], k["tema"]))}</a>'
+                           f'<span>{"s. " if len(k["sayfa"]) == 1 else "sayfalar "}{", ".join(map(str, k["sayfa"]))}</span></li>' for k in m["kitap"])
+                 + '</ul><p class="sz-not">MEB İngilizce ders kitabının ünite sayfaları; çekimli hâlleri de sayıldı (ör. <span lang="en">plays, played</span>).</p></div></section>')
+    if m.get("ornek"):
+        o = m["ornek"]
+        p.append('<section class="ig-bolum"><h2>💬 Örnek cümle</h2><div class="eh-cam sz-kart sz-ornek">'
+                 f'<p lang="en"><button class="ig-ses" type="button" data-soyle="{e(o["en"])}" aria-label="Cümleyi dinle">🔊</button>{e(o["en"])}</p>'
+                 f'<p class="sz-ceviri">{e(o["tr"])}</p>'
+                 f'<p class="sz-kaynak">Kaynak: <a href="https://tatoeba.org/tr/sentences/show/{o["id"]}" rel="nofollow noopener" target="_blank">Tatoeba #{o["id"]}</a> (CC BY 2.0 FR)</p></div></section>')
+    calis = []
+    for kod in m["tema"]:
+        t = temalar_kod[kod]
+        calis.append(dugme(kelime_yol(t), f"📖 {t['sinif']}. sınıf {baslik_harf(t['title'])} kelimeleri", "ikincil kucuk"))
+    if m["tema"]:
+        calis.append(dugme(f"/calisma/#/t/{m['tema'][0]}/kelime", "🔤 Kelime alıştırmaları", "ikincil kucuk"))
+    p.append('<section class="ig-bolum"><h2>📚 Çalış</h2><div class="cl-dugmeler">' + "".join(calis) + '</div></section>')
+    if kardes:
+        p.append('<section class="ig-bolum"><h2>🔗 Aynı temadan kelimeler</h2><div class="sz-kardes">'
+                 + "".join(f'<a href="{x["yol"]}" lang="en">{e(x["en"])}</a>' for x in kardes) + '</div></section>')
+    p.append('<div class="gr-gezin">'
+             + (dugme(onceki["yol"], f"← {e(onceki['en'])}", "ikincil") if onceki else "<span></span>")
+             + dugme(SOZLUK_YOL, "📖 Sözlük", "ikincil")
+             + (dugme(sonraki["yol"], f"{e(sonraki['en'])} →") if sonraki else "<span></span>") + '</div>')
+    return "\n".join(p)
+
+
+def sozluk_dizin_govde(M):
+    harfler = collections.OrderedDict()
+    for m in sorted(M, key=lambda x: x["en"].lower()):
+        h = m["en"][0].upper()
+        harfler.setdefault(h if h.isalpha() else "#", []).append(m)
+    n_sayfa = sum(1 for m in M if m["sayfa_var"])
+    siniflar = sorted({s for m in M for s in m["sinif"]})
+    p = ['<div class="ig-bas eh-cam kl-bas sz-dizin-bas"><span class="gr-kucuk">Ortaokul İngilizce</span><span class="kl-rozet">erayhocam.com</span>'
+         '<h1>İngilizce–Türkçe Okul Sözlüğü</h1>'
+         f'<p class="kl-ozet">{" ve ".join(f"{s}." for s in siniflar)} sınıf İngilizce ders kitabındaki {len(M)} kelime ve kalıp: Türkçe anlamı, okunuşu ve '
+         'ders kitabında geçtiği sayfa. İngilizce ya da Türkçe yaz, hemen bul.</p></div>',
+         '<div class="df-suzgec sz-suzgec"><input type="search" class="df-ara sz-ara" placeholder="Kelime ara: borrow, ödünç, dondurma…" aria-label="Sözlükte ara" autocomplete="off"></div>',
+         '<nav class="sz-harfler" aria-label="Harfler">' + "".join(f'<a href="#harf-{e(h)}">{e(h)}</a>' for h in harfler) + '</nav>',
+         '<div class="eh-cam df-kutu sz-liste">']
+    for h, L in harfler.items():
+        p.append(f'<section class="sz-harf" id="harf-{e(h)}"><h2>{e(h)}</h2><ul>')
+        for m in L:
+            ara = (m["en"] + " " + " ".join(m["tr"])).lower()
+            ad = f'<a href="{m["yol"]}">{e(m["en"])}</a>' if m["sayfa_var"] else f'<span>{e(m["en"])}</span>'
+            p.append(f'<li data-ara="{e(ara)}"><span lang="en">{ad}</span><span class="sz-tr">{e("; ".join(m["tr"]))}</span></li>')
+        p.append('</ul></section>')
+    p.append('<p class="df-yok" hidden>Bu kelime sözlükte yok. Başka bir yazılışla dene.</p></div>')
+    p.append(hakkinda(
+        "ℹ️ Sözlük hakkında",
+        [f"Bu sözlük, ortaokul İngilizce ders kitaplarında geçen kelimeleri içerir; şimdilik {' ve '.join(f'{s}.' for s in siniflar)} sınıf var, öteki sınıflar eklenecek. "
+         "Her kelimenin sayfasında Türkçe anlamı, okunuşu, ders kitabında hangi temada ve kaçıncı sayfada geçtiği ve o temanın kelime alıştırmaları bulunur.",
+         "Okunuşlar İngiliz İngilizcesine göredir. Örnek cümleler <a href=\"https://tatoeba.org\" rel=\"nofollow noopener\" target=\"_blank\">Tatoeba</a> "
+         "projesinden (CC BY 2.0 FR) seçildi; cümledeki öteki kelimelerin hepsi o sınıfın kitabında geçer."],
+        "",
+        [("Kitapta sayfa numarası neden yazıyor?",
+          "Öğrenci kelimeyi kitapta nerede gördüğünü bulsun, o sayfadaki etkinliğe dönüp kelimeyi bağlamıyla hatırlasın diye. "
+          "Sayılar MEB İngilizce ders kitabının ünite sayfalarıdır; kitabın arkasındaki dijital hikâye ve dinleme metinleri sayılmadı."),
+         ("Bazı kelimelerin neden ayrı sayfası yok?",
+          "Ders kitabının ünite sayfalarında geçmeyen (yalnız resimde, dinleme metninde ya da dijital hikâyede geçen) kelimelerin şimdilik ayrı sayfası yok; "
+          "anlamları bu listede yazıyor."),
+         ("Kelimeleri nasıl çalışırım?",
+          "Kelime sayfasındaki 🔊 ile dinle, yüksek sesle tekrar et, sonra “Kelime alıştırmaları” ile eşleştirme ve yazma oyunlarını oyna. "
+          "Temanın bütün kelimeleri için kelime listesi sayfasını PDF olarak indirip Türkçe sütunu kapatarak kendini dene.")],
+        kimlik="sozluk-hakkinda"))
+    return "\n".join(p), n_sayfa
+
+
+def sozlugu_yaz(M, temalar, tyol, adresler):
+    if not M: return 0
+    if os.path.isdir(SOZLUK_CIKTI): shutil.rmtree(SOZLUK_CIKTI)
+    temalar_kod = {t["kod"]: t for t in temalar}
+    govde, n_sayfa = sozluk_dizin_govde(M)
+    siniflar = sorted({s for m in M for s in m["sinif"]})
+    yaz(SOZLUK_YOL, sayfa(
+        SOZLUK_YOL, f"İngilizce–Türkçe Okul Sözlüğü ({', '.join(f'{s}.' for s in siniflar)} Sınıf): Anlam, Okunuş, Kitap Sayfası — Eray Hocam",
+        kisalt(f"Ortaokul İngilizce ders kitabındaki {len(M)} kelimenin Türkçe anlamı, okunuşu ve kitapta geçtiği sayfa. İngilizce ya da Türkçe ara; "
+               "her kelimeye örnek cümle ve kelime alıştırması."),
+        [("Ana sayfa", "/"), ("Sözlük", SOZLUK_YOL)], govde, govde_sinif="sz-sayfa"))
+    adresler.insert(3, (SOZLUK_YOL, "0.8"))
+    sayfali = sorted([m for m in M if m["sayfa_var"]], key=lambda x: x["en"].lower())
+    tema_uye = collections.defaultdict(list)
+    for m in sayfali:
+        for kod in m["tema"][:1]: tema_uye[kod].append(m)
+    for i, m in enumerate(sayfali):
+        kardes = [x for x in tema_uye[m["tema"][0]] if x is not m][:400] if m["tema"] else []
+        if len(kardes) > 12:   # aynı temadan, sözlükte bu kelimenin yakınındaki 12 kelime (her kelimede farklı küme)
+            j = next((k for k, x in enumerate(kardes) if x["en"].lower() > m["en"].lower()), len(kardes))
+            bas = max(0, min(j - 6, len(kardes) - 12)); kardes = kardes[bas:bas + 12]
+        tr = "; ".join(m["tr"])
+        kitap = soz_kitap(m, temalar_kod)
+        aciklama = kisalt(f"{m['en']}: {tr}" + (f" ({m['tur']})" if m["tur"] else "") + (f". Okunuşu /{m['ipa']}/" if m["ipa"] else "")
+                          + (f". Ders kitabında: {kitap[0]}" if kitap else "") + ". Örnek cümle ve kelime alıştırmaları.")
+        ld = {"@context": "https://schema.org", "@type": "DefinedTerm", "name": m["en"], "description": tr, "inLanguage": "en",
+              "inDefinedTermSet": {"@type": "DefinedTermSet", "name": "İngilizce–Türkçe Okul Sözlüğü", "url": SITE + SOZLUK_YOL}, "url": SITE + m["yol"]}
+        yaz(m["yol"], sayfa(
+            m["yol"], f"{m['en']} ne demek? Türkçe anlamı ve okunuşu — {' / '.join(f'{s}. Sınıf' for s in m['sinif'])} İngilizce Sözlük",
+            aciklama, [("Ana sayfa", "/"), ("Sözlük", SOZLUK_YOL), (m["en"], m["yol"])],
+            soz_govde(m, temalar_kod, tyol, sayfali[i - 1] if i else None, sayfali[i + 1] if i + 1 < len(sayfali) else None, kardes),
+            govde_sinif="sz-sayfa", ld_ek=[ld]))
+        adresler.append((m["yol"], "0.5"))
+    return n_sayfa
 
 
 def yaz(yol, icerik):
@@ -1268,6 +1429,7 @@ def main():
     assert len(set(tyol.values())) == len(tyol), "tema adresi çakışıyor"
     assert DIZIN_YOL not in tyol.values()
     dizin, dbilgi, duyelik = dizin_hazirla(temalar, tyol)   # 📚 Dil Bilgisi Dizini
+    sozluk = sozluk_hazirla()   # 📖 Sözlük: kelime listeleri sözlük sayfalarına bağlanacak
     adresler = []
     siniflar = sorted({t["sinif"] for t in temalar})
     say = {"tema": 0, "konu": 0, "kelime": 0}
@@ -1378,7 +1540,7 @@ def main():
                  f'<p>{s}. sınıf İngilizce temalarının dil bilgisi konu anlatımları. Bir tema seç.</p>' + ARAMA_KUTUSU
                  + '<div class="cl-dugmeler">' + dugme(f"/kelimeler/{s}-sinif/", "📖 Bu sınıfın kelime listeleri", "kucuk")
                  + dugme(f"/calisma/#/s/{s}", "✏️ Bu sınıfın alıştırmaları", "ikincil kucuk")
-                 + dugme(DIZIN_YOL, "📚 Dil Bilgisi Dizini", "ikincil kucuk") + dugme(FIIL_YOL, "📋 Düzensiz fiiller", "ikincil kucuk") + "</div></div>"
+                 + dugme(DIZIN_YOL, "📚 Dil Bilgisi Dizini", "ikincil kucuk") + dugme(FIIL_YOL, "📋 Düzensiz fiiller", "ikincil kucuk") + dugme(SOZLUK_YOL, "📖 Sözlük", "ikincil kucuk") + "</div></div>"
                  + '<div class="cl-izgara ig-iki">'
                  + "".join(f'<a class="cl-kart eh-cam ig-renkli" style="{renk(t["color"], 0.2)}" href="{e(tyol[t["kod"]])}">'
                            f'<span class="gr-kucuk">{t["no"]}. Tema</span><h2>{e(baslik_harf(t["title"]))}</h2>'
@@ -1421,7 +1583,9 @@ def main():
     govde = ('<div class="ig-bas eh-cam"><h1>İngilizce Kelime Listeleri</h1>'
              '<p>5, 6, 7 ve 8. sınıf İngilizce temalarının kelime listeleri: Türkçe anlamları ve okunuşlarıyla, konularına göre gruplanmış. '
              'Her listeyi 📄 PDF olarak kaydedip yazdırabilirsin. Sınıfını seç. Kelimeleri pekiştirmek için '
-             '<a href="/calisma/">Kelime Alıştırmaları</a> bölümüne geç.</p>' + ARAMA_KUTUSU + '</div>'
+             '<a href="/calisma/">Kelime Alıştırmaları</a> bölümüne geç.</p>'
+             + (f'<div class="cl-dugmeler">{dugme(SOZLUK_YOL, "📖 İngilizce–Türkçe sözlük: kelimeyi ara, kitapta hangi sayfada geçtiğini gör", "petrol kucuk")}</div>' if SOZ else "")
+             + ARAMA_KUTUSU + '</div>'
              '<div class="cl-izgara ig-dort">'
              + "".join(f'<a class="cl-kart cl-sinif eh-cam ig-renkli" style="{renk(SINIF_RENK.get(s, "#3d8aa6"), 0.24)}" href="/kelimeler/{s}-sinif/">'
                        f'<span class="rakam">{s}</span><h2>{s}. Sınıf</h2>'
@@ -1452,7 +1616,7 @@ def main():
     govde = ('<div class="ig-bas eh-cam"><h1>İngilizce Konu Anlatımları</h1>'
              '<p>5, 6, 7 ve 8. sınıf İngilizce temalarının dil bilgisi konu anlatımları. Sınıfını seç. '
              'Kelimeler için <a href="/kelimeler/">Kelime Listeleri</a> bölümüne bak; öğrendiklerini pekiştirmek için <a href="/calisma/">Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</a> bölümüne geç.</p>' + ARAMA_KUTUSU
-             + '<div class="cl-dugmeler">' + dugme(DIZIN_YOL, "📚 Dil Bilgisi Dizini: bütün konular tek sayfada", "petrol kucuk") + dugme(FIIL_YOL, "📋 Düzensiz fiiller listesi", "ikincil kucuk") + '</div></div>'
+             + '<div class="cl-dugmeler">' + dugme(DIZIN_YOL, "📚 Dil Bilgisi Dizini: bütün konular tek sayfada", "petrol kucuk") + dugme(FIIL_YOL, "📋 Düzensiz fiiller listesi", "ikincil kucuk") + dugme(SOZLUK_YOL, "📖 İngilizce–Türkçe sözlük", "ikincil kucuk") + '</div></div>'
              '<div class="cl-izgara ig-dort">'
              + "".join(f'<a class="cl-kart cl-sinif eh-cam ig-renkli" style="{renk(SINIF_RENK.get(s, "#3d8aa6"), 0.24)}" href="/ingilizce/{s}-sinif/">'
                        f'<span class="rakam">{s}</span><h2>{s}. Sınıf</h2>'
@@ -1498,6 +1662,7 @@ def main():
     if os.path.exists(FIIL_PDF_KAYNAK):
         shutil.copyfile(FIIL_PDF_KAYNAK, os.path.join(KOK, *FIIL_PDF.strip("/").split("/")))
     say["fiil"] = len(fiiller)
+    say["sozluk"] = sozlugu_yaz(sozluk, temalar, tyol, adresler)
     # 👨‍👩‍👧 Veli rehberi
     yaz(VELI_REHBER_YOL, sayfa(
         VELI_REHBER_YOL, "Veliler İçin Rehber: Çocuğunuza İngilizcede Evde Nasıl Destek Olursunuz? — Eray Hocam",
@@ -1541,7 +1706,7 @@ def main():
     satirlar = [f"  <url><loc>{SITE}{y}</loc><lastmod>{BUGUN}</lastmod><priority>{p}</priority>{video_ek.get(y, '')}</url>" for y, p in SABIT + adresler]
     with open(os.path.join(KOK, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n' + "\n".join(satirlar) + "\n</urlset>\n")
-    print(f"düzensiz fiil {say['fiil']}, dil bilgisi dizini {say['dizin']} başlık, tema {say['tema']}, konu {say['konu']},kelime listesi {say['kelime']}, video {say['video']}, şarkı {say['sarki']}, sınıf {len(siniflar)}; site haritasında {len(SABIT) + len(adresler)} adres")
+    print(f"sözlük {len(sozluk)} madde ({say['sozluk']} sayfa), düzensiz fiil {say['fiil']}, dil bilgisi dizini {say['dizin']} başlık, tema {say['tema']}, konu {say['konu']},kelime listesi {say['kelime']}, video {say['video']}, şarkı {say['sarki']}, sınıf {len(siniflar)}; site haritasında {len(SABIT) + len(adresler)} adres")
 
 
 if __name__ == "__main__":

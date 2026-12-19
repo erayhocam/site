@@ -276,3 +276,34 @@
 .vr-liste li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.6; }
 .vr-ikon { flex-shrink: 0; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: rgba(61,138,166,.12); font-size: 19px; }
 .vr-liste strong { color: var(--eh-lacivert); }
+
+/* 📖 Sözlük (19.12.2026) */
+.ig-bas.sz-bas h1 { font-size: clamp(34px, 6vw, 48px); margin: 6px 0 4px; color: var(--eh-lacivert); }
+.sz-okunus { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; }
+.sz-ipa { font-size: 18px; color: var(--eh-soluk); font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", sans-serif; }
+.sz-tur { font-size: 13px; font-weight: 700; color: #fff; background: var(--eh-lacivert); border-radius: 99px; padding: 3px 10px; }
+.sz-bas .sz-anlam { font-size: 22px; font-weight: 700; margin: 4px 0 0; color: var(--eh-yazi); }
+.sz-kart { padding: 14px 18px; }
+.sz-kitap { list-style: none; margin: 0; padding: 0; }
+.sz-kitap li { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid rgba(28,53,99,.08); }
+.sz-kitap li:first-child { border-top: 0; }
+.sz-kitap li span { font-weight: 700; color: #b3471f; }
+.sz-not, .sz-kaynak { font-size: 13px; color: var(--eh-soluk); margin: 8px 0 0; }
+.sz-ornek p { margin: 0; font-size: 18px; }
+.sz-ornek .ig-ses { margin-right: 8px; }
+.sz-ornek .sz-ceviri { color: var(--eh-soluk); font-size: 16px; margin-top: 4px; }
+.sz-kardes { display: flex; flex-wrap: wrap; gap: 8px; }
+.sz-kardes a { background: var(--eh-cam); border-radius: 99px; padding: 6px 13px; font-weight: 650; text-decoration: none; color: var(--eh-lacivert); box-shadow: 0 1px 3px rgba(28,53,99,.1); }
+.sz-harfler { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 12px; }
+.sz-harfler a { min-width: 32px; text-align: center; padding: 5px 6px; border-radius: 8px; background: var(--eh-cam); font-weight: 750; text-decoration: none; color: var(--eh-lacivert); }
+.sz-liste { padding: 4px 16px 12px; }
+.sz-harf h2 { margin: 16px 0 4px; font-size: 20px; color: var(--eh-lacivert); border-bottom: 2px solid rgba(28,53,99,.12); }
+.sz-harf ul { list-style: none; margin: 0; padding: 0; columns: 2 340px; column-gap: 28px; }
+.sz-harf li { display: flex; gap: 10px; padding: 5px 0; break-inside: avoid; border-bottom: 1px solid rgba(28,53,99,.06); font-size: 15px; }
+.sz-harf li > span:first-child { flex: 0 0 auto; max-width: 55%; font-weight: 650; }
+.sz-harf li a { color: var(--eh-lacivert); }
+.sz-harf li span span, .sz-harf li > span:first-child > span { color: var(--eh-soluk); font-weight: 500; }
+.sz-tr { color: var(--eh-soluk); }
+.sz-harf li[hidden], .sz-harf[hidden] { display: none !important; }
+a.sz-bag { color: inherit; text-decoration: underline dotted rgba(28,53,99,.35); text-underline-offset: 3px; }
+@media print { a.sz-bag { text-decoration: none; } }
