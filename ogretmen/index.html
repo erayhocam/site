@@ -261,6 +261,7 @@
   .og-sekmeler button.kucuk.on { color: #fff; }
   .og-sekmeler button.kucuk span { display: none; } .og-sekmeler button.kucuk { padding: 8px 10px; }   /* Son etkinlikler / Ziyaretler yalnız simge (adı üstüne gelince) */
   .og-sekmeler.dar button:not(.kucuk) { font-size: 13.5px; padding: 8px 9px; gap: 5px; } .og-sekmeler.dar button svg { width: 16px; height: 16px; }   /* sığmazsa sıkışır (ogretmen.js sekmeCiz) */
+  .og-sekmeler.sar { flex-wrap: wrap; justify-content: center; overflow-x: visible; }   /* sıkışınca da sığmazsa (geniş ekran) iki satıra iner */
   .og-sekmeler .ayrac { flex: none; width: 1px; height: 24px; margin: 0 4px; background: rgba(28,53,99,.15); }
   @media (max-width: 560px) { .og-sekme-sar { padding: 0 10px; margin-top: 10px; } .og-sekmeler button.ev span { display: none; } .og-sekmeler button { padding: 8px 11px; } }
   @media print { .og-sekme-sar { display: none; } }
@@ -316,6 +317,6 @@
 <div class="og-sekme-sar"><nav id="bolumler" class="og-sekmeler eh-cam" aria-label="Öğretmen bölümleri" hidden></nav></div>
 <main id="uygulama" class="cl-sayfa"><p class="cl-yukleniyor">Yükleniyor…</p></main>
 <script src="/ortak/rozet.js?v=1"></script>
-<script src="/ogretmen/ogretmen.js?v=53"></script>
+<script src="/ogretmen/ogretmen.js?v=54"></script>
 </body>
 </html>
