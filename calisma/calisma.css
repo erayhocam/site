@@ -418,3 +418,20 @@ a.ck-devam:hover, a.ck-devam:focus-visible { transform: translateY(-2px); box-sh
 .kn-resim:has(.kn-bilgi) img { max-width: 340px; flex: 1 1 260px; }
 @media (max-width: 560px) { .kn-resim:has(.kn-bilgi) img { max-width: 100%; } }
 .kn-dinle[hidden], .kn-oku[hidden], .kn-oku-d[hidden] { display: none !important; }
+/* ℹ️ Bölüm sayfalarında hakkında + sık sorulanlar (19.12.2026; /ingilizce/, /kelimeler/, /videolar/, /calisma/ — araclar/seo_sayfalar.py hakkinda()) */
+#cl-hakkinda { padding-top: 0; }
+.hk { margin-top: 34px; }
+.hk-kart { padding: 18px 20px; }
+.hk-kart > p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.65; color: var(--eh-yazi); }
+.hk-kart a { color: var(--eh-petrol-koyu); font-weight: 700; }
+.hk-kart h3 { margin: 18px 0 6px; font-size: 17px; color: var(--eh-lacivert); }
+.hk-siniflar p { margin: 0 0 6px; font-size: 14.5px; line-height: 1.7; color: var(--eh-soluk); }
+.hk-siniflar strong { color: var(--eh-lacivert); }
+.hk-siniflar a { font-weight: 650; text-decoration: none; }
+.hk-siniflar a:hover { text-decoration: underline; }
+.hk-soru { border-top: 1px solid var(--eh-cizgi); }
+.hk-soru summary { cursor: pointer; padding: 10px 0; font-weight: 750; color: var(--eh-lacivert); list-style: none; display: flex; gap: 8px; }
+.hk-soru summary::-webkit-details-marker { display: none; }
+.hk-soru summary::before { content: "＋"; color: var(--eh-petrol); font-weight: 800; }
+.hk-soru[open] summary::before { content: "－"; }
+.hk-soru p { margin: 0 0 12px 22px; font-size: 15px; line-height: 1.6; color: var(--eh-yazi); }

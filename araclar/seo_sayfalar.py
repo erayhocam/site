@@ -115,7 +115,7 @@ def sayfa(yol, baslik, aciklama, kirinti, govde, govde_sinif="", ld_ek=(), resim
 <link rel="icon" href="/ortak/logo/es-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/ortak/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="/ortak/tema.css?v=2">
-<link rel="stylesheet" href="/calisma/calisma.css?v=13">
+<link rel="stylesheet" href="/calisma/calisma.css?v=20">
 <link rel="stylesheet" href="/ingilizce/ingilizce.css?v={SURUM}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
@@ -537,7 +537,22 @@ def videolari_yaz(seriler, konular, adresler, arama, video_ek):
     yaz("/videolar/", sayfa("/videolar/", "İngilizce Video Dersler — Eray Hocam",
                             kisalt("İngilizce dil bilgisi videoları: zamanlar, modallar, karşılaştırma, sıklık zarfları, miktar. "
                                    "Kısa dersler, mini sorular ve yazılı sınav çözümleri."),
-                            [("Ana sayfa", "/"), ("Video Dersler", "/videolar/")], videolar_govde(seriler),
+                            [("Ana sayfa", "/"), ("Video Dersler", "/videolar/")], videolar_govde(seriler) + hakkinda(
+                                "ℹ️ Video dersler hakkında",
+                                [f"{len(seriler)} seride {say} video var. Konu videoları 1-1,5 dakikalık kısa derslerdir; her videonun sonunda bir mini soru, "
+                                 "sayfasında da bölümler, videonun metni ve sorunun açıklaması bulunur.",
+                                 "Seriler: " + " · ".join(f'<a href="{e(video_yol(S))}">{e(S["kisa"])}</a>' for S in seriler) + "."],
+                                "",
+                                [("Videolar hangi sınıflar için?",
+                                  "5-8. sınıf İngilizce dersindeki dil bilgisi konuları için. Her videonun sayfasında, konunun hangi sınıf ve temada "
+                                  "anlatıldığını gösteren konu anlatımı bağlantıları var."),
+                                 ("Yazılı sınav soruları çözülüyor mu?",
+                                  "Evet. “Yazılıya Hazırlık” serisinde sınava hazırlık sorularının soru soru çözümleri var. Önce soruları "
+                                  '<a href="/sinav/">Sınava Hazırlık</a> bölümünde kendin çöz, sonra videoyu izle.'),
+                                 ("Altyazı var mı?",
+                                  "Videolar altyazı kapalı başlar; oynatıcıdaki altyazı (CC) düğmesiyle açabilirsin."),
+                                 ("Videoları YouTube'da da izleyebilir miyim?",
+                                  'Evet, hepsi <a href="https://www.youtube.com/@ErayHocam" target="_blank" rel="noopener">Eray Hocam YouTube kanalında</a> da var.')]),
                             resim=video_resim(seriler[0]["videolar"][0]) if seriler else None))
     adresler.append(("/videolar/", "0.8"))
     return say
@@ -649,6 +664,48 @@ def sik_sirala(sorular, tohum):
 # aramalar vardı; konular sınıf/tema içinde dağınıktı. Konu sayfalarına da "📚 Bu konu diğer sınıflarda" kartı konur.
 # YENİ KONU EKLENİNCE: json'a ekle; eklenmezse main() hata verir (her konu en az bir başlıkta olmalı).
 DIZIN_YOL = "/ingilizce/dil-bilgisi/"
+
+
+# ---------------------------------------------------------------- ℹ️ Bölüm sayfalarında "hakkında + sık sorulanlar" (19.12.2026)
+# Search Console: /calisma/ ve /ingilizce/ üst sıralarda gösteriliyor ama az tıklanıyordu (sayfa metni 80-110 söz). Her bölüm
+# sayfasının altına kısa tanıtım, sınıf sınıf tema bağlantıları ve SSS (<details>) konur. Stil calisma.css'te (.hk-*).
+# /calisma/index.html elle yazılır: bölüm orada <!-- HAKKINDA --> … <!-- /HAKKINDA --> arasına buradan yazılır.
+# SSS'ye yalnız sitede gerçekten olan şeyleri yaz.
+
+def tema_listesi(temalar, href):
+    return ('<div class="hk-siniflar">' + "".join(
+        f'<p><strong>{s}. sınıf:</strong> ' + " · ".join(f'<a href="{e(href(t))}" lang="en">{e(baslik_harf(t["title"]))}</a>'
+                                                          for t in temalar if t["sinif"] == s) + "</p>"
+        for s in sorted({t["sinif"] for t in temalar})) + "</div>")
+
+
+def hakkinda(baslik, giris, ara, sss, kimlik="hakkinda"):
+    return (f'<section class="ig-bolum hk" id="{kimlik}"><h2>{baslik}</h2><div class="eh-cam hk-kart">'
+            + "".join(f"<p>{x}</p>" for x in giris) + ara
+            + '<h3>Sık sorulan sorular</h3>'
+            + "".join(f'<details class="hk-soru"><summary>{e(s)}</summary><p>{c}</p></details>' for s, c in sss)
+            + "</div></section>")
+
+
+def calisma_hakkinda(temalar, tyol):
+    return hakkinda(
+        "ℹ️ Alıştırmalar hakkında",
+        ["Her temada üç tür çalışma var: <strong>çalışma kâğıtları</strong> (ekranda sürükle-bırak ve yazarak çözülür, cevaplar anında "
+         "kontrol edilir), <strong>kelime alıştırmaları</strong> (kartlar, yazarak öğren ve test) ve <strong>oyunlar</strong>. "
+         "Temalarda ayrıca dinleme ve konuşma bölümleri bulunur.",
+         'Konuyu önce okumak istersen <a href="/ingilizce/">konu anlatımlarına</a>, kelimeler için <a href="/kelimeler/">kelime listelerine</a> bak. '
+         "Bir temanın bütün çalışma kâğıtlarını görmek için temasını seç:"],
+        tema_listesi(temalar, lambda t: tyol[t["kod"]] + "#kagitlar"),
+        [("Giriş yapmak gerekiyor mu?",
+          "Hayır. Eray Hoca'nın öğrencileri okul numarası ve PIN ile girer; çalışmaları öğretmenine ulaşır, ilerlemesi ve rozetleri kaydedilir. "
+          "Diğer herkes “Misafir olarak” çalışabilir; misafirden okul numarası istenmez, ad yazmak da isteğe bağlıdır."),
+         ("Cevap anahtarı var mı?",
+          "Ekranda çözerken her cevap anında kontrol edilir. Bir kâğıdın bütün cevaplarını görmek için önce her soruyu en az bir kez cevaplaman gerekir. "
+          "PDF'lerde cevap anahtarı yoktur."),
+         ("Çalışma kâğıtlarını yazdırabilir miyim?",
+          "Evet. Kâğıtların PDF'ini tema sayfasındaki 📄 PDF bağlantısından indirip yazdırabilirsin."),
+         ("Hangi sınıflar için?",
+          f"5, 6, 7 ve 8. sınıf İngilizce dersinin {len(temalar)} temasının hepsi için; temalar MEB ders kitabındaki sırayla.")])
 
 
 def konu_yollari(G, tema_yolu):
@@ -825,7 +882,7 @@ def tema_govde(t, K, G, kyollar, onceki, sonraki):
              + pdf_bag(t) + '</div></div></section>')
     # kâğıtlar
     if t.get("kagitlar"):
-        p.append('<section class="ig-bolum"><h2>📝 Çalışma kâğıtları</h2><p>Ekranda sürükle-bırak ile çözülür; cevaplar anında kontrol edilir. '
+        p.append('<section class="ig-bolum" id="kagitlar"><h2>📝 Çalışma kâğıtları</h2><p>Ekranda sürükle-bırak ile çözülür; cevaplar anında kontrol edilir. '
                  'Yazdırıp kâğıt üzerinde çalışmak için 📄 PDF bağlantısını kullan (cevap anahtarı yok).</p><div class="ig-izgara">')
         pdfler = pdf_listesi()
         for x in t["kagitlar"]:
@@ -1235,7 +1292,23 @@ def main():
                        f'<span class="rakam">{s}</span><h2>{s}. Sınıf</h2>'
                        f'<small>{sum(1 for t in temalar if t["sinif"] == s)} tema · {sum(t["_ksay"] for t in temalar if t["sinif"] == s)} kelime</small></a>'
                        for s in siniflar)
-             + "</div>")
+             + "</div>"
+             + hakkinda(
+                 "ℹ️ Kelime listeleri hakkında",
+                 [f"{len(temalar)} temanın toplam {sum(t['_ksay'] for t in temalar)} kelime ve kalıbı, her temada konularına göre gruplanmış olarak "
+                  "(isimler, fiiller, sıfatlar, kalıplar gibi) Türkçe anlamlarıyla verilir. Kelimenin yanındaki 🔊 düğmesiyle okunuşunu dinleyebilirsin.",
+                  "Doğrudan bir temanın kelime listesine git:"],
+                 tema_listesi(temalar, kelime_yol),
+                 [("Kelime listesini PDF olarak indirebilir miyim?",
+                   "Evet. Her temanın sayfasında “📄 PDF olarak kaydet” düğmesi var; liste 2-3 sayfalık, yazdırmaya uygun bir PDF'tir. "
+                   "“🖨 Yazdır” ile doğrudan yazdırabilirsin de."),
+                  ("Kelimeleri nasıl ezberleyebilirim?",
+                   'Listeyi okuduktan sonra <a href="/calisma/">Alıştırmalar</a> bölümündeki kelime alıştırmalarını çöz: kartlarla tanı, '
+                   "yazarak öğren, sonra testle kendini dene. Yanlış yaptığın kelimeler tekrar listene eklenir ve sonraki günlerde yeniden sorulur."),
+                  ("Kelimeler nasıl okunur?",
+                   "Her kelimenin ve kalıbın yanında 🔊 düğmesi var; basınca tarayıcı İngilizce okunuşunu seslendirir."),
+                  ("Bir kelimeyi nasıl bulurum?",
+                   "Sayfanın üstündeki arama kutusuna kelimeyi İngilizce ya da Türkçe yaz; hangi temada geçtiği listelenir.")]))
     yaz("/kelimeler/", sayfa("/kelimeler/", "5–8. Sınıf İngilizce Kelime Listeleri (PDF) — Eray Hocam",
                              "5, 6, 7 ve 8. sınıf İngilizce temalarına göre kelime listeleri: Türkçe anlamları ve okunuşlarıyla, PDF olarak kaydedilebilir.",
                              [("Ana sayfa", "/"), ("Kelime Listeleri", "/kelimeler/")], govde))
@@ -1250,7 +1323,24 @@ def main():
                        f'<span class="rakam">{s}</span><h2>{s}. Sınıf</h2>'
                        f'<small>{sum(1 for t in temalar if t["sinif"] == s)} tema · {sum(len(t.get("gramer", [])) for t in temalar if t["sinif"] == s)} dil bilgisi konusu</small></a>'
                        for s in siniflar)
-             + "</div>")
+             + "</div>"
+             + hakkinda(
+                 "ℹ️ Konu anlatımları hakkında",
+                 [f"{len(temalar)} temanın {len(dbilgi)} dil bilgisi konusu temalarına göre sıralanmıştır: önce temanın hedef yapıları, "
+                  "sonra ders kitabında geçen diğer kalıplar. Her konu sayfasında konunun ne zaman kullanıldığı, cümlenin nasıl kurulduğu, kurallar, "
+                  "Türkçesiyle örnek cümleler (🔊 ile dinlenebilir), sık yapılan hatalar ve hızlı kontrol soruları bulunur.",
+                  f'Bir konuyu sınıftan bağımsız aramak için <a href="{DIZIN_YOL}">Dil Bilgisi Dizini</a>’ne bak. Doğrudan bir temaya git:'],
+                 tema_listesi(temalar, lambda t: tyol[t["kod"]]),
+                 [("Konu anlatımlarını kullanmak için giriş gerekiyor mu?",
+                   "Hayır. Konu anlatımları, kelime listeleri ve video dersler herkese açıktır; giriş yapmadan okuyabilirsin."),
+                  ("Konuyu okuduktan sonra nasıl pekiştirebilirim?",
+                   'Konu sayfasındaki “Hızlı kontrol” sorularını çöz; varsa “Bu konunun çalışma kâğıdını çöz” düğmesiyle ilgili kâğıda geç. '
+                   'Bütün kâğıtlar, kelime alıştırmaları ve oyunlar <a href="/calisma/">Alıştırmalar</a> bölümünde.'),
+                  ("Konuların özetini yazdırabilir miyim?",
+                   "Evet. Her temanın sayfasında “📄 Tema özeti” var: temanın kurallarını, önemli kelimelerini, sık yapılan hataları ve "
+                   "kısa bir testi tek sayfada toplar; PDF olarak kaydedilebilir."),
+                  ("Konuların videoları var mı?",
+                   'Birçok konunun 1-1,5 dakikalık videosu var; konu sayfasının başında “🎬 Video ders” bölümü olarak görünür. Hepsi <a href="/videolar/">Video Dersler</a> bölümünde.')]))
     yaz("/ingilizce/", sayfa("/ingilizce/", "5–8. Sınıf İngilizce Konu Anlatımları — Eray Hocam",
                              "5, 6, 7 ve 8. sınıf İngilizce dil bilgisi konu anlatımları: kurallar, örnek cümleler, sık yapılan hatalar, video dersler ve temaların kelime listeleri.",
                              [("Ana sayfa", "/"), ("İngilizce", "/ingilizce/")], govde))
@@ -1263,6 +1353,15 @@ def main():
         [("Ana sayfa", "/"), ("İngilizce", "/ingilizce/"), ("Dil Bilgisi Dizini", DIZIN_YOL)], dizin_govde(dizin, dbilgi, konu_video)))
     adresler.insert(1, (DIZIN_YOL, "0.8"))
     say["dizin"] = sum(len(b["kavramlar"]) for b in dizin)
+
+    # ℹ️ /calisma/index.html (elle yazılır): hakkında + SSS bölümü işaretlerin arasına
+    cy = os.path.join(KOK, "calisma", "index.html")
+    ch = open(cy, encoding="utf-8").read()
+    bas, son = "<!-- HAKKINDA: araclar/seo_sayfalar.py yazar, elle değiştirme -->", "<!-- /HAKKINDA -->"
+    assert bas in ch and son in ch, "calisma/index.html'de HAKKINDA işaretleri yok"
+    ch = ch[:ch.index(bas) + len(bas)] + calisma_hakkinda(temalar, tyol) + ch[ch.index(son):]
+    with open(cy, "w", encoding="utf-8", newline="\n") as f:
+        f.write(ch)
 
     # uygulamanın (/calisma/) bu sayfalara bağlanması için adres listesi
     with open(os.path.join(VERI, "ingilizce_yollar.json"), "w", encoding="utf-8", newline="\n") as f:
