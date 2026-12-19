@@ -339,6 +339,7 @@
         <li><a href="/veli/">Veli portalı</a>: öğrenci numarası ve PIN ile sınav sonucu, konu analizi ve dönem raporu.</li>
         <li>Giriş yapınca çocuğunuzun sitede ne zaman, ne çalıştığını görürsünüz.</li>
         <li><a href="/sinav/odev/">Ödev gönderme</a>: ödevin fotoğrafı öğretmene buradan gönderilir.</li>
+        <li><a href="/veli-rehberi/">Veli rehberi</a>: evde nasıl destek olursunuz? Haftada 3 küçük adım ve sık sorulanlar.</li>
       </ul>
     </div>
   </div>
@@ -495,7 +496,8 @@
           L.push(konu, kelime, calisma, sonuc, hazirlik, video, odev);
         }
       }
-      el.innerHTML = '<h2 class="grup-baslik">' + baslik + '</h2><div class="kartlar">' + L.map(kart).join('') + '</div>';
+      el.innerHTML = '<h2 class="grup-baslik">' + baslik + '</h2><div class="kartlar">' + L.map(kart).join('') + '</div>'
+        + (veli ? '<p class="vr-not" style="margin:14px 4px 0;font-weight:700"><a href="/veli-rehberi/">📖 Veli rehberi: çocuğunuza evde nasıl destek olursunuz? →</a></p>' : '');
       if (lgsVar) lgsDurum(o, veli);
       calismaDurum(o, veli);
     }

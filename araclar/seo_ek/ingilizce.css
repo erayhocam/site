@@ -271,3 +271,8 @@
   .df-sayfa .df-tablo td { padding: .9mm 1mm; border: 0; line-height: 1.2; white-space: normal; }
 
 }
+/* 👨‍👩‍👧 Veli rehberi (19.12.2026; seo_sayfalar.py veli_rehber_govde) */
+.vr-liste { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 12px; }
+.vr-liste li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.6; }
+.vr-ikon { flex-shrink: 0; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: rgba(61,138,166,.12); font-size: 19px; }
+.vr-liste strong { color: var(--eh-lacivert); }

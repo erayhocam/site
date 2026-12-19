@@ -47,7 +47,7 @@ SITE = "https://erayhocam.com"
 PAYLASIM_GORSELI = "/ortak/paylasim.jpg?v=1"
 PAYLASIM_OLCU = ('<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                  '<meta property="og:image:alt" content="Eray Hocam · 5–8. sınıf İngilizce">\n')
-SURUM = "12"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
+SURUM = "13"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
 ARAMA_SURUM = "5"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()
@@ -685,6 +685,72 @@ def hakkinda(baslik, giris, ara, sss, kimlik="hakkinda"):
             + '<h3>Sık sorulan sorular</h3>'
             + "".join(f'<details class="hk-soru"><summary>{e(s)}</summary><p>{c}</p></details>' for s, c in sss)
             + "</div></section>")
+
+
+# ---------------------------------------------------------------- 👨‍👩‍👧 Veli rehberi (19.12.2026): /veli-rehberi/
+# "Evde nasıl destek olurum?" Yalnız sitede gerçekten olan özellikler (ana sayfa veli görünümü: index.html kartları;
+# Veli Portalı: veli-bilgilendirme-portal; çalışma takibi: calisma.js #/ilerleme; LGS: /lgs/). Hitap "siz". Okul adı YOK (YASAK).
+VELI_REHBER_YOL = "/veli-rehberi/"
+
+
+def veli_rehber_govde():
+    def madde(ikon, bas, metin):
+        return f'<li><span class="vr-ikon" aria-hidden="true">{ikon}</span><span><strong>{bas}</strong> {metin}</span></li>'
+    p = ['<div class="ig-bas eh-cam"><h1>Veliler İçin Rehber: Çocuğunuza Evde Nasıl Destek Olursunuz?</h1>'
+         '<p>İngilizce bilmeseniz de çocuğunuzun derslerini takip edebilir ve evde destek olabilirsiniz. Bu sayfada veli girişiyle neleri '
+         'görebileceğinizi, haftada birkaç dakikayla neler yapabileceğinizi ve sınav dönemlerinde nereye bakacağınızı bulacaksınız.</p>'
+         '<div class="cl-dugmeler">' + dugme("/", "👨‍👩‍👧 Veli girişi (ana sayfa)", "petrol kucuk")
+         + dugme("/videolar/site-rehberi/siteyi-nasil-kullanirim/", "▶ Siteyi nasıl kullanırım? (7 dk video)", "ikincil kucuk") + "</div></div>"]
+    p.append(kart("🔑", "Nasıl giriş yapılır?",
+        '<ol class="gr-kurallar">'
+        '<li>Ana sayfada <strong>Veli girişi</strong>’ne dokunun. Çocuğunuzun <strong>okul numarasını</strong> ve size verilen '
+        '<strong>6 haneli PIN</strong> kodunu yazın. Bu PIN, Veli Portalı’ndaki PIN ile aynıdır.</li>'
+        '<li>Girişi bir kez yapmanız yeter: aynı telefonda siteyi bir dahaki açışınızda, çıkış yapmadıysanız doğrudan veli sayfanız gelir.</li>'
+        '<li>Çocuğunuz aynı numara ve PIN ile <strong>Öğrenci girişi</strong> yapar. Aynı telefonu kullanıyorsanız sayfanın üstündeki '
+        'şeritten “Öğrenci görünümüne geç” ya da “Veli görünümüne geç” diyebilirsiniz; yeniden giriş gerekmez.</li>'
+        '<li>Siteyi uygulama gibi açmak için telefonun ana ekranına ekleyin: Android’de Chrome’un sağ üstündeki <strong>⋮</strong> menüsünden '
+        '“Ana ekrana ekle”, iPhone’da Safari’nin <strong>Paylaş</strong> düğmesinden “Ana Ekrana Ekle”.</li></ol>'))
+    p.append(kart("👀", "Veli sayfasında neler var?",
+        '<ul class="vr-liste">'
+        + madde("📊", "Sınav sonuçları ve dönem raporu:", "yazılı, dinleme ve konuşma sınavlarının sonuçları; sınıf ortalamasıyla karşılaştırma, "
+                "ünite ünite başarı ve <em>tekrar edilmesi önerilen konular</em>. Önerilen konuların yanında o konunun anlatımına ve alıştırmasına "
+                "giden bağlantılar vardır. Deneme sınavları okul sınavlarından ayrı gösterilir ve dönem notunu etkilemez. Rapor yazdırılabilir.")
+        + madde("✏️", "Çalışma takibi:", "çocuğunuzun sitede hangi günler çalıştığı, hangi temada ne kadar ilerlediği. Ana sayfadaki kartta "
+                "“Bu hafta kaç gün çalıştı” bilgisi de görünür.")
+        + madde("🧭", "LGS Yolculuğu:", "katılan öğrencilerde haftalık soru setinin durumu (çözdü mü, sırada mı) ve ilerleme haritası.")
+        + madde("📘", "Konular ve kelimeler:", "çocuğunuzun sınıfında işlenen dil bilgisi konuları ve temaların kelime listeleri. Kelime listeleri "
+                "Türkçe anlamlıdır, 🔊 düğmesiyle okunuşu dinlenir ve PDF olarak yazdırılabilir.")
+        + "</ul>"))
+    p.append(kart("🗓️", "Haftada 3 küçük adım (İngilizce bilmeniz gerekmez)",
+        '<ol class="gr-kurallar">'
+        '<li><strong>Takibe bakın (2 dakika):</strong> haftada bir, veli sayfasındaki <em>Çalışma takibi</em>’ni açın. O hafta hiç çalışma yoksa '
+        'birlikte 15 dakikalık bir zaman belirleyin. Düzenli kısa çalışma, seyrek uzun çalışmadan daha etkilidir.</li>'
+        '<li><strong>Kelime sorun (5 dakika):</strong> o haftanın temasının kelime listesinden 5 kelime seçin. Siz Türkçesini söyleyin, o '
+        'İngilizcesini söylesin; doğru mu diye 🔊 ile birlikte dinleyin.</li>'
+        '<li><strong>Bir konuyu birlikte açın (10 dakika):</strong> sınav raporundaki “tekrar edilmesi önerilen konular”dan birine dokunun. '
+        'Konu sayfasının sonundaki <em>Hızlı kontrol</em> sorularını çocuğunuz çözsün; doğru cevap ekranda hemen görünür.</li></ol>'))
+    p.append(kart("📝", "Sınav dönemlerinde",
+        '<ul class="vr-liste">'
+        + madde("📄", "Sınava hazırlık soruları:", '<a href="/sinav/">Sınava Hazırlık</a> bölümünde her yazılı senaryosu için ayrı bir hazırlık sınavı '
+                "vardır. Ekranda cevaplanır, “Kontrol et” ile sonuç hemen görülür; istenirse yazdırılır.")
+        + madde("🎬", "Çözüm videoları:", 'bazı hazırlık sınavlarının soru soru çözüm videoları <a href="/videolar/yazili-hazirlik/">Yazılıya Hazırlık</a> '
+                "sayfasındadır. Önce soruları çözsün, sonra videoyu izlesin.")
+        + madde("🗒️", "Tema özeti:", "her temanın sayfasındaki “📄 Tema özeti”, temanın kurallarını ve önemli kelimelerini tek sayfada toplar. "
+                "Sınavdan önceki akşam birlikte gözden geçirmek için uygundur.")
+        + "</ul>"))
+    p.append(hakkinda(
+        "❓ Sık sorulan sorular", [], "",
+        [("PIN kodumu bilmiyorum ya da unuttum.",
+          "Çocuğunuzun İngilizce öğretmeniyle iletişime geçin; PIN size yeniden iletilir."),
+         ("Çocuğum çalıştığını söylüyor ama takipte görünmüyor.",
+          "Çocuğunuz siteye <strong>Öğrenci girişi</strong> yapmadan, “Misafir olarak” çalıştıysa çalışması kaydedilmez ve takipte görünmez. "
+          "Numara ve PIN ile giriş yapmasını hatırlatın."),
+         ("Deneme sınavları dönem notunu etkiler mi?",
+          "Hayır. Deneme sınavları okul sınavlarından ayrı değerlendirilir; Veli Portalı’nda ayrı bölümde ve kendi gidişatıyla gösterilir."),
+         ("Kaç çocuğum varsa ayrı ayrı mı girmeliyim?",
+          "Evet. Her çocuğun numarası ve PIN’i ayrıdır. Bir çocuğun sayfasından çıkış yapıp öbürünün numarası ve PIN’iyle girebilirsiniz.")],
+        kimlik="sss"))
+    return "\n".join(p)
 
 
 def calisma_hakkinda(temalar, tyol):
@@ -1432,6 +1498,13 @@ def main():
     if os.path.exists(FIIL_PDF_KAYNAK):
         shutil.copyfile(FIIL_PDF_KAYNAK, os.path.join(KOK, *FIIL_PDF.strip("/").split("/")))
     say["fiil"] = len(fiiller)
+    # 👨‍👩‍👧 Veli rehberi
+    yaz(VELI_REHBER_YOL, sayfa(
+        VELI_REHBER_YOL, "Veliler İçin Rehber: Çocuğunuza İngilizcede Evde Nasıl Destek Olursunuz? — Eray Hocam",
+        "İngilizce bilmeseniz de takip edebilirsiniz: veli girişi, sınav sonuçları ve dönem raporu, çalışma takibi, haftada 3 küçük adım "
+        "ve sınav dönemlerinde nereye bakılacağı.",
+        [("Ana sayfa", "/"), ("Veli Rehberi", VELI_REHBER_YOL)], veli_rehber_govde()))
+    adresler.append((VELI_REHBER_YOL, "0.6"))
     say["dizin"] = sum(len(b["kavramlar"]) for b in dizin)
 
     # ℹ️ /calisma/index.html (elle yazılır): hakkında + SSS bölümü işaretlerin arasına
