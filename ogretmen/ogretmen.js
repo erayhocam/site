@@ -373,11 +373,11 @@
         var doldu = s.sure_sn != null && s.sure_sn >= (a.sure_dk || 30) * 60;
         var isa = lgsIsaretler(s, gecmis); gecmis.push(s.dogru);
         if (isa.length) supheSay++;
-        return '<span style="display:inline-flex;align-items:center;gap:6px;margin-right:14px"><span title="' + esc(lgsHafta(s.hafta)) + (s.bos ? ' · ' + s.bos + ' boş' : '') + (s.sure_sn != null ? ' · ' + lgsSure(s.sure_sn) + (doldu ? ' (süre doldu)' : '') : '') + '" style="display:inline-flex;align-items:center;gap:6px"><b>' + s.dogru + '</b>' +
+        return '<span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap"><span title="' + esc(lgsHafta(s.hafta)) + (s.bos ? ' · ' + s.bos + ' boş' : '') + (s.sure_sn != null ? ' · ' + lgsSure(s.sure_sn) + (doldu ? ' (süre doldu)' : '') : '') + '" style="display:inline-flex;align-items:center;gap:6px"><b>' + s.dogru + '</b>' +
           (s.sure_sn != null ? '<span style="font-size:11.5px;line-height:1;padding:3px 7px;border-radius:999px;' + (doldu ? 'background:#fef3c7;color:#92400e' : 'background:#e8edf5;color:#475569') + '">' + (doldu ? '⏱ ' : '') + lgsDk(s.sure_sn) + '</span>' : '') + '</span>' + lgsIsaretHtml(isa) + '</span>'; }).join('');
       return '<tr class="tik" data-lgs="' + esc(k.no) + '"' + (k.durum === 'aktif' ? '' : ' style="opacity:.6"') + '><td>' + kisi(k.no, k.ad, '<b>' + esc(k.ad || '—') + '</b> <span class="sol">' + esc(k.no) + '</span>' + (k.no === '9999' ? ' <span class="cl-rozet">🧪 deneme</span>' : benim(k) ? ' <span class="cl-rozet">' + OGR_AD + '</span>' : msDugme(k.no, k.ad, k.sube))) + '</td>' +
         '<td>' + esc(k.sube || '') + '</td><td style="white-space:nowrap">' + hareket + '</td><td><b>' + k.ogrendi + '</b><span class="sol">/' + KZ.length + '</span></td><td>' + (k.seri ? '🔥 ' + k.seri : '<span class="sol">—</span>') + '</td>' +
-        '<td>' + (k.bu_hafta ? LGS_HAFTA[k.bu_hafta] : '<span class="sol">set yok</span>') + '</td><td style="white-space:nowrap">' + (son || '<span class="sol">—</span>') + '</td><td style="white-space:nowrap">' + durum + '</td></tr>';
+        '<td>' + (k.bu_hafta ? LGS_HAFTA[k.bu_hafta] : '<span class="sol">set yok</span>') + '</td><td style="min-width:200px">' + (son ? '<div style="display:flex;flex-wrap:wrap;gap:6px 14px">' + son + '</div>' : '<span class="sol">—</span>') + '</td><td style="white-space:nowrap">' + durum + '</td></tr>';
     }).join('') + '</tbody></table>' : '<p class="sol">Henüz katılan yok. Katılımı açınca öğrenciler kendileri katılır.</p>';
 
     // kazanımlar
