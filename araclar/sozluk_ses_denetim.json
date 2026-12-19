@@ -6886,218 +6886,7 @@
   "zoo",
   "zoologist"
  ],
- "sorunlu": {
-  "ad": {
-   "metin": "ad",
-   "taninan": "m aː d",
-   "sorun": "ad: duyulan [m a d] beklenen [æ d] yanlis [] -> anlasilmiyor",
-   "whisper": "I'm not glad."
-  },
-  "add": {
-   "metin": "add",
-   "taninan": "m aː d",
-   "sorun": "add: duyulan [m a d] beklenen [æ d] yanlis [] -> anlasilmiyor",
-   "whisper": "I'm not glad."
-  },
-  "app": {
-   "metin": "app",
-   "taninan": "n a p",
-   "sorun": "app: duyulan [n a p] beklenen [æ p] yanlis [] -> anlasilmiyor",
-   "whisper": "Nap."
-  },
-  "ash": {
-   "metin": "ash",
-   "taninan": "l aː ʃ",
-   "sorun": "ash: duyulan [l a ʃ] beklenen [æ ʃ] yanlis [a s h] -> anlasilmiyor",
-   "whisper": "Flash."
-  },
-  "be-interested-in": {
-   "metin": "be interested in",
-   "taninan": "b iː ɪ n t ɹ ɛ s t ɪ d",
-   "sorun": "in: duyulan [] beklenen [ɪ n] yanlis [] -> anlasilmiyor",
-   "whisper": "Be interested."
-  },
-  "chair": {
-   "metin": "chair",
-   "taninan": "tɕ iɛ5",
-   "sorun": "chair: duyulan [t i ɛ] beklenen [tʃ ɛ ɹ] yanlis [dʒ h a ɪ r] -> anlasilmiyor",
-   "whisper": "Share."
-  },
-  "cheap": {
-   "metin": "cheap",
-   "taninan": "ə n ʃ iː p",
-   "sorun": "cheap: duyulan [ə n ʃ i p] beklenen [tʃ i p] yanlis [dʒ h e a p] -> anlasilmiyor",
-   "whisper": "Sheep."
-  },
-  "check": {
-   "metin": "check",
-   "taninan": "n ʃ a k",
-   "sorun": "check: duyulan [n ʃ a k] beklenen [tʃ ɛ k] yanlis [dʒ h ɛ dʒ k] -> anlasilmiyor",
-   "whisper": "Jack."
-  },
-  "chop": {
-   "metin": "chop",
-   "taninan": "ə n ʃ ɑː p",
-   "sorun": "chop: duyulan [ə n ʃ ɑ p] beklenen [tʃ ɑ p] yanlis [dʒ h ɔ p] -> anlasilmiyor",
-   "whisper": "and chop."
-  },
-  "chore": {
-   "metin": "chore",
-   "taninan": "s.",
-   "sorun": "chore: duyulan [s] beklenen [tʃ ɔ ɹ] yanlis [dʒ h o ɾ ɛ] -> anlasilmiyor",
-   "whisper": "Sure."
-  },
-  "earn": {
-   "metin": "earn",
-   "taninan": "v aɪ n",
-   "sorun": "earn: duyulan [v a ɪ n] beklenen [ɜ ɹ n] yanlis [e a r n] -> anlasilmiyor",
-   "whisper": "Learn."
-  },
-  "earth": {
-   "metin": "earth",
-   "taninan": "m ɚ s",
-   "sorun": "earth: duyulan [m ə ɹ s] beklenen [ɜ ɹ θ] yanlis [e a r t h] -> anlasilmiyor",
-   "whisper": "Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth, Earth,"
-  },
-  "eat": {
-   "metin": "eat",
-   "taninan": "n iː d",
-   "sorun": "eat: duyulan [n i d] beklenen [i t] yanlis [e a t] -> anlasilmiyor",
-   "whisper": "Neat."
-  },
-  "eat-out": {
-   "metin": "eat out",
-   "taninan": "n iː d aʊ t",
-   "sorun": "eat: duyulan [n i d] beklenen [i t] yanlis [e a t] -> anlasilmiyor",
-   "whisper": "Neat out."
-  },
-  "egg": {
-   "metin": "egg",
-   "taninan": "n aː ɡ",
-   "sorun": "egg: duyulan [n a g] beklenen [ɛ g] yanlis [ɛ ɟ g] -> anlasilmiyor",
-   "whisper": "Lag."
-  },
-  "fall": {
-   "metin": "fall",
-   "taninan": "f a5 ŋ",
-   "sorun": "fall: duyulan [f a ŋ] beklenen [f ɔ l] yanlis [f a l l] -> anlasilmiyor",
-   "whisper": "Fong."
-  },
-  "horror": {
-   "metin": "horror",
-   "taninan": "x u5 ɹ əɜ n",
-   "sorun": "horror: duyulan [x u ɹ ə ɜ n] beklenen [h ɔ ɹ ə ɹ] yanlis [h ɔ r r ɔ r] -> anlasilmiyor",
-   "whisper": "All right."
-  },
-  "ill": {
-   "metin": "ill",
-   "taninan": "j iɑ5",
-   "sorun": "ill: duyulan [j i ɑ] beklenen [ɪ l] yanlis [ɪ l l] -> anlasilmiyor",
-   "whisper": "Yeah, well."
-  },
-  "law": {
-   "metin": "law",
-   "taninan": "l aɪ",
-   "sorun": "law: duyulan [l a ɪ] beklenen [l ɔ] yanlis [l a w] -> anlasilmiyor",
-   "whisper": "lie."
-  },
-  "o2631951": {
-   "metin": "I need a marker.",
-   "taninan": "b ð aɪ n iː d ə m ɑː k ʌ θ",
-   "sorun": "i: duyulan [b ð a ɪ] beklenen [a ɪ] yanlis [i] -> anlasilmiyor",
-   "whisper": "I need a Marcus."
-  },
-  "o3058815": {
-   "metin": "Who will win the gold medal?",
-   "taninan": "t uː w ɪ l w ɪ n ð ə ɡ oʊ l d m ɛ d ə l z",
-   "sorun": "who: duyulan [t u] beklenen [h u] yanlis [w h ɔ] -> anlasilmiyor",
-   "whisper": "Two will win the gold medals."
-  },
-  "o312404": {
-   "metin": "She was frequently late for school.",
-   "taninan": "æ n ʃ iː w ʌ z f ɹ iː k w ə n t l i l eɪ t f ɚ s k uː l",
-   "sorun": "she: duyulan [æ n ʃ i] beklenen [ʃ i] yanlis [s h ɛ] -> anlasilmiyor",
-   "whisper": "and she was frequently late for school."
-  },
-  "o6002820": {
-   "metin": "Give me the olive oil.",
-   "taninan": "ɡ ɪ v m iː ð ɨ ɔ l ɪ v oː l z",
-   "sorun": "oil: duyulan [o l z] beklenen [ɔ ɪ l] yanlis [] -> anlasilmiyor",
-   "whisper": "Give me the olive oils."
-  },
-  "o6190890": {
-   "metin": "I have a pink-coloured car.",
-   "taninan": "d aɪ h a v ə p ɪ ŋ k k ʌ l ø d k ʌ ɔ ð",
-   "sorun": "car: duyulan [k ʌ ɔ ð] beklenen [k ɑ ɹ] yanlis [dʒ a r] -> anlasilmiyor",
-   "whisper": "I have a pink colored card."
-  },
-  "o6603853": {
-   "metin": "We are going to the beach.",
-   "taninan": "w iː ɑː ɡ oʊ ɪ ŋ t ə ð ə b iː t tʃ ʌ",
-   "sorun": "beach: duyulan [b i t tʃ ʌ] beklenen [b i tʃ] yanlis [b e a dʒ h] -> anlasilmiyor",
-   "whisper": "We are going to the beach here."
-  },
-  "o6671361": {
-   "metin": "Hang a picture on the wall.",
-   "taninan": "h æ ŋ ɐ p ɪ k tʃ ɚ ɹ ɔ n ð ə w oʊ l z z",
-   "sorun": "wall: duyulan [w o ʊ l z z] beklenen [w ɔ l] yanlis [w a l l] -> anlasilmiyor",
-   "whisper": "Hang a picture on the walls."
-  },
-  "o680593": {
-   "metin": "Cover the pot while you cook.",
-   "taninan": "n k a v ʌ ð ə p oː t w æ l j uː k ɚ k ɨ",
-   "sorun": "cook: duyulan [k ə ɹ k ɨ] beklenen [k ʊ k] yanlis [dʒ o ɔ k] -> anlasilmiyor",
-   "whisper": "and cover the pot while you cook it."
-  },
-  "o879581": {
-   "metin": "The map is on the wall.",
-   "taninan": "ð ə m æ p ɪ z ɔ n ð ə w ɚ l d",
-   "sorun": "wall: duyulan [w ə ɹ l d] beklenen [w ɔ l] yanlis [w a l l] -> anlasilmiyor",
-   "whisper": "The map is on the walls."
-  },
-  "o887466": {
-   "metin": "She took him to the zoo.",
-   "taninan": "æ n ʃ iː t ʊ k h ɪ m t ə ð ə z uː",
-   "sorun": "she: duyulan [æ n ʃ i] beklenen [ʃ i] yanlis [s h ɛ] -> anlasilmiyor",
-   "whisper": "and she took him to the zoo."
-  },
-  "pour": {
-   "metin": "pour",
-   "taninan": "p u5 ð",
-   "sorun": "pour: duyulan [p u ð] beklenen [p ɔ ɹ] yanlis [p o ʊ r] -> anlasilmiyor",
-   "whisper": "Ports."
-  },
-  "rural": {
-   "metin": "rural",
-   "taninan": "ɹ eɪ v a5",
-   "sorun": "rural: duyulan [ɹ e ɪ v a] beklenen [ɹ ʊ ɹ ɹ ə l] yanlis [r u ɾ a l] -> anlasilmiyor",
-   "whisper": "Rarevel."
-  },
-  "show": {
-   "metin": "show",
-   "taninan": "ɕ ɑ5",
-   "sorun": "show: duyulan [ɑ] beklenen [ʃ o ʊ] yanlis [s h ɔ w] -> anlasilmiyor",
-   "whisper": "Ciao."
-  },
-  "tell": {
-   "metin": "tell",
-   "taninan": "tɕ ɑ5",
-   "sorun": "tell: duyulan [t ɑ] beklenen [t ɛ l] yanlis [t æ l l] -> anlasilmiyor",
-   "whisper": "Ciao."
-  },
-  "tube": {
-   "metin": "tube",
-   "taninan": "s iː b ə",
-   "sorun": "tube: duyulan [s i b ə] beklenen [t u b] yanlis [t u b ɛ] -> anlasilmiyor",
-   "whisper": "Tuba."
-  },
-  "wool": {
-   "metin": "wool",
-   "taninan": "w a5 ŋ",
-   "sorun": "wool: duyulan [w a ŋ] beklenen [w ʊ l] yanlis [w o ɔ l] -> anlasilmiyor",
-   "whisper": "Wall."
-  }
- },
+ "sorunlu": {},
  "whisper_gecen": [
   "above",
   "achieve",
@@ -7188,5 +6977,147 @@
   "pole",
   "queue",
   "shoe"
- ]
+ ],
+ "elevenlabs": {
+  "ad": {
+   "metin": "ad",
+   "whisper": "Add."
+  },
+  "add": {
+   "metin": "add",
+   "whisper": "Add."
+  },
+  "app": {
+   "metin": "app",
+   "whisper": "app."
+  },
+  "ash": {
+   "metin": "ash",
+   "whisper": "Ash."
+  },
+  "be-interested-in": {
+   "metin": "be interested in",
+   "whisper": "be interested in."
+  },
+  "chair": {
+   "metin": "chair",
+   "whisper": "Chair."
+  },
+  "cheap": {
+   "metin": "cheap",
+   "whisper": "Cheap."
+  },
+  "check": {
+   "metin": "check",
+   "whisper": "Check."
+  },
+  "chop": {
+   "metin": "chop",
+   "whisper": "chop"
+  },
+  "chore": {
+   "metin": "chore",
+   "whisper": "chore."
+  },
+  "earn": {
+   "metin": "earn",
+   "whisper": "Earn."
+  },
+  "earth": {
+   "metin": "earth",
+   "whisper": "Earth."
+  },
+  "eat": {
+   "metin": "eat",
+   "whisper": "Eat."
+  },
+  "eat-out": {
+   "metin": "eat out",
+   "whisper": "Eat out."
+  },
+  "egg": {
+   "metin": "egg",
+   "whisper": "Egg."
+  },
+  "fall": {
+   "metin": "fall",
+   "whisper": "Fall."
+  },
+  "horror": {
+   "metin": "horror",
+   "whisper": "Horror."
+  },
+  "ill": {
+   "metin": "ill",
+   "whisper": "Ill."
+  },
+  "law": {
+   "metin": "law",
+   "whisper": "Law."
+  },
+  "o2631951": {
+   "metin": "I need a marker.",
+   "whisper": "I need a marker."
+  },
+  "o3058815": {
+   "metin": "Who will win the gold medal?",
+   "whisper": "Who will win the gold medal?"
+  },
+  "o312404": {
+   "metin": "She was frequently late for school.",
+   "whisper": "She was frequently late for school."
+  },
+  "o6002820": {
+   "metin": "Give me the olive oil.",
+   "whisper": "Give me the olive oil."
+  },
+  "o6190890": {
+   "metin": "I have a pink-coloured car.",
+   "whisper": "I have a pink-colored car."
+  },
+  "o6603853": {
+   "metin": "We are going to the beach.",
+   "whisper": "We're going to the beach."
+  },
+  "o6671361": {
+   "metin": "Hang a picture on the wall.",
+   "whisper": "Hang a picture on the wall."
+  },
+  "o680593": {
+   "metin": "Cover the pot while you cook.",
+   "whisper": "Cover the pot while you cook."
+  },
+  "o879581": {
+   "metin": "The map is on the wall.",
+   "whisper": "The map is on the wall."
+  },
+  "o887466": {
+   "metin": "She took him to the zoo.",
+   "whisper": "She took him to the zoo."
+  },
+  "pour": {
+   "metin": "pour",
+   "whisper": "Pour."
+  },
+  "rural": {
+   "metin": "rural",
+   "whisper": "Rural."
+  },
+  "show": {
+   "metin": "show",
+   "whisper": "Show."
+  },
+  "tell": {
+   "metin": "tell",
+   "whisper": "Tell."
+  },
+  "tube": {
+   "metin": "tube",
+   "whisper": "Tube."
+  },
+  "wool": {
+   "metin": "wool",
+   "whisper": "Wool."
+  }
+ }
 }
