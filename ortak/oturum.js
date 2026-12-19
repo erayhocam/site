@@ -174,6 +174,18 @@
 
   function simge(g, boy) { return '<img class="eh-simge" src="/ortak/simge/giris-' + (g === 'veli' ? 'veli' : 'ogrenci') + '.webp?v=2" alt="" width="' + boy + '" height="' + boy + '">'; }
   function gorunumu(o) { return o && o.gorunum === 'veli' ? 'veli' : 'ogrenci'; }
+  // 👨‍🏫 Öğretmen hesabı (okul no 9000, araclar/ogretmen_hesabi_sema.sql): şubesi "<düzey>Ö"; sınıf düzeyi menüden değişir,
+  // sayfa yenilenir ki her bölüm (kendi sınıfı, LGS, ödev) yeni düzeyle açılsın. Simülasyonda gösterilmez.
+  function ogretmenHesabi(o) { return !!(o && !o.gozlem && /^[5-8]Ö$/.test(String(o.sinif || ''))); }
+  function duzeyDegistir(n, b) {
+    var o = oku();
+    if (!ogretmenHesabi(o) || sinifNo(o) === n) return menuKapat();
+    if (b) { b.disabled = true; b.textContent = '…'; }
+    rpc('ogretmen_hesabi_sinif', { p_token: o.token, p_sinif: n }).then(function (s) {
+      if (!s) throw new Error('olmadi');
+      sureGonder(); o.sinif = s; yaz(o); location.reload();
+    }).catch(function () { if (b) { b.disabled = false; b.textContent = n; } alert('Sınıf düzeyi değiştirilemedi. Bağlantını kontrol edip yeniden dene.'); });
+  }
   function sinifNo(o) { var m = /^([5-8])/.exec(String(o && o.sinif || '')); return m ? +m[1] : null; }
 
   // Türkçe ilgi eki: Ali'nin, Mert'in, Ayşe'nin, Onur'un, Göktürk'ün
@@ -236,6 +248,10 @@
     '.eh-kim-menu button{display:flex;width:100%;align-items:center;gap:10px;font:inherit;font-size:14px;font-weight:650;text-align:left;border:0;background:none;color:var(--eh-yazi);padding:10px 12px;border-radius:10px;cursor:pointer}' +
     '.eh-kim-menu button:hover,.eh-kim-menu button:focus-visible{background:rgba(28,53,99,.07);outline:none}' +
     '.eh-kim-menu button.cikis{color:#b8574c}' +
+    '.eh-kim-menu .eh-duzey{display:flex;align-items:center;gap:6px;padding:6px 12px 10px;border-bottom:1px solid var(--eh-cizgi);margin-bottom:6px}' +
+    '.eh-kim-menu .eh-duzey span{flex:1;white-space:nowrap;font-size:13px;font-weight:700;color:var(--eh-soluk)}' +
+    '.eh-kim-menu .eh-duzey button{width:auto;flex:none;justify-content:center;min-width:32px;padding:6px 0;border:1.5px solid var(--eh-cizgi);border-radius:10px;font-weight:800}' +
+    '.eh-kim-menu .eh-duzey button.on{background:var(--eh-lacivert);border-color:var(--eh-lacivert);color:#fff}' +
     '.eh-serit{max-width:1080px;margin:12px auto 0;padding:0 20px}' +
     '.eh-serit>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 16px;border-radius:16px;font-size:14.5px;line-height:1.4}' +
     '.eh-serit .veli{background:#fdeee4;color:#a5481b;border:1px solid rgba(240,120,60,.30)}' +       /* veli turuncu, öğrenci mavi: giriş simgeleriyle aynı */
@@ -328,6 +344,8 @@
         simge(g, 24) + '<span>' + esc(o.ad || 'Hesabım') + '</span>' + (okunmamis().length ? '<i class="eh-mnokta" title="Okunmamış mesaj"></i>' : '') + '<span aria-hidden="true">▾</span></button>' +
         '<div class="eh-kim-menu" hidden><div class="baslik"><b>' + esc(o.ad || '') + (o.sinif ? ' · ' + esc(o.sinif) : '') + '</b>' +
         (g === 'veli' ? 'Veli görünümündesiniz' : 'Öğrenci görünümündesin') + '</div>' +
+        (ogretmenHesabi(o) ? '<div class="eh-duzey"><span>👨‍🏫 Sınıf düzeyi</span>' + [5, 6, 7, 8].map(function (n) {
+          return '<button type="button" data-duzey="' + n + '"' + (sinifNo(o) === n ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + n + '</button>'; }).join('') + '</div>' : '') +
         '<button type="button" data-g="' + diger + '">' + simge(diger, 26) + (diger === 'veli' ? 'Veli görünümüne geç' : 'Öğrenci görünümüne geç') + '</button>' +
         '<button type="button" data-mesajlar>💌 Eray Hocam\'dan mesajlar' + (okunmamis().length ? '<span class="eh-msay">' + okunmamis().length + '</span>' : '') + '</button>' +
         '<button type="button" data-hocayaz>✍️ Eray Hocam\'a yaz</button>' +
@@ -339,6 +357,7 @@
       m.querySelector('[data-cikis]').onclick = function () { cikis(); };
       m.querySelector('[data-mesajlar]').onclick = function () { menuKapat(); mesajPencere(null); };
       m.querySelector('[data-hocayaz]').onclick = function () { menuKapat(); yazPencere(); };
+      Array.prototype.forEach.call(m.querySelectorAll('[data-duzey]'), function (b) { b.onclick = function () { duzeyDegistir(+b.getAttribute('data-duzey'), b); }; });
     }
     // görünüm şeridi (üst menünün hemen altında)
     if ($serit) { $serit.remove(); $serit = null; }

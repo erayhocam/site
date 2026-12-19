@@ -147,6 +147,8 @@ begin
     sube := public._sinif(v_row."Kazanımlar");
     sinif := nullif(substring(sube from '^[0-9]+'), '')::int;
     ad := split_part(trim(coalesce(v_row."Ad Soyad", '')), ' ', 1);
+    -- 👨‍🏫 öğretmen hesabı 9000 (araclar/ogretmen_hesabi_sema.sql): sınıf düzeyi değiştirilebilir; LGS geçmişi düzey başına ayrı (9005-9008)
+    if no = '9000' and sinif between 5 and 8 then no := '900' || sinif; end if;
   elsif public._ogretmen(p_token) then
     no := '9999'; sinif := coalesce((select d.sinif from public.lgs_deneme d limit 1), 6); sube := 'Deneme'; ad := 'Deneme öğrencisi';
   end if;
@@ -533,10 +535,11 @@ begin
   perform public._lgs_kapat(x.id) from public.lgs_set x where x.basladi is not null and x.bitti is null;
   return (
     with k as (select * from public.lgs_katilimci where sinif = p_sinif),
-         d as (select k.ogrenci_no, k.durum, x.* from k, public._lgs_kazanim(k.ogrenci_no) x),   -- her öğrenci için bir kez
+         d as (select k.ogrenci_no, k.durum, x.* from k, public._lgs_kazanim(k.ogrenci_no) x
+                where k.ogrenci_no !~ '^900[0-9]$'),   -- her öğrenci için bir kez; öğretmen hesabı (9005-9008) sayılmaz
          c as (select c.kazanim, count(*) as n, count(*) filter (where c.dogru) as dg, round(avg(nullif(c.sure_sn, 0))) as sure
                  from public.lgs_cevap c join public.lgs_set z on z.id = c.set_id
-                where z.bitti is not null and z.sinif = p_sinif group by c.kazanim)
+                where z.bitti is not null and z.sinif = p_sinif and z.ogrenci_no !~ '^900[0-9]$' group by c.kazanim)
     select json_build_object(
       'hafta', public._lgs_haftasi(now()),
       'ayar', (select row_to_json(a) from public.lgs_ayar a where sinif = p_sinif),
@@ -545,7 +548,7 @@ begin
                      'soru', (select count(*) from public.lgs_soru q where q.sinif = t.sinif and q.tema = t.tema and q.aktif)) order by t.tema), '[]'::json)
                     from public.lgs_tema t where t.sinif = p_sinif),
       'katilimcilar', (select coalesce(json_agg(x order by x.sube, x.ad), '[]'::json) from (
-          select k.ogrenci_no as no, coalesce(s."Ad Soyad", case when k.ogrenci_no = '9999' then 'Deneme öğrencisi' end) as ad, k.sube, k.durum, k.katildi,
+          select k.ogrenci_no as no, coalesce(s."Ad Soyad", case when k.ogrenci_no = '9999' then 'Deneme öğrencisi' when k.ogrenci_no ~ '^900[5-8]$' then 'Eray Hocam' end) as ad, k.sube, k.durum, k.katildi,
                  public._lgs_seri(k.ogrenci_no) as seri,
                  (select count(*) from d where d.ogrenci_no = k.ogrenci_no and d.son1 and d.son2) as ogrendi,
                  (select count(*) from public.lgs_set z where z.ogrenci_no = k.ogrenci_no and z.bitti is not null) as hafta_sayisi,
