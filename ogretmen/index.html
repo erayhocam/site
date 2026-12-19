@@ -169,6 +169,57 @@
   .og-mp-bilgi { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 210; background: #15803d; color: #fff; font-weight: 750; padding: 11px 20px; border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,.2); transition: opacity .5s; }
   .og-mp-bilgi.git { opacity: 0; }
   .og-mp-iptal { margin-left: auto; } @media (max-width: 480px) { .og-mp-alt a { flex-basis: 100%; margin-bottom: 2px; } }
+  /* 💬 Sohbetler (20.12.2026): solda kişiler, sağda konuşma; telefonda biri açıkken öteki gizli */
+  .og-sh { margin-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .og-sh-liste, .og-sh-sohbet { background: rgba(255,255,255,.78); border: 1px solid var(--eh-cizgi); border-radius: 18px; min-width: 0; }
+  .og-sh-liste { padding: 10px; } .og-sh-liste .og-ms-ara { max-width: none; box-sizing: border-box; }
+  .og-sh-sf { margin-top: 8px; gap: 5px; } .og-sh-sf button { font-size: 13px; padding: 6px 11px; } .og-ms-say.kirmizi { background: #ffe4e6; color: #be123c; } .og-sh-sf button.on .og-ms-say { background: rgba(255,255,255,.3); color: inherit; }
+  #sh-satirlar { margin-top: 8px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; } .og-sh-liste { overflow-x: hidden; }
+  .og-sh-satir { appearance: none; border: 0; font: inherit; text-align: left; width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 12px; background: transparent; cursor: pointer; color: var(--eh-yazi); }
+  .og-sh-satir:hover { background: rgba(28,53,99,.05); } .og-sh-satir.on { background: #eef0fb; box-shadow: inset 3px 0 0 var(--eh-mor); }
+  .og-sh-satir .og-foto { width: 38px; height: 38px; border-radius: 50%; }
+  .og-sh-satir .g { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .og-sh-satir .u { display: flex; align-items: baseline; gap: 6px; } .og-sh-satir .u b { font-size: 14.5px; color: var(--eh-lacivert); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .og-sh-satir .u .sol { font-size: 12px; } .og-sh-satir .z { margin-left: auto; font-size: 11.5px; color: #64748b; white-space: nowrap; }
+  .og-sh-satir .a { font-size: 13px; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .og-sh-satir.bekle .a { color: #1c3563; font-weight: 700; }
+  .og-sh-satir .ok, .og-sh-b .ok { color: #1b8a4b; font-weight: 750; } .og-sh-satir .eh-emo { height: 1.4em; vertical-align: -.35em; margin: -.2em 0; }
+  .og-sh-nokta { flex: none; width: 11px; height: 11px; border-radius: 50%; background: #e11d48; }
+  .og-sh-ara-bas { margin: 10px 8px 2px; font-size: 12px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: .03em; }
+  .og-sh-bos { margin: 14px 8px; color: #64748b; font-size: 14px; }
+  .og-sh-sohbet { display: flex; flex-direction: column; overflow: hidden; }
+  .og-sh-sohbet.bos { align-items: center; justify-content: center; text-align: center; padding: 40px 20px; font-size: 16px; color: var(--eh-lacivert); font-weight: 700; } .og-sh-sohbet.bos .sol { font-size: 13.5px; font-weight: 500; }
+  .og-sh-bas { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--eh-cizgi); background: rgba(255,255,255,.9); }
+  .og-sh-bas .og-foto { width: 38px; height: 38px; border-radius: 50%; } .og-sh-bas .ad { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; } .og-sh-bas .ad b { color: var(--eh-lacivert); font-size: 16px; } .og-sh-bas .ad .sol { font-size: 12.5px; }
+  .og-sh-geri { appearance: none; border: 0; background: #eef1f5; color: var(--eh-lacivert); font-size: 22px; line-height: 1; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; flex: none; }
+  .og-sh-kucuk { appearance: none; border: 0; background: transparent; font: inherit; font-size: 12px; font-weight: 700; color: #64748b; cursor: pointer; padding: 2px 6px; border-radius: 8px; } .og-sh-kucuk:hover { background: rgba(28,53,99,.08); color: var(--eh-lacivert); }
+  .og-sh-akis { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; background: #f6f7fb; }
+  .og-sh-gun { text-align: center; margin: 8px 0 2px; } .og-sh-gun span { display: inline-block; font-size: 12px; font-weight: 700; color: #64748b; background: #fff; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--eh-cizgi); }
+  .og-sh-b { position: relative; max-width: min(78%, 560px); padding: 8px 12px 6px; border-radius: 16px; font-size: 15px; line-height: 1.5; }
+  .og-sh-b .m { white-space: pre-line; overflow-wrap: anywhere; } .og-sh-b .alt { margin-top: 3px; font-size: 11.5px; color: #64748b; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; }
+  .og-sh-b .og-sh-kucuk { font-size: 11.5px; padding: 1px 5px; opacity: .75; } .og-sh-b .og-sh-kucuk:hover { opacity: 1; }
+  .og-sh-b.hoca { align-self: flex-end; background: #e6e8fb; border-bottom-right-radius: 5px; } .og-sh-b.hoca .alt { justify-content: flex-end; }
+  .og-sh-b.ogr { align-self: flex-start; background: #fff; border: 1px solid var(--eh-cizgi); border-bottom-left-radius: 5px; } .og-sh-b.ogr .m { font-weight: 600; color: #1c3563; }
+  .og-sh-b.ogr.yeni { border-color: rgba(225,29,72,.45); box-shadow: 0 0 0 3px rgba(225,29,72,.08); }
+  .og-sh-tp { position: absolute; bottom: -12px; left: 10px; background: #fff; border: 1px solid var(--eh-cizgi); border-radius: 99px; padding: 0 6px; font-size: 15px; line-height: 1.5; }
+  .og-sh-tp.sizin { left: auto; right: 10px; background: #eef0fb; } .og-sh-b:has(.og-sh-tp) { margin-bottom: 12px; } .og-sh-tp .eh-emo { height: 1.4em; vertical-align: -.35em; margin: -.2em 0; }
+  .og-sh-tepki { align-self: flex-start; margin: 0 0 6px 4px; } .og-sh-tepki button { font-size: 17px; padding: 4px 8px; } .og-sh-tepki[hidden] { display: none; }
+  .og-sh-yaz { border-top: 1px solid var(--eh-cizgi); padding: 8px 10px 10px; background: #fff; }
+  .og-sh-yaz .og-mp-turler { margin-top: 0; align-items: center; } .og-sh-yaz .og-mp-hazirlar { margin-top: 4px; max-height: 210px; }
+  .og-sh-kutu { display: flex; gap: 8px; align-items: flex-end; margin-top: 8px; }
+  .og-sh-kutu textarea { flex: 1; min-width: 0; font: inherit; font-size: 15px; line-height: 1.45; padding: 9px 12px; border-radius: 14px; border: 1.5px solid rgba(28,53,99,.18); resize: none; box-sizing: border-box; min-height: 44px; }
+  .og-sh-kutu textarea:focus { outline: none; border-color: var(--eh-mor); } .og-sh-kutu .og-gz-ac { padding: 11px 18px; font-size: 15px; } .og-sh-kutu .og-gz-ac:disabled { opacity: .45; cursor: default; }
+  .og-sh-yaz .og-mp-emo { align-items: center; }
+  .og-ms-cip[data-shno] { cursor: pointer; } .og-ms-cip[data-shno]:hover { border-color: var(--eh-mor); }
+  @media (min-width: 900px) {
+    .og-sh { grid-template-columns: 330px minmax(0, 1fr); height: calc(100vh - 230px); min-height: 520px; }
+    .og-sh-liste { overflow-y: auto; } .og-sh-akis { flex: 1; overflow-y: auto; } .og-sh-geri { display: none; }
+  }
+  @media (max-width: 899px) {
+    .og-sh.acik .og-sh-liste, .og-sh:not(.acik) .og-sh-sohbet { display: none; }
+    .og-sh-yaz { position: sticky; bottom: 0; z-index: 4; box-shadow: 0 -6px 16px rgba(15,23,42,.06); }
+    .og-sh-b { max-width: 88%; }
+    .og-sh-yaz .og-mp-turler, .og-sh-yaz .og-mp-emo { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .og-sh-yaz .og-mp-turler > *, .og-sh-yaz .og-mp-emo > * { flex: none; }
+  }
   .og-ms-bilgi { margin: 10px 0 0; padding: 10px 14px; border-radius: 12px; background: #dcf3e5; color: #166534; font-weight: 750; }
   .og-nokta { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: #94a3b8; }
   .og-nokta.yesil { background: #16a34a; } .og-nokta.mavi { background: #1f6fb5; } .og-nokta.sari { background: #d97706; } .og-nokta.turuncu { background: #ea580c; } .og-nokta.kirmizi { background: #e11d48; }
@@ -265,6 +316,6 @@
 <div class="og-sekme-sar"><nav id="bolumler" class="og-sekmeler eh-cam" aria-label="Öğretmen bölümleri" hidden></nav></div>
 <main id="uygulama" class="cl-sayfa"><p class="cl-yukleniyor">Yükleniyor…</p></main>
 <script src="/ortak/rozet.js?v=1"></script>
-<script src="/ogretmen/ogretmen.js?v=52"></script>
+<script src="/ogretmen/ogretmen.js?v=53"></script>
 </body>
 </html>
