@@ -690,7 +690,7 @@ def hakkinda(baslik, giris, ara, sss, kimlik="hakkinda"):
 # ---------------------------------------------------------------- 👨‍👩‍👧 Veli rehberi (19.12.2026): /veli-rehberi/
 # "Evde nasıl destek olurum?" Yalnız sitede gerçekten olan özellikler (ana sayfa veli görünümü: index.html kartları;
 # Veli Portalı: veli-bilgilendirme-portal; çalışma takibi: calisma.js #/ilerleme; LGS: /lgs/). Hitap "siz". Okul adı YOK (YASAK).
-VELI_REHBER_YOL = "/veli-rehberi/"
+VELI_REHBER_YOL = "/rehber/veli/"   # /veli ile başlayan her adres Veli Portalı uygulamasına gider: /veli-rehberi/ olmaz
 
 
 def veli_rehber_govde():
