@@ -8,6 +8,10 @@
 --          cevap_goruldu: öğretmen Gönderilenler'i açınca (panelde "yeni cevap" sayısı buna göre). Öğretmen uygunsuz cevabı silebilir.
 --   hoca_tepki (13.12.2026): öğretmenin öğrencinin cevabına tek emojiyle karşılığı (yazı yok, sohbet uzamaz). Öğrenci girince
 --          "Eray Hocam cevabına 👏 dedi" penceresi çıkar; kapatınca hoca_tepki_goruldu yazılır. Değiştirilir / kaldırılabilir.
+-- * yon (19.12.2026, kullanıcı: "öğrenciler de bana mesaj atabilsin, Eray Hocam'a mesaj gibi"): 'hoca' = öğretmenden öğrenciye (eskiler);
+--   'ogrenci' = öğrencinin (ya da veli görünümünde velinin) KENDİLİĞİNDEN yazdığı mesaj. Bu satırda yazı cevap sütunlarında durur
+--   (cevap, cevap_zaman, cevap_gorunum, cevap_goruldu), metin sabit '✍️'; böylece öğretmen sayfasındaki cevap görme, emojiyle karşılık,
+--   silme ve mail bildirimi aynen çalışır. Satır öğrenci için baştan okundu sayılır. Günde en çok 3, ≤300 karakter.
 -- * ogretmen_mesaj_sablon: öğretmenin kendi kaydettiği hazır mesajlar (sitedeki hazır mesajlara ek; her cihazda aynı).
 -- * Öğrenci yalnız kendi mesajını görür (oturum anahtarıyla); 120 günden eski mesajlar silinir.
 -- * Simülasyon (gozlem) okundu/tepki yazamaz: tabloda gozlem_engel tetikleyicisi.
@@ -35,6 +39,7 @@ alter table public.ogrenci_mesaj add column if not exists cevap_goruldu timestam
 alter table public.ogrenci_mesaj add column if not exists hoca_tepki text check (hoca_tepki in ('👍', '👏', '❤️', '🌟', '💪', '😊', '😂', '🙏', ':turkkalbi:'));
 alter table public.ogrenci_mesaj add column if not exists hoca_tepki_zaman timestamptz;
 alter table public.ogrenci_mesaj add column if not exists hoca_tepki_goruldu timestamptz;
+alter table public.ogrenci_mesaj add column if not exists yon text not null default 'hoca' check (yon in ('hoca', 'ogrenci'));
 -- 13.12.2026: mesaj sınırı 600 → 1200 (öğretmen yazarken). Tabloda 1500: {ad} öğrencinin adıyla değişince metin uzayabilir.
 alter table public.ogrenci_mesaj drop constraint if exists ogrenci_mesaj_metin_check;
 alter table public.ogrenci_mesaj add constraint ogrenci_mesaj_metin_check check (length(metin) between 1 and 1500);
@@ -98,7 +103,7 @@ begin
   return coalesce((select json_agg(json_build_object('id', m.id, 'no', m.ogrenci_no, 'ad', s.ad, 'sinif', s.sinif, 'metin', m.metin, 'tur', m.tur,
                                                      'gonderildi', m.gonderildi, 'okundu', m.okundu, 'okuyan', m.okuyan, 'tepki', m.tepki, 'tepki_zaman', m.tepki_zaman,
                                                      'cevap', m.cevap, 'cevap_zaman', m.cevap_zaman, 'cevap_gorunum', m.cevap_gorunum, 'cevap_yeni', m.cevap is not null and m.cevap_goruldu is null,
-                                                     'hoca_tepki', m.hoca_tepki, 'hoca_tepki_goruldu', m.hoca_tepki_goruldu)
+                                                     'hoca_tepki', m.hoca_tepki, 'hoca_tepki_goruldu', m.hoca_tepki_goruldu, 'yon', m.yon)
                                    order by m.gonderildi desc, s.sinif, s.ad)
                      from public.ogrenci_mesaj m
                      left join lateral (select o."Ad Soyad" as ad, public._sinif(o."Kazanımlar") as sinif from public."Sonuçlar" o
@@ -183,7 +188,8 @@ begin
   if v_no is null then return null; end if;
   return coalesce((select json_agg(json_build_object('id', m.id, 'metin', m.metin, 'gonderildi', m.gonderildi, 'okundu', m.okundu, 'tepki', m.tepki,
                                                      'cevap', m.cevap, 'cevaplandi', m.cevap_zaman is not null,
-                                                     'hoca_tepki', m.hoca_tepki, 'hoca_yeni', m.cevap is not null and m.hoca_tepki is not null and m.hoca_tepki_goruldu is null)
+                                                     'hoca_tepki', m.hoca_tepki, 'hoca_yeni', m.cevap is not null and m.hoca_tepki is not null and m.hoca_tepki_goruldu is null,
+                                                     'yon', m.yon)
                                    order by m.gonderildi desc)
                      from (select * from public.ogrenci_mesaj where ogrenci_no = v_no and gonderildi > now() - interval '120 days'
                             order by gonderildi desc limit 50) m), '[]'::json);
@@ -230,6 +236,22 @@ begin
   if found then return 'tamam'; end if;
   return case when exists (select 1 from public.ogrenci_mesaj where ogrenci_no = v_no and id = p_id) then 'var' else 'bos' end;
 end $$;
+
+-- Eray Hocam'a yaz: öğrencinin kendiliğinden mesajı (yon 'ogrenci'). Dönen: 'tamam' | 'sinir' (günde 3) | 'bos' | null (oturum yok)
+create or replace function public.ogrenci_hocaya_yaz(p_token text, p_metin text, p_gorunum text default 'ogrenci') returns text
+language plpgsql volatile security definer set search_path = public as $$
+declare v_no text := public._ogrenci(p_token); v_g text := case when p_gorunum = 'veli' then 'veli' else 'ogrenci' end;
+begin
+  if v_no is null then return null; end if;
+  p_metin := left(regexp_replace(trim(coalesce(p_metin, '')), '\s*\n\s*\n\s*(\n\s*)+', E'\n\n', 'g'), 300);
+  if p_metin = '' then return 'bos'; end if;
+  if (select count(*) from public.ogrenci_mesaj where ogrenci_no = v_no and yon = 'ogrenci' and gonderildi > now() - interval '1 day') >= 3 then return 'sinir'; end if;
+  insert into public.ogrenci_mesaj (ogrenci_no, metin, tur, yon, okundu, okuyan, cevap, cevap_zaman, cevap_gorunum)
+  values (v_no, '✍️', 'ogrenci', 'ogrenci', now(), v_g, p_metin, now(), v_g);
+  return 'tamam';
+end $$;
+revoke all on function public.ogrenci_hocaya_yaz(text, text, text) from public;
+grant execute on function public.ogrenci_hocaya_yaz(text, text, text) to anon, service_role;
 
 revoke all on function public._ad_duzgun(text) from public, anon;
 revoke all on function public.ogretmen_cevap_goruldu(text) from public;

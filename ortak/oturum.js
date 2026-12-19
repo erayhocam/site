@@ -280,6 +280,11 @@
     '.eh-mp-ht .e{font-size:26px;line-height:1}.eh-mp-ht.yeni .e{animation:ehMpZ .9s ease 2}' +
     '.eh-mp-alt{padding:4px 18px 18px;text-align:center}.eh-mp-alt button{font:inherit;font-size:16px;font-weight:800;border:0;cursor:pointer;border-radius:999px;padding:12px 28px;background:#5a63b0;color:#fff}' +
     '.eh-mp-alt button:hover,.eh-mp-alt button:focus-visible{background:#474f99;outline:none}' +
+    '.eh-mp-m.ben{background:#f0fdf4;border-color:rgba(22,101,52,.2)}.eh-mp-m.ben .z b{color:#166534}' +
+    '.eh-mp-alt .ikinci{background:#fff;color:#5a63b0;border:1.5px solid rgba(90,99,176,.35);margin:0 6px 8px}.eh-mp-alt .ikinci:hover,.eh-mp-alt .ikinci:focus-visible{background:#f5f4fc}' +
+    '.eh-mp-yaz{padding:16px 18px 6px}.eh-mp-yaz textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.5;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(90,99,176,.3);resize:vertical;min-height:110px}' +
+    '.eh-mp-yaz textarea:focus{outline:none;border-color:#5a63b0;box-shadow:0 0 0 3px rgba(90,99,176,.18)}.eh-mp-yaz small{display:block;margin-top:6px;color:#64748b;font-size:12.5px}' +
+    '.eh-mp-yaz .tamam{margin:6px 0 10px;padding:14px;border-radius:14px;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;font-weight:750;text-align:center;font-size:15px}' +
     '@keyframes ehMpA{from{opacity:0}}@keyframes ehMpK{from{opacity:0;transform:translateY(24px) scale(.92)}}@keyframes ehMpZ{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}' +
     '@media (max-width:420px){.eh-mp-t button{font-size:18px;padding:5px 8px}.eh-mp-t span{width:100%}.eh-mp-bas h2{font-size:18px}}' +
     '@media (prefers-reduced-motion:reduce){.eh-mp,.eh-mp-kutu,.eh-mp-bas .zarf{animation:none}}' +
@@ -325,6 +330,7 @@
         (g === 'veli' ? 'Veli görünümündesiniz' : 'Öğrenci görünümündesin') + '</div>' +
         '<button type="button" data-g="' + diger + '">' + simge(diger, 26) + (diger === 'veli' ? 'Veli görünümüne geç' : 'Öğrenci görünümüne geç') + '</button>' +
         '<button type="button" data-mesajlar>💌 Eray Hocam\'dan mesajlar' + (okunmamis().length ? '<span class="eh-msay">' + okunmamis().length + '</span>' : '') + '</button>' +
+        '<button type="button" data-hocayaz>✍️ Eray Hocam\'a yaz</button>' +
         '<button type="button" class="cikis" data-cikis>↩ Çıkış yap</button></div>';
       $sag.appendChild($kim);
       var d = $kim.querySelector('.eh-kim-dugme'), m = $kim.querySelector('.eh-kim-menu');
@@ -332,6 +338,7 @@
       m.querySelector('[data-g]').onclick = function () { gorunum(diger); };
       m.querySelector('[data-cikis]').onclick = function () { cikis(); };
       m.querySelector('[data-mesajlar]').onclick = function () { menuKapat(); mesajPencere(null); };
+      m.querySelector('[data-hocayaz]').onclick = function () { menuKapat(); yazPencere(); };
     }
     // görünüm şeridi (üst menünün hemen altında)
     if ($serit) { $serit.remove(); $serit = null; }
@@ -410,6 +417,52 @@
       '<div data-ckutu hidden><textarea maxlength="300" rows="2" placeholder="' + (veli ? 'Cevabınızı yazın…' : 'Cevabını yaz…') + '"></textarea>' +
       '<div class="sat"><small>Her mesaja bir kez cevap yazılabilir · <span data-csay>0</span>/300</small><button type="button" data-cgonder disabled>Gönder</button></div></div></div>';
   }
+  // ✍️ Eray Hocam'a yaz (19.12.2026): öğrencinin kendiliğinden mesajı (yon 'ogrenci'; günde 3, ≤300). Listede yeşil "Sen" kartı.
+  function benimKart(m, veli) {
+    return '<div class="eh-mp-m ben" data-id="' + m.id + '"><div class="z"><b>' + (veli ? 'Siz → Eray Hocam' : 'Sen → Eray Hocam') + '</b> · ' + esc(mesajTarih(m.gonderildi)) + '</div><p>' + emo(m.cevap || '') + '</p>' +
+      (m.hoca_tepki ? '<div class="eh-mp-ht' + (m.hoca_yeni ? ' yeni' : '') + '"><span class="e" aria-hidden="true">' + emo(m.hoca_tepki) + '</span><span>Eray Hocam ' + (veli ? 'mesajınıza' : 'mesajına') + ' ' + emo(m.hoca_tepki) + ' ile karşılık verdi</span></div>' : '') + '</div>';
+  }
+  function yazPencere() {
+    var o = oku(); if (!o) return;
+    if ($mp) { $mp.remove(); $mp = null; }
+    var veli = gorunumu(o) === 'veli';
+    $mp = document.createElement('div'); $mp.className = 'eh-mp'; $mp.setAttribute('role', 'dialog'); $mp.setAttribute('aria-modal', 'true'); $mp.setAttribute('aria-label', 'Eray Hocam\'a yaz');
+    $mp.innerHTML = '<div class="eh-mp-kutu"><div class="eh-mp-bas"><button type="button" class="eh-mp-kapat" aria-label="Kapat">✕</button><span class="zarf" aria-hidden="true">✍️</span><h2>Eray Hocam\'a ' + (veli ? 'yazın' : 'yaz') + '</h2>' +
+      '<p>' + (veli ? 'Mesajınızı yalnız Eray Hocam görür.' : 'Mesajını yalnız Eray Hocam görür.') + '</p></div>' +
+      '<div class="eh-mp-yaz"><textarea maxlength="300" placeholder="' + (veli ? 'Mesajınızı yazın…' : 'Sorunu, isteğini ya da aklındakini yaz…') + '"></textarea>' +
+      '<small><span data-say>0</span>/300 · günde en çok 3 mesaj</small></div>' +
+      '<div class="eh-mp-alt"><button type="button" class="ikinci" data-vazgec>Vazgeç</button><button type="button" data-gonder disabled>Gönder</button></div></div>';
+    document.body.appendChild($mp);
+    var onceki = document.activeElement, $ta = $mp.querySelector('textarea'), $g = $mp.querySelector('[data-gonder]'), $say = $mp.querySelector('[data-say]'), gitti = false;
+    var kapat = function () {
+      if (!$mp) return;
+      if (!gitti && $ta.value.trim() && !confirm(veli ? 'Mesajınızı göndermediniz. Yine de kapatılsın mı?' : 'Mesajını göndermedin. Yine de kapatılsın mı?')) return;
+      $mp.remove(); $mp = null; document.removeEventListener('keydown', tus);
+      try { if (onceki && onceki.focus) onceki.focus(); } catch (e) {}
+    };
+    var tus = function (e) { if (e.key === 'Escape') kapat(); };
+    document.addEventListener('keydown', tus);
+    $mp.querySelector('.eh-mp-kapat').onclick = kapat;
+    $mp.querySelector('[data-vazgec]').onclick = kapat;
+    $mp.onclick = function (e) { if (e.target === $mp) kapat(); };
+    $ta.oninput = function () { $say.textContent = $ta.value.length; $g.disabled = !$ta.value.trim(); };
+    $g.onclick = function () {
+      var metin = $ta.value.trim(); if (!metin) return;
+      $g.disabled = true; $ta.disabled = true; $g.textContent = 'Gönderiliyor…';
+      rpc('ogrenci_hocaya_yaz', { p_token: o.token, p_metin: metin, p_gorunum: gorunumu(o) }).then(function (s) {
+        if (s === 'tamam') {
+          gitti = true; MESAJ = null;   // menüden açılınca yeniden yüklensin (kendi mesajı da listede)
+          $mp.querySelector('.eh-mp-yaz').innerHTML = '<div class="tamam">✓ Eray Hocam\'a iletildi!<br><span style="font-weight:600;font-size:13.5px">' + (veli ? 'Hocamız görünce size dönecek.' : 'Hocan görünce sana dönecek.') + '</span></div>';
+          $mp.querySelector('.eh-mp-alt').innerHTML = '<button type="button" data-tamam>Tamam</button>';
+          $mp.querySelector('[data-tamam]').onclick = kapat; $mp.querySelector('[data-tamam]').focus();
+        } else {
+          $g.disabled = false; $ta.disabled = false; $g.textContent = 'Gönder';
+          alert(s === 'sinir' ? (veli ? 'Bugün 3 mesaj yazdınız; yarın yeniden yazabilirsiniz.' : 'Bugün 3 mesaj yazdın; yarın yeniden yazabilirsin.') : s === null ? 'Oturumun bitmiş; yeniden giriş yap.' : 'Gönderilemedi.');
+        }
+      }).catch(function () { $g.disabled = false; $ta.disabled = false; $g.textContent = 'Gönder'; alert('Gönderilemedi. Bağlantını kontrol edip yeniden dene.'); });
+    };
+    $ta.focus();
+  }
   var $mp = null;
   function mesajPencere(yeni) {   // yeni: okunmamışlar (kendiliğinden açılış) | null (menüden: hepsi)
     var o = oku(); if (!o) return;
@@ -417,17 +470,19 @@
     if (!yeni && MESAJ === null) { rpc('ogrenci_mesajlar', { p_token: o.token }).then(function (l) { MESAJ = l || []; mesajPencere(null); }).catch(function () {}); return; }
     var L = yeni || MESAJ || [], veli = gorunumu(o) === 'veli', ad = String(o.ad || '').split(' ')[0];
     var yalnizTepki = yeni && L.every(function (m) { return m.okundu && m.hoca_yeni; });   // yeni mesaj yok, yalnız hocanın emojisi
-    var baslik = yalnizTepki ? (L.length === 1 ? 'Eray Hocam ' + (veli ? esc(ad) + '\'nın cevabına' : 'cevabına') + ' ' + emo(L[0].hoca_tepki) + ' dedi!' : 'Eray Hocam cevaplarına karşılık verdi!')
+    var neye = yalnizTepki && L[0].yon === 'ogrenci' ? 'mesajına' : 'cevabına';
+    var baslik = yalnizTepki ? (L.length === 1 ? 'Eray Hocam ' + (veli ? esc(ad) + '\'nın ' + neye : neye) + ' ' + emo(L[0].hoca_tepki) + ' dedi!' : 'Eray Hocam cevaplarına karşılık verdi!')
       : yeni ? (veli ? 'Eray Hocam\'dan ' + esc(ad) + ' için mesaj var!' : 'Eray Hocam\'dan mesajın var!') : 'Eray Hocam\'dan mesajlar';
     var alt = yalnizTepki ? '' : yeni ? (L.length > 1 ? L.length + ' yeni mesaj' : (veli ? 'Öğretmeninin mesajı' : 'Sana özel bir mesaj')) : (L.length ? 'Son mesajlar' : '');
     $mp = document.createElement('div'); $mp.className = 'eh-mp'; $mp.setAttribute('role', 'dialog'); $mp.setAttribute('aria-modal', 'true'); $mp.setAttribute('aria-label', 'Eray Hocam\'dan mesaj');
     $mp.innerHTML = '<div class="eh-mp-kutu"><div class="eh-mp-bas"><button type="button" class="eh-mp-kapat" aria-label="Kapat">✕</button><span class="zarf" aria-hidden="true">' + (yalnizTepki && L.length === 1 ? emo(L[0].hoca_tepki) : '💌') + '</span><h2>' + baslik + '</h2>' + (alt ? '<p>' + alt + '</p>' : '') + '</div>' +
       '<div class="eh-mp-liste">' + (L.length ? L.map(function (m) {
+        if (m.yon === 'ogrenci') return benimKart(m, veli);
         return '<div class="eh-mp-m' + (!yeni && m.okundu ? ' eski' : '') + '" data-id="' + m.id + '"><div class="z"><b>Eray Hocam</b> · ' + esc(mesajTarih(m.gonderildi)) + '</div><p>' + emo(m.metin) + '</p>' +
           '<div class="eh-mp-t"><span>' + (veli ? 'Tepki:' : 'Hocana tepki ver:') + '</span>' + TEPKI.map(function (t) { return '<button type="button" data-t="' + t + '" class="' + (m.tepki === t ? 'on' : '') + '" aria-label="' + emoAd(t) + '">' + emo(t) + '</button>'; }).join('') + '<em class="iletildi"></em></div>' +
           cevapHtml(m, veli) + '</div>';
       }).join('') : '<p style="text-align:center;color:#64748b;margin:10px 0 18px">Henüz mesaj yok.</p>') + '</div>' +
-      '<div class="eh-mp-alt"><button type="button" data-tamam>' + (yalnizTepki ? 'Gördüm ✓' : yeni ? 'Okudum, teşekkürler ✓' : 'Kapat') + '</button></div></div>';
+      '<div class="eh-mp-alt">' + (yeni ? '' : '<button type="button" class="ikinci" data-hocayaz>✍️ Eray Hocam\'a ' + (veli ? 'yazın' : 'yaz') + '</button>') + '<button type="button" data-tamam>' + (yalnizTepki ? 'Gördüm ✓' : yeni ? 'Okudum, teşekkürler ✓' : 'Kapat') + '</button></div></div>';
     document.body.appendChild($mp);
     var onceki = document.activeElement;
     var kapat = function () {
@@ -449,8 +504,9 @@
     document.addEventListener('keydown', tus);
     $mp.querySelector('.eh-mp-kapat').onclick = kapat;
     $mp.querySelector('[data-tamam]').onclick = kapat;
+    var $hy = $mp.querySelector('[data-hocayaz]'); if ($hy) $hy.onclick = function () { kapat(); if (!$mp) yazPencere(); };
     $mp.onclick = function (e) { if (e.target === $mp) kapat(); };
-    $mp.querySelectorAll('.eh-mp-m').forEach(function (k) {
+    $mp.querySelectorAll('.eh-mp-m:not(.ben)').forEach(function (k) {
       var id = +k.dataset.id, m = L.filter(function (x) { return x.id === id; })[0];
       k.querySelectorAll('[data-t]').forEach(function (b) {
         b.onclick = function () {
