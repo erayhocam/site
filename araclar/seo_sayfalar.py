@@ -878,8 +878,22 @@ def dizin_hazirla(temalar, tyol):
     return D, bilgi, uyelik
 
 
+# ✍️ "… ile ilgili cümleler" (araclar/cumle_sayfalari.py) ve 📘 kitaptaki yönergeler (araclar/kitap_cumleleri.py), 19.12.2026
+def cumle_sayfalari():
+    """Dizin başlık kimliği → cümle sayfası yolu."""
+    v = os.path.join(KOK, "araclar", "cumle_sayfalari.json")
+    return {k["kavram"]: f'/ingilizce/dil-bilgisi/{k["yol"]}/' for k in json.load(open(v, encoding="utf-8"))} if os.path.exists(v) else {}
+
+
+def kitap_temalari():
+    """Kitap yönergesi verisi olan temalar (araclar/kitap_cumleleri/<sınıf>-<tema>.json)."""
+    d = os.path.join(KOK, "araclar", "kitap_cumleleri")
+    return sorted(f[:-5] for f in os.listdir(d) if f.endswith(".json")) if os.path.isdir(d) else []
+
+
 def dizin_govde(D, bilgi, konu_video):
     say = sum(len(b["kavramlar"]) for b in D)
+    cumle = cumle_sayfalari()
     p = ['<div class="ig-bas eh-cam"><h1>İngilizce Dil Bilgisi Konuları</h1>'
          f'<p>5, 6, 7 ve 8. sınıfta işlenen bütün İngilizce dil bilgisi konuları, sınıftan bağımsız olarak tek sayfada: {say} başlık, '
          f'{len(bilgi)} konu anlatımı. Bir konu bul; hangi sınıfta, hangi temada anlatıldığını gör ve tıkla. Aynı konu birden çok sınıfta '
@@ -896,6 +910,7 @@ def dizin_govde(D, bilgi, konu_video):
                                + (" · 🎬 video" if x["yol"] in konu_video else "") + "</small></span></a>"
                                for x in (bilgi[k] for k in c["konular"]))
                      + "</div>" + (f'<p class="db-bag"><a href="{e(c["ek"][0])}">{e(c["ek"][1])} →</a></p>' if c.get("ek") else "")
+                     + (f'<p class="db-bag"><a href="{cumle[c["id"]]}">✍️ {e(c["ad"])}: 10 örnek cümle →</a></p>' if c["id"] in cumle else "")
                      + "</div>")
         p.append("</section>")
     return "\n".join(p)
@@ -1055,6 +1070,7 @@ def tema_govde(t, K, G, kyollar, onceki, sonraki):
              '<div class="cl-dugmeler">'
              + dugme(kelime_yol(t), "📖 Kelime listesi", "kucuk")
              + dugme(ozet_yol(t), "📄 Tema özeti (tek sayfa)", "petrol kucuk")
+             + (dugme(ozet_yol(t)[:-len("ozet/")] + "kitap/", "📘 Kitaptaki yönergeler", "ikincil kucuk") if kod in kitap_temalari() else "")
              + dugme(f"/calisma/#/t/{kod}/kelime", "🔤 Kelime alıştırmaları", "ikincil kucuk")
              + dugme(f"/calisma/#/t/{kod}/kagit", "📝 Çalışma kâğıtları", "ikincil kucuk")
              + dugme(f"/calisma/#/t/{kod}/oyun", "🎮 Oyunlar", "ikincil kucuk")
@@ -1933,6 +1949,13 @@ def main():
                f"there is / are ve daha fazlası. {len(dbilgi)} konu anlatımı, sınıf ve temalarıyla."),
         [("Ana sayfa", "/"), ("İngilizce", "/ingilizce/"), ("Dil Bilgisi Dizini", DIZIN_YOL)], dizin_govde(dizin, dbilgi, konu_video)))
     adresler.insert(1, (DIZIN_YOL, "0.8"))
+    # ✍️ cümle sayfaları dizinden SONRA (konu bağlantılarını dizin sayfasından alır); 📘 kitap yönergeleri konu sayfalarından sonra
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import cumle_sayfalari, kitap_cumleleri
+    S = sys.modules[__name__]
+    for y in cumle_sayfalari.yaz(S):
+        adresler.append((y, "0.6"))
+    for ad in kitap_temalari():
+        adresler.append((kitap_cumleleri.yaz(ad, S), "0.6"))
     # 📋 Düzensiz fiiller listesi
     fiiller = json.load(open(FIIL_VERI, encoding="utf-8"))
     yaz(FIIL_YOL, sayfa(

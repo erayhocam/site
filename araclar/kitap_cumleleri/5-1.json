@@ -1,0 +1,211 @@
+{
+  "sinif": 5,
+  "tema": 1,
+  "tema_ad": "School Life",
+  "tema_klasor": "school-life",
+  "kaynak": "MEB 5. sınıf İngilizce ders kitabı (Maarif Modeli), 1. tema, s. 28–40. Yalnız yönergeler ve tek tek cümleler alındı; okuma metinleri ve cevaplar yok.",
+  "sayfalar": [
+    {
+      "sayfa": 28,
+      "bolumler": [["Digital Story", "Dijital hikâye (temaya giriş)"]],
+      "yonergeler": [
+        {"kod": "", "en": "Watch the digital story. What is it about?", "tr": "Dijital hikâyeyi izle. Ne hakkında?", "ne": "Videoyu izle; hikâye a (hobiler) mi, b (okul hayatı) mı, seç."}
+      ],
+      "cumleler": []
+    },
+    {
+      "sayfa": 30,
+      "bolumler": [["Time to Focus", "Odaklanma zamanı · Dinleme / İzleme"]],
+      "yonergeler": [
+        {"kod": "1a", "en": "Watch the digital story again and tick (✓) the topics about it.", "tr": "Dijital hikâyeyi yeniden izle ve onunla ilgili konuları işaretle (✓).", "ne": "Listedeki konulardan videoda geçenlerin yanına ✓ koy."},
+        {"kod": "1b", "en": "Look at the picture and match the flags with the countries. There is an extra one.", "tr": "Resme bak ve bayrakları ülkelerle eşleştir. Bir tane fazla var.", "ne": "Her ülkenin yanındaki noktalara bayrağının numarasını yaz. Bir ülke boşta kalır."},
+        {"kod": "1c", "en": "Ask and answer questions about the students in the digital story in pairs.", "tr": "Dijital hikâyedeki öğrenciler hakkında eşinle soru sorup cevaplayın.", "ne": "Biri sorar (Where is Mary from?), öteki cevaplar (Mary is from the USA.). Sonra yer değiştirin."},
+        {"kod": "1d", "en": "Look at the picture on pages 28 and 29. Answer the questions in pairs.", "tr": "28 ve 29. sayfalardaki resme bak. Soruları eşinle cevaplayın.", "ne": "Resimdeki bayrakları ve kulüpleri sayın, insanların nerede olduğunu konuşun."}
+      ],
+      "cumleler": [
+        {"en": "Where is Mary from?", "tr": "Mary nereli?", "konu": "soru-kelimeleri-who-what-where"},
+        {"en": "Mary is from the USA.", "tr": "Mary Amerikalı (ABD’den).", "konu": "olmak-fiili-am-is-are"},
+        {"en": "How many flags and school clubs are there in the picture?", "tr": "Resimde kaç bayrak ve kaç okul kulübü var?", "konu": "var-yok-there-is-there-are"},
+        {"en": "Where are the people? Are they in a school or at a language camp?", "tr": "İnsanlar nerede? Bir okuldalar mı, yoksa bir dil kampındalar mı?", "konu": "olmak-fiili-am-is-are"}
+      ]
+    },
+    {
+      "sayfa": 31,
+      "bolumler": [["Time to Focus", "Odaklanma zamanı (devamı)"], ["Time to Say", "Söyleme zamanı · Telaffuz"]],
+      "yonergeler": [
+        {"kod": "1e", "en": "Watch the digital story again and write the correct headings on the posters.", "tr": "Dijital hikâyeyi yeniden izle ve afişlere doğru başlıkları yaz.", "ne": "People at school, Places at school, Rules at school, School clubs başlıklarından uygun olanı her afişin üstüne yaz."},
+        {"kod": "1f", "en": "Ask and answer about the posters in 1e in pairs.", "tr": "1e’deki afişler hakkında eşinle soru sorup cevaplayın.", "ne": "Örnek: Who are the people at school? – A headmaster and a coach."},
+        {"kod": "1g", "en": "Write one more item for each category.", "tr": "Her kategoriye bir madde daha yaz.", "ne": "Her afişe kendin bir şey ekle (ör. People at school’a bir kişi daha)."},
+        {"kod": "1h", "en": "Watch the digital story and put the events in the correct order.", "tr": "Dijital hikâyeyi izle ve olayları doğru sıraya koy.", "ne": "Olayları videoda olduğu sıraya göre 1, 2, 3… diye numarala."},
+        {"kod": "1i", "en": "What are the people talking about in the digital story? Ask and answer in pairs.", "tr": "Dijital hikâyedeki insanlar ne hakkında konuşuyor? Eşinle sorup cevaplayın.", "ne": "Örnek: What is the headmaster talking about? – He is talking about the national day."},
+        {"kod": "2a", "en": "Listen to the utterances from the digital story and notice the falls at the end of them. Then practise saying them in pairs.", "tr": "Dijital hikâyedeki sözleri dinle ve sonlarındaki ses düşüşüne dikkat et. Sonra eşinle onları söyleme alıştırması yapın.", "ne": "Cümlenin sonunda sesin alçaldığını duy, sen de öyle söyle."},
+        {"kod": "2b", "en": "Listen and draw ↘ for the utterances with a falling intonation.", "tr": "Dinle ve sonu düşen tonla söylenen sözler için ↘ çiz.", "ne": "Sonunda sesi alçalan cümlelerin yanına aşağı inen ok çiz."},
+        {"kod": "2c", "en": "Find and say two more sentences with a falling intonation from the digital story.", "tr": "Dijital hikâyeden sonu düşen tonla söylenen iki cümle daha bul ve söyle.", "ne": ""}
+      ],
+      "cumleler": [
+        {"en": "I love playing the piano.", "tr": "Piyano çalmayı çok severim.", "konu": "sevdiklerimiz-like-ing"},
+        {"en": "I’m from Brazil.", "tr": "Brezilyalıyım.", "konu": "olmak-fiili-am-is-are"},
+        {"en": "My favourite school club is maths club.", "tr": "En sevdiğim okul kulübü matematik kulübü.", "konu": "kisi-zamirleri-ve-iyelik"},
+        {"en": "Who are the people at school?", "tr": "Okuldaki insanlar kimler?", "konu": "soru-kelimeleri-who-what-where"},
+        {"en": "What is the headmaster talking about?", "tr": "Okul müdürü ne hakkında konuşuyor?", "konu": "soru-kelimeleri-who-what-where"},
+        {"en": "The assistant to the headmaster explains the school rules.", "tr": "Müdür yardımcısı okul kurallarını anlatır.", "konu": ""}
+      ]
+    },
+    {
+      "sayfa": 32,
+      "bolumler": [["Time to Learn New Words", "Yeni kelimeler zamanı · Kelime"]],
+      "yonergeler": [
+        {"kod": "3a", "en": "Watch the digital story again and notice the school clubs below. Then match them with the photos. There is an extra one.", "tr": "Dijital hikâyeyi yeniden izle ve aşağıdaki okul kulüplerine dikkat et. Sonra onları fotoğraflarla eşleştir. Bir tane fazla var.", "ne": "Her fotoğrafın numarasını uygun kulübün yanına yaz. Bir kulüp boşta kalır."},
+        {"kod": "3b", "en": "Listen to the school clubs in 3a to check your answers. Then repeat them as a whole class.", "tr": "Cevaplarını kontrol etmek için 3a’daki okul kulüplerini dinle. Sonra bütün sınıf birlikte tekrar edin.", "ne": ""},
+        {"kod": "3c", "en": "Watch the digital story and talk about the school clubs in pairs.", "tr": "Dijital hikâyeyi izle ve eşinle okul kulüpleri hakkında konuşun.", "ne": "Örnek: What is Pedro’s favourite school club? – It is drama club."},
+        {"kod": "3d", "en": "Look at the picture on pages 28 and 29. Tick (✓) the people and places you see.", "tr": "28 ve 29. sayfalardaki resme bak. Gördüğün kişileri ve yerleri işaretle (✓).", "ne": ""},
+        {"kod": "3e", "en": "Ask and answer questions about the people and places in 3d in pairs.", "tr": "3d’deki kişiler ve yerler hakkında eşinle soru sorup cevaplayın.", "ne": "Örnek: Where is the coach? – He is in the sports field."}
+      ],
+      "cumleler": [
+        {"en": "What is Pedro’s favourite school club?", "tr": "Pedro’nun en sevdiği okul kulübü hangisi?", "konu": "kisi-zamirleri-ve-iyelik"},
+        {"en": "It is drama club.", "tr": "Drama kulübü.", "konu": "olmak-fiili-am-is-are"},
+        {"en": "Where is the coach?", "tr": "Antrenör nerede?", "konu": "soru-kelimeleri-who-what-where"},
+        {"en": "He is in the sports field.", "tr": "Spor sahasında.", "konu": "olmak-fiili-am-is-are"}
+      ]
+    },
+    {
+      "sayfa": 33,
+      "bolumler": [["Time to Play", "Oyun zamanı"]],
+      "yonergeler": [
+        {"kod": "4a", "en": "Roll the cube to play the game. Ask and answer two questions about the school clubs and activities in pairs.", "tr": "Oyunu oynamak için küpü (zarı) at. Eşinle okul kulüpleri ve etkinlikler hakkında iki soru sorup cevaplayın.", "ne": "Küpü 139. sayfadan kesip hazırla. Geldiğin kutuda eşine iki soru sor."},
+        {"kod": "4b", "en": "Write three sentences you remember in your notebooks after you finish the game.", "tr": "Oyunu bitirdikten sonra hatırladığın üç cümleyi defterine yaz.", "ne": ""}
+      ],
+      "cumleler": [
+        {"en": "What is your favourite school club?", "tr": "En sevdiğin okul kulübü hangisi?", "konu": "kisi-zamirleri-ve-iyelik"},
+        {"en": "My favourite school club is music club.", "tr": "En sevdiğim okul kulübü müzik kulübü.", "konu": "kisi-zamirleri-ve-iyelik"},
+        {"en": "Do you like playing the guitar?", "tr": "Gitar çalmayı sever misin?", "konu": "sevdiklerimiz-like-ing"},
+        {"en": "Yes, I do.", "tr": "Evet, severim.", "konu": "sevdiklerimiz-like-ing"}
+      ]
+    },
+    {
+      "sayfa": 34,
+      "bolumler": [["Time to Keep in Mind", "Aklında tut · Dil kullanımı"]],
+      "yonergeler": [
+        {"kod": "5a", "en": "Look at the cards. Talk about the clues and guess the person. Work in pairs.", "tr": "Kartlara bak. İpuçları hakkında konuş ve kişiyi tahmin et. Eşinle çalış.", "ne": "Biri karttaki bilgileri söyler (She is from Spain. She is in the art club.), öteki kim olduğunu bulur."},
+        {"kod": "5b", "en": "Do the questionnaire. Work in pairs.", "tr": "Anketi yap. Eşinle çalış.", "ne": "Anketteki soruları eşine sor, cevaplarını yaz ya da Yes/No’yu işaretle."},
+        {"kod": "5c", "en": "Look at the pictures and talk about them.", "tr": "Resimlere bak ve onlar hakkında konuş.", "ne": "Resimdeki yasağı önce Don’t … ile, sonra You mustn’t / can’t … ile söyle."}
+      ],
+      "cumleler": [
+        {"en": "She is from Spain. She is in the art club. Who is she?", "tr": "O İspanyalı. Resim kulübünde. O kim?", "konu": "soru-kelimeleri-who-what-where"},
+        {"en": "She is Valeria.", "tr": "O, Valeria.", "konu": "olmak-fiili-am-is-are"},
+        {"en": "Who is your English teacher?", "tr": "İngilizce öğretmenin kim?", "konu": "soru-kelimeleri-who-what-where"},
+        {"en": "Ms Wilson is my English teacher.", "tr": "İngilizce öğretmenim Bayan Wilson.", "konu": "kisi-zamirleri-ve-iyelik"},
+        {"en": "What is your favourite subject at school?", "tr": "Okulda en sevdiğin ders hangisi?", "konu": "kisi-zamirleri-ve-iyelik"},
+        {"en": "Do you like reading books in your free time?", "tr": "Boş zamanında kitap okumayı sever misin?", "konu": "sevdiklerimiz-like-ing"},
+        {"en": "Don’t shout in the library.", "tr": "Kütüphanede bağırma.", "konu": "emir-cumleleri-hadi"},
+        {"en": "You mustn’t shout in the library.", "tr": "Kütüphanede bağırmamalısın.", "konu": "yasaklar-mustnt-cant"},
+        {"en": "Don’t run in the classroom.", "tr": "Sınıfta koşma.", "konu": "emir-cumleleri-hadi"},
+        {"en": "You can’t run in the classroom.", "tr": "Sınıfta koşamazsın.", "konu": "yasaklar-mustnt-cant"}
+      ]
+    },
+    {
+      "sayfa": 35,
+      "bolumler": [["Time to Play", "Oyun zamanı"]],
+      "yonergeler": [
+        {"kod": "6a", "en": "Follow the instructions and play the game in pairs.", "tr": "Yönergeleri uygula ve oyunu eşinle oyna.", "ne": "Aşağıdaki adımları sırayla yap."},
+        {"kod": "", "en": "Cut out the cubes on page 139.", "tr": "139. sayfadaki küpleri kes.", "ne": ""},
+        {"kod": "", "en": "Roll the two cubes at the same time.", "tr": "İki küpü aynı anda at.", "ne": ""},
+        {"kod": "", "en": "Land on a box and make sentences with the words in the boxes.", "tr": "Bir kutuya gel ve kutudaki kelimelerle cümle kur.", "ne": ""},
+        {"kod": "", "en": "Write your points on the scoreboard.", "tr": "Puanlarını puan tablosuna yaz.", "ne": ""},
+        {"kod": "", "en": "Make sure you play in a fair and kind way.", "tr": "Adil ve nazik oynadığından emin ol.", "ne": ""},
+        {"kod": "6b", "en": "Write three sentences you remember in your notebooks after you finish the game.", "tr": "Oyunu bitirdikten sonra hatırladığın üç cümleyi defterine yaz.", "ne": ""}
+      ],
+      "cumleler": [
+        {"en": "Mateo is from Argentina.", "tr": "Mateo Arjantinli.", "konu": "olmak-fiili-am-is-are"}
+      ]
+    },
+    {
+      "sayfa": 36,
+      "bolumler": [["Time to Explore", "Keşif zamanı · Okuma"]],
+      "yonergeler": [
+        {"kod": "7a", "en": "Look at the photos below and guess what the children are doing.", "tr": "Aşağıdaki fotoğraflara bak ve çocukların ne yaptığını tahmin et.", "ne": ""},
+        {"kod": "7b", "en": "Which of the national and religious days in 7c do you know?", "tr": "7c’deki milli ve dini bayramlardan hangilerini biliyorsun?", "ne": ""},
+        {"kod": "7c", "en": "Read the blogs quickly and tick (✓) the national and religious days in the texts.", "tr": "Blog yazılarını hızlıca oku ve metinlerde geçen milli ve dini bayramları işaretle (✓).", "ne": "Her kelimeyi anlamaya çalışma; yalnız bayram adlarını ara."}
+      ],
+      "cumleler": [
+        {"en": "Don’t be rude.", "tr": "Kaba olma.", "konu": "emir-cumleleri-hadi"},
+        {"en": "Don’t share your password.", "tr": "Şifreni paylaşma.", "konu": "emir-cumleleri-hadi"},
+        {"en": "Don’t give false information.", "tr": "Yanlış bilgi verme.", "konu": "emir-cumleleri-hadi"}
+      ]
+    },
+    {
+      "sayfa": 37,
+      "bolumler": [["Time to Explore", "Keşif zamanı (devamı)"], ["Time to Note Down", "Not alma zamanı · Yazma"]],
+      "yonergeler": [
+        {"kod": "7d", "en": "Read the blogs on page 36 carefully and write the titles in the correct places.", "tr": "36. sayfadaki blog yazılarını dikkatle oku ve başlıkları doğru yerlere yaz.", "ne": "Her blogun konusuna uyan başlığı (Surf with the Waves, The Folk Dance Show, My Colourful World) üstündeki boşluğa yaz."},
+        {"kod": "7e", "en": "Read the blogs again. Write “T” for true, “F” for false sentences. Correct the false ones.", "tr": "Blog yazılarını yeniden oku. Doğru cümlelere “T”, yanlış cümlelere “F” yaz. Yanlış olanları düzelt.", "ne": "T = True (doğru), F = False (yanlış). F dediğin cümleyi metne göre doğru olacak biçimde yeniden yaz."},
+        {"kod": "7f", "en": "Look at the blog page and rewrite the blog rules.", "tr": "Blog sayfasına bak ve blog kurallarını yeniden yaz.", "ne": "Don’t … ile yazılmış kuralları You mustn’t … ya da You can’t … ile yeniden yaz."},
+        {"kod": "7g", "en": "What rules do you have in your school? Talk about them in pairs.", "tr": "Okulunda hangi kurallar var? Eşinle onlar hakkında konuşun.", "ne": "Örnek: What are the rules in your school? – I mustn’t …"},
+        {"kod": "8a", "en": "Think about your favourite school clubs and activities. Then talk about them in pairs.", "tr": "En sevdiğin okul kulüplerini ve etkinlikleri düşün. Sonra eşinle onlar hakkında konuşun.", "ne": ""},
+        {"kod": "8b", "en": "Choose an event from the blog on page 36. Write an e-mail to one of the bloggers about your favourite school clubs and activities.", "tr": "36. sayfadaki blogdan bir etkinlik seç. Blog yazarlarından birine en sevdiğin okul kulüpleri ve etkinlikler hakkında bir e-posta yaz.", "ne": "E-postaya Dear … ile başla; kendini tanıt, en sevdiğin kulübü ve orada ne yaptığını yaz."},
+        {"kod": "8c", "en": "Read your e-mails to the whole class and give feedback to each other.", "tr": "E-postalarınızı bütün sınıfa okuyun ve birbirinize geri bildirim verin.", "ne": "Arkadaşının yazısının güzel bir yanını ve bir önerini söyle."}
+      ],
+      "cumleler": [
+        {"en": "Do you like drawing pictures?", "tr": "Resim çizmeyi sever misin?", "konu": "sevdiklerimiz-like-ing"},
+        {"en": "Yes, I like drawing pictures in the art club.", "tr": "Evet, resim kulübünde resim çizmeyi severim.", "konu": "sevdiklerimiz-like-ing"},
+        {"en": "What are the rules in your school?", "tr": "Okulundaki kurallar neler?", "konu": "soru-kelimeleri-who-what-where"}
+      ]
+    },
+    {
+      "sayfa": 38,
+      "bolumler": [["Time to Learn More", "Daha fazlasını öğrenme zamanı · Kültür"]],
+      "yonergeler": [
+        {"kod": "9a", "en": "Look at the signs in 9b and guess what they mean. Then read the texts quickly and check your guesses.", "tr": "9b’deki işaretlere bak ve ne anlama geldiklerini tahmin et. Sonra metinleri hızlıca oku ve tahminlerini kontrol et.", "ne": ""},
+        {"kod": "9b", "en": "Read the texts and write the names of the countries under the signs.", "tr": "Metinleri oku ve işaretlerin altına ülke adlarını yaz.", "ne": ""},
+        {"kod": "9c", "en": "Read the texts again. Ask and answer about the interesting rules in the countries.", "tr": "Metinleri yeniden oku. Ülkelerdeki ilginç kurallar hakkında soru sorup cevaplayın.", "ne": "Örnek: What can’t you do in Singapore? – You can’t chew gum in public."},
+        {"kod": "9d", "en": "Think about interesting rules in your country. Talk about them.", "tr": "Ülkendeki ilginç kuralları düşün. Onlar hakkında konuş.", "ne": "In my country, … diye başla."}
+      ],
+      "cumleler": [
+        {"en": "What can’t you do in Singapore?", "tr": "Singapur’da ne yapamazsın?", "konu": "yasaklar-mustnt-cant"},
+        {"en": "You can’t chew gum in public.", "tr": "Herkesin içinde sakız çiğneyemezsin.", "konu": "yasaklar-mustnt-cant"}
+      ]
+    },
+    {
+      "sayfa": 39,
+      "bolumler": [["Time for a Story", "Hikâye zamanı"]],
+      "yonergeler": [
+        {"kod": "10a", "en": "Look at the pictures quickly. Who are the characters?", "tr": "Resimlere hızlıca bak. Karakterler kim?", "ne": ""},
+        {"kod": "10b", "en": "Read the picture strip story quickly and find out where they are. Then act out in groups.", "tr": "Resimli hikâyeyi hızlıca oku ve nerede olduklarını bul. Sonra gruplar hâlinde canlandırın.", "ne": "Önce yalnız yeri bul. Sonra her öğrenci bir karakteri seçip konuşmaları oynar."}
+      ],
+      "cumleler": [
+        {"en": "Excuse me! Where is the science club?", "tr": "Affedersin! Fen kulübü nerede?", "konu": "soru-kelimeleri-who-what-where"},
+        {"en": "It’s downstairs.", "tr": "Aşağıda (alt katta).", "konu": ""},
+        {"en": "Nice to meet you.", "tr": "Tanıştığıma memnun oldum.", "konu": ""},
+        {"en": "Welcome to our school!", "tr": "Okulumuza hoş geldin!", "konu": ""},
+        {"en": "You mustn’t run in the lab.", "tr": "Laboratuvarda koşmamalısınız.", "konu": "yasaklar-mustnt-cant"},
+        {"en": "Line up, nice and straight!", "tr": "Düzgünce sıraya girin!", "konu": "emir-cumleleri-hadi"},
+        {"en": "Follow the rules and play safe!", "tr": "Kurallara uyun ve güvenli oynayın!", "konu": "emir-cumleleri-hadi"},
+        {"en": "Let’s get started!", "tr": "Hadi başlayalım!", "konu": "emir-cumleleri-hadi"}
+      ]
+    },
+    {
+      "sayfa": 40,
+      "bolumler": [["Time to Think", "Düşünme zamanı"], ["Time for a Project", "Proje zamanı"], ["Time to Check Your Progress", "İlerlemeni kontrol et"]],
+      "yonergeler": [
+        {"kod": "10c", "en": "Read the questions about the picture strip story and think about them.", "tr": "Resimli hikâyeyle ilgili soruları oku ve onları düşün.", "ne": ""},
+        {"kod": "10d", "en": "Ask and answer the questions in 10c in pairs.", "tr": "10c’deki soruları eşinle sorup cevaplayın.", "ne": "Örnek: Where is Sara from? – She is from Spain."},
+        {"kod": "10e", "en": "Talk about your favourite school club, activities, and rules in this club in pairs.", "tr": "En sevdiğin okul kulübü, oradaki etkinlikler ve bu kulübün kuralları hakkında eşinle konuşun.", "ne": ""},
+        {"kod": "11", "en": "Follow the instructions and do your project.", "tr": "Yönergeleri uygula ve projeni yap.", "ne": "Aşağıdaki adımları sırayla yap."},
+        {"kod": "", "en": "Think about a new school club.", "tr": "Yeni bir okul kulübü düşün.", "ne": ""},
+        {"kod": "", "en": "Make a drawing of the activities in this club.", "tr": "Bu kulüpteki etkinliklerin resmini çiz.", "ne": ""},
+        {"kod": "", "en": "Label each activity.", "tr": "Her etkinliğin adını yaz.", "ne": ""},
+        {"kod": "", "en": "Use your drawing to make a poster.", "tr": "Çiziminle bir afiş hazırla.", "ne": ""},
+        {"kod": "", "en": "Present your poster to the class.", "tr": "Afişini sınıfa sun.", "ne": ""},
+        {"kod": "", "en": "Remember to give positive feedback on your classmates’ projects.", "tr": "Sınıf arkadaşlarının projelerine olumlu geri bildirim vermeyi unutma.", "ne": ""},
+        {"kod": "12", "en": "Colour the puzzle pieces.", "tr": "Yapboz parçalarını boya.", "ne": "Her konuyu ne kadar bildiğine göre boya: Got it! (Anladım), Need help! (Yardıma ihtiyacım var), Confused! (Kafam karıştı)."}
+      ],
+      "cumleler": [
+        {"en": "Where is Sara from?", "tr": "Sara nereli?", "konu": "soru-kelimeleri-who-what-where"},
+        {"en": "She is from Spain.", "tr": "O İspanyalı.", "konu": "olmak-fiili-am-is-are"},
+        {"en": "I can play the guitar but I can’t play the piano.", "tr": "Gitar çalabilirim ama piyano çalamam.", "konu": "yapabilirim-yapamam-can"},
+        {"en": "This is my new school club.", "tr": "Bu benim yeni okul kulübüm.", "konu": "kisi-zamirleri-ve-iyelik"},
+        {"en": "At the end of this theme, I can talk and write about …", "tr": "Bu temanın sonunda … hakkında konuşabilir ve yazabilirim.", "konu": "yapabilirim-yapamam-can"}
+      ]
+    }
+  ]
+}

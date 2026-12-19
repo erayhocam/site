@@ -1,0 +1,162 @@
+[
+  {
+    "kavram": "gelecek-will", "yol": "will-cumleleri", "sinif": 5,
+    "baslik": "will ile İlgili Cümleler", "en": "will",
+    "kural": "will + fiilin yalın hâli: tahmin, söz ve o an verilen kararlar. Olumsuzu won't (will not), kısa hâli 'll. Soru: Will + özne + fiil?",
+    "gruplar": [
+      ["Olumlu cümleler", [
+        ["I will visit my grandparents at the weekend.", "Hafta sonu büyükannemle büyükbabamı ziyaret edeceğim."],
+        ["It will be sunny tomorrow.", "Yarın hava güneşli olacak."],
+        ["People will live in space in the future.", "Gelecekte insanlar uzayda yaşayacak."],
+        ["I'll help you with your homework.", "Ödevinde sana yardım edeceğim."]]],
+      ["Olumsuz cümleler", [
+        ["I won't be late for school again.", "Okula bir daha geç kalmayacağım."],
+        ["Computers won't do our homework.", "Bilgisayarlar ödevlerimizi yapmayacak."],
+        ["It won't be cold this afternoon.", "Bu öğleden sonra hava soğuk olmayacak."]]],
+      ["Soru cümleleri ve kısa cevaplar", [
+        ["Will you come to my birthday party? – Yes, I will.", "Doğum günü partime gelecek misin? – Evet, geleceğim."],
+        ["Will cars fly in 2050? – No, they won't.", "2050'de arabalar uçacak mı? – Hayır, uçmayacak."],
+        ["What will you do after school? – I will play football.", "Okuldan sonra ne yapacaksın? – Futbol oynayacağım."]]]
+    ]
+  },
+  {
+    "kavram": "gecmis-zaman-ed-did-ve-duzensiz-fiiller", "yol": "gecmis-zaman-did-cumleleri", "sinif": 6,
+    "baslik": "Geçmiş Zaman (did) ile İlgili Cümleler", "en": "Simple Past",
+    "kural": "Düzenli fiile -ed eklenir (watch → watched); düzensiz fiillerin kendi geçmiş hâli vardır (go → went). Olumsuz: didn't + fiilin yalın hâli. Soru: Did + özne + fiilin yalın hâli?",
+    "gruplar": [
+      ["Olumlu cümleler", [
+        ["I watched a film with my family last night.", "Dün akşam ailemle bir film izledim."],
+        ["We went to the museum last week.", "Geçen hafta müzeye gittik."],
+        ["She visited her grandmother in the village last summer.", "Geçen yaz köyde büyükannesini ziyaret etti."],
+        ["My brother made a cake yesterday.", "Erkek kardeşim dün bir kek yaptı."]]],
+      ["Olumsuz cümleler", [
+        ["I didn't go to school on Monday.", "Pazartesi okula gitmedim."],
+        ["He didn't do his homework yesterday.", "Dün ödevini yapmadı."],
+        ["We didn't watch TV last night.", "Dün akşam televizyon izlemedik."]]],
+      ["Soru cümleleri ve kısa cevaplar", [
+        ["Did you have a good weekend? – Yes, I did.", "Hafta sonun güzel geçti mi? – Evet, geçti."],
+        ["Did she call you yesterday? – No, she didn't.", "Dün seni aradı mı? – Hayır, aramadı."],
+        ["Where did you go last summer? – We went to the seaside.", "Geçen yaz nereye gittin? – Deniz kenarına gittik."]]]
+    ]
+  },
+  {
+    "kavram": "have-to-has-to-zorunluluk", "yol": "have-to-cumleleri", "sinif": 6,
+    "baslik": "have to / has to ile İlgili Cümleler", "en": "have to · has to",
+    "kural": "have to / has to + fiilin yalın hâli: kurallar ve yapmak zorunda olduğumuz işler. he / she / it ile has to. Olumsuzu don't / doesn't have to: “gerek yok” demektir, yasak değildir.",
+    "gruplar": [
+      ["Olumlu cümleler", [
+        ["I have to get up early on school days.", "Okul günlerinde erken kalkmak zorundayım."],
+        ["She has to wear a uniform at school.", "Okulda forma giymek zorunda."],
+        ["We have to finish our project by Friday.", "Projemizi cumaya kadar bitirmek zorundayız."],
+        ["My father has to work on Saturdays.", "Babam cumartesileri çalışmak zorunda."]]],
+      ["Olumsuz cümleler (gerek yok)", [
+        ["You don't have to bring your lunch.", "Öğle yemeğini getirmek zorunda değilsin."],
+        ["He doesn't have to tidy his room today.", "Bugün odasını toplamak zorunda değil."],
+        ["We don't have to go to school on Sunday.", "Pazar günü okula gitmek zorunda değiliz."]]],
+      ["Soru cümleleri ve kısa cevaplar", [
+        ["Do you have to help your parents at home? – Yes, I do.", "Evde anne babana yardım etmek zorunda mısın? – Evet."],
+        ["Does she have to study for the exam? – Yes, she does.", "Sınav için ders çalışmak zorunda mı? – Evet."],
+        ["What do you have to do at home? – I have to feed my cat.", "Evde ne yapmak zorundasın? – Kedimi beslemek zorundayım."]]]
+    ]
+  },
+  {
+    "kavram": "can-cant-yetenek-ve-olanak", "yol": "can-cumleleri", "sinif": 5,
+    "baslik": "can / can't ile İlgili Cümleler", "en": "can · can't",
+    "kural": "can + fiilin yalın hâli: yapabildiklerimiz. Olumsuzu can't (cannot). Soru: Can + özne + fiil? Bütün öznelerle aynıdır: I can, she can, they can.",
+    "gruplar": [
+      ["Olumlu cümleler", [
+        ["I can swim very well.", "Çok iyi yüzebilirim."],
+        ["My sister can play the guitar.", "Kız kardeşim gitar çalabilir."],
+        ["Birds can fly.", "Kuşlar uçabilir."],
+        ["We can speak English and Turkish.", "İngilizce ve Türkçe konuşabiliriz."]]],
+      ["Olumsuz cümleler", [
+        ["I can't play chess.", "Satranç oynayamam."],
+        ["My grandfather can't use a computer.", "Büyükbabam bilgisayar kullanamaz."],
+        ["Penguins can't fly.", "Penguenler uçamaz."]]],
+      ["Soru cümleleri ve kısa cevaplar", [
+        ["Can you cook pasta? – Yes, I can.", "Makarna pişirebilir misin? – Evet, pişirebilirim."],
+        ["Can your brother ride a bike? – No, he can't.", "Erkek kardeşin bisiklete binebilir mi? – Hayır, binemez."],
+        ["What can you do in the music club? – We can sing songs.", "Müzik kulübünde ne yapabilirsiniz? – Şarkı söyleyebiliriz."]]]
+    ]
+  },
+  {
+    "kavram": "must-mustnt-zorunluluk-ve-yasak", "yol": "must-mustnt-cumleleri", "sinif": 5,
+    "baslik": "must / mustn't ile İlgili Cümleler", "en": "must · mustn't",
+    "kural": "must + fiilin yalın hâli: kural ve zorunluluk (yapmalısın). mustn't + fiilin yalın hâli: yasak (yapmamalısın). Bütün öznelerle aynıdır.",
+    "gruplar": [
+      ["must: kurallar", [
+        ["You must keep the classroom clean.", "Sınıfı temiz tutmalısın."],
+        ["We must listen to the teacher in class.", "Derste öğretmeni dinlemeliyiz."],
+        ["Students must be on time.", "Öğrenciler zamanında gelmeli."],
+        ["You must wash your hands before lunch.", "Öğle yemeğinden önce ellerini yıkamalısın."]]],
+      ["mustn't: yasaklar", [
+        ["You mustn't eat in the library.", "Kütüphanede yemek yememelisin."],
+        ["We mustn't use our phones in class.", "Derste telefonlarımızı kullanmamalıyız."],
+        ["You mustn't run in the corridor.", "Koridorda koşmamalısın."]]],
+      ["Kurallar hakkında sorular", [
+        ["What must we do in the library? – We must be quiet.", "Kütüphanede ne yapmalıyız? – Sessiz olmalıyız."],
+        ["What mustn't you do in the lab? – I mustn't eat.", "Laboratuvarda ne yapmamalısın? – Yemek yememeliyim."],
+        ["Must I wear my uniform today? – Yes, you must.", "Bugün formamı giymeli miyim? – Evet, giymelisin."]]]
+    ]
+  },
+  {
+    "kavram": "simdiki-zaman", "yol": "simdiki-zaman-cumleleri", "sinif": 5,
+    "baslik": "Şimdiki Zaman ile İlgili Cümleler", "en": "Present Continuous",
+    "kural": "am / is / are + fiil-ing: şu anda olan işler. Olumsuz: am not / isn't / aren't + fiil-ing. Soru: Am / Is / Are + özne + fiil-ing?",
+    "gruplar": [
+      ["Olumlu cümleler", [
+        ["I am doing my homework now.", "Şu anda ödevimi yapıyorum."],
+        ["My mother is cooking dinner.", "Annem akşam yemeği pişiriyor."],
+        ["The children are playing in the garden.", "Çocuklar bahçede oynuyor."],
+        ["It is raining outside.", "Dışarıda yağmur yağıyor."]]],
+      ["Olumsuz cümleler", [
+        ["I'm not watching TV at the moment.", "Şu anda televizyon izlemiyorum."],
+        ["She isn't sleeping. She is reading a book.", "Uyumuyor. Kitap okuyor."],
+        ["They aren't listening to the teacher.", "Öğretmeni dinlemiyorlar."]]],
+      ["Soru cümleleri ve kısa cevaplar", [
+        ["Are you listening to music? – Yes, I am.", "Müzik dinliyor musun? – Evet, dinliyorum."],
+        ["Is your father working today? – No, he isn't.", "Baban bugün çalışıyor mu? – Hayır, çalışmıyor."],
+        ["What are you doing? – I'm drawing a picture.", "Ne yapıyorsun? – Resim çiziyorum."]]]
+    ]
+  },
+  {
+    "kavram": "nesne-zamirleri-me-him-her-us-them", "yol": "nesne-zamirleri-cumleleri", "sinif": 5,
+    "baslik": "Nesne Zamirleri (me, him, her, us, them) ile İlgili Cümleler", "en": "Object pronouns",
+    "kural": "Fiilden ve with, for, to gibi edatlardan sonra nesne zamiri gelir: I → me, you → you, he → him, she → her, it → it, we → us, they → them.",
+    "gruplar": [
+      ["Fiilden sonra", [
+        ["My grandmother loves me very much.", "Büyükannem beni çok seviyor."],
+        ["I know him. He is in my class.", "Onu tanıyorum. Benim sınıfımda."],
+        ["We visit them every Sunday.", "Onları her pazar ziyaret ederiz."],
+        ["I see her every day at school.", "Onu her gün okulda görürüm."]]],
+      ["Edattan sonra (with, for, to)", [
+        ["Can you come with me?", "Benimle gelebilir misin?"],
+        ["This present is for her.", "Bu hediye onun için."],
+        ["I often play football with them.", "Onlarla sık sık futbol oynarım."]]],
+      ["Soruda ve cevapta", [
+        ["Do you like this film? – Yes, I like it very much.", "Bu filmi sever misin? – Evet, onu çok severim."],
+        ["Where is Ali? I can't see him.", "Ali nerede? Onu göremiyorum."],
+        ["Can you help us? – Of course!", "Bize yardım edebilir misin? – Tabii ki!"]]]
+    ]
+  },
+  {
+    "kavram": "emir-cumleleri-ve-lets", "yol": "emir-cumleleri", "sinif": 5,
+    "baslik": "Emir Cümleleri ve Let's ile İlgili Cümleler", "en": "Imperatives · Let's",
+    "kural": "Emir cümlesi fiilin yalın hâliyle başlar: Open the door. Olumsuzu Don't ile yapılır: Don't run. Birlikte bir şey yapmayı önermek için Let's + fiil: Let's go!",
+    "gruplar": [
+      ["Olumlu emir cümleleri", [
+        ["Open your books, please.", "Lütfen kitaplarınızı açın."],
+        ["Listen and repeat.", "Dinleyin ve tekrar edin."],
+        ["Sit down, please.", "Lütfen otur."],
+        ["Turn left at the library.", "Kütüphaneden sola dön."]]],
+      ["Olumsuz emir cümleleri (Don't)", [
+        ["Don't shout in the classroom.", "Sınıfta bağırma."],
+        ["Don't be late for school.", "Okula geç kalma."],
+        ["Don't forget your homework.", "Ödevini unutma."]]],
+      ["Let's: hadi …", [
+        ["Let's play football after school.", "Okuldan sonra futbol oynayalım."],
+        ["Let's go to the park.", "Hadi parka gidelim."],
+        ["Let's make a cake for Mum.", "Annem için bir kek yapalım."]]]
+    ]
+  }
+]
