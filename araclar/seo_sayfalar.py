@@ -47,7 +47,7 @@ SITE = "https://erayhocam.com"
 PAYLASIM_GORSELI = "/ortak/paylasim.jpg?v=1"
 PAYLASIM_OLCU = ('<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                  '<meta property="og:image:alt" content="Eray Hocam · 5–8. sınıf İngilizce">\n')
-SURUM = "14"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
+SURUM = "15"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
 ARAMA_SURUM = "5"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()
@@ -1417,6 +1417,170 @@ def sozlugu_yaz(M, temalar, tyol, adresler):
     return n_sayfa
 
 
+# 🏖️ Yarıyıl tatili planı (19.12.2026): /tatil/ ve /tatil/<n>-sinif/. Her sınıfa 10 iş günü (MEB takvimi: 25 Ocak – 5 Şubat 2027),
+#    günde ~20 dk; yalnız sitede var olan içerik: konu anlatımı, kelime alıştırması (oyun YOK), çalışma kâğıdı; cuma haftanın tekrarı (sınav YOK: tatil yazılılardan sonra).
+#    Öğrenci işi işaretler: cihazda (localStorage) + girişliyse sunucuda (araclar/tatil_sema.sql → tatil_isaretle); öğretmen sayfasında "Yarıyıl tatili".
+TATIL_YOL = "/tatil/"
+TATIL_GUNLER = ["2027-01-25", "2027-01-26", "2027-01-27", "2027-01-28", "2027-01-29",
+                "2027-02-01", "2027-02-02", "2027-02-03", "2027-02-04", "2027-02-05"]
+TATIL_TEMALAR = {5: [1, 2, 3], 6: [1, 2, 3], 7: [1, 2, 3, 4, 5], 8: [1, 2, 3, 4, 5]}   # 1. dönemde işlenen temalar
+GUN_ADI = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma"]
+AY_ADI = {"01": "Ocak", "02": "Şubat"}
+
+
+def tatil_plani(temalar, yollar):
+    """{sınıf: [{gun, tarih, gun_adi, baslik, isler:[{id, tur, ad, alt, link, pdf, dk}]}]}"""
+    P = {}
+    for s, nolar in TATIL_TEMALAR.items():
+        T = [t for t in temalar if t["sinif"] == s and t["no"] in nolar]
+        T.sort(key=lambda t: t["no"])
+        n = len(T)
+        # 8 çalışma günü: 3 temada her tema iki gün + 2 karışık gün; 5 temada her tema bir gün + 3 karışık gün
+        sira = [x for t in T for x in [(t, 0), (t, 1)]] if n == 3 else [(t, 0) for t in T]
+        sira += [("M", i) for i in range(8 - len(sira))]
+        gunler, ci = [], 0
+        for gi, tarih in enumerate(TATIL_GUNLER):
+            gun = {"gun": gi + 1, "tarih": tarih, "gun_adi": GUN_ADI[gi % 5],
+                   "etiket": f"{int(tarih[8:])} {AY_ADI[tarih[5:7]]}", "isler": []}
+            if gi % 5 == 4:   # cuma: haftanın tekrarı (1. hafta o haftanın temaları, 2. hafta hepsi); tatil sınavlardan sonra, sınav YOK
+                r = gi // 5
+                secim = list(dict.fromkeys(x[0]["kod"] for x in sira[:4] if x[0] != "M")) if r == 0 else [t["kod"] for t in T]
+                secim = [t for t in T if t["kod"] in secim]
+                gun["baslik"] = "Haftanın tekrarı" if r == 0 else "Genel tekrar"
+                gun["isler"].append({"id": "konu", "tur": "📘 Konu tekrarı", "ad": "Tema özetleri",
+                                     "alt": "Bu " + ("haftanın" if r == 0 else "iki haftanın") + " temalarının özetlerini oku; aklında kalmayan konuya geri dön.",
+                                     "linkler": [[baslik_harf(x["title"]) + " özeti", yollar[x["kod"]]["tema"] + "ozet/"] for x in secim], "dk": 5})
+                kt = secim[-1]
+                gun["isler"].append({"id": "kelime", "tur": "🔤 Kelime", "ad": f"{baslik_harf(kt['title'])}: karışık kelime alıştırması",
+                                     "alt": "Temanın bütün kelimelerinden karışık sorular (kart, eşleştirme, yazma).",
+                                     "link": f"/calisma/#/t/{kt['kod']}/k/hepsi", "dk": 5})
+                wb = [(x, k) for x in secim for k in x["kagitlar"] if k["tur"] == "wb"]
+                gr = [(x, k) for x in secim for k in x["kagitlar"] if k["tur"] == "gr"]
+                kk, kg = (wb[r % len(wb)] if wb else gr[(len(gr) - 1 - r) % len(gr)]) if (wb or gr) else (None, None)
+                if kg:
+                    gun["isler"].append({"id": "kagit", "tur": "📝 Çalışma kâğıdı", "ad": f"{baslik_harf(kk['title'])}: {kg['baslik']}",
+                                         "alt": kg.get("aciklama") or kg.get("ad", ""), "link": f"/calisma/#/t/{kk['kod']}/ks/{kg['id']}",
+                                         "pdf": f"/calisma/pdf/{kk['kod']}/{kg['id']}.pdf", "dk": 10})
+            else:
+                t, v = sira[ci]; ci += 1
+                if t == "M":
+                    # karışık gün: temaların özetleri + karışık kelime + dil bilgisi kâğıdı
+                    secim = T if n <= 3 else [T[i % n] for i in (2 * v, 2 * v + 1)]
+                    gun["baslik"] = "Karışık tekrar: " + ", ".join(baslik_harf(x["title"]) for x in secim)
+                    gun["isler"].append({"id": "konu", "tur": "📘 Konu tekrarı", "ad": "Tema özetleri",
+                                         "alt": "Özet sayfalarını oku: " + " · ".join(baslik_harf(x["title"]) for x in secim),
+                                         "linkler": [[baslik_harf(x["title"]) + " özeti", yollar[x["kod"]]["tema"] + "ozet/"] for x in secim], "dk": 5})
+                    kt = secim[v % len(secim)]
+                    gun["isler"].append({"id": "kelime", "tur": "🔤 Kelime", "ad": f"{baslik_harf(kt['title'])}: karışık kelime alıştırması",
+                                         "alt": "Temanın bütün kelimelerinden karışık sorular (kart, eşleştirme, yazma).",
+                                         "link": f"/calisma/#/t/{kt['kod']}/k/hepsi", "dk": 5})
+                    grler = [k for x in secim for k in x["kagitlar"] if k["tur"] == "gr"]
+                    kg = grler[v % len(grler)] if grler else None
+                    kk = next(x for x in secim if kg in x["kagitlar"]) if kg else secim[0]
+                    if kg:
+                        gun["isler"].append({"id": "kagit", "tur": "📝 Çalışma kâğıdı", "ad": f"{baslik_harf(kk['title'])}: {kg.get('etiket') or kg['baslik']}",
+                                             "alt": kg.get("ad") or "Dil bilgisi kâğıdı", "link": f"/calisma/#/t/{kk['kod']}/ks/{kg['id']}",
+                                             "pdf": f"/calisma/pdf/{kk['kod']}/{kg['id']}.pdf", "dk": 10})
+                else:
+                    G = json.load(open(os.path.join(VERI, t["kod"], "gramer.json"), encoding="utf-8"))
+                    kyol = yollar[t["kod"]]["g"]
+                    hedef = [i for i, k in enumerate(G["topics"]) if k.get("group") == "hedef"] or list(range(len(G["topics"])))
+                    ziyaret = 2 if n == 3 else 1
+                    pay = hedef[v::ziyaret][:2] or hedef[:1]
+                    ad = baslik_harf(t["title"])
+                    gun["baslik"] = f"{t['no']}. Tema: {ad}" + (f" ({v + 1}. gün)" if ziyaret == 2 else "")
+                    gun["isler"].append({"id": "konu", "tur": "📘 Konu tekrarı", "ad": " · ".join(G["topics"][i]["tr"] for i in pay),
+                                         "alt": "Konu anlatımını oku, sayfanın sonundaki hızlı kontrol sorularını çöz.",
+                                         "linkler": [[G["topics"][i]["tr"], kyol[i]] for i in pay], "dk": 5})
+                    kat = t["kategoriler"]
+                    k = kat[(v * max(1, len(kat) // 2)) % len(kat)]
+                    gun["isler"].append({"id": "kelime", "tur": "🔤 Kelime", "ad": f"{k['tr']} ({k['cat']})",
+                                         "alt": f"{k['n']} kelime: kartlarla öğren, eşleştir, yazarak dene.",
+                                         "link": f"/calisma/#/t/{t['kod']}/k/{k['i']}", "dk": 5})
+                    ws = next((x for x in t["kagitlar"] if x["id"] == f"ws{v + 1}"), t["kagitlar"][0])
+                    gun["isler"].append({"id": "kagit", "tur": "📝 Çalışma kâğıdı", "ad": f"{ad}: {ws['baslik']}",
+                                         "alt": ws.get("aciklama") or ws.get("ad", ""), "link": f"/calisma/#/t/{t['kod']}/ks/{ws['id']}",
+                                         "pdf": f"/calisma/pdf/{t['kod']}/{ws['id']}.pdf", "dk": 10})
+            gunler.append(gun)
+        P[s] = gunler
+    return P
+
+
+def tatil_govde(s, gunler):
+    toplam_dk = sum(i["dk"] for g in gunler for i in g["isler"])
+    p = [f'<div class="ig-bas eh-cam tt-bas"><span class="gr-kucuk">Yarıyıl tatili · 25 Ocak – 5 Şubat 2027</span>'
+         f'<h1>{s}. Sınıf Yarıyıl Tatili İngilizce Çalışma Planı</h1>'
+         '<p>İki hafta, hafta içi her gün yaklaşık 20 dakika; hafta sonları serbest. 1. dönemde işlediğimiz konuları unutmadan 2. döneme başla. '
+         'Bitirdiğin işi ✓ ile işaretle; 10 günü tamamlayan tatil rozetini alır.</p>'
+         '<div class="tt-ilerleme" aria-live="polite"><div class="tt-cubuk"><span style="width:0%"></span></div><b class="tt-sayi">0 / 10 gün</b></div>'
+         '<p class="tt-kayit sol"></p>'
+         '<div class="cl-dugmeler"><button type="button" class="cl-dugme ikincil kucuk tt-yazdir">🖨️ Çizelgeyi yazdır / PDF</button>'
+         f'<a class="cl-dugme ikincil kucuk" href="{TATIL_YOL}">Öteki sınıflar</a></div></div>',
+         '<div class="tt-rozet eh-cam" hidden>🏅 <b>Tatil şampiyonu!</b> 10 günün hepsini bitirdin. 2. döneme hazırsın.</div>',
+         f'<div class="tt-plan" data-sinif="{s}">']
+    for h in (0, 1):
+        p.append(f'<h2 class="tt-hafta">{h + 1}. hafta</h2>')
+        for g in gunler[h * 5:(h + 1) * 5]:
+            isler = []
+            for i in g["isler"]:
+                bag = ("".join(f'<a href="{e(y)}">{e(a)}</a>' for a, y in i["linkler"]) if i.get("linkler")
+                       else f'<a href="{e(i["link"])}">{e(i["ad"])}</a>')
+                isler.append(f'<li class="tt-is" data-is="{i["id"]}">'
+                             f'<button type="button" class="tt-tik" aria-pressed="false" aria-label="{e(i["tur"])}: yaptım"></button>'
+                             f'<div><span class="tt-tur">{i["tur"]} · {i["dk"]} dk</span>'
+                             + f'<span class="tt-bag">{bag}</span>'
+                             + (f'<span class="tt-alt">{e(i["alt"])}</span>' if i.get("alt") else "")
+                             + (f'<a class="tt-pdf" href="{e(i["pdf"])}" download>📄 PDF (yazdırmak için)</a>' if i.get("pdf") else "")
+                             + '</div></li>')
+            p.append(f'<section class="tt-gun eh-cam" data-gun="{g["gun"]}" data-tarih="{g["tarih"]}">'
+                     f'<header><span class="tt-tarih"><b>{g["gun"]}. gün</b> {g["etiket"]}, {g["gun_adi"]}</span>'
+                     f'<h3>{e(g["baslik"])}</h3><span class="tt-durum"></span></header><ul>{"".join(isler)}</ul></section>')
+    p.append('</div>')
+    p.append(hakkinda(
+        "ℹ️ Plan hakkında",
+        [f"Plan {s}. sınıfta 1. dönemde işlenen temalardan hazırlandı: her gün bir konu tekrarı, bir kelime alıştırması ve bir çalışma kâğıdı; "
+         f"cuma günleri haftanın tekrarı, hafta sonları serbest. Toplam yaklaşık {round(toplam_dk / 60)} saat.",
+         "Giriş yaptıysan işaretlerin Eray Hoca'ya da görünür; giriş yapmadan da kullanabilirsin, o zaman işaretler yalnız bu cihazda kalır."],
+        "",
+        [("Bir günü kaçırırsam ne olur?", "Hiçbir şey; ertesi gün kaldığın yerden devam et. Günlerin sırası önemli değil, hepsini bitirmen yeter."),
+         ("Plana tatil başlamadan başlayabilir miyim?", "Evet, istediğin zaman başlayabilirsin."),
+         ("Çalışma kâğıdını kâğıt üzerinde çözebilir miyim?", "Evet. “📄 PDF” bağlantısıyla indirip yazdır; çözdükten sonra işaretle."),
+         ("Veli olarak nasıl takip ederim?", "Çizelgeyi yazdırıp buzdolabına asabilir, biten günleri birlikte işaretleyebilirsiniz. "
+          "Çocuğunuz giriş yaparak çalıştıysa Veli Portalı'ndaki çalışma takibinde de görünür.")],
+        kimlik="tatil-hakkinda"))
+    return "\n".join(p)
+
+
+def tatili_yaz(temalar, yollar, adresler):
+    P = tatil_plani(temalar, yollar)
+    cikti = os.path.join(KOK, "tatil")
+    if os.path.isdir(cikti): shutil.rmtree(cikti)
+    os.makedirs(cikti, exist_ok=True)
+    # öğretmen sayfası için: her günün iş kimlikleri
+    json.dump({"gunler": TATIL_GUNLER, "plan": {str(s): [[i["id"] for i in g["isler"]] for g in G] for s, G in P.items()}},
+              open(os.path.join(cikti, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    kartlar = "".join(f'<a class="cl-kart eh-cam tt-sinif" href="{TATIL_YOL}{s}-sinif/"><span class="gr-kucuk">10 gün · günde ~20 dk</span>'
+                      f'<h2>{s}. Sınıf</h2><p>{", ".join(baslik_harf(t["title"]) for t in sorted((t for t in temalar if t["sinif"] == s and t["no"] in TATIL_TEMALAR[s]), key=lambda t: t["no"]))}</p></a>'
+                      for s in sorted(P))
+    govde = ('<div class="ig-bas eh-cam tt-bas"><span class="gr-kucuk">Yarıyıl tatili · 25 Ocak – 5 Şubat 2027</span>'
+             '<h1>Yarıyıl Tatili İngilizce Çalışma Planı</h1>'
+             '<p>5, 6, 7 ve 8. sınıf için iki haftalık plan: hafta içi her gün yaklaşık 20 dakika konu tekrarı, kelime alıştırması ve çalışma kâğıdı; '
+             'cuma günleri haftanın tekrarı, hafta sonları serbest. Sınıfını seç.</p></div>'
+             f'<div class="cl-izgara ig-iki tt-siniflar">{kartlar}</div>')
+    yaz(TATIL_YOL, sayfa(TATIL_YOL, "Yarıyıl Tatili İngilizce Çalışma Planı (5–8. Sınıf) — Eray Hocam",
+                         "Ortaokul 5, 6, 7 ve 8. sınıf için 2 haftalık yarıyıl tatili İngilizce çalışma planı: hafta içi günde 20 dakika konu tekrarı, kelime ve çalışma kâğıdı.",
+                         [("Ana sayfa", "/"), ("Yarıyıl tatili", TATIL_YOL)], govde, govde_sinif="tt-sayfa"))
+    adresler.insert(3, (TATIL_YOL, "0.8"))
+    for s, G in P.items():
+        y = f"{TATIL_YOL}{s}-sinif/"
+        yaz(y, sayfa(y, f"{s}. Sınıf Yarıyıl Tatili İngilizce Çalışma Planı (Günde 20 Dakika) — Eray Hocam",
+                     kisalt(f"{s}. sınıf için 25 Ocak – 5 Şubat 2027 yarıyıl tatili İngilizce planı: 10 gün, her gün konu tekrarı, kelime alıştırması ve "
+                            "çalışma kâğıdı; cuma günleri haftanın tekrarı. İşaretle, takip et, yazdır."),
+                     [("Ana sayfa", "/"), ("Yarıyıl tatili", TATIL_YOL), (f"{s}. Sınıf", y)], tatil_govde(s, G), govde_sinif="tt-sayfa"))
+        adresler.append((y, "0.7"))
+    return P
+
+
 def yaz(yol, icerik):
     hedef = os.path.join(KOK, yol.strip("/").replace("/", os.sep), "index.html")
     os.makedirs(os.path.dirname(hedef), exist_ok=True)
@@ -1679,6 +1843,7 @@ def main():
         shutil.copyfile(FIIL_PDF_KAYNAK, os.path.join(KOK, *FIIL_PDF.strip("/").split("/")))
     say["fiil"] = len(fiiller)
     say["sozluk"] = sozlugu_yaz(sozluk, temalar, tyol, adresler)
+    say["tatil"] = len(tatili_yaz(temalar, yollar, adresler))
     # 👨‍👩‍👧 Veli rehberi
     yaz(VELI_REHBER_YOL, sayfa(
         VELI_REHBER_YOL, "Veliler İçin Rehber: Çocuğunuza İngilizcede Evde Nasıl Destek Olursunuz? — Eray Hocam",

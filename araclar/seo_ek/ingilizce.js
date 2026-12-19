@@ -115,3 +115,70 @@
   ara.addEventListener('input', uygula);
   var q0 = new URLSearchParams(location.search).get('q'); if (q0) { ara.value = q0; uygula(); }
 })();
+/* 🏖️ Yarıyıl tatili planı: işaretler cihazda (eh-tatil-2027) + girişliyse sunucuda (tatil_isaretle / tatil_benim) */
+(function () {
+  var plan = document.querySelector('.tt-plan'), hub = document.querySelector('.tt-siniflar');
+  var K = 'eh-tatil-2027';
+  function oturum() { try { var o = JSON.parse(localStorage.getItem('eh-cl-oturum') || 'null'); return o && o.tur === 'ogrenci' && o.token ? o : null; } catch (e) { return null; } }
+  if (hub) {   // girişli öğrenci doğrudan kendi sınıfının planına
+    var o0 = oturum(), n0 = o0 && parseInt(o0.sinif, 10);
+    if (n0 >= 5 && n0 <= 8 && !/[?&]hepsi/.test(location.search)) location.replace('/tatil/' + n0 + '-sinif/');
+    return;
+  }
+  if (!plan) return;
+  var sinif = plan.getAttribute('data-sinif');
+  function oku() { try { return JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) { return {}; } }
+  var D = oku(); D[sinif] = D[sinif] || {};
+  function sakla() { try { localStorage.setItem(K, JSON.stringify(D)); } catch (e) {} }
+  var gunler = [].slice.call(plan.querySelectorAll('.tt-gun'));
+  var bugun = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);   // Türkiye saati
+  function rpc(fn, govde) {
+    if (window.EHOturum && EHOturum.rpc) return EHOturum.rpc(fn, govde);
+    return fetch('/veli/rest/v1/rpc/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(govde) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.status === 204 ? null : r.json(); });
+  }
+  function gorunum(o) { return o && o.gorunum === 'veli' ? 'veli' : 'ogrenci'; }
+  function ciz() {
+    var tam = 0;
+    gunler.forEach(function (g) {
+      var n = g.getAttribute('data-gun'), isler = [].slice.call(g.querySelectorAll('.tt-is')), y = 0;
+      isler.forEach(function (li) {
+        var on = !!D[sinif][n + '-' + li.getAttribute('data-is')];
+        li.classList.toggle('yapildi', on); li.querySelector('.tt-tik').setAttribute('aria-pressed', on ? 'true' : 'false'); if (on) y++;
+      });
+      var bitti = y === isler.length; if (bitti) tam++;
+      g.classList.toggle('tamam', bitti);
+      g.classList.toggle('bugun', g.getAttribute('data-tarih') === bugun);
+      g.querySelector('.tt-durum').textContent = bitti ? '✓ Tamamlandı' : y ? y + ' / ' + isler.length : '';
+    });
+    plan.parentNode.querySelector('.tt-cubuk span').style.width = (tam * 10) + '%';
+    plan.parentNode.querySelector('.tt-sayi').textContent = tam + ' / 10 gün';
+    plan.parentNode.querySelector('.tt-rozet').hidden = tam < gunler.length;
+    var o = oturum(), k = plan.parentNode.querySelector('.tt-kayit');
+    k.textContent = o ? (o.gozlem ? '👁 Gözlem kipi: işaretler kaydedilmez.' : '✓ Giriş yaptın: işaretlerin Eray Hoca\'ya da görünür.')
+                      : 'İşaretlerin yalnız bu cihazda saklanır. Öğrenci girişi yaparsan Eray Hoca da görür.';
+  }
+  plan.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.tt-tik'); if (!b) return;
+    var li = b.closest('.tt-is'), n = li.closest('.tt-gun').getAttribute('data-gun'), id = li.getAttribute('data-is'), anahtar = n + '-' + id;
+    var on = !D[sinif][anahtar];
+    if (on) D[sinif][anahtar] = Date.now(); else delete D[sinif][anahtar];
+    sakla(); ciz();
+    var o = oturum();
+    if (o && !o.gozlem) rpc('tatil_isaretle', { p_token: o.token, p_sinif: +sinif, p_gun: +n, p_is: id, p_yapildi: on, p_gorunum: gorunum(o) }).catch(function () {});
+  });
+  var yz = document.querySelector('.tt-yazdir'); if (yz) yz.onclick = function () { window.print(); };
+  ciz();
+  // girişliyse: sunucudaki işaretleri al; cihazda olup sunucuda olmayanları gönder
+  var o = oturum();
+  if (o && !o.gozlem) rpc('tatil_benim', { p_token: o.token }).then(function (L) {
+    if (!L) return;
+    var sunucu = {};
+    L.forEach(function (x) { if (String(x.sinif) === sinif) sunucu[x.gun + '-' + x.is] = 1; });
+    Object.keys(D[sinif]).forEach(function (a) {
+      if (!sunucu[a]) { var p = a.split('-'); rpc('tatil_isaretle', { p_token: o.token, p_sinif: +sinif, p_gun: +p[0], p_is: p[1], p_yapildi: true, p_gorunum: gorunum(o) }).catch(function () {}); }
+    });
+    Object.keys(sunucu).forEach(function (a) { if (!D[sinif][a]) D[sinif][a] = 1; });
+    sakla(); ciz();
+  }).catch(function () {});
+})();
