@@ -355,3 +355,18 @@ a.sz-bag { color: inherit; text-decoration: underline dotted rgba(28,53,99,.35);
 .gr-kart[id] { scroll-margin-top: 90px; }
 .sz-aksan { font-size: 12.5px; font-weight: 700; color: var(--eh-soluk); background: rgba(61,138,166,.1); padding: 2px 8px; border-radius: 999px; }
 .sz-ipa small { font-size: 11.5px; color: var(--eh-soluk); font-family: inherit; }
+
+/* 📌 başvuru kartları (Konular sayfaları, 20.12.2026) */
+.ig-arac { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; text-align: left; }
+.ig-arac-k { --r: var(--eh-petrol); display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 16px; text-decoration: none; color: var(--eh-yazi);
+  background: color-mix(in srgb, var(--r) 10%, #fff); border: 2px solid color-mix(in srgb, var(--r) 35%, transparent);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--r) 18%, transparent); transition: transform .15s, box-shadow .15s, border-color .15s; }
+.ig-arac-k.bronz { --r: var(--eh-bronz); } .ig-arac-k.mor { --r: var(--eh-mor); }
+.ig-arac-k:hover, .ig-arac-k:focus-visible { transform: translateY(-3px); border-color: var(--r); box-shadow: 0 10px 24px color-mix(in srgb, var(--r) 30%, transparent); }
+.ig-arac-k .i { flex: none; width: 52px; height: 52px; display: grid; place-items: center; font-size: 28px; border-radius: 14px; background: color-mix(in srgb, var(--r) 22%, #fff); }
+.ig-arac-k .m { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ig-arac-k b { font-size: 1.08rem; color: color-mix(in srgb, var(--r) 70%, #10243e); line-height: 1.2; }
+.ig-arac-k small { font-size: .88rem; color: var(--eh-soluk); line-height: 1.3; }
+.ig-arac-k .o { flex: none; font-size: 1.4rem; font-weight: 700; color: var(--r); transition: transform .15s; }
+.ig-arac-k:hover .o { transform: translateX(4px); }
+@media (max-width: 760px) { .ig-arac { grid-template-columns: 1fr; gap: 10px; } .ig-arac-k { padding: 12px 14px; } .ig-arac-k .i { width: 44px; height: 44px; font-size: 24px; } }

@@ -47,7 +47,7 @@ SITE = "https://erayhocam.com"
 PAYLASIM_GORSELI = "/ortak/paylasim.jpg?v=1"
 PAYLASIM_OLCU = ('<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                  '<meta property="og:image:alt" content="Eray Hocam · 5–8. sınıf İngilizce">\n')
-SURUM = "16"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
+SURUM = "17"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
 ARAMA_SURUM = "6"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()
@@ -197,6 +197,16 @@ def deneme_listesi():
 
 def dugme(href, metin, tur=""):
     return f'<a class="cl-dugme {tur}" href="{e(href)}">{metin}</a>'
+
+
+def arac_kartlari(ek=()):
+    """📌 Konular sayfalarında başvuru kartları (20.12.2026 kullanıcı: küçük düğmeler dikkat çekmiyordu). ek: başa eklenecek (href, ikon, başlık, açıklama, renk)."""
+    k = list(ek) + [(DIZIN_YOL, "📚", "Dil Bilgisi Dizini", "Bütün konular tek sayfada", "petrol"),
+                    (FIIL_YOL, "📋", "Düzensiz Fiiller", "62 fiil: go → went, PDF", "bronz"),
+                    (SOZLUK_YOL, "📖", "İngilizce–Türkçe Sözlük", "Anlam, okunuş, kitaptaki yeri", "mor")]
+    return ('<nav class="ig-arac" aria-label="Başvuru">' + "".join(
+        f'<a class="ig-arac-k {r}" href="{e(h)}"><span class="i" aria-hidden="true">{i}</span><span class="m"><b>{b}</b><small>{a}</small></span><span class="o" aria-hidden="true">→</span></a>'
+        for h, i, b, a, r in k) + "</nav>")
 
 
 def ornek(en, tr):
@@ -1837,8 +1847,7 @@ def main():
         govde = (f'<div class="ig-bas eh-cam"><h1>{s}. Sınıf İngilizce</h1>'
                  f'<p>{s}. sınıf İngilizce temalarının dil bilgisi konu anlatımları. Bir tema seç.</p>' + ARAMA_KUTUSU
                  + '<div class="cl-dugmeler">' + dugme(f"/kelimeler/{s}-sinif/", "📖 Bu sınıfın kelime listeleri", "kucuk")
-                 + dugme(f"/calisma/#/s/{s}", "✏️ Bu sınıfın alıştırmaları", "ikincil kucuk")
-                 + dugme(DIZIN_YOL, "📚 Dil Bilgisi Dizini", "ikincil kucuk") + dugme(FIIL_YOL, "📋 Düzensiz fiiller", "ikincil kucuk") + dugme(SOZLUK_YOL, "📖 Sözlük", "ikincil kucuk") + "</div></div>"
+                 + dugme(f"/calisma/#/s/{s}", "✏️ Bu sınıfın alıştırmaları", "ikincil kucuk") + "</div>" + arac_kartlari() + "</div>"
                  + '<div class="cl-izgara ig-iki">'
                  + "".join(f'<a class="cl-kart eh-cam ig-renkli" style="{renk(t["color"], 0.2)}" href="{e(tyol[t["kod"]])}">'
                            f'<span class="gr-kucuk">{t["no"]}. Tema</span><h2>{e(baslik_harf(t["title"]))}</h2>'
@@ -1914,7 +1923,7 @@ def main():
     govde = ('<div class="ig-bas eh-cam"><h1>İngilizce Konu Anlatımları</h1>'
              '<p>5, 6, 7 ve 8. sınıf İngilizce temalarının dil bilgisi konu anlatımları. Sınıfını seç. '
              'Kelimeler için <a href="/kelimeler/">Kelime Listeleri</a> bölümüne bak; öğrendiklerini pekiştirmek için <a href="/calisma/">Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</a> bölümüne geç.</p>' + ARAMA_KUTUSU
-             + '<div class="cl-dugmeler">' + dugme(DIZIN_YOL, "📚 Dil Bilgisi Dizini: bütün konular tek sayfada", "petrol kucuk") + dugme(FIIL_YOL, "📋 Düzensiz fiiller listesi", "ikincil kucuk") + dugme(SOZLUK_YOL, "📖 İngilizce–Türkçe sözlük", "ikincil kucuk") + '</div></div>'
+             + arac_kartlari() + '</div>'
              '<div class="cl-izgara ig-dort">'
              + "".join(f'<a class="cl-kart cl-sinif eh-cam ig-renkli" style="{renk(SINIF_RENK.get(s, "#3d8aa6"), 0.24)}" href="/ingilizce/{s}-sinif/">'
                        f'<span class="rakam">{s}</span><h2>{s}. Sınıf</h2>'
