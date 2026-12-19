@@ -32,7 +32,7 @@
   .giris p { margin: 0 auto; max-width: 40em; font-size: 17px; line-height: 1.6; color: var(--eh-soluk); }
 
   /* 📅 Günün kelimesi */
-  .gk { margin: 26px auto 0; max-width: 640px; padding: 18px 22px 16px; border-left: 5px solid var(--eh-bronz); }
+  .gk { margin: 18px auto 0; max-width: 640px; padding: 16px 22px 14px; border-left: 5px solid var(--eh-bronz); text-align: left; }
   .gk[hidden] { display: none; }
   .gk-ust { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--eh-soluk); }
   .gk-etiket { color: var(--eh-bronz); }
@@ -319,6 +319,8 @@
       </form>
     </div>
     <div class="k-misafir" id="k-misafir"><span id="k-misafir-yazi">👋 Misafir olarak geziyorsun.</span><button type="button" class="ad-degis" id="k-misafir-ad">✏️ Adım</button><button type="button" data-rol="ogrenci"><img src="/ortak/simge/giris-ogrenci.webp?v=2" alt="" width="26" height="26">Öğrenci girişi yap</button></div>
+    <!-- 📅 Günün kelimesi (/ortak/gunun-kelimesi.js; veri /sozluk/gunluk-<sınıf>.json). 19.12.2026 kullanıcı: en üstte, öğrenciler aşağı inmez -->
+    <aside class="gk eh-cam" id="gunun-kelimesi" aria-label="Günün kelimesi" hidden></aside>
     <!-- 📢 öne çıkan duyuru (06.12.2026): 2. yazılı senaryo sınavları; girişli öğrencide/velide kendi sınıfı vurgulanır (aşağıdaki betik) -->
     <aside class="duyuru" id="duyuru-y2" aria-label="Yeni: 1. Dönem 2. Yazılı hazırlık soruları">
       <span class="d-ikon" aria-hidden="true">📝</span>
@@ -337,9 +339,6 @@
 
   <!-- giriş yapana: kişisel kartlar (aşağıdaki betik çizer); genel bölümler gizlenir -->
   <section id="kisisel" aria-live="polite"></section>
-
-  <!-- 📅 Günün kelimesi (/ortak/gunun-kelimesi.js; veri /sozluk/gunluk-<sınıf>.json) -->
-  <aside class="gk eh-cam" id="gunun-kelimesi" aria-label="Günün kelimesi" hidden></aside>
 
   <div class="genel">
   <h2 class="grup-baslik">Sitede neler var?</h2>
