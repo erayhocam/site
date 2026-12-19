@@ -10,7 +10,7 @@
    "konular": ["5-4:1", "6-2:1", "8-9:2"]},
   {"ad": "Geçmiş zaman: was / were", "en": "Simple Past of to be", "aciklama": "am / is'in geçmişi was, are'ın geçmişi were: I was at home yesterday. They were happy. Olumsuzu wasn't / weren't.",
    "konular": ["6-5:0", "7-3:0", "7-1:6"]},
-  {"ad": "Geçmiş zaman: -ed, did ve düzensiz fiiller", "en": "Simple Past", "aciklama": "Geçmişte olup bitmiş işler: We visited Rome last year. Düzenli fiillere -ed gelir, düzensiz fiillerin kendi ikinci hâli vardır (go → went, see → saw). Olumsuz ve soruda did / didn't ile fiilin yalın hâli kullanılır.",
+  {"ad": "Geçmiş zaman: -ed, did ve düzensiz fiiller", "ek": ["/ingilizce/duzensiz-fiiller/", "📋 Düzensiz fiiller listesi (V1 → V2)"], "en": "Simple Past", "aciklama": "Geçmişte olup bitmiş işler: We visited Rome last year. Düzenli fiillere -ed gelir, düzensiz fiillerin kendi ikinci hâli vardır (go → went, see → saw). Olumsuz ve soruda did / didn't ile fiilin yalın hâli kullanılır.",
    "konular": ["6-5:1", "6-6:0", "6-6:1", "6-7:0", "7-3:1", "7-3:2", "7-2:4", "7-4:2", "7-5:3", "7-8:3", "7-10:2", "8-7:1", "8-9:1", "8-10:4", "8-6:4", "8-9:2"]},
   {"ad": "Gelecek: be going to", "en": "be going to", "aciklama": "Önceden düşünülmüş planlar ve gördüğümüz bir işarete dayanan tahminler: I am going to visit my grandma. Look at the clouds, it is going to rain.",
    "konular": ["5-8:0", "5-8:1", "6-8:0", "6-8:2", "7-7:3", "8-7:5"]},

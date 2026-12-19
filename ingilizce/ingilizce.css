@@ -222,3 +222,52 @@
 .db-konu small { display: block; color: var(--eh-soluk); font-size: 13px; margin-top: 1px; }
 .db-bag { margin: 12px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--eh-soluk); }
 .db-bag a { color: var(--eh-petrol-koyu); font-weight: 700; }
+/* 📋 Düzensiz fiiller listesi (19.12.2026; seo_sayfalar.py fiil_govde, PDF: araclar/fiil_pdf.py) */
+.df-kural { margin-top: 18px; }
+.df-suzgec { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 22px 0 12px; }
+.df-sec { font: inherit; font-size: 14px; font-weight: 700; color: var(--eh-lacivert); background: var(--eh-cam); border: 0; cursor: pointer;
+  padding: 7px 13px; border-radius: 99px; box-shadow: inset 0 0 0 1.5px rgba(28,53,99,.14); }
+.df-sec[aria-pressed="true"] { background: var(--eh-lacivert); color: #fff; box-shadow: none; }
+.df-ara { flex: 1 1 200px; min-width: 0; font: inherit; font-size: 15px; padding: 8px 13px; border-radius: 99px; border: 1.5px solid rgba(28,53,99,.18); background: #fff; }
+.df-kutu { padding: 6px 10px; overflow-x: auto; }
+.df-tablo { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+.df-tablo th { text-align: left; font-size: 13px; color: var(--eh-soluk); font-weight: 750; padding: 10px 8px; border-bottom: 2px solid rgba(28,53,99,.12); }
+.df-tablo td { padding: 9px 8px; border-top: 1px solid rgba(28,53,99,.08); vertical-align: top; line-height: 1.4; }
+.df-tablo td:first-child { white-space: nowrap; color: var(--eh-lacivert); }
+.df-tablo .ig-ses { margin-right: 6px; }
+.df-v2 { color: #b3471f; font-size: 1.05em; }
+.df-yildiz { font-size: 12px; margin-left: 3px; }
+.df-sinif { display: block; font-size: 12px; color: var(--eh-soluk); margin-top: 2px; }
+.df-orn small { display: block; color: var(--eh-soluk); font-size: 13.5px; }
+.df-orn span { color: var(--eh-yazi); }
+.df-yok { padding: 14px; color: var(--eh-soluk); }
+.df-tablo tr[hidden] { display: none !important; }
+@media (max-width: 720px) {
+  .df-tablo thead .df-orn { display: none; }
+  .df-tablo tr { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; padding: 8px 2px; border-top: 1px solid rgba(28,53,99,.08); }
+  .df-tablo td { border: 0; padding: 2px 4px; }
+  .df-tablo td.df-orn { grid-column: 1 / -1; font-size: 14px; }
+  .df-tablo td:nth-child(3) { grid-column: 1 / -1; }
+  .df-tablo thead { display: none; }
+}
+@page fiil { size: A4; margin: 9mm 9mm 10mm;
+  @bottom-center { content: "erayhocam.com  ·  Eray Hocam İngilizce düzensiz fiiller listesi"; font: 600 7.5pt Arial, sans-serif; color: #6b7a90; } }
+@media print {
+  body.df-sayfa { page: fiil; background: #fff !important; color: #1b2430; }
+  .df-sayfa * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .df-sayfa .eh-ust-sar, .df-sayfa .cl-yol, .df-sayfa .eh-alt, .df-sayfa .cl-dugmeler, .df-sayfa .df-suzgec, .df-sayfa .hk, .df-sayfa .ig-ses,
+  .df-sayfa .df-orn, .df-sayfa .df-sinif, .df-sayfa .eh-arama-yer, .df-sayfa .df-kural, .df-sayfa .kl-ozet, .df-sayfa .eh-alt-serit, .df-sayfa nav { display: none !important; }
+  .df-sayfa .ig-sayfa { max-width: none; padding: 0; margin: 0; }
+  .df-sayfa .eh-cam { background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border: 0 !important; }
+  .df-sayfa .df-bas { display: flex; align-items: baseline; gap: 3mm; padding: 0 0 1.6mm !important; margin: 0 0 2.4mm !important; border-bottom: 1pt solid #1c3563 !important; }
+  .df-sayfa .df-bas h1 { order: 1; margin: 0; font-size: 15pt; color: #1c3563; }
+  .df-sayfa .df-bas .gr-kucuk { order: 2; font-size: 8pt; color: #5b6878; }
+  .df-sayfa .kl-rozet { display: inline-block; order: 3; margin-left: auto; font: 800 8pt/1 Arial, sans-serif; color: #fff; background: #1c3563; padding: 1.2mm 2.4mm; border-radius: 99px; }
+  .df-sayfa .df-kutu { padding: 0 !important; overflow: visible; }
+  .df-sayfa .df-tablo { font-size: 9.6pt; display: block; }
+  .df-sayfa .df-tablo thead { display: none; }
+  .df-sayfa .df-tablo tbody { display: block; columns: 2; column-gap: 6mm; column-rule: .5pt solid #d5dbe3; }
+  .df-sayfa .df-tablo tr { display: grid !important; grid-template-columns: 26% 26% 48%; break-inside: avoid; border-top: .4pt solid #e3e8ee; }
+  .df-sayfa .df-tablo td { padding: .9mm 1mm; border: 0; line-height: 1.2; white-space: normal; }
+
+}

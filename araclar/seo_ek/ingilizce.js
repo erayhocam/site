@@ -66,3 +66,26 @@
     if (neden) { neden.hidden = false; neden.className = 'gr-neden ' + (ok ? 'dogru' : 'yanlis'); neden.firstChild.textContent = ok ? '✓ ' : '✗ '; }
   });
 })();
+/* 📋 Düzensiz fiiller: sınıf / en sık süzgeci ve arama (yalnız ekranda; yazdırınca hepsi basılır) */
+(function () {
+  var t = document.querySelector('.df-tablo'); if (!t) return;
+  var satirlar = [].slice.call(t.querySelectorAll('tbody tr')), dug = [].slice.call(document.querySelectorAll('.df-sec')),
+      ara = document.querySelector('.df-ara'), yok = document.querySelector('.df-yok'), s = '';
+  function trk(x) { return x.toLocaleLowerCase('tr').replace(/[âî]/g, function (c) { return c === 'â' ? 'a' : 'i'; }); }
+  function uygula() {
+    var q = trk(ara.value.trim()), n = 0;
+    satirlar.forEach(function (r) {
+      var g = (!s || (' ' + r.getAttribute('data-s') + ' ').indexOf(' ' + s + ' ') >= 0) && (!q || trk(r.getAttribute('data-ara')).indexOf(q) >= 0);
+      r.hidden = !g; if (g) n++;
+    });
+    yok.hidden = n > 0;
+  }
+  dug.forEach(function (b) {
+    b.addEventListener('click', function () {
+      s = b.getAttribute('data-s'); dug.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); uygula();
+    });
+  });
+  ara.addEventListener('input', uygula);
+  window.addEventListener('beforeprint', function () { satirlar.forEach(function (r) { r.dataset.gizli = r.hidden ? '1' : ''; r.hidden = false; }); });
+  window.addEventListener('afterprint', function () { satirlar.forEach(function (r) { r.hidden = r.dataset.gizli === '1'; }); });
+})();

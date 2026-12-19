@@ -47,7 +47,7 @@ SITE = "https://erayhocam.com"
 PAYLASIM_GORSELI = "/ortak/paylasim.jpg?v=1"
 PAYLASIM_OLCU = ('<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                  '<meta property="og:image:alt" content="Eray Hocam · 5–8. sınıf İngilizce">\n')
-SURUM = "11"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
+SURUM = "12"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
 ARAMA_SURUM = "5"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()
@@ -762,7 +762,8 @@ def dizin_govde(D, bilgi, konu_video):
                                f'<span><strong>{e(x["ad"])}</strong><small>{x["sinif"]}. sınıf · {x["no"]}. Tema: <span lang="en">{e(x["tema"])}</span>'
                                + (" · 🎬 video" if x["yol"] in konu_video else "") + "</small></span></a>"
                                for x in (bilgi[k] for k in c["konular"]))
-                     + "</div></div>")
+                     + "</div>" + (f'<p class="db-bag"><a href="{e(c["ek"][0])}">{e(c["ek"][1])} →</a></p>' if c.get("ek") else "")
+                     + "</div>")
         p.append("</section>")
     return "\n".join(p)
 
@@ -785,7 +786,75 @@ def dizin_konu_karti(anahtar, bilgi, uyelik):
                     f'<span><strong>{e(x["ad"])}</strong><small>{x["sinif"]}. sınıf · <span lang="en">{e(x["tema"])}</span></small></span></a>'
                     for x in diger) + "</div>" if diger else "")
                 + '<p class="db-bag">Dil Bilgisi Dizini’nde: '
-                + " · ".join(f'<a href="{DIZIN_YOL}#{c["id"]}">{e(c["ad"])}</a>' for c in kavramlar) + "</p>")
+                + " · ".join(f'<a href="{DIZIN_YOL}#{c["id"]}">{e(c["ad"])}</a>' for c in kavramlar) + "</p>"
+                + "".join(f'<p class="db-bag"><a href="{e(c["ek"][0])}">{e(c["ek"][1])} →</a></p>' for c in kavramlar if c.get("ek")))
+
+
+# ---------------------------------------------------------------- 📋 Düzensiz fiiller listesi (19.12.2026)
+# /ingilizce/duzensiz-fiiller/ — araclar/duzensiz_fiiller.json: ders kitaplarında (5-8, Open Ended Questions/_kaynak/kitap)
+# geçmiş hâli geçen düzensiz fiiller; "sinif" = geçmiş hâlinin geçtiği kitaplar, "sik" = en sık 20. Örnek cümleler elle yazıldı.
+# Yazdırma / PDF: ingilizce.css @page fiil (tek A4, iki sütun) — PDF'i araclar/fiil_pdf.py basar (FIIL_PDF).
+FIIL_YOL = "/ingilizce/duzensiz-fiiller/"
+FIIL_VERI = os.path.join(KOK, "araclar", "duzensiz_fiiller.json")
+FIIL_PDF = "/ingilizce/duzensiz-fiiller/duzensiz-fiiller.pdf"
+FIIL_PDF_KAYNAK = os.path.join(KOK, "araclar", "seo_ek", "duzensiz-fiiller.pdf")   # ingilizce/ her çalıştırmada silinir
+
+
+def fiil_govde(F):
+    sik = [f for f in F if f["sik"]]
+    pdf_var = os.path.exists(FIIL_PDF_KAYNAK)
+    p = ['<div class="ig-bas eh-cam kl-bas df-bas"><span class="gr-kucuk">5–8. Sınıf İngilizce</span><span class="kl-rozet">erayhocam.com</span>'
+         '<h1>İngilizce Düzensiz Fiiller Listesi</h1>'
+         f'<p class="kl-ozet">5, 6, 7 ve 8. sınıf İngilizce ders kitaplarında geçmiş zamanla kullanılan {len(F)} düzensiz fiil: yalın hâli (V1), '
+         'geçmiş hâli (V2), Türkçe anlamı ve örnek cümlesiyle. 🔊 ile okunuşunu dinle, sınıfına göre süz; ⭐ işaretli olanlar en sık kullanılan '
+         f'{len(sik)} fiil, önce onları öğren.</p>'
+         '<div class="cl-dugmeler">'
+         + (f'<a class="cl-dugme petrol kucuk" href="{FIIL_PDF}" download="Eray Hocam - Düzensiz Fiiller Listesi.pdf">📄 PDF olarak kaydet</a>' if pdf_var else "")
+         + '<button class="cl-dugme ikincil kucuk" type="button" data-yazdir>🖨 Yazdır</button>'
+         + dugme(DIZIN_YOL + "#gecmis-zaman-ed-did-ve-duzensiz-fiiller", "📚 Geçmiş zaman konuları", "ikincil kucuk") + "</div></div>"]
+    p.append('<section class="ig-bolum df-kural"><h2>📏 Düzenli ve düzensiz fiil</h2><div class="eh-cam hk-kart">'
+             '<p><strong>Düzenli fiiller</strong> geçmiş zamanda <strong>-ed</strong> alır: <span lang="en">play → played, visit → visited, study → studied</span>. '
+             '<strong>Düzensiz fiillerin</strong> kendine özgü bir geçmiş hâli vardır ve ezberlenir: <span lang="en">go → went, see → saw, eat → ate</span>.</p>'
+             '<p>Olumsuz cümlede ve soruda <strong>did / didn’t</strong> gelir; fiil yine <strong>yalın hâline</strong> döner: '
+             '<span lang="en">I went to school. → I <strong>didn’t go</strong> to school. → <strong>Did</strong> you <strong>go</strong> to school?</span> '
+             '(<span lang="en">didn’t went</span> yanlıştır.)</p>'
+             '<p>Bazı fiillerin geçmiş hâli yazılışta aynı kalır: <span lang="en">put → put, cut → cut, hit → hit</span>. '
+             '<span lang="en">read → read</span> aynı yazılır ama geçmiş hâli “red” diye okunur.</p></div></section>')
+    p.append('<div class="df-suzgec" role="group" aria-label="Süzgeç"><button type="button" class="df-sec" aria-pressed="true" data-s="">Hepsi</button>'
+             f'<button type="button" class="df-sec" aria-pressed="false" data-s="sik">⭐ En sık {len(sik)}</button>'
+             + "".join(f'<button type="button" class="df-sec" aria-pressed="false" data-s="{s}">{s}. sınıf</button>' for s in (5, 6, 7, 8))
+             + '<input type="search" class="df-ara" placeholder="Fiil ara: go, went, gitmek…" aria-label="Fiil ara"></div>')
+    p.append('<div class="eh-cam df-kutu"><table class="df-tablo"><thead><tr><th>Yalın hâli (V1)</th><th>Geçmiş hâli (V2)</th><th>Anlamı</th>'
+             '<th class="df-orn">Örnek</th></tr></thead><tbody>')
+    for f in F:
+        ara = " ".join([f["v1"], f["v2"], f["tr"]]).lower()
+        v2_soyle = f["v2"].replace(" / ", ", ")
+        p.append(f'<tr data-s="{" ".join(map(str, f["sinif"]))}{" sik" if f["sik"] else ""}" data-ara="{e(ara)}">'
+                 f'<td lang="en"><button class="ig-ses" type="button" data-soyle="{e(f["v1"])}, {e(v2_soyle)}" aria-label="{e(f["v1"])}, {e(f["v2"])} — dinle">🔊</button>'
+                 f'<strong>{e(f["v1"])}</strong>{" <span class=df-yildiz title=\"En sık kullanılanlardan\">⭐</span>" if f["sik"] else ""}</td>'
+                 f'<td lang="en"><strong class="df-v2">{e(f["v2"])}</strong></td><td>{e(f["tr"])}'
+                 f'<small class="df-sinif">{" · ".join(f"{s}." for s in f["sinif"])} sınıf</small></td>'
+                 f'<td class="df-orn"><span lang="en">{e(f["ornek"][0])}</span><small>{e(f["ornek"][1])}</small></td></tr>')
+    p.append('</tbody></table><p class="df-yok" hidden>Bu süzgeçte fiil yok.</p></div>')
+    p.append(hakkinda(
+        "ℹ️ Düzensiz fiiller hakkında",
+        ["Listede yalnız ortaokul İngilizce ders kitaplarında geçmiş hâliyle kullanılan fiiller var; “arise, forbid” gibi "
+         "ortaokulda karşına çıkmayacak fiiller eklenmedi. Fiilin altındaki “6. · 7. sınıf” yazısı, geçmiş hâlinin hangi sınıfların kitabında geçtiğini gösterir.",
+         f'Geçmiş zamanın anlatımı ve alıştırmaları için <a href="{DIZIN_YOL}#gecmis-zaman-ed-did-ve-duzensiz-fiiller">geçmiş zaman konularına</a> bak.'],
+        "",
+        [("Fiillerin 3. hâli (V3) neden yok?",
+          "3. hâl (go – went – gone) “present perfect” ve edilgen yapılarda kullanılır; bu konular lisede işlenir. "
+          "Ortaokulda geçmiş zaman için yalın hâl ile geçmiş hâli bilmek yeter."),
+         ("Düzensiz fiilleri nasıl ezberlerim?",
+          "Önce ⭐ işaretli en sık 20 fiille başla. Her gün 5 fiil seç: 🔊 ile dinle, yüksek sesle “go – went” diye tekrar et, sonra kendi "
+          "hayatından bir cümle kur (I went to the park yesterday.). PDF'i yazdırıp Türkçe sütunu kapatarak kendini dene."),
+         ("“did” gelince neden fiil değişmiyor?",
+          "Geçmiş zaman bilgisini did taşır; fiile ikinci kez geçmiş eki konmaz. Bu yüzden “Did you see?”, “I didn’t see” doğru; "
+          "“Did you saw?”, “I didn’t saw” yanlıştır."),
+         ("read neden aynı yazılıp farklı okunur?",
+          "read fiilinin yalın hâli “riid”, geçmiş hâli “red” diye okunur; yazılışları aynıdır. 🔊 düğmesiyle ikisini art arda dinleyebilirsin.")],
+        kimlik="duzensiz-hakkinda"))
+    return "\n".join(p)
 
 
 def konu_govde(t, G, i, k, tyol, kyollar, ek="", son=""):
@@ -1243,7 +1312,7 @@ def main():
                  f'<p>{s}. sınıf İngilizce temalarının dil bilgisi konu anlatımları. Bir tema seç.</p>' + ARAMA_KUTUSU
                  + '<div class="cl-dugmeler">' + dugme(f"/kelimeler/{s}-sinif/", "📖 Bu sınıfın kelime listeleri", "kucuk")
                  + dugme(f"/calisma/#/s/{s}", "✏️ Bu sınıfın alıştırmaları", "ikincil kucuk")
-                 + dugme(DIZIN_YOL, "📚 Dil Bilgisi Dizini", "ikincil kucuk") + "</div></div>"
+                 + dugme(DIZIN_YOL, "📚 Dil Bilgisi Dizini", "ikincil kucuk") + dugme(FIIL_YOL, "📋 Düzensiz fiiller", "ikincil kucuk") + "</div></div>"
                  + '<div class="cl-izgara ig-iki">'
                  + "".join(f'<a class="cl-kart eh-cam ig-renkli" style="{renk(t["color"], 0.2)}" href="{e(tyol[t["kod"]])}">'
                            f'<span class="gr-kucuk">{t["no"]}. Tema</span><h2>{e(baslik_harf(t["title"]))}</h2>'
@@ -1317,7 +1386,7 @@ def main():
     govde = ('<div class="ig-bas eh-cam"><h1>İngilizce Konu Anlatımları</h1>'
              '<p>5, 6, 7 ve 8. sınıf İngilizce temalarının dil bilgisi konu anlatımları. Sınıfını seç. '
              'Kelimeler için <a href="/kelimeler/">Kelime Listeleri</a> bölümüne bak; öğrendiklerini pekiştirmek için <a href="/calisma/">Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</a> bölümüne geç.</p>' + ARAMA_KUTUSU
-             + '<div class="cl-dugmeler">' + dugme(DIZIN_YOL, "📚 Dil Bilgisi Dizini: bütün konular tek sayfada", "petrol kucuk") + '</div></div>'
+             + '<div class="cl-dugmeler">' + dugme(DIZIN_YOL, "📚 Dil Bilgisi Dizini: bütün konular tek sayfada", "petrol kucuk") + dugme(FIIL_YOL, "📋 Düzensiz fiiller listesi", "ikincil kucuk") + '</div></div>'
              '<div class="cl-izgara ig-dort">'
              + "".join(f'<a class="cl-kart cl-sinif eh-cam ig-renkli" style="{renk(SINIF_RENK.get(s, "#3d8aa6"), 0.24)}" href="/ingilizce/{s}-sinif/">'
                        f'<span class="rakam">{s}</span><h2>{s}. Sınıf</h2>'
@@ -1352,6 +1421,17 @@ def main():
                f"there is / are ve daha fazlası. {len(dbilgi)} konu anlatımı, sınıf ve temalarıyla."),
         [("Ana sayfa", "/"), ("İngilizce", "/ingilizce/"), ("Dil Bilgisi Dizini", DIZIN_YOL)], dizin_govde(dizin, dbilgi, konu_video)))
     adresler.insert(1, (DIZIN_YOL, "0.8"))
+    # 📋 Düzensiz fiiller listesi
+    fiiller = json.load(open(FIIL_VERI, encoding="utf-8"))
+    yaz(FIIL_YOL, sayfa(
+        FIIL_YOL, f"İngilizce Düzensiz Fiiller Listesi (5–8. Sınıf, PDF) — Eray Hocam",
+        kisalt(f"Ortaokul İngilizce düzensiz fiiller listesi: {len(fiiller)} fiilin yalın ve geçmiş hâli (V1, V2), Türkçe anlamı, okunuşu ve "
+               "örnek cümlesi. Sınıfa göre süz, PDF olarak indir."),
+        [("Ana sayfa", "/"), ("İngilizce", "/ingilizce/"), ("Düzensiz Fiiller", FIIL_YOL)], fiil_govde(fiiller), govde_sinif="df-sayfa"))
+    adresler.insert(2, (FIIL_YOL, "0.8"))
+    if os.path.exists(FIIL_PDF_KAYNAK):
+        shutil.copyfile(FIIL_PDF_KAYNAK, os.path.join(KOK, *FIIL_PDF.strip("/").split("/")))
+    say["fiil"] = len(fiiller)
     say["dizin"] = sum(len(b["kavramlar"]) for b in dizin)
 
     # ℹ️ /calisma/index.html (elle yazılır): hakkında + SSS bölümü işaretlerin arasına
@@ -1388,7 +1468,7 @@ def main():
     satirlar = [f"  <url><loc>{SITE}{y}</loc><lastmod>{BUGUN}</lastmod><priority>{p}</priority>{video_ek.get(y, '')}</url>" for y, p in SABIT + adresler]
     with open(os.path.join(KOK, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n' + "\n".join(satirlar) + "\n</urlset>\n")
-    print(f"dil bilgisi dizini {say['dizin']} başlık, tema {say['tema']}, konu {say['konu']},kelime listesi {say['kelime']}, video {say['video']}, şarkı {say['sarki']}, sınıf {len(siniflar)}; site haritasında {len(SABIT) + len(adresler)} adres")
+    print(f"düzensiz fiil {say['fiil']}, dil bilgisi dizini {say['dizin']} başlık, tema {say['tema']}, konu {say['konu']},kelime listesi {say['kelime']}, video {say['video']}, şarkı {say['sarki']}, sınıf {len(siniflar)}; site haritasında {len(SABIT) + len(adresler)} adres")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,885 @@
+[
+ {
+  "v1": "be",
+  "v2": "was / were",
+  "tr": "olmak",
+  "ornek": [
+   "I was at home yesterday.",
+   "Dün evdeydim."
+  ],
+  "sinif": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "sik": true
+ },
+ {
+  "v1": "become",
+  "v2": "became",
+  "tr": "olmak, hâline gelmek",
+  "ornek": [
+   "Pollution became a big problem.",
+   "Kirlilik büyük bir sorun hâline geldi."
+  ],
+  "sinif": [
+   6,
+   7,
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "begin",
+  "v2": "began",
+  "tr": "başlamak",
+  "ornek": [
+   "The film began at eight o'clock.",
+   "Film saat sekizde başladı."
+  ],
+  "sinif": [
+   7,
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "blow",
+  "v2": "blew",
+  "tr": "(rüzgâr) esmek, uçurmak",
+  "ornek": [
+   "The strong wind blew the roofs off.",
+   "Şiddetli rüzgâr çatıları uçurdu."
+  ],
+  "sinif": [
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "break",
+  "v2": "broke",
+  "tr": "kırmak, bozmak",
+  "ornek": [
+   "I broke my leg yesterday.",
+   "Dün bacağımı kırdım."
+  ],
+  "sinif": [
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "bring",
+  "v2": "brought",
+  "tr": "getirmek",
+  "ornek": [
+   "She brought a cake to the party.",
+   "Partiye bir pasta getirdi."
+  ],
+  "sinif": [
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "build",
+  "v2": "built",
+  "tr": "inşa etmek, yapmak",
+  "ornek": [
+   "They built a new bridge.",
+   "Yeni bir köprü yaptılar."
+  ],
+  "sinif": [
+   6,
+   7,
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "buy",
+  "v2": "bought",
+  "tr": "satın almak",
+  "ornek": [
+   "I bought a new jacket.",
+   "Yeni bir ceket aldım."
+  ],
+  "sinif": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "sik": true
+ },
+ {
+  "v1": "come",
+  "v2": "came",
+  "tr": "gelmek",
+  "ornek": [
+   "We came to Naples yesterday.",
+   "Dün Napoli'ye geldik."
+  ],
+  "sinif": [
+   8
+  ],
+  "sik": true
+ },
+ {
+  "v1": "cut",
+  "v2": "cut",
+  "tr": "kesmek",
+  "ornek": [
+   "He cut the bread.",
+   "Ekmeği kesti."
+  ],
+  "sinif": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "do",
+  "v2": "did",
+  "tr": "yapmak",
+  "ornek": [
+   "I did my homework.",
+   "Ödevimi yaptım."
+  ],
+  "sinif": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "sik": true
+ },
+ {
+  "v1": "draw",
+  "v2": "drew",
+  "tr": "çizmek",
+  "ornek": [
+   "He drew pictures of birds.",
+   "Kuş resimleri çizdi."
+  ],
+  "sinif": [
+   7
+  ],
+  "sik": false
+ },
+ {
+  "v1": "eat",
+  "v2": "ate",
+  "tr": "yemek",
+  "ornek": [
+   "We ate fish for dinner.",
+   "Akşam yemeğinde balık yedik."
+  ],
+  "sinif": [
+   5,
+   6,
+   7
+  ],
+  "sik": true
+ },
+ {
+  "v1": "feed",
+  "v2": "fed",
+  "tr": "beslemek, yemek vermek",
+  "ornek": [
+   "He fed the dog.",
+   "Köpeği besledi."
+  ],
+  "sinif": [
+   7
+  ],
+  "sik": false
+ },
+ {
+  "v1": "feel",
+  "v2": "felt",
+  "tr": "hissetmek",
+  "ornek": [
+   "I felt happy.",
+   "Mutlu hissettim."
+  ],
+  "sinif": [
+   5
+  ],
+  "sik": false
+ },
+ {
+  "v1": "find",
+  "v2": "found",
+  "tr": "bulmak",
+  "ornek": [
+   "We found a tiny house.",
+   "Küçücük bir ev bulduk."
+  ],
+  "sinif": [
+   6,
+   7,
+   8
+  ],
+  "sik": true
+ },
+ {
+  "v1": "fly",
+  "v2": "flew",
+  "tr": "uçmak",
+  "ornek": [
+   "The bird flew away.",
+   "Kuş uçup gitti."
+  ],
+  "sinif": [
+   7,
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "forget",
+  "v2": "forgot",
+  "tr": "unutmak",
+  "ornek": [
+   "I forgot the invitation cards.",
+   "Davetiyeleri unuttum."
+  ],
+  "sinif": [
+   6,
+   7
+  ],
+  "sik": false
+ },
+ {
+  "v1": "get",
+  "v2": "got",
+  "tr": "almak; olmak; kalkmak (get up)",
+  "ornek": [
+   "I got up early.",
+   "Erken kalktım."
+  ],
+  "sinif": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "sik": true
+ },
+ {
+  "v1": "give",
+  "v2": "gave",
+  "tr": "vermek",
+  "ornek": [
+   "He gave a speech to the people.",
+   "Halka bir konuşma yaptı."
+  ],
+  "sinif": [
+   6,
+   7
+  ],
+  "sik": true
+ },
+ {
+  "v1": "go",
+  "v2": "went",
+  "tr": "gitmek",
+  "ornek": [
+   "We went to the cinema.",
+   "Sinemaya gittik."
+  ],
+  "sinif": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "sik": true
+ },
+ {
+  "v1": "grow",
+  "v2": "grew",
+  "tr": "büyümek; yetiştirmek",
+  "ornek": [
+   "He grew up in İzmir.",
+   "İzmir'de büyüdü."
+  ],
+  "sinif": [
+   6,
+   7
+  ],
+  "sik": false
+ },
+ {
+  "v1": "hang",
+  "v2": "hung",
+  "tr": "asmak; (hang up) telefonu kapatmak",
+  "ornek": [
+   "She said goodbye and hung up.",
+   "Hoşça kal dedi ve telefonu kapattı."
+  ],
+  "sinif": [
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "have",
+  "v2": "had",
+  "tr": "sahip olmak; (yemek) yemek, (vakit) geçirmek",
+  "ornek": [
+   "I had a great time.",
+   "Çok güzel vakit geçirdim."
+  ],
+  "sinif": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "sik": true
+ },
+ {
+  "v1": "hear",
+  "v2": "heard",
+  "tr": "duymak",
+  "ornek": [
+   "I heard a strange noise.",
+   "Garip bir ses duydum."
+  ],
+  "sinif": [
+   6,
+   7,
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "hit",
+  "v2": "hit",
+  "tr": "vurmak, çarpmak",
+  "ornek": [
+   "The ball hit the window.",
+   "Top cama çarptı."
+  ],
+  "sinif": [
+   7,
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "hold",
+  "v2": "held",
+  "tr": "tutmak; (toplantı, etkinlik) düzenlemek",
+  "ornek": [
+   "They held a meeting.",
+   "Bir toplantı düzenlediler."
+  ],
+  "sinif": [
+   7
+  ],
+  "sik": false
+ },
+ {
+  "v1": "hurt",
+  "v2": "hurt",
+  "tr": "incitmek, acımak",
+  "ornek": [
+   "I hurt my arm.",
+   "Kolumu incittim."
+  ],
+  "sinif": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "lead",
+  "v2": "led",
+  "tr": "yol göstermek, götürmek; yönetmek",
+  "ornek": [
+   "The guide led us to the castle.",
+   "Rehber bizi kaleye götürdü."
+  ],
+  "sinif": [
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "learn",
+  "v2": "learnt / learned",
+  "tr": "öğrenmek",
+  "ornek": [
+   "I learnt to ski there.",
+   "Orada kayak yapmayı öğrendim."
+  ],
+  "sinif": [
+   6,
+   7,
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "leave",
+  "v2": "left",
+  "tr": "ayrılmak; bırakmak",
+  "ornek": [
+   "We left the hotel early.",
+   "Otelden erken ayrıldık."
+  ],
+  "sinif": [
+   6,
+   7,
+   8
+  ],
+  "sik": true
+ },
+ {
+  "v1": "let",
+  "v2": "let",
+  "tr": "izin vermek",
+  "ornek": [
+   "My mum let me go to the party.",
+   "Annem partiye gitmeme izin verdi."
+  ],
+  "sinif": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "lose",
+  "v2": "lost",
+  "tr": "kaybetmek",
+  "ornek": [
+   "He lost his keys.",
+   "Anahtarlarını kaybetti."
+  ],
+  "sinif": [
+   5,
+   7
+  ],
+  "sik": false
+ },
+ {
+  "v1": "make",
+  "v2": "made",
+  "tr": "yapmak",
+  "ornek": [
+   "We made a cake.",
+   "Bir pasta yaptık."
+  ],
+  "sinif": [
+   5,
+   7,
+   8
+  ],
+  "sik": true
+ },
+ {
+  "v1": "meet",
+  "v2": "met",
+  "tr": "tanışmak; buluşmak",
+  "ornek": [
+   "I met my best friend at school.",
+   "En yakın arkadaşımla okulda tanıştım."
+  ],
+  "sinif": [
+   6,
+   7,
+   8
+  ],
+  "sik": true
+ },
+ {
+  "v1": "put",
+  "v2": "put",
+  "tr": "koymak",
+  "ornek": [
+   "I put my bag on the table.",
+   "Çantamı masaya koydum."
+  ],
+  "sinif": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "read",
+  "v2": "read",
+  "tr": "okumak",
+  "ornek": [
+   "I read a book last night.",
+   "Dün gece bir kitap okudum."
+  ],
+  "sinif": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "ride",
+  "v2": "rode",
+  "tr": "(at, bisiklet) binmek, sürmek",
+  "ornek": [
+   "I rode a horse.",
+   "Ata bindim."
+  ],
+  "sinif": [
+   6
+  ],
+  "sik": false
+ },
+ {
+  "v1": "run",
+  "v2": "ran",
+  "tr": "koşmak",
+  "ornek": [
+   "My cat ran away.",
+   "Kedim kaçtı."
+  ],
+  "sinif": [
+   5,
+   6
+  ],
+  "sik": false
+ },
+ {
+  "v1": "say",
+  "v2": "said",
+  "tr": "söylemek, demek",
+  "ornek": [
+   "She said hello.",
+   "Merhaba dedi."
+  ],
+  "sinif": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "sik": true
+ },
+ {
+  "v1": "see",
+  "v2": "saw",
+  "tr": "görmek",
+  "ornek": [
+   "I saw a dolphin.",
+   "Bir yunus gördüm."
+  ],
+  "sinif": [
+   5,
+   6,
+   8
+  ],
+  "sik": true
+ },
+ {
+  "v1": "send",
+  "v2": "sent",
+  "tr": "göndermek",
+  "ornek": [
+   "I sent an e-mail to my friend.",
+   "Arkadaşıma bir e-posta gönderdim."
+  ],
+  "sinif": [
+   7
+  ],
+  "sik": false
+ },
+ {
+  "v1": "shoot",
+  "v2": "shot",
+  "tr": "ateş etmek; fırlamak; (film) çekmek",
+  "ornek": [
+   "Ash and rocks shot out of the volcano.",
+   "Yanardağdan kül ve kayalar fışkırdı."
+  ],
+  "sinif": [
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "show",
+  "v2": "showed",
+  "tr": "göstermek",
+  "ornek": [
+   "She showed me her photos.",
+   "Bana fotoğraflarını gösterdi."
+  ],
+  "sinif": [
+   6,
+   7,
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "sit",
+  "v2": "sat",
+  "tr": "oturmak",
+  "ornek": [
+   "We sat on the steps.",
+   "Basamaklara oturduk."
+  ],
+  "sinif": [
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "sleep",
+  "v2": "slept",
+  "tr": "uyumak",
+  "ornek": [
+   "I watched TV and slept.",
+   "Televizyon izledim ve uyudum."
+  ],
+  "sinif": [
+   7
+  ],
+  "sik": false
+ },
+ {
+  "v1": "speak",
+  "v2": "spoke",
+  "tr": "konuşmak",
+  "ornek": [
+   "He spoke many languages.",
+   "Birçok dil konuşurdu."
+  ],
+  "sinif": [
+   6,
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "spend",
+  "v2": "spent",
+  "tr": "(zaman) geçirmek; (para) harcamak",
+  "ornek": [
+   "We spent our holiday in Antalya.",
+   "Tatilimizi Antalya'da geçirdik."
+  ],
+  "sinif": [
+   7,
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "stand",
+  "v2": "stood",
+  "tr": "ayakta durmak",
+  "ornek": [
+   "We stood in line for an hour.",
+   "Bir saat sırada bekledik."
+  ],
+  "sinif": [
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "steal",
+  "v2": "stole",
+  "tr": "çalmak (hırsızlık)",
+  "ornek": [
+   "Someone stole my bag.",
+   "Biri çantamı çaldı."
+  ],
+  "sinif": [
+   7
+  ],
+  "sik": false
+ },
+ {
+  "v1": "swim",
+  "v2": "swam",
+  "tr": "yüzmek",
+  "ornek": [
+   "We swam in the sea.",
+   "Denizde yüzdük."
+  ],
+  "sinif": [
+   5,
+   6
+  ],
+  "sik": false
+ },
+ {
+  "v1": "swing",
+  "v2": "swung",
+  "tr": "sallanmak",
+  "ornek": [
+   "I swung on the swing in the park.",
+   "Parkta salıncakta sallandım."
+  ],
+  "sinif": [
+   6
+  ],
+  "sik": false
+ },
+ {
+  "v1": "take",
+  "v2": "took",
+  "tr": "almak; götürmek; (fotoğraf) çekmek",
+  "ornek": [
+   "We took a lot of photos.",
+   "Çok fotoğraf çektik."
+  ],
+  "sinif": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "sik": true
+ },
+ {
+  "v1": "teach",
+  "v2": "taught",
+  "tr": "öğretmek",
+  "ornek": [
+   "His mother taught him at home.",
+   "Ona evde annesi öğretti."
+  ],
+  "sinif": [
+   7
+  ],
+  "sik": false
+ },
+ {
+  "v1": "tell",
+  "v2": "told",
+  "tr": "anlatmak, söylemek",
+  "ornek": [
+   "Our teacher told us a story.",
+   "Öğretmenimiz bize bir hikâye anlattı."
+  ],
+  "sinif": [
+   7,
+   8
+  ],
+  "sik": true
+ },
+ {
+  "v1": "think",
+  "v2": "thought",
+  "tr": "düşünmek",
+  "ornek": [
+   "I thought it was easy.",
+   "Kolay olduğunu düşündüm."
+  ],
+  "sinif": [
+   7,
+   8
+  ],
+  "sik": true
+ },
+ {
+  "v1": "throw",
+  "v2": "threw",
+  "tr": "atmak, fırlatmak",
+  "ornek": [
+   "He threw the ball.",
+   "Topu attı."
+  ],
+  "sinif": [
+   7
+  ],
+  "sik": false
+ },
+ {
+  "v1": "understand",
+  "v2": "understood",
+  "tr": "anlamak",
+  "ornek": [
+   "I understood the question.",
+   "Soruyu anladım."
+  ],
+  "sinif": [
+   8
+  ],
+  "sik": false
+ },
+ {
+  "v1": "wake",
+  "v2": "woke",
+  "tr": "uyanmak (wake up)",
+  "ornek": [
+   "I woke up at seven.",
+   "Saat yedide uyandım."
+  ],
+  "sinif": [
+   5
+  ],
+  "sik": false
+ },
+ {
+  "v1": "wear",
+  "v2": "wore",
+  "tr": "giymek, takmak",
+  "ornek": [
+   "She wore a red dress.",
+   "Kırmızı bir elbise giydi."
+  ],
+  "sinif": [
+   5,
+   7
+  ],
+  "sik": false
+ },
+ {
+  "v1": "win",
+  "v2": "won",
+  "tr": "kazanmak",
+  "ornek": [
+   "Our team won the match.",
+   "Takımımız maçı kazandı."
+  ],
+  "sinif": [
+   7
+  ],
+  "sik": true
+ },
+ {
+  "v1": "write",
+  "v2": "wrote",
+  "tr": "yazmak",
+  "ornek": [
+   "He wrote a letter.",
+   "Bir mektup yazdı."
+  ],
+  "sinif": [
+   6,
+   7,
+   8
+  ],
+  "sik": true
+ }
+]
