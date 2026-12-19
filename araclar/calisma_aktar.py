@@ -171,6 +171,9 @@ def main():
         print(f"{kod:5} {T['title'][:34]:34} kelime {n_kelime:4}  gramer {len(gramer_ozet):2}  kâğıt {len(kagitlar):2}  resim {len(resimler):3}")
     json.dump(liste, open(os.path.join(HEDEF, "temalar.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"TOPLAM: {len(liste)} tema, {toplam_kelime} kelime, {toplam_ks} kâğıt, {toplam_resim} resim")
+    # Hızlı kontrol seçenek düzeltmeleri (19.12.2026): kaynakta yapay seçenekler var, sitede gerçek karşıtlıklar.
+    import subprocess
+    subprocess.run([sys.executable, "-I", "-X", "utf8", os.path.join(os.path.dirname(os.path.abspath(__file__)), "sik_duzelt.py"), HEDEF, "--yaz"], check=True)
 
 
 if __name__ == "__main__":
