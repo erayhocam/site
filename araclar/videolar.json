@@ -11495,5 +11495,969 @@
     ]
    }
   ]
+ },
+ {
+  "kod": "tercihler",
+  "ad": "Tercihler (Likes & Preferences: like, love, enjoy, prefer, would rather)",
+  "kisa": "Tercihler",
+  "aciklama": "Sevdiklerimizi, sevmediklerimizi ve tercihlerimizi anlatmak altı kısa videoda: like / love / enjoy + -ing, duygu ölçeği (love → don't mind → dislike → hate → can't stand), be fond of / be keen on / be interested in, prefer A to B, would rather … than ve 5 soruluk alıştırma. Örnek cümlelerin Türkçesi ekranda.",
+  "liste": "PLJP0vsCef8aA",
+  "konular": [
+   "/ingilizce/5-sinif/school-life/sevdiklerimiz-like-ing/",
+   "/ingilizce/5-sinif/personal-life/sevdiklerimiz-love-like-ing-tekrar/",
+   "/ingilizce/5-sinif/family-life/hobiler-love-enjoy-ing-tekrar/",
+   "/ingilizce/6-sinif/school-life/istek-ve-sevdiklerimiz/",
+   "/ingilizce/7-sinif/biographies/unlu-olmak-ve-ilgi-be-known-for-be-interested-in-because-of/",
+   "/ingilizce/7-sinif/television/tercih-bildirmek-prefer-to/",
+   "/ingilizce/8-sinif/teen-life/sevdiklerimiz-ve-sevmediklerimiz-love-enjoy-hate-cant-stand-ing/",
+   "/ingilizce/8-sinif/teen-life/ilgi-ve-hevesler-be-fond-of-be-keen-on-be-interested-in/",
+   "/ingilizce/8-sinif/teen-life/tercihler-prefer-prefer-a-to-b-would-rather/",
+   "/ingilizce/8-sinif/in-the-kitchen/mutfakta-tercihler-prefer-like-ing/",
+   "/ingilizce/8-sinif/tourism/tatil-tercihleri-prefer-would-rather/",
+   "/ingilizce/8-sinif/adventures/tercih-bildirmek-would-rather-than-prefer-to/"
+  ],
+  "videolar": [
+   {
+    "yt": "J3miQRKq6TQ",
+    "tarih": "2026-12-19",
+    "slug": "1-like-love-enjoy-ing",
+    "kisa": "like, love, enjoy + -ing",
+    "baslik": "Tercihler 1 (Likes & Preferences): like, love, enjoy + -ing",
+    "sayfa_basligi": "like, love, enjoy + -ing: Sevdiklerimizi Anlatmak — Video Ders 1",
+    "aciklama": "Sevdiğimiz şey bir isim olabilir (I like pizza); ikinci bir fiil gelirse -ing alır (I like reading books). like = sevmek, love = bayılmak, enjoy = keyif almak; he / she / it → likes, loves, enjoys; -ing yazım kuralları. Sonda mini soru.",
+    "maddeler": [
+     "I like pizza. · I like reading books.",
+     "ÖZNE + like / love / enjoy + FİİL-ing",
+     "I like playing football. · I love dancing. · I enjoy listening to music.",
+     "She loves dancing. · My brother enjoys playing chess.",
+     "dance → dancing · write → writing · swim → swimming · run → running"
+    ],
+    "sure": 95,
+    "bolumler": [
+     [
+      0,
+      "Giriş: isim mi, fiil mi?"
+     ],
+     [
+      20,
+      "Formül: like / love / enjoy + FİİL-ing"
+     ],
+     [
+      28,
+      "like · love · enjoy"
+     ],
+     [
+      42,
+      "he / she / it → likes, loves, enjoys"
+     ],
+     [
+      53,
+      "-ing yazımı"
+     ],
+     [
+      68,
+      "Mini soru"
+     ],
+     [
+      87,
+      "Kapanış"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "I enjoy ___ to music.",
+      "ops": [
+       "listen",
+       "listening",
+       "listens"
+      ],
+      "a": 1,
+      "why": "enjoy + FİİL-ing → listening"
+     }
+    ],
+    "resim": "tercihler-1-like-love-enjoy-ing",
+    "metin": [
+     [
+      "tr",
+      "Yeni seri: TERCİHLER (Likes & Preferences)"
+     ],
+     [
+      "tr",
+      "Sevdiğimiz şey bir isim olabilir:"
+     ],
+     [
+      "en",
+      "I like pizza."
+     ],
+     [
+      "tr",
+      "ikinci fiil → FİİL + ing"
+     ],
+     [
+      "en",
+      "I like reading books."
+     ],
+     [
+      "tr",
+      "ÖZNE + like / love / enjoy + FİİL-ing"
+     ],
+     [
+      "tr",
+      "like = sevmek"
+     ],
+     [
+      "en",
+      "I like playing football."
+     ],
+     [
+      "tr",
+      "love = çok sevmek, bayılmak"
+     ],
+     [
+      "en",
+      "I love dancing."
+     ],
+     [
+      "tr",
+      "enjoy = keyif almak"
+     ],
+     [
+      "en",
+      "I enjoy listening to music."
+     ],
+     [
+      "tr",
+      "he / she / it → likes · loves · enjoys"
+     ],
+     [
+      "en",
+      "She loves dancing."
+     ],
+     [
+      "en",
+      "My brother enjoys playing chess."
+     ],
+     [
+      "tr",
+      "dance → dancing · write → writing · swim → swimming · run → running"
+     ],
+     [
+      "en",
+      "We enjoy swimming in the sea."
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "I enjoy listening to music."
+     ],
+     [
+      "tr",
+      "Evet! enjoy + FİİL-ing →"
+     ],
+     [
+      "en",
+      "I enjoy listening to music."
+     ],
+     [
+      "tr",
+      "Sırada: sevmediklerimiz ve duygu ölçeği"
+     ]
+    ]
+   },
+   {
+    "yt": "5qEFFOKBhmQ",
+    "tarih": "2026-12-19",
+    "slug": "2-duygu-olcegi",
+    "kisa": "Duygu ölçeği: don't mind, dislike, hate, can't stand",
+    "baslik": "Tercihler 2 (Likes & Preferences): Duygu Ölçeği — don't mind, dislike, hate, can't stand",
+    "sayfa_basligi": "Duygu Ölçeği: love, like, don't mind, dislike, hate, can't stand — Video Ders 2",
+    "aciklama": "En çoktan en aza: love → like / enjoy → don't mind → dislike (= don't like) → hate → can't stand; hepsinden sonra FİİL-ing. Olumsuz ve soru: He doesn't like … · Do you like …? · What do you like doing? Sonda mini soru.",
+    "maddeler": [
+     "😍 love: I love swimming.",
+     "🙂 like / enjoy: I enjoy cooking.",
+     "😐 don't mind: I don't mind waiting.",
+     "🙁 dislike = don't like: I dislike shopping.",
+     "😡 hate: I hate getting up early. · can't stand: I can't stand cleaning my room.",
+     "He doesn't like rap music. · Do you like playing computer games? — Yes, I do. · What do you like doing in your free time?"
+    ],
+    "sure": 105,
+    "bolumler": [
+     [
+      0,
+      "Giriş: duygu ölçeği"
+     ],
+     [
+      9,
+      "Ölçek: love → can't stand"
+     ],
+     [
+      46,
+      "Hepsi + FİİL-ing"
+     ],
+     [
+      51,
+      "Olumsuz ve soru"
+     ],
+     [
+      76,
+      "Mini soru"
+     ],
+     [
+      96,
+      "Kapanış"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "Ali ___ shopping. He thinks it is boring.",
+      "ops": [
+       "loves",
+       "enjoys",
+       "can't stand"
+      ],
+      "a": 2,
+      "why": "boring (sıkıcı) → ölçeğin en altı → can't stand"
+     }
+    ],
+    "resim": "tercihler-2-duygu-olcegi",
+    "metin": [
+     [
+      "tr",
+      "Duygu ölçeği: en çok 😍 → en az 😡"
+     ],
+     [
+      "tr",
+      "😍 love = bayılmak"
+     ],
+     [
+      "en",
+      "I love swimming."
+     ],
+     [
+      "tr",
+      "🙂 like / enjoy = sevmek, keyif almak"
+     ],
+     [
+      "en",
+      "I enjoy cooking."
+     ],
+     [
+      "tr",
+      "😐 don't mind = sorun etmemek"
+     ],
+     [
+      "en",
+      "I don't mind waiting."
+     ],
+     [
+      "tr",
+      "🙁 dislike = sevmemek"
+     ],
+     [
+      "en",
+      "I dislike shopping."
+     ],
+     [
+      "tr",
+      "dislike = don't like"
+     ],
+     [
+      "en",
+      "I don't like shopping."
+     ],
+     [
+      "tr",
+      "😡 hate = nefret etmek"
+     ],
+     [
+      "en",
+      "I hate getting up early."
+     ],
+     [
+      "tr",
+      "😡 can't stand = hiç tahammül edememek"
+     ],
+     [
+      "en",
+      "I can't stand cleaning my room."
+     ],
+     [
+      "tr",
+      "love / like / enjoy / don't mind / dislike / hate / can't stand + FİİL-ing"
+     ],
+     [
+      "tr",
+      "Olumsuz ve soru cümlelerinde geniş zaman kuralları geçerli. Özne o ise olumsuz cümle şöyle:"
+     ],
+     [
+      "en",
+      "He doesn't like rap music."
+     ],
+     [
+      "tr",
+      "Evet hayır sorusu:"
+     ],
+     [
+      "en",
+      "Do you like playing computer games?"
+     ],
+     [
+      "en",
+      "Yes, I do."
+     ],
+     [
+      "tr",
+      "Boş zamanında ne yapmayı sevdiğini sormak için:"
+     ],
+     [
+      "en",
+      "What do you like doing in your free time?"
+     ],
+     [
+      "en",
+      "I love hanging out with my friends."
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "Ali can't stand shopping. He thinks it is boring."
+     ],
+     [
+      "tr",
+      "Evet! boring → ölçeğin en altı 😡 →"
+     ],
+     [
+      "en",
+      "He can't stand shopping."
+     ],
+     [
+      "tr",
+      "Sırada: ilgi ve hevesler"
+     ]
+    ]
+   },
+   {
+    "yt": "R7rlvQd4L9c",
+    "tarih": "2026-12-19",
+    "slug": "3-fond-of-keen-on-interested-in",
+    "kisa": "be fond of, be keen on, be interested in",
+    "baslik": "Tercihler 3 (Likes & Preferences): be fond of, be keen on, be interested in",
+    "sayfa_basligi": "be fond of, be keen on, be interested in: İlgi ve Hevesler — Video Ders 3",
+    "aciklama": "be fond of = düşkün olmak, be keen on = hevesli olmak, be interested in = ilgilenmek. am / is / are mutlaka gelir, edat sabittir (OF, ON, IN), edattan sonra fiil -ing alır. Sonda mini soru.",
+    "maddeler": [
+     "I am fond of camping.",
+     "She is keen on dancing.",
+     "They are interested in history.",
+     "fond OF · keen ON · interested IN",
+     "He is interested in playing chess."
+    ],
+    "sure": 74,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      4,
+      "Üç kalıp"
+     ],
+     [
+      21,
+      "Kural 1: am / is / are"
+     ],
+     [
+      30,
+      "Kural 2: edat sabit"
+     ],
+     [
+      36,
+      "Kural 3: edat + FİİL-ing"
+     ],
+     [
+      46,
+      "Mini soru"
+     ],
+     [
+      64,
+      "Kapanış"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "She is keen ___ dancing.",
+      "ops": [
+       "on",
+       "of",
+       "in"
+      ],
+      "a": 0,
+      "why": "keen kalıbının edatı değişmez → keen on"
+     }
+    ],
+    "resim": "tercihler-3-fond-of-keen-on-interested-in",
+    "metin": [
+     [
+      "tr",
+      "İlgi ve hevesler: 3 kalıp"
+     ],
+     [
+      "tr",
+      "be fond of = düşkün olmak"
+     ],
+     [
+      "en",
+      "I am fond of camping."
+     ],
+     [
+      "tr",
+      "be keen on = hevesli olmak"
+     ],
+     [
+      "en",
+      "She is keen on dancing."
+     ],
+     [
+      "tr",
+      "be interested in = ilgilenmek"
+     ],
+     [
+      "en",
+      "They are interested in history."
+     ],
+     [
+      "tr",
+      "1) am / is / are mutlaka gelir, özneye göre değişir"
+     ],
+     [
+      "en",
+      "am, is, are,"
+     ],
+     [
+      "tr",
+      "fiili mutlaka gelir ve özneye göre değişir."
+     ],
+     [
+      "tr",
+      "2) fond OF · keen ON · interested IN"
+     ],
+     [
+      "tr",
+      "3) edat + FİİL-ing"
+     ],
+     [
+      "en",
+      "He is interested in playing chess."
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "She is keen on dancing."
+     ],
+     [
+      "tr",
+      "Evet! keen → ON"
+     ],
+     [
+      "en",
+      "She is keen on dancing."
+     ],
+     [
+      "tr",
+      "Sırada: tercih etmek (prefer)"
+     ]
+    ]
+   },
+   {
+    "yt": "HeVL9ZhxbVc",
+    "tarih": "2026-12-19",
+    "slug": "4-prefer-a-to-b",
+    "kisa": "prefer · prefer A to B",
+    "baslik": "Tercihler 4 (Likes & Preferences): prefer · prefer A to B",
+    "sayfa_basligi": "prefer ve prefer A to B: Tercih Bildirmek — Video Ders 4",
+    "aciklama": "prefer = tercih etmek; etkinlikse FİİL-ing, he / she / it → prefers. İki şeyi karşılaştırırken prefer A to B (iki tarafta fiil varsa ikisi de -ing). Soru: Do you prefer A or B? Sonda mini soru.",
+    "maddeler": [
+     "I prefer pop music.",
+     "I prefer reading the news online.",
+     "She prefers talk shows.",
+     "I prefer movies to TV series. · I prefer reading to watching TV.",
+     "Do you prefer cooking pizza or pasta? — I usually prefer cooking pasta."
+    ],
+    "sure": 78,
+    "bolumler": [
+     [
+      0,
+      "prefer + FİİL-ing · prefers"
+     ],
+     [
+      19,
+      "prefer A to B"
+     ],
+     [
+      39,
+      "Do you prefer A or B?"
+     ],
+     [
+      49,
+      "Mini soru"
+     ],
+     [
+      69,
+      "Kapanış"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "I prefer sitcoms ___ dramas.",
+      "ops": [
+       "than",
+       "from",
+       "to"
+      ],
+      "a": 2,
+      "why": "prefer A to B → to"
+     }
+    ],
+    "resim": "tercihler-4-prefer-a-to-b",
+    "metin": [
+     [
+      "tr",
+      "prefer = tercih etmek"
+     ],
+     [
+      "en",
+      "I prefer pop music."
+     ],
+     [
+      "tr",
+      "prefer + FİİL-ing"
+     ],
+     [
+      "en",
+      "I prefer reading the news online."
+     ],
+     [
+      "tr",
+      "he / she / it → prefers"
+     ],
+     [
+      "en",
+      "She prefers talk shows."
+     ],
+     [
+      "tr",
+      "ÖZNE + prefer + A + to + B"
+     ],
+     [
+      "en",
+      "I prefer movies to TV series."
+     ],
+     [
+      "tr",
+      "prefer + A-ing + to + B-ing"
+     ],
+     [
+      "en",
+      "I prefer reading to watching TV."
+     ],
+     [
+      "tr",
+      "Do you prefer A or B?"
+     ],
+     [
+      "en",
+      "Do you prefer cooking pizza or pasta?"
+     ],
+     [
+      "en",
+      "I usually prefer cooking pasta."
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "I prefer sitcoms to dramas."
+     ],
+     [
+      "tr",
+      "Evet! prefer A → TO → B"
+     ],
+     [
+      "en",
+      "I prefer sitcoms to dramas."
+     ],
+     [
+      "tr",
+      "Sırada: would rather … than"
+     ]
+    ]
+   },
+   {
+    "yt": "0rGVeC5Io2I",
+    "tarih": "2026-12-19",
+    "slug": "5-would-rather-than",
+    "kisa": "would rather … than",
+    "baslik": "Tercihler 5 (Likes & Preferences): would rather … than",
+    "sayfa_basligi": "would rather … than: Tercih Bildirmek, prefer ile Farkı — Video Ders 5",
+    "aciklama": "would rather (I'd rather) + yalın fiil; karşılaştırırken than. Her özneyle aynı, olumsuzu would rather not, sorusu Would you rather …? prefer + -ing + to ile farkı ve raTHer → THan ipucu. Sonda mini soru.",
+    "maddeler": [
+     "I would rather go rafting. · I'd rather stay at home.",
+     "I'd rather read a book than watch TV.",
+     "She would rather visit museums. · I'd rather not go caving.",
+     "Would you rather go rafting or go caving?",
+     "I prefer swimming to running. · I'd rather swim than run."
+    ],
+    "sure": 96,
+    "bolumler": [
+     [
+      0,
+      "would rather + yalın fiil"
+     ],
+     [
+      17,
+      "would rather … than"
+     ],
+     [
+      26,
+      "Özne, olumsuz, soru"
+     ],
+     [
+      44,
+      "prefer mi, would rather mı?"
+     ],
+     [
+      69,
+      "Mini soru"
+     ],
+     [
+      88,
+      "Kapanış"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "I'd rather ___ at home than go out.",
+      "ops": [
+       "staying",
+       "stay",
+       "to stay"
+      ],
+      "a": 1,
+      "why": "would rather + YALIN FİİL → stay"
+     }
+    ],
+    "resim": "tercihler-5-would-rather-than",
+    "metin": [
+     [
+      "tr",
+      "would rather = … yapmayı tercih ederim"
+     ],
+     [
+      "en",
+      "I would rather go rafting."
+     ],
+     [
+      "tr",
+      "would rather + YALIN FİİL"
+     ],
+     [
+      "tr",
+      "I would rather = I'd rather"
+     ],
+     [
+      "en",
+      "I'd rather stay at home."
+     ],
+     [
+      "tr",
+      "ÖZNE + would rather + FİİL + than + FİİL"
+     ],
+     [
+      "en",
+      "I'd rather read a book than watch TV."
+     ],
+     [
+      "tr",
+      "I / you / he / she / we / they → would rather + YALIN FİİL"
+     ],
+     [
+      "en",
+      "She would rather visit museums."
+     ],
+     [
+      "tr",
+      "would rather not + FİİL"
+     ],
+     [
+      "en",
+      "I'd rather not go caving."
+     ],
+     [
+      "tr",
+      "Soru sormak için:"
+     ],
+     [
+      "en",
+      "Would you rather go rafting or go caving?"
+     ],
+     [
+      "tr",
+      "prefer + A-ing + to + B-ing"
+     ],
+     [
+      "en",
+      "I prefer swimming to running."
+     ],
+     [
+      "tr",
+      "would rather + FİİL + than + FİİL"
+     ],
+     [
+      "en",
+      "I'd rather swim than run."
+     ],
+     [
+      "tr",
+      "raTHer → THan · prefer → to"
+     ],
+     [
+      "tr",
+      "Hadi bakalım, sıra sende! Boşluğa hangisi gelmeli?"
+     ],
+     [
+      "en",
+      "I'd rather stay at home than go out."
+     ],
+     [
+      "tr",
+      "Evet! would rather + YALIN FİİL →"
+     ],
+     [
+      "en",
+      "I'd rather stay at home than go out."
+     ],
+     [
+      "tr",
+      "Sırada: alıştırma!"
+     ]
+    ]
+   },
+   {
+    "yt": "GEcHGBteD_E",
+    "tarih": "2026-12-19",
+    "slug": "6-alistirma",
+    "kisa": "Alıştırma ve çözüm (5 soru)",
+    "baslik": "Tercihler 6 (Likes & Preferences): Alıştırma ve Çözüm",
+    "sayfa_basligi": "Tercihler (Likes & Preferences) Alıştırma ve Çözüm — Video Ders 6",
+    "aciklama": "Seriden 5 soru: enjoy + -ing, duygu ölçeği, interested in, prefer A to B ve would rather. Her soruda 3 saniye düşün, sonra cevap ve kısa gerekçe.",
+    "maddeler": [
+     "My brother enjoys playing chess.",
+     "Elif can't stand waiting. She thinks it is boring.",
+     "We are interested in history.",
+     "Kerem prefers football to basketball.",
+     "I'd rather read a book than watch TV."
+    ],
+    "sure": 105,
+    "bolumler": [
+     [
+      0,
+      "Giriş"
+     ],
+     [
+      18,
+      "1. soru"
+     ],
+     [
+      32,
+      "2. soru"
+     ],
+     [
+      48,
+      "3. soru"
+     ],
+     [
+      61,
+      "4. soru"
+     ],
+     [
+      77,
+      "5. soru"
+     ],
+     [
+      91,
+      "Kapanış"
+     ]
+    ],
+    "sorular": [
+     {
+      "q": "My brother enjoys ___ chess.",
+      "ops": [
+       "play",
+       "playing",
+       "plays"
+      ],
+      "a": 1,
+      "why": "enjoy + FİİL-ing →"
+     },
+     {
+      "q": "Elif ___ waiting. She thinks it is boring.",
+      "ops": [
+       "can't stand",
+       "loves",
+       "enjoys"
+      ],
+      "a": 0,
+      "why": "boring → ölçeğin en altı 😡 →"
+     },
+     {
+      "q": "We are interested ___ history.",
+      "ops": [
+       "on",
+       "of",
+       "in"
+      ],
+      "a": 2,
+      "why": "interested → IN"
+     },
+     {
+      "q": "Kerem prefers football ___ basketball.",
+      "ops": [
+       "than",
+       "or",
+       "to"
+      ],
+      "a": 2,
+      "why": "prefer A → TO → B"
+     },
+     {
+      "q": "I'd rather ___ a book than watch TV.",
+      "ops": [
+       "read",
+       "reading",
+       "to read"
+      ],
+      "a": 0,
+      "why": "would rather + YALIN FİİL →"
+     }
+    ],
+    "resim": "tercihler-6-alistirma",
+    "metin": [
+     [
+      "tr",
+      "Bu seride sevdiğimiz, sevmediğimiz ve tercih ettiğimiz şeyleri anlatmayı öğrendik:"
+     ],
+     [
+      "en",
+      "like, love, enjoy, prefer, would rather."
+     ],
+     [
+      "tr",
+      "Şimdi sıra alıştırmada!"
+     ],
+     [
+      "tr",
+      "Beş soru var. Her soruda üç saniyen olacak; istersen videoyu durdurup düşün!"
+     ],
+     [
+      "tr",
+      "Birinci soru!"
+     ],
+     [
+      "en",
+      "My brother enjoys playing chess."
+     ],
+     [
+      "tr",
+      "enjoy + FİİL-ing →"
+     ],
+     [
+      "en",
+      "My brother enjoys playing chess."
+     ],
+     [
+      "tr",
+      "İkinci soru!"
+     ],
+     [
+      "en",
+      "Elif can't stand waiting. She thinks it is boring."
+     ],
+     [
+      "tr",
+      "boring → ölçeğin en altı 😡 →"
+     ],
+     [
+      "en",
+      "Elif can't stand waiting."
+     ],
+     [
+      "tr",
+      "Üçüncü soru!"
+     ],
+     [
+      "en",
+      "We are interested in history."
+     ],
+     [
+      "tr",
+      "interested → IN"
+     ],
+     [
+      "en",
+      "We are interested in history."
+     ],
+     [
+      "tr",
+      "Dördüncü soru!"
+     ],
+     [
+      "en",
+      "Kerem prefers football to basketball."
+     ],
+     [
+      "tr",
+      "prefer A → TO → B"
+     ],
+     [
+      "en",
+      "Kerem prefers football to basketball."
+     ],
+     [
+      "tr",
+      "Beşinci soru!"
+     ],
+     [
+      "en",
+      "I'd rather read a book than watch TV."
+     ],
+     [
+      "tr",
+      "would rather + YALIN FİİL →"
+     ],
+     [
+      "en",
+      "I'd rather read a book than watch TV."
+     ],
+     [
+      "tr",
+      "Kaç doğru yaptın? Yanlışın varsa o dersi bir kez daha izle."
+     ],
+     [
+      "tr",
+      "Tercihler serisi burada bitti. Bir sonraki seride görüşmek üzere!"
+     ]
+    ]
+   }
+  ]
  }
 ]
