@@ -624,6 +624,24 @@ def konu_resmi(src, alt, ilk):
             + ('fetchpriority="high" decoding="async">' if ilk else 'loading="lazy" decoding="async">'))
 
 
+def sik_sirala(sorular, tohum):
+    """Hızlı kontrol şıkları: doğru cevabın yeri her soruda düzensiz seçilir (site genelinde şıklara eşit dağılır),
+    bir sayfadaki bütün sorular aynı şıkta olmaz. gramer.json'daki sıra değişmez; tohum sabit, her üretimde aynı sonuç."""
+    import random
+    r = random.Random("hizli-" + tohum)
+    for _ in range(100):
+        hedef = [r.randrange(len(q["ops"])) for q in sorular]
+        if len(sorular) < 2 or len(set(hedef)) > 1:
+            break
+    sonuc = []
+    for q, h in zip(sorular, hedef):
+        ops = list(q["ops"])
+        d = ops.pop(q["a"])
+        ops.insert(h, d)
+        sonuc.append((ops, h))
+    return sonuc
+
+
 def konu_govde(t, G, i, k, tyol, kyollar, ek=""):
     sinif, no = t["sinif"], t["no"]
     ad = baslik_harf(t["title"])
@@ -631,7 +649,7 @@ def konu_govde(t, G, i, k, tyol, kyollar, ek=""):
     p = []
     p.append('<article class="gr-ders">')
     p.append('<div class="gr-ust eh-cam">'
-             f'<span class="gr-kucuk">{sinif}. Sınıf · {no}. Tema: {e(ad)} · {e(G["groups"].get(k["group"], ""))}</span>'
+             f'<span class="gr-kucuk">{sinif}. Sınıf · {no}. Tema: <span lang="en">{e(ad)}</span> · {e(G["groups"].get(k["group"], ""))}</span>'
              f'<h1>{e(k["tr"])}</h1><p class="gr-alt">{e(k["en"])}</p>'
              + (f'<p class="gr-giris">{md(k["intro"])}</p>' if k.get("intro") else "")
              + "".join(konu_resmi(s, k["tr"], n == 0) for n, s in enumerate(k.get("img", [])))
@@ -662,8 +680,9 @@ def konu_govde(t, G, i, k, tyol, kyollar, ek=""):
     if k.get("quick"):
         p.append(kart("✅", "Hızlı kontrol", "".join(
             f'<div class="gr-soru"><div class="gr-sor">{md(q["q"])}</div><div class="gr-sec">'
-            + "".join(f'<button type="button" class="cl-secenek"{" data-d" if oi == q["a"] else ""}>{e(o)}</button>' for oi, o in enumerate(q["ops"]))
-            + f'</div><div class="gr-neden" hidden><span></span>{md(q.get("why", ""))}</div></div>' for q in k["quick"])))
+            + "".join(f'<button type="button" class="cl-secenek"{" data-d" if oi == a else ""}>{e(o)}</button>' for oi, o in enumerate(ops))
+            + f'</div><div class="gr-neden" hidden><span></span>{md(q.get("why", ""))}</div></div>'
+            for q, (ops, a) in zip(k["quick"], sik_sirala(k["quick"], f'{t["kod"]}-{i}')))))
     onceki = (G["topics"][i - 1], kyollar[i - 1]) if i else None
     sonraki = (G["topics"][i + 1], kyollar[i + 1]) if i + 1 < len(G["topics"]) else None
     p.append('<div class="gr-gezin">'
