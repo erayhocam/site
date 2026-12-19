@@ -78,7 +78,7 @@ def govde(V, S):
                 c.append(f'<div class="gr-ornek">{ses(x["en"])}<div><div class="gr-en" lang="en">{e(x["en"])}</div>'
                          f'<div class="gr-tr">{e(x["tr"])}{bag}</div></div></div>')
             ic.append("<h3>Bu sayfadaki cümleler</h3>" + "".join(c))
-        p.append(S.kart("📖", f'Sayfa {s["sayfa"]} · {bas}', "".join(ic))
+        p.append(S.kart("📖", f'<span>Sayfa {s["sayfa"]} · {bas}</span>', "".join(ic))
                  .replace('<section class="gr-kart', f'<section id="sayfa-{s["sayfa"]}" class="gr-kart', 1))
     p.append(S.kart("🧭", "Sonra ne yapabilirsin?",
         f'<p><a href="{ty}">📘 <span lang="en">{e(tema_en)}</span> konu anlatımları</a> · '

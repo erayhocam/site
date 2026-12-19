@@ -193,7 +193,126 @@
     }
   }
 
+  // ---------- 🔠 görünüm ayarı ("Aa", 20.12.2026) ----------
+  // Üst çubukta "Aa" düğmesi: yazı boyutu (normal / büyük / çok büyük), rahat okuma (harf, kelime, satır aralığı), krem zemin.
+  // Seçim bu cihazda (localStorage 'eh-gorunum'); <html>'e eh-g-b1/eh-g-b2, eh-g-aralik, eh-g-krem sınıfı. Yalnız ekranda:
+  // yazdırmaya ve PDF'e yansımaz. Büyütme <main>'e zoom ile (menü, alt şerit, üst çubuk aynı kalır).
+  // Disleksi yazı tipi bilerek yok (katkısı gösterilmedi); işe yarayan aralık. menu.js'i yüklemeyen sayfalarda (öğretmen, oyun) yok.
+  var GK = 'eh-gorunum';
+  function gOku() { try { return JSON.parse(localStorage.getItem(GK) || '{}') || {}; } catch (e) { return {}; } }
+  function gUygula(g) {
+    var c = document.documentElement.classList;
+    c.toggle('eh-g-b1', g.b === 1); c.toggle('eh-g-b2', g.b === 2); c.toggle('eh-g-aralik', !!g.a); c.toggle('eh-g-krem', !!g.k);
+    gSigdir();
+  }
+  // Büyük yazıda "minmax(310px, 1fr)" gibi sabit en küçük genişlikli ızgaralar dar ekranda taşar: taşanı tek sütuna indir (eh-g-tek).
+  // Sayfa içeriği sonradan değişirse (Alıştırmalar, LGS) yeniden bakılır.
+  var gBekle = false, gIzleniyor = false;
+  function gSigdir() {
+    if (gBekle) return; gBekle = true;
+    requestAnimationFrame(function () {
+      gBekle = false;
+      var h = document.documentElement, buyuk = h.classList.contains('eh-g-b1') || h.classList.contains('eh-g-b2');
+      var esk = document.querySelectorAll('.eh-g-tek'); for (var i = 0; i < esk.length; i++) esk[i].classList.remove('eh-g-tek');
+      if (!buyuk || !document.body) return;
+      var m = document.querySelectorAll('main'), tasan = [];
+      for (var j = 0; j < m.length; j++) {
+        var el = m[j].querySelectorAll('*');
+        for (var k = 0; k < el.length; k++) {
+          var x = el[k];
+          if (x.scrollWidth > x.clientWidth + 1 && x.clientWidth && getComputedStyle(x).display.indexOf('grid') >= 0) tasan.push(x);
+        }
+      }
+      tasan.forEach(function (x) { x.classList.add('eh-g-tek'); });
+      if (!gIzleniyor && window.MutationObserver) {
+        gIzleniyor = true;
+        for (var n = 0; n < m.length; n++) new MutationObserver(function (r) {
+          for (var q = 0; q < r.length; q++) if (r[q].type === 'childList') return gSigdir();
+        }).observe(m[n], { childList: true, subtree: true });
+        window.addEventListener('resize', gSigdir);
+      }
+    });
+  }
+  var G_STIL = '@media screen{' +
+    'html.eh-g-b1 main{zoom:1.15}html.eh-g-b2 main{zoom:1.3}' +
+    'html.eh-g-b1 .eh-g-tek,html.eh-g-b2 .eh-g-tek{grid-template-columns:minmax(0,1fr)!important}' +
+    'html.eh-g-aralik main{letter-spacing:.035em;word-spacing:.14em}' +
+    'html.eh-g-aralik main :is(p,li,td,th,dd,dt,blockquote,label,.gr-en,.gr-tr,.metin,.yonerge,.cl-secenek){line-height:1.8}' +
+    'html.eh-g-krem{--eh-cam:rgba(255,250,236,.92);--eh-cam-kenar:rgba(255,248,230,.95);--eh-yazi:#1f2633;--eh-soluk:#4f5a6b}' +
+    'html.eh-g-krem body{background-color:#f5eedb!important;background-image:none!important}' +
+    '}' +
+    '.eh-g-dugme+*{margin-left:0!important}.eh-g-dugme{flex:none;margin-left:auto;font:inherit;font-weight:800;font-size:15px;letter-spacing:-.02em;width:38px;height:38px;border-radius:999px;' +
+      'border:1px solid var(--eh-cizgi,#dfe5ec);background:rgba(255,255,255,.8);color:var(--eh-lacivert,#1c3563);cursor:pointer;line-height:1;padding:0}' +
+    '.eh-g-dugme:hover,.eh-g-dugme[aria-expanded="true"]{background:#fff;border-color:var(--eh-petrol,#3d8aa6)}' +
+    '.eh-g-dugme:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(61,138,166,.45)}' +
+    '.eh-g-pencere{position:fixed;z-index:90;right:12px;width:min(300px,calc(100vw - 24px));background:#fff;color:#1f2633;border-radius:18px;padding:14px 16px 12px;' +
+      'box-shadow:0 14px 40px rgba(20,38,74,.22);font-family:var(--eh-yazitipi,system-ui);letter-spacing:normal;word-spacing:normal}' +
+    '.eh-g-pencere[hidden]{display:none}.eh-g-pencere h2{margin:0 0 10px;font-size:16px;color:var(--eh-lacivert,#1c3563)}' +
+    '.eh-g-satir{margin:0 0 12px}.eh-g-satir>span{display:block;font-size:13px;font-weight:700;color:#5f6b7d;margin-bottom:6px}' +
+    '.eh-g-boy{display:flex;gap:6px}.eh-g-boy button,.eh-g-ac{font:inherit;cursor:pointer;border:1.5px solid rgba(28,53,99,.15);background:#f6f8fb;color:#1c3563;border-radius:12px}' +
+    '.eh-g-boy button{flex:1;height:42px;font-weight:800}.eh-g-boy button[aria-pressed="true"],.eh-g-ac[aria-pressed="true"]{background:#e3f1f5;border-color:#3d8aa6;color:#2b6f88}' +
+    '.eh-g-ac{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 12px;font-size:15px;font-weight:650;text-align:left;margin-bottom:6px}' +
+    '.eh-g-ac b{font-size:13px;min-width:3.2em;text-align:right}' +
+    '.eh-g-sifir{font:inherit;font-size:13px;background:none;border:0;color:#2b6f88;text-decoration:underline;cursor:pointer;padding:4px 0}' +
+    '@media print{.eh-g-dugme,.eh-g-pencere{display:none!important}}';
+  (function () {   // ilk boyamadan önce: stil ve sınıflar
+    var st = document.createElement('style'); st.id = 'eh-gorunum-stil'; st.textContent = G_STIL; document.head.appendChild(st);
+    gUygula(gOku());
+  })();
+  function gorunumKur() {
+    var ust = document.querySelector('header.eh-ust');
+    if (!ust || ust.querySelector('.eh-g-dugme')) return;
+    var d = document.createElement('button');
+    d.type = 'button'; d.className = 'eh-g-dugme'; d.textContent = 'Aa'; d.title = 'Yazı ve görünüm';
+    d.setAttribute('aria-label', 'Yazı ve görünüm ayarı'); d.setAttribute('aria-expanded', 'false'); d.setAttribute('aria-controls', 'eh-g-pencere');
+    // sağdaki düğmelerin (Giriş, sayfanın kendi düğmeleri, ☰) hemen soluna; margin-left:auto ile sağa yaslanır
+    var son = ust.lastElementChild;
+    if (son && !son.classList.contains('eh-marka')) ust.insertBefore(d, son); else ust.appendChild(d);
+    var p = document.createElement('div');
+    p.className = 'eh-g-pencere'; p.id = 'eh-g-pencere'; p.hidden = true; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Yazı ve görünüm');
+    document.body.appendChild(p);
+    function ciz() {
+      var g = gOku(), b = g.b || 0;
+      p.innerHTML = '<h2>🔠 Yazı ve görünüm</h2>' +
+        '<div class="eh-g-satir"><span>Yazı boyutu</span><div class="eh-g-boy">' +
+        ['Normal', 'Büyük', 'Çok büyük'].map(function (ad, i) {
+          return '<button type="button" data-b="' + i + '" aria-pressed="' + (b === i) + '" style="font-size:' + [14, 16, 18][i] + 'px">' + ['A', 'A+', 'A++'][i] +
+            '<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">' + ad + '</span></button>';
+        }).join('') + '</div></div>' +
+        '<button type="button" class="eh-g-ac" data-ac="a" aria-pressed="' + !!g.a + '">↔️ Rahat okuma (geniş aralık)<b>' + (g.a ? 'Açık' : 'Kapalı') + '</b></button>' +
+        '<button type="button" class="eh-g-ac" data-ac="k" aria-pressed="' + !!g.k + '">🟨 Krem zemin<b>' + (g.k ? 'Açık' : 'Kapalı') + '</b></button>' +
+        '<button type="button" class="eh-g-sifir">Varsayılana dön</button>';
+    }
+    function kaydet(g) { try { localStorage.setItem(GK, JSON.stringify(g)); } catch (e) {} gUygula(g); ciz(); }
+    function yer() { var r = d.getBoundingClientRect(); p.style.top = Math.round(r.bottom + 10) + 'px'; }
+    function ac(v) {
+      p.hidden = !v; d.setAttribute('aria-expanded', v ? 'true' : 'false');
+      if (v) { ciz(); yer(); var b = p.querySelector('[aria-pressed="true"]') || p.querySelector('button'); if (b) b.focus({ preventScroll: true }); }
+    }
+    d.addEventListener('click', function (e) { e.stopPropagation(); ac(p.hidden); });
+    p.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var t = e.target.closest('button'); if (!t) return;
+      var g = gOku();
+      if (t.dataset.b != null) g.b = +t.dataset.b;
+      else if (t.dataset.ac) g[t.dataset.ac] = !g[t.dataset.ac];
+      else if (t.classList.contains('eh-g-sifir')) g = {};
+      kaydet(g);
+      var y = t.dataset.b != null ? p.querySelector('[data-b="' + t.dataset.b + '"]') : t.dataset.ac ? p.querySelector('[data-ac="' + t.dataset.ac + '"]') : p.querySelector('.eh-g-sifir');
+      if (y) y.focus({ preventScroll: true });
+    });
+    document.addEventListener('click', function () { if (!p.hidden) ac(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !p.hidden) { ac(false); d.focus(); } });
+    window.addEventListener('resize', function () { if (!p.hidden) yer(); });
+    window.addEventListener('scroll', function () { if (!p.hidden) yer(); }, { passive: true });
+    // başka sekmede değişirse bu sekme de uysun
+    window.addEventListener('storage', function (e) { if (e.key === GK) { gUygula(gOku()); if (!p.hidden) ciz(); } });
+  }
+
   function basla() {
+    try { menuKur(); } finally { try { gorunumKur(); gSigdir(); } catch (e) {} }
+  }
+  function menuKur() {
     if (!document.body.classList.contains('sinav-ici')) { yanKur(); return; }
     var ustler = document.querySelectorAll('header.eh-ust');
     if (!ustler.length) return;

@@ -171,3 +171,6 @@
   .lgs-soru .pano { grid-template-columns: 1fr !important; }
   .lgs-soru .abaslik { font-size: 17px; }
 }
+/* ✓ / ✗ simgesi (20.12.2026): doğru ve işaretlenen yanlış şık yalnız renkle anlatılmasın (renk körlüğü) */
+.lgs-soru .dogru-sik:not(tr)::after, .lgs-soru tr.dogru-sik td:last-child::after { content: " ✓"; color: #2e7d32; font-weight: 900; }
+.lgs-soru .yanlis-sik:not(tr)::after, .lgs-soru tr.yanlis-sik td:last-child::after { content: " ✗"; color: #c62828; font-weight: 900; }

@@ -435,3 +435,6 @@ a.ck-devam:hover, a.ck-devam:focus-visible { transform: translateY(-2px); box-sh
 .hk-soru summary::before { content: "＋"; color: var(--eh-petrol); font-weight: 800; }
 .hk-soru[open] summary::before { content: "－"; }
 .hk-soru p { margin: 0 0 12px 22px; font-size: 15px; line-height: 1.6; color: var(--eh-yazi); }
+/* ✓ / ✗ simgesi (20.12.2026): doğru ve yanlış yalnız renkle anlatılmasın (renk körlüğü) */
+.cl-secenek.dogru::after, .dk-secenek.dogru::after { content: " ✓"; font-weight: 800; }
+.cl-secenek.yanlis::after, .dk-secenek.yanlis::after { content: " ✗"; font-weight: 800; }

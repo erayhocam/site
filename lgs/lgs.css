@@ -96,3 +96,9 @@
   .lg-serit button { width: 34px; height: 34px; font-size: 13px; }
   .lg-gezinti { position: sticky; bottom: 0; background: linear-gradient(transparent, #f4f7fa 30%); padding: 14px 0 10px; margin-top: 0; }
 }
+/* ✓ / ✗ simgesi (20.12.2026): sonuç şeridinde doğru/yanlış yalnız renkle anlatılmasın (renk körlüğü) */
+.lg-serit button.dogru, .lg-serit button.yanlis { position: relative; }
+.lg-serit button.dogru::after, .lg-serit button.yanlis::after { position: absolute; top: -6px; right: -6px; width: 16px; height: 16px; border-radius: 50%;
+  font-size: 10px; line-height: 16px; text-align: center; background: #fff; font-weight: 900; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.lg-serit button.dogru::after { content: "✓"; color: #2e9b5b; }
+.lg-serit button.yanlis::after { content: "✗"; color: #d64545; }
