@@ -126,9 +126,10 @@ def sayfa(yol, baslik, aciklama, kirinti, govde, govde_sinif="", ld_ek=(), resim
         ('<span aria-hidden="true">›</span>' if i else "") + (f'<a href="{e(y)}">{e(ad)}</a>' if y and i < len(kirinti) - 1 else f"<span>{e(ad)}</span>")
         for i, (ad, y) in enumerate(kirinti))
     return f"""<!doctype html>
-<html lang="tr">
+<html lang="tr" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(baslik)}</title>
 <meta name="description" content="{e(aciklama)}">
@@ -1626,7 +1627,7 @@ def sozlugu_yaz(M, temalar, tyol, adresler):
     eski = os.path.join(KOK, "araclar", "sozluk_eski_adres.json")
     for y0, y1 in (json.load(open(eski, encoding="utf-8")).items() if os.path.exists(eski) else []):
         if os.path.exists(os.path.join(KOK, y0.strip("/").replace("/", os.sep), "index.html")): continue
-        yaz(y0, f'<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Yönlendiriliyor…</title>'
+        yaz(y0, f'<!DOCTYPE html><html lang="tr" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><title>Yönlendiriliyor…</title>'
                 f'<meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{y1}">'
                 f'<meta http-equiv="refresh" content="0;url={y1}"></head><body><a href="{y1}">{y1}</a></body></html>')
     return n_sayfa
