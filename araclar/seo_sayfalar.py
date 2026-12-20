@@ -809,6 +809,18 @@ def veli_rehber_govde():
         'İngilizcesini söylesin; doğru mu diye 🔊 ile birlikte dinleyin.</li>'
         '<li><strong>Bir konuyu birlikte açın (10 dakika):</strong> sınav raporundaki “tekrar edilmesi önerilen konular”dan birine dokunun. '
         'Konu sayfasının sonundaki <em>Hızlı kontrol</em> sorularını çocuğunuz çözsün; doğru cevap ekranda hemen görünür.</li></ol>'))
+    # Y21 (20.12.2026): Hill ve Tyson 2009 meta-analizi: ortaokulda en etkili veli desteği beklenti koymak ve sorumluluğu çocuğa bırakmak
+    p.append(kart("🤝", "Ödevi sizin yapmanız gerekmez",
+        '<p>Ortaokulda çocuğunuza en çok yardım eden şey, ödevi onun yerine yapmak ya da başında durup her yanlışı düzeltmek değil. '
+        'Araştırmalar, bu yaşta en etkili desteğin <strong>düzenli bir çalışma saati</strong>, <strong>ilgi göstermek</strong> ve '
+        '<strong>beklentiyi açıkça söylemek</strong> olduğunu gösteriyor. Ödevin sorumluluğu çocukta kalsın; siz takip edin ve ilgilenin.</p>'
+        '<ul class="vr-liste">'
+        + madde("⏰", "Bir saat belirleyin:", "“Her gün akşam yemeğinden önce 15 dakika İngilizce” gibi. Saat sabit olunca hatırlatmaya gerek kalmaz.")
+        + madde("🎯", "Beklentinizi söyleyin:", "“Bu hafta her gün biraz çalışmanı bekliyorum” demek, “Ödevini yaptın mı?” diye sormaktan daha etkilidir.")
+        + madde("💬", "Merak edin (İngilizce bilmeniz gerekmez):", "“Bugün hangi 3 kelimeyi öğrendin, bana söyler misin?”, "
+                "“Bana bir cümle kur, ne demek olduğunu anlat.” Çocuğunuz anlatırken öğrendiğini pekiştirir.")
+        + madde("👏", "Çabayı fark edin:", "Notu değil, düzenli çalışmayı övün: “Bu hafta 4 gün çalışmışsın, harika.”")
+        + '</ul>'))
     p.append(kart("📝", "Sınav dönemlerinde",
         '<ul class="vr-liste">'
         + madde("📄", "Sınava hazırlık soruları:", '<a href="/sinav/">Sınava Hazırlık</a> bölümünde her yazılı senaryosu için ayrı bir hazırlık sınavı '
