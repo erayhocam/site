@@ -67,12 +67,47 @@
     }
     var s = e.target.closest('.gr-soru .cl-secenek');
     if (!s || s.disabled) return;
+    // 🧠 Y6 (20.12.2026): ilk yanlışta gerekçe açılmaz ("Bir daha dene"); soru tekrar kutusuna girer, ertesi gün
+    // /calisma/#/tekrar'da yeniden sorulur. İkinci denemede ya da doğru bilince doğrunun gerekçesi açılır.
     var sd = s.closest('.gr-soru'), ok = s.hasAttribute('data-d'), neden = sd.querySelector('.gr-neden');
-    sd.querySelectorAll('.cl-secenek').forEach(function (x) { x.classList.remove('dogru', 'yanlis'); });
+    var deneme = (+sd.getAttribute('data-deneme') || 0) + 1, dene = sd.querySelector('.gr-dene');
+    sd.setAttribute('data-deneme', deneme);
     s.classList.add(ok ? 'dogru' : 'yanlis');
-    if (ok) sd.querySelectorAll('.cl-secenek').forEach(function (x) { x.disabled = true; });
-    if (neden) { neden.hidden = false; neden.className = 'gr-neden ' + (ok ? 'dogru' : 'yanlis'); neden.firstChild.textContent = ok ? '✓ ' : '✗ '; }
+    if (!ok && deneme === 1) {
+      s.disabled = true;
+      var kip = grKutuyaEkle(sd);
+      if (!dene) { dene = document.createElement('div'); dene.className = 'gr-dene'; sd.appendChild(dene); }
+      dene.innerHTML = '✗ Olmadı, bir daha dene.' + (kip ? ' <small>🧠 Bu soru <a href="/calisma/#/tekrar">tekrar kutuna</a> eklendi; yarın yeniden sorulacak.</small>' : '');
+      return;
+    }
+    if (dene) dene.remove();
+    sd.querySelectorAll('.cl-secenek').forEach(function (x) { x.disabled = true; if (!ok && x.hasAttribute('data-d')) x.classList.add('dogru'); });
+    if (neden) { neden.hidden = false; neden.className = 'gr-neden ' + (ok ? 'dogru' : 'yanlis'); neden.firstChild.textContent = ok ? '✓ ' : '✗ Doğrusu yeşil olan. '; }
   });
+  // kip: 'ogrenci' (sunucuda, araclar/dilbilgisi_tekrar_sema.sql) | 'misafir' (bu cihazda) | null (giriş yok ya da veli görünümü: kaydedilmez)
+  function grKip() {
+    var E = window.EHOturum, o = E && E.oku && E.oku();
+    if (o) return E.gorunumu && E.gorunumu() === 'veli' ? null : 'ogrenci';
+    var m = false; try { m = (JSON.parse(localStorage.getItem('eh-cl-oturum') || 'null') || {}).tur === 'misafir'; } catch (x) {}
+    return m || (E && E.misafirMi && E.misafirMi()) ? 'misafir' : null;
+  }
+  function grKutuyaEkle(sd) {
+    var kip = grKip(), tema = sd.getAttribute('data-t'), soru = sd.getAttribute('data-q');
+    if (!kip || !tema || !soru) return null;
+    if (kip === 'ogrenci') {
+      var o = window.EHOturum.oku();
+      window.EHOturum.rpc('dilbilgisi_tekrar_ekle', { p_token: o.token, p_tema: tema, p_soru: soru }).catch(function () {});
+      return kip;
+    }
+    try {
+      var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + 1);
+      var yarin = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      var m = JSON.parse(localStorage.getItem('eh-cl-gtekrar') || '{}');
+      m[tema + '|' + soru] = { tema: tema, soru: soru, kutu: 1, sonraki: yarin };
+      localStorage.setItem('eh-cl-gtekrar', JSON.stringify(m));
+    } catch (x) { return null; }
+    return kip;
+  }
 })();
 /* 📋 Düzensiz fiiller: sınıf / en sık süzgeci ve arama (yalnız ekranda; yazdırınca hepsi basılır) */
 (function () {

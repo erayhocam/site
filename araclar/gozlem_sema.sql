@@ -43,7 +43,7 @@ end $$;
 do $$
 declare t text;
 begin
-  foreach t in array array['calisma_kayit', 'kelime_tekrar', 'oturum_iz', 'veli_girisleri', 'veli_denemeleri',
+  foreach t in array array['calisma_kayit', 'kelime_tekrar', 'dilbilgisi_tekrar', 'oturum_iz', 'veli_girisleri', 'veli_denemeleri',
                            'lgs_katilimci', 'lgs_set', 'lgs_cevap', 'ziyaret', 'misafir_kayit', 'video_izleme'] loop
     if to_regclass('public.' || t) is not null then
       execute format('drop trigger if exists gozlem_engel on public.%I', t);

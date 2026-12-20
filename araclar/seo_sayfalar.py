@@ -50,7 +50,7 @@ SITE = "https://erayhocam.com"
 PAYLASIM_GORSELI = "/ortak/paylasim.jpg?v=1"
 PAYLASIM_OLCU = ('<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                  '<meta property="og:image:alt" content="Eray Hocam · 5–8. sınıf İngilizce">\n')
-SURUM = "26"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
+SURUM = "27"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
 ARAMA_SURUM = "6"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()
@@ -1055,7 +1055,7 @@ def konu_govde(t, G, i, k, tyol, kyollar, ek="", son=""):
         p.append(f'<div class="gr-ipucu eh-cam">💡 {md(k["tip"])}</div>')
     if k.get("quick"):
         p.append(kart("✅", "Hızlı kontrol", "".join(
-            f'<div class="gr-soru"><div class="gr-sor">{md(q["q"])}</div><div class="gr-sec">'
+            f'<div class="gr-soru" data-t="{t["kod"]}" data-q="{e(q["q"])}"><div class="gr-sor">{md(q["q"])}</div><div class="gr-sec">'
             + "".join(f'<button type="button" class="cl-secenek"{" data-d" if oi == a else ""}>{e(o)}</button>' for oi, o in enumerate(ops))
             + f'</div><div class="gr-neden" hidden><span></span>{md(q.get("why", ""))}</div></div>'
             for q, (ops, a) in zip(k["quick"], sik_sirala(k["quick"], f'{t["kod"]}-{i}')))))

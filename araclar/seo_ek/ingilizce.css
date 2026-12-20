@@ -434,3 +434,8 @@ a.sz-bag { color: inherit; text-decoration: underline dotted rgba(28,53,99,.35);
   .eh-qr-k { line-height: 0; }
   .eh-qr-k svg { display: block; width: 18mm; height: 18mm; }   /* bulanık fotokopide de okunsun */
 }
+/* 🧠 Hızlı kontrol "bir daha dene" (Y6, 20.12.2026) */
+.gr-dene { margin-top: 8px; padding: 8px 12px; border-radius: 10px; background: #fdecea; color: #a12a1f; font-weight: 700; font-size: 14.5px; }
+.gr-dene small { display: block; margin-top: 3px; font-weight: 600; color: #6b4a1f; }
+.gr-dene a { color: var(--eh-petrol-koyu); }
+@media print { .gr-dene { display: none !important; } }
