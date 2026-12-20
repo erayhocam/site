@@ -1,0 +1,18 @@
+{"kod": "7-1", "konu": 0, "baslik": "My Cousin Tom",
+ "kisiler": {"Elif": "a 12-year-old girl with long dark hair and a purple hoodie", "Jack": "a 12-year-old boy with short brown hair and freckles", "Tom": "Jack's cousin: a tall slim 13-year-old boy with curly blond hair and blue eyes", "Tom's father": "a tall man with curly blond hair"},
+ "mekan": "a school garden at break time; Jack shows a photo on his phone; last panel: the next day at Jack's house",
+ "satirlar": [
+  ["Elif", "Who is this in the photo?", "Fotoğraftaki kim?", "Elif and Jack sitting on a bench, Jack holds his phone"],
+  ["Jack", "This is my cousin, Tom. He is coming to visit us tomorrow.", "Bu kuzenim Tom. Yarın bizi ziyarete geliyor.", "close-up of the phone: a photo of Tom with his father"],
+  ["Elif", "**What does** he **look like**?", "Nasıl görünüyor? (Dış görünüşü nasıl?)", "Elif looks at the phone with interest"],
+  ["Jack", "He is tall and slim, with curly hair and blue eyes.", "Uzun boylu ve zayıf; kıvırcık saçlı ve mavi gözlü.", "a picture of Tom: tall, slim, curly blond hair, blue eyes"],
+  ["Elif", "**What is** he **like**?", "Nasıl biri? (Kişiliği nasıl?)", "Elif smiles and asks"],
+  ["Jack", "He is friendly and funny. But he is a bit lazy!", "Cana yakın ve komik. Ama biraz tembel!", "Tom telling a joke to friends; then Tom sleeping on a sofa"],
+  ["Elif", "**Does** he **look like** you?", "Sana benziyor mu?", "Elif looks at Jack and then at the photo"],
+  ["Jack", "No, he **doesn't**. He **looks like** his father.", "Hayır, benzemiyor. Babasına benziyor.", "Tom and his father side by side, the same curly blond hair"]
+ ],
+ "fark": [
+  ["Elif iki farklı soru sordu. Hangisi dış görünüşü, hangisi kişiliği soruyor?", "What does he look like? → dış görünüş (tall, curly hair). What is he like? → kişilik (friendly, funny)."],
+  ["“look like” sorusunda does, “be like” sorusunda hangi fiil var?", "is: “What is he like?”"],
+  ["Tom kime benziyor? Cümlede look neden -s aldı?", "Babasına: “He looks like his father.” Özne he olduğu için looks."]
+ ]}

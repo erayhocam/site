@@ -50,7 +50,7 @@ SITE = "https://erayhocam.com"
 PAYLASIM_GORSELI = "/ortak/paylasim.jpg?v=1"
 PAYLASIM_OLCU = ('<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                  '<meta property="og:image:alt" content="Eray Hocam · 5–8. sınıf İngilizce">\n')
-SURUM = "27"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
+SURUM = "28"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
 ARAMA_SURUM = "6"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()
@@ -219,6 +219,35 @@ def ornek(en, tr):
 
 def kart(ikon, baslik, icerik, etiket="h2"):
     return f'<section class="gr-kart eh-cam"><{etiket}><span>{ikon}</span>{baslik}</{etiket}>{icerik}</section>'
+
+
+CIZGI_SENARYO = os.path.join(KOK, "araclar", "cizgi", "senaryo")
+
+
+def cizgi_konu_karti(kod, i, konu_ad):
+    """📖 Dil bilgisi çizgi romanı (20.12.2026 pilot): araclar/cizgi/senaryo/<kod>-<i>.json + calisma/veri/<kod>/cizgi-konu/<i>.webp.
+    Resimler Gemini Notebook'la çizilir; metin bizim (kitap kapısı: araclar/cizgi/senaryo_denetle.py). Resimde yalnız balonlar var,
+    hedef yapı aşağıdaki cümlelerde kalın; 🔊 tarayıcı sesi (ornek ile aynı). Sonunda "Fark ettin mi?" soruları."""
+    f = os.path.join(CIZGI_SENARYO, f"{kod}-{i}.json")
+    src = f"/calisma/veri/{kod}/cizgi-konu/{i}.webp"
+    if not (os.path.exists(f) and os.path.exists(os.path.join(KOK, src.lstrip("/").replace("/", os.sep)))):
+        return ""
+    S = json.load(open(f, encoding="utf-8"))
+    from PIL import Image
+    with Image.open(os.path.join(KOK, src.lstrip("/").replace("/", os.sep))) as im:
+        g, y = im.size
+    satir = "".join(
+        f'<div class="gr-ornek"><button class="cl-ses" type="button" data-soyle="{e(duz(en))}" aria-label="{e(kisalt(duz(en), 80))} — dinle">🔊</button>'
+        f'<div><div class="gr-en"><span class="cz-kim">{e(kim)}:</span> {md(en)}</div><div class="gr-tr">{e(tr)}</div></div></div>'
+        for kim, en, tr, _ in S["satirlar"])
+    fark = "".join(f'<details class="cz-fark"><summary>{md(q)}</summary><p>{md(c)}</p></details>' for q, c in S.get("fark", []))
+    return kart("📖", f'<span>Çizgi romanla gör: <i lang="en" class="cz-ad">{e(S["baslik"])}</i></span>',
+                f'<p class="cz-yon">Önce resimlere bak ve balonları oku. Kalın yazılanlar bu konunun yapısı.</p>'
+                f'<img class="cz-resim" src="{src}" width="{g}" height="{y}" style="height:auto" loading="lazy" decoding="async" '
+                f'alt="{e(konu_ad)} konusunu anlatan çizgi roman: {e(S["baslik"])}">'
+                f'<div class="cz-metin" lang="en">{satir}</div>'
+                + (f'<h3 class="cz-fbas">🔎 Fark ettin mi?</h3>{fark}' if fark else "")
+                + '<p class="cz-not">Resimler yapay zekâ ile (Gemini Notebook) çizildi; konuşmayı Eray Hocam yazdı.</p>')
 
 
 def ld_script(x):
@@ -1383,6 +1412,14 @@ def sozluk_hazirla():
         while y in kullanilan: y = f"{slug(m['en'])}-{n}"; n += 1
         kullanilan.add(y); m["yol"] = f"{SOZLUK_YOL}{y}/"
         if m["sayfa_var"]: SOZ[m["k"]] = m["yol"]
+    # 👪 kelime ailesi + 🤝 birlikte kullanılır (Y9, 20.12.2026): araclar/sozluk_aile.py üretir; yalnız sözlükte (kitapta) olan biçimler
+    f = os.path.join(KOK, "araclar", "sozluk_aile.json")
+    A = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {}
+    km = {m["k"]: m for m in M}
+    for m in M:
+        a = A.get(m["k"], {})
+        m["aile"] = [km[x] for x in a.get("aile", []) if x in km and km[x]["sayfa_var"]]
+        m["birlikte"] = [km[x] for x in a.get("birlikte", []) if x in km and km[x]["sayfa_var"]]
     return M
 
 
@@ -1439,6 +1476,12 @@ def soz_govde(m, temalar_kod, tyol, onceki, sonraki, kardes):
                  f'<p lang="en"><button class="ig-ses" type="button" data-soyle="{e(o["en"])}"{ses_att("o" + str(o["id"]))} aria-label="Cümleyi dinle">🔊</button>{e(o["en"])}</p>'
                  f'<p class="sz-ceviri">{e(o["tr"])}</p>'
                  f'<p class="sz-kaynak">Kaynak: <a href="https://tatoeba.org/tr/sentences/show/{o["id"]}" rel="nofollow noopener" target="_blank">Tatoeba #{o["id"]}</a> (CC BY 2.0 FR)</p></div></section>')
+    def cipler(L):
+        return '<div class="sz-kardes sz-aile">' + "".join(f'<a href="{x["yol"]}"><span lang="en">{e(x["en"])}</span> <small style="font-weight:500;opacity:.7">{e(x["tr"][0] if x["tr"] else "")}</small></a>' for x in L) + '</div>'
+    if m.get("aile"):
+        p.append('<section class="ig-bolum"><h2>👪 Kelime ailesi</h2><p class="sz-not">Aynı kökten gelen, ders kitabında geçen kelimeler.</p>' + cipler(m["aile"]) + '</section>')
+    if m.get("birlikte"):
+        p.append(f'<section class="ig-bolum"><h2>🤝 Birlikte kullanılır</h2><p class="sz-not"><span lang="en">{e(m["en"])}</span> kelimesinin ders kitabında geçen kalıpları.</p>' + cipler(m["birlikte"]) + '</section>')
     calis = []
     for kod in m["tema"]:
         t = temalar_kod[kod]
@@ -2060,7 +2103,8 @@ def main():
                 kir + [(k["tr"], kyollar[i])],
                 konu_govde(t, G, i, k, tyol[kod], kyollar,
                            (video_konu_karti(konu_video[kyollar[i]]) if kyollar[i] in konu_video else "")
-                           + (sarki_stil() + sarki_konu_karti(konu_sarki[kyollar[i]]) if kyollar[i] in konu_sarki else ""),
+                           + (sarki_stil() + sarki_konu_karti(konu_sarki[kyollar[i]]) if kyollar[i] in konu_sarki else "")
+                           + cizgi_konu_karti(kod, i, k["tr"]),
                            dizin_konu_karti(f"{kod}:{i}", dbilgi, duyelik))))
             konular[kyollar[i]] = {"yol": kyollar[i], "ad": k["tr"], "sinif": sinif, "tema": ad, "renk": t["color"]}
             adresler.append((kyollar[i], "0.6")); say["konu"] += 1

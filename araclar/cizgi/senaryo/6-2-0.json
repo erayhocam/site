@@ -1,0 +1,18 @@
+{"kod": "6-2", "konu": 0, "baslik": "What Are You Doing?",
+ "kisiler": {"Teacher": "a friendly middle-aged man teacher with glasses and a blue sweater", "Ece": "a hard-working 11-year-old girl with a bob haircut", "Mert": "an 11-year-old boy with messy hair, holding coloured pencils"},
+ "mekan": "a bright classroom in the morning, the teacher opens the door and comes back into the class",
+ "satirlar": [
+  ["Teacher", "Hello, class! What **are** you **doing**?", "Merhaba sınıf! Ne yapıyorsunuz?", "the teacher opens the classroom door and looks in"],
+  ["Ece", "I **am reviewing** my notes for the test.", "Test için notlarımı gözden geçiriyorum.", "Ece at her desk reading her notebook carefully"],
+  ["Teacher", "Good! And what **is** Mert **doing**?", "Güzel! Peki Mert ne yapıyor?", "the teacher looks towards the back of the class"],
+  ["Ece", "He **is drawing** a picture.", "Resim çiziyor.", "Mert hiding behind a big book, drawing with coloured pencils"],
+  ["Teacher", "Mert, **are** you **studying**?", "Mert, ders mi çalışıyorsun?", "the teacher stands next to Mert's desk"],
+  ["Mert", "No, I**'m not**. I**'m drawing** you!", "Hayır, çalışmıyorum. Sizi çiziyorum!", "Mert proudly shows a funny drawing of the teacher with big glasses"],
+  ["Teacher", "Hmm. **Are** the boys at the back **reading**?", "Hımm. Arkadaki çocuklar okuyor mu?", "the teacher raises an eyebrow and looks at the last row"],
+  ["Ece", "No, they **aren't**. They**'re sleeping**!", "Hayır, okumuyorlar. Uyuyorlar!", "two boys sleeping on their books at the back, the class laughing"]
+ ],
+ "fark": [
+  ["Öğretmen sınıfa girince ne sordu? Soru hangi kelimeyle bitti?", "“What are you doing?” Fiil -ing aldı: doing."],
+  ["Ece kendisi için “I am …”, Mert için “He is …” dedi. Neden farklı?", "I ile am, he / she / it ile is, you / we / they ile are kullanılır."],
+  ["Arkadaki çocuklar okuyor mu? Olumsuz cevap nasıldı?", "Hayır: “No, they aren't. They're sleeping.”"]
+ ]}

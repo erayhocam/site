@@ -1,0 +1,18 @@
+{"kod": "5-7", "konu": 0, "baslik": "At the Zoo",
+ "kisiler": {"Teacher": "a kind young woman teacher with a ponytail and a green jacket", "Efe": "a cheerful 10-year-old boy with short black hair and a red T-shirt", "Ada": "a curious 10-year-old girl with two braids and a yellow raincoat"},
+ "mekan": "a school trip to a sunny zoo: penguins in a pool, a colourful parrot on a branch, a cheetah running, a big fish tank",
+ "satirlar": [
+  ["Teacher", "Look! These are penguins. **Can** penguins fly?", "Bakın! Bunlar penguen. Penguenler uçabilir mi?", "the teacher points at penguins standing by a pool"],
+  ["Efe", "No, they **can't**. But they **can** swim very well.", "Hayır, uçamazlar. Ama çok iyi yüzebilirler.", "penguins diving and swimming fast in the water"],
+  ["Ada", "**Can** a parrot talk?", "Papağan konuşabilir mi?", "Ada looks up at a colourful parrot on a branch"],
+  ["Teacher", "Yes, it **can**. Listen!", "Evet, konuşabilir. Dinleyin!", "the teacher smiles and holds a finger to her ear"],
+  ["Parrot", "Hello! Hello!", "Merhaba! Merhaba!", "the parrot opens its beak, the children laugh"],
+  ["Efe", "Wow! A cheetah **can** run very fast.", "Vay! Çita çok hızlı koşabilir.", "a cheetah running very fast, speed lines behind it"],
+  ["Ada", "Fish **can't** live out of water.", "Balıklar sudan çıkınca yaşayamaz.", "the children in front of a big fish tank"],
+  ["Efe", "I **can't** fly and I **can't** run very fast. But I **can** talk, like the parrot!", "Uçamam ve çok hızlı koşamam. Ama papağan gibi konuşabilirim!", "Efe flaps his arms like wings, the parrot sits on his shoulder, everyone laughs"]
+ ],
+ "fark": [
+  ["Penguenler neyi yapamıyor, neyi çok iyi yapabiliyor?", "Uçamıyor (can't fly), çok iyi yüzebiliyor (can swim very well)."],
+  ["“A cheetah can run.” cümlesinde fiil (run) -s aldı mı?", "Hayır. can'ten sonra fiil yalın gelir: can run, can swim."],
+  ["Ada soruyu nasıl sordu? Hangi kelimeyle başladı?", "Can ile: “Can a parrot talk?” Kısa cevap: Yes, it can."]
+ ]}
