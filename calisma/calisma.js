@@ -640,6 +640,9 @@
         (konu ? '<a class="cl-dugme ikincil kucuk" href="' + esc(konu) + '">📘 Konuyu oku</a>' : '') +
         '<a class="cl-dugme ikincil kucuk" id="ks-pdf" href="/calisma/pdf/' + kod + '/' + id + '.pdf" download="' +
           esc(dosyaAdi) + '" title="Yazdırıp kâğıt üzerinde çalışmak için (cevap anahtarı yok)">📄 PDF olarak kaydet</a>' +
+        // 💬 Sınıfına gönder (Y14, 20.12.2026): WhatsApp'ta hazır mesaj, numara gerekmez; grubu kullanıcı seçer
+        '<a class="cl-dugme ikincil kucuk" target="_blank" rel="noopener" title="WhatsApp\'ta sınıf grubuna gönder" href="https://wa.me/?text=' +
+          encodeURIComponent('📝 ' + t.sinif + '. Sınıf İngilizce · Tema ' + t.no + ' ' + t.title.toLowerCase().replace(/(^|[\s&])([a-z])/g, function (m, b, c) { return b + c.toUpperCase(); }).replace(/ (And|In|The|Of) /g, function (w) { return w.toLowerCase(); }) + ': ' + (K.ad || W.baslik) + '\n' + location.origin + '/calisma/#/t/' + kod + '/ks/' + id) + '">💬 Sınıfına gönder</a>' +
         '<button class="cl-dugme ikincil kucuk" id="ks-cevap">💡 Cevapları göster</button>' +
         '<button class="cl-dugme ikincil kucuk" id="ks-temiz">↺ Temizle</button>' +
         '<button class="cl-dugme petrol kucuk" id="ks-bitir">Bitirdim ✓</button></div>' +

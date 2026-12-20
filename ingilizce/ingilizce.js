@@ -225,3 +225,13 @@
     sakla(); ciz();
   }).catch(function () {});
 })();
+
+// 💬 Sınıfına gönder (Y14, 20.12.2026): yazılan not WhatsApp mesajının sonuna eklenir
+(function () {
+  document.querySelectorAll('.eh-paylas').forEach(function (k) {
+    var g = k.querySelector('input'), a = k.querySelector('a[data-metin]');
+    if (!g || !a) return;
+    function guncelle() { var n = g.value.trim(); a.href = 'https://wa.me/?text=' + encodeURIComponent(a.dataset.metin + (n ? '\n' + n : '')); }
+    g.addEventListener('input', guncelle);
+  });
+})();

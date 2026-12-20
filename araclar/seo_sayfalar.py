@@ -26,7 +26,7 @@ uygulamasındadır; iki bölüm birbirini tekrar etmez, düğmelerle birbirine b
 calisma/veri/ingilizce_yollar.json: uygulamanın bu sayfalara bağlanması için adresler (kod → tema, konular, gr kâğıdı → konu).
 sitemap.xml de buradan yeniden yazılır (SABIT listesi + üretilen sayfalar).
 """
-import collections, datetime, html, json, os, re, shutil, sys
+import collections, datetime, html, json, os, re, shutil, sys, urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from qr_kod import qr_blok   # 📱 basılı kâğıtlara QR (Y13, 20.12.2026)
@@ -50,7 +50,7 @@ SITE = "https://erayhocam.com"
 PAYLASIM_GORSELI = "/ortak/paylasim.jpg?v=1"
 PAYLASIM_OLCU = ('<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                  '<meta property="og:image:alt" content="Eray Hocam · 5–8. sınıf İngilizce">\n')
-SURUM = "28"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
+SURUM = "29"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
 ARAMA_SURUM = "6"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()
@@ -97,9 +97,28 @@ def kisalt(s, n=155):
     return s if len(s) <= n else s[: n - 1].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
 
 
+TEMA_RESIM = {}   # 🖼 adres öneki → (temanın paylaşım görseli, alt metni); main() doldurur (Y14, araclar/paylasim_gorsel.py)
+PAYLAS_ONEK = ("/ingilizce/", "/kelimeler/", "/yazili/", "/videolar/", "/rehber/")   # 💬 "Sınıfına gönder" düğmesi olan sayfalar
+
+
+def paylas_kutusu(yol, baslik):
+    """💬 WhatsApp'ta hazır mesaj (wa.me/?text=, numara gerekmez); not kutusu isteğe bağlı (ingilizce.js mesaja ekler)"""
+    metin = f"{baslik}\n{SITE}{yol}"
+    return ('<details class="eh-paylas eh-cam"><summary>💬 Sınıfına gönder</summary><div>'
+            '<input type="text" maxlength="80" placeholder="İsteğe bağlı not (ör. Cuma\'ya kadar çözün)" aria-label="Mesaja not">'
+            f'<a class="cl-dugme kucuk" target="_blank" rel="noopener" data-metin="{e(metin)}" href="https://wa.me/?text={urllib.parse.quote(metin)}">WhatsApp\'ta aç</a>'
+            '<p>Sayfanın adı ve adresiyle bir mesaj hazırlanır; göndereceğin grubu WhatsApp\'ta sen seçersin.</p></div></details>')
+
+
 def sayfa(yol, baslik, aciklama, kirinti, govde, govde_sinif="", ld_ek=(), resim=None):
     """yol: '/ingilizce/...' (sonu /). kirinti: [(ad, yol|None)] — Ana sayfa dahil. ld_ek: ek JSON-LD nesneleri; resim: og:image (site içi yol)."""
     url = SITE + yol
+    resim_alt = None
+    if not resim:
+        on = max((k for k in TEMA_RESIM if yol.startswith(k)), key=len, default=None)
+        if on: resim, resim_alt = TEMA_RESIM[on]
+    if yol.startswith(PAYLAS_ONEK) and "eh-paylas" not in govde:
+        govde += paylas_kutusu(yol, baslik.split(" — ")[0])
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": ad, **({"item": SITE + y} if y else {})}
         for i, (ad, y) in enumerate(kirinti)]}
@@ -128,7 +147,7 @@ def sayfa(yol, baslik, aciklama, kirinti, govde, govde_sinif="", ld_ek=(), resim
 <meta property="og:description" content="{e(aciklama)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}{resim or PAYLASIM_GORSELI}">
-{'' if resim else PAYLASIM_OLCU}<meta name="twitter:card" content="summary_large_image">
+{PAYLASIM_OLCU if not resim else PAYLASIM_OLCU.replace('Eray Hocam · 5–8. sınıf İngilizce', e(resim_alt)) if resim_alt else ''}<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {"".join(ld_script(x) for x in ld_ek)}
 </head>
@@ -2005,6 +2024,11 @@ def main():
     tyol = {t["kod"]: f"/ingilizce/{t['sinif']}-sinif/{slug(t['title'])}/" for t in temalar}
     assert len(set(tyol.values())) == len(tyol), "tema adresi çakışıyor"
     assert DIZIN_YOL not in tyol.values()
+    for t in temalar:   # 🖼 temanın konu/özet/kelime sayfaları kendi paylaşım görselini gösterir (yoksa genel görsel)
+        g = f"/ortak/paylasim/{t['kod']}.jpg"
+        if os.path.exists(os.path.join(KOK, g.lstrip("/"))):
+            alt = f"{t['sinif']}. Sınıf İngilizce · Tema {t['no']}: {baslik_harf(t['title'])}"
+            TEMA_RESIM[tyol[t["kod"]]] = TEMA_RESIM[kelime_yol(t)] = (g + "?v=1", alt)
     dizin, dbilgi, duyelik = dizin_hazirla(temalar, tyol)   # 📚 Dil Bilgisi Dizini
     sozluk = sozluk_hazirla()   # 📖 Sözlük: kelime listeleri sözlük sayfalarına bağlanacak
     adresler = []
