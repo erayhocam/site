@@ -281,6 +281,8 @@
         ciz(ust + '<div class="cl-izgara">' +
           '<a class="cl-kart eh-cam" style="--renk:var(--eh-bronz)" href="#/t/' + kod + '/k/hepsi"><div class="ust"><span class="ikon">🎲</span>' + rozet(ogeEnIyi(kod, 'hepsi')) + '</div>' +
           '<h2>Karışık tekrar</h2><p>Temanın bütün kelimelerinden rastgele</p></a>' +
+          (veliGor() ? '' : '<a class="cl-kart eh-cam" style="--renk:var(--eh-petrol)" href="#/t/' + kod + '/bb"><div class="ust"><span class="ikon">🧠</span></div>' +
+          '<h2>Beyin boşaltma</h2><p>2 dakikada bir gruptan aklına gelen bütün kelimeleri yaz</p></a>') +
           t.kategoriler.map(function (k) {
             return '<a class="cl-kart eh-cam" style="--renk:' + esc(t.color) + '" href="#/t/' + kod + '/k/' + k.i + '"><div class="ust"><span class="ikon">' + esc(k.icon || '📘') + '</span>' + rozet(ogeEnIyi(kod, 'k' + k.i)) + '</div>' +
               '<h2>' + esc(k.cat) + '</h2><p>' + esc(k.tr) + ' · ' + k.n + ' kelime</p></a>';
@@ -1639,6 +1641,97 @@
     });
   }
 
+  // ---------------- 🧠 beyin boşaltma (Y8, 20.12.2026) ----------------
+  // Kelime grubunun yalnız başlığı görünür; öğrenci 2 dakikada aklına gelen İngilizce kelimeleri yazar (ipucu, şık yok).
+  // Yazım kontrolü Yazarak öğren ile aynı (yzKabul; tek harf hatası yzYakin ile kabul). Hatırlanmayanlardan en çok 15'i
+  // 🧠 kelime tekrar kutusuna girer. Puan kaydedilmez: calisma_kaydet(tema, 'beyin', 'k<i>', 0, 0, 0) yalnız "yaptı" bilgisi.
+  var BB_SURE = 120;
+  var BB_STIL = '<style id="bb-css">.bb-ust{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px;font-weight:800;color:var(--eh-lacivert)}' +
+    '.bb-saat{font-size:26px;font-variant-numeric:tabular-nums}.bb-saat.az{color:#c0392b}.bb-f{display:flex;gap:8px}.bb-f input{flex:1;font-size:18px;padding:10px 12px;border-radius:12px;border:2px solid rgba(28,53,99,.2)}' +
+    '.bb-liste{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.bb-liste span{padding:6px 10px;border-radius:10px;font-weight:700;font-size:15px}' +
+    '.bb-liste .var{background:#e1f3e9;color:#1d6b40}.bb-liste .yakin{background:#fff3d6;color:#8a5a00}.bb-liste .yok{background:rgba(28,53,99,.07);color:var(--eh-soluk)}' +
+    '.bb-sonuc h3{margin:16px 0 6px;color:var(--eh-lacivert)}.bb-kelime{display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid rgba(28,53,99,.07)}' +
+    '.bb-kelime b{min-width:40%}.bb-kelime small{color:var(--eh-soluk)}.bb-kelime button{border:0;background:none;cursor:pointer;font-size:16px}</style>';
+  function bbGoster(kod, ki) {
+    if (!document.getElementById('bb-css')) document.head.insertAdjacentHTML('beforeend', BB_STIL);
+    if (ki == null || ki === '') {
+      return Promise.all([tema(kod), getir(kod + '/kelime.json')]).then(function (r) {
+        var t = r[0], v = r[1]; if (!t) return bulunamadi();
+        ciz(yol([['Sınıflar', '#/s'], [t.sinif + '. Sınıf', '#/s/' + t.sinif], ['Tema ' + t.no, '#/t/' + kod], ['Beyin boşaltma']]) +
+          '<div class="cl-baslik"><h1>🧠 Beyin boşaltma</h1><p>Bir kelime grubu seç. Ekranda yalnız grubun adı olacak; 2 dakikada aklına gelen bütün İngilizce kelimeleri yaz. ' +
+          'Şık ya da Türkçe ipucu yok: kendi kendine hatırlamak en kalıcı çalışmadır. Puan kaydedilmez.</p></div><div class="cl-izgara">' +
+          t.kategoriler.map(function (k) {
+            return '<a class="cl-kart eh-cam" style="--renk:' + esc(t.color) + '" href="#/t/' + kod + '/bb/' + k.i + '"><div class="ust"><span class="ikon">' + esc(k.icon || '📘') + '</span></div>' +
+              '<h2>' + esc(k.cat) + '</h2><p>' + esc(k.tr) + ' · ' + k.n + ' kelime</p></a>';
+          }).join('') + '</div>');
+      });
+    }
+    return kategoriVerisi(kod, ki).then(function (K) {
+      if (!K || K.oge === 'hepsi') return bulunamadi();
+      var t = K.t, liste = K.kelimeler, bulundu = {}, yazilan = [], kalan = BB_SURE, saat = null, bitti = false, bas = Date.now();
+      var ust = yol([['Sınıflar', '#/s'], [t.sinif + '. Sınıf', '#/s/' + t.sinif], ['Tema ' + t.no, '#/t/' + kod], ['Beyin boşaltma', '#/t/' + kod + '/bb'], [K.ad]]);
+      ciz(ust + '<div class="cl-baslik"><h1>' + esc(K.icon) + ' ' + esc(K.ad) + '</h1><p>' + esc(K.tr) + ' · Bu gruptan aklına gelen İngilizce kelimeleri yaz, her birinden sonra Enter.</p></div>' +
+        '<div class="cl-oyun eh-cam"><div class="bb-ust"><span id="bb-say">0 / ' + liste.length + ' kelime</span><span class="bb-saat" id="bb-saat">2:00</span></div>' +
+        '<form class="bb-f" id="bb-f" autocomplete="off"><input id="bb-i" lang="en" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Kelimeyi yaz, Enter" aria-label="Kelime">' +
+        '<button class="cl-dugme" type="submit">Ekle</button></form><div class="bb-liste" id="bb-l"></div>' +
+        '<div class="cl-dugmeler" style="justify-content:center;margin-top:14px"><button class="cl-dugme ikincil kucuk" id="bb-bitir">Bitirdim</button></div></div>');
+      var inp = document.getElementById('bb-i'); inp.focus();
+      function esle(g) {   // → {w, yakin} | null
+        var x = null;
+        liste.some(function (w) { if (yzKabul(w[0], g)) { x = { w: w }; return true; } });
+        if (!x) liste.some(function (w) { if (yzYakin(w[0], g)) { x = { w: w, yakin: true }; return true; } });
+        return x;
+      }
+      function sayac() { document.getElementById('bb-say').textContent = Object.keys(bulundu).length + ' / ' + liste.length + ' kelime'; }
+      document.getElementById('bb-f').onsubmit = function (e) {
+        e.preventDefault(); if (bitti) return;
+        var g = inp.value.trim(); inp.value = ''; inp.focus(); if (!g) return;
+        var x = esle(g), l = document.getElementById('bb-l'), sinif = 'yok', metin = esc(g);
+        if (x && bulundu[x.w[0]]) { sinif = 'var'; metin = esc(x.w[0]) + ' (zaten yazdın)'; }
+        else if (x) { bulundu[x.w[0]] = 1; sinif = x.yakin ? 'yakin' : 'var'; metin = x.yakin ? '≈ ' + esc(x.w[0]) : '✓ ' + esc(x.w[0]); bip(true); }
+        yazilan.push({ g: g, x: x });
+        l.insertAdjacentHTML('afterbegin', '<span class="' + sinif + '" lang="en">' + metin + '</span>');
+        sayac();
+      };
+      function tik() {
+        kalan = BB_SURE - Math.floor((Date.now() - bas) / 1000);
+        var e = document.getElementById('bb-saat'); if (!e) { clearInterval(saat); return; }
+        if (kalan <= 0) return bitir();
+        e.textContent = Math.floor(kalan / 60) + ':' + ('0' + kalan % 60).slice(-2); e.classList.toggle('az', kalan <= 15);
+      }
+      saat = setInterval(tik, 500);
+      document.getElementById('bb-bitir').onclick = bitir;
+      function bitir() {
+        if (bitti) return; bitti = true; clearInterval(saat);
+        var bul = liste.filter(function (w) { return bulundu[w[0]]; }), yok = liste.filter(function (w) { return !bulundu[w[0]]; });
+        var digerHavuz = {}; K.havuz.forEach(function (w) { digerHavuz[w[0]] = w; });
+        var baska = yazilan.filter(function (y) { return !y.x; }).map(function (y) {   // temanın başka grubundaki bir kelime mi?
+          var w = null; K.havuz.some(function (h) { if (yzKabul(h[0], y.g)) { w = h; return true; } }); return { g: y.g, w: w };
+        });
+        var kutuya = karistir(yok).slice(0, 15);
+        if (kutuya.length) tekrarEkle(kod, kutuya.map(function (w) { return [w[0], w[1]]; }));
+        kaydet(kod, 'beyin', K.oge, 0, 0, 0, (Date.now() - bas) / 1000);
+        var n = bul.length, top = liste.length;
+        function satir(w) { return '<div class="bb-kelime"><button type="button" data-s="' + esc(w[0]) + '" aria-label="Dinle">🔊</button><b lang="en">' + esc(ipucusuz(w[0], w[1])) + '</b><small>' + esc(ipucusuz(w[1], w[0])) + '</small></div>'; }
+        $app.querySelector('.cl-oyun').innerHTML = '<div class="cl-sonuc"><div class="yuzde">' + n + ' / ' + top + '</div><p>' +
+          (n === 0 ? 'Bu sefer aklına gelmedi; sorun değil. Aşağıdaki kelimelere bir göz at, yarın kutundan yeniden sorulacaklar.'
+            : n >= top * 0.7 ? '🎉 Harika! Bu grubun kelimelerinin çoğunu ipucusuz hatırladın.'
+            : '👍 ' + n + ' kelimeyi hiçbir ipucu olmadan hatırladın. Hatırlayamadıklarını kutuna ekledim; yarın onlarla devam.') + '</p></div>' +
+          '<div class="bb-sonuc">' +
+          (n ? '<h3>✅ Hatırladıkların (' + n + ')</h3>' + bul.map(satir).join('') : '') +
+          (yok.length ? '<h3>🔁 Hatırlayamadıkların (' + yok.length + ')</h3><p class="cl-not" style="margin:0 0 6px">' +
+            (kutuya.length < yok.length ? 'Bunlardan ' + kutuya.length + ' tanesi' : 'Hepsi') + ' 🧠 kelime tekrar kutuna eklendi; yarından itibaren sorulacak.</p>' + yok.map(satir).join('') : '') +
+          (baska.length ? '<h3>✍️ Listede olmayanlar</h3>' + baska.map(function (b) {
+            return '<div class="bb-kelime"><b lang="en">' + esc(b.g) + '</b><small>' + (b.w ? 'Temanın başka bir grubunda var 👍 (' + esc(b.w[1]) + ')' : 'Bu grupta yok; yazımına da bir bak.') + '</small></div>';
+          }).join('') : '') + '</div>' +
+          '<div class="cl-dugmeler" style="justify-content:center;margin-top:14px"><a class="cl-dugme petrol" href="#/t/' + kod + '/k/' + ki + '">📚 Bu grubu çalış</a>' +
+          '<button class="cl-dugme ikincil" id="bb-yine">🔁 Yeniden dene</button><a class="cl-dugme ikincil" href="#/t/' + kod + '/bb">Başka grup</a></div>';
+        $app.querySelectorAll('.bb-kelime button').forEach(function (b) { b.onclick = function () { soyle(b.dataset.s); }; });
+        document.getElementById('bb-yine').onclick = function () { bbGoster(kod, ki); };
+      }
+    });
+  }
+
   // ---------------- 🎲 karışık dil bilgisi (Y7, 20.12.2026) ----------------
   // Konu sayfalarındaki "Hızlı kontrol" soruları (gramer.json quick) karışık sırayla: Karışık 10 = sınıfın işlenen temalarından,
   // Zaman karıştırma = bu ve önceki sınıfların zaman konularından (geniş / şimdiki / geçmiş / gelecek, eşit dağılım).
@@ -2242,6 +2335,7 @@
     else if (h[0] === 'tekrar') is = h[1] === 'dilbilgisi' ? dbGoster() : tekrarGoster();
     else if (h[0] === 'karisik') is = karisikGoster(parseInt(h[1], 10) || benimSinif() || 0, h[2]);
     else if (h[0] === 't' && h[2] === 'ks' && h[3]) is = kagitGoster(h[1], h[3]);
+    else if (h[0] === 't' && h[2] === 'bb') is = bbGoster(h[1], h[3]);
     else if (h[0] === 't' && h[2] === 'oyun' && h[3]) is = oyunGoster(h[1], h[3]);
     else if (h[0] === 't' && h[2] === 'dinleme' && h[3] === 'cizgi') is = cizgiGoster(h[1]);
     else if (h[0] === 't' && h[2] === 'dinleme' && h[3]) is = dinlemeGoster(h[1], h[3]);
