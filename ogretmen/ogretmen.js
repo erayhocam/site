@@ -646,7 +646,7 @@
     [/^\/calisma\/#\/t\//, 'Alıştırmalar · tema'], [/^\/calisma/, 'Alıştırmalar']];
   var KAYNAK_AD = { google: '🔎 Google', bing: '🔎 Bing', yandex: '🔎 Yandex', duckduckgo: '🔎 DuckDuckGo', whatsapp: '💬 WhatsApp', instagram: '📷 Instagram',
     facebook: '👥 Facebook', youtube: '▶️ YouTube', x: '𝕏 X (Twitter)', telegram: '✈️ Telegram', eba: '🏫 EBA', dogrudan: '🔗 Doğrudan (adres yazıldı / bağlantıya tıklandı)',
-    'eski-veli-portali': '↪️ Eski veli portalı adresi', 'eski-sinav-sitesi': '↪️ Eski sınav sitesi adresi' };
+    'eski-veli-portali': '↪️ Eski veli portalı adresi', 'eski-sinav-sitesi': '↪️ Eski sınav sitesi adresi', 'kagit-qr': '📄 Kâğıttaki QR kod' };
   var OYUN_AD = { box: 'Kutu Patlatma', penalty: 'Penaltı Ligi', boss: 'Patron Savaşı', train: 'Cümle Treni', piece: 'Eksik Parça', detective: 'Hata Avcısı' };
   function sayfaAdi(yol) {
     var m = /\/oyun\/([a-z]+)$/.exec(yol); if (m) return '🎮 ' + (OYUN_AD[m[1]] || m[1]);

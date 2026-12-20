@@ -28,11 +28,14 @@ sitemap.xml de buradan yeniden yazılır (SABIT listesi + üretilen sayfalar).
 """
 import collections, datetime, html, json, os, re, shutil, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from qr_kod import qr_blok   # 📱 basılı kâğıtlara QR (Y13, 20.12.2026)
+
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERI = os.path.join(KOK, "calisma", "veri")
 CIKTI = os.path.join(KOK, "ingilizce")
 KCIKTI = os.path.join(KOK, "kelimeler")   # pdf/ alt klasörü silinmez (kelime_pdf.py'nin çıktısı)
-KELIME_PDF_SURUM = "2"   # kelime sayfasının yazdırma düzeni (seo_ek/ingilizce.css @media print) değişince artır → bütün kelime PDF'leri yeniden üretilir
+KELIME_PDF_SURUM = "3"   # kelime sayfasının yazdırma düzeni (seo_ek/ingilizce.css @media print) değişince artır → bütün kelime PDF'leri yeniden üretilir
 EK = os.path.join(KOK, "araclar", "seo_ek")
 VCIKTI = os.path.join(KOK, "videolar")   # 🎬 Video Dersler: sayfalar her seferinde yeniden kurulur, resim/ (küçük resimler) korunur
 VIDEO_VERI = os.path.join(KOK, "araclar", "videolar.json")   # "Ders Videolari" projesindeki araclar/site_veri.py üretir (resimlerle birlikte)
@@ -47,7 +50,7 @@ SITE = "https://erayhocam.com"
 PAYLASIM_GORSELI = "/ortak/paylasim.jpg?v=1"
 PAYLASIM_OLCU = ('<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                  '<meta property="og:image:alt" content="Eray Hocam · 5–8. sınıf İngilizce">\n')
-SURUM = "20"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
+SURUM = "26"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
 ARAMA_SURUM = "6"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()
@@ -1250,6 +1253,7 @@ def ozet_govde(t, K, G, kyollar, onceki, sonraki):
     p = ['<div class="ig-bas eh-cam oz-bas">'
          f'<span class="gr-kucuk">{sinif}. Sınıf İngilizce · {no}. Tema · Konu özeti</span>'
          '<span class="oz-rozet">erayhocam.com</span>'
+         +
          f'<h1>{e(ad)} Konu Özeti <small>({e(t["titleTr"])})</small></h1>'
          '<p class="oz-tanit">Temanın dil bilgisi konuları, önemli kelimeleri, sık yapılan hatalar ve 4 soruluk mini test tek sayfada. '
          'Sınavdan önce tekrar etmek için yazdır ya da PDF olarak kaydet.</p>'
@@ -1290,7 +1294,9 @@ def ozet_govde(t, K, G, kyollar, onceki, sonraki):
              + "".join(f'<li><span lang="en">{md(q)}</span><span class="oz-sec">'
                        + "".join(f'<span><b>{harf[j]})</b> <span lang="en">{md(o)}</span></span>' for j, o in enumerate(ops)) + "</span></li>"
                        for q, ops, _ in S)
-             + '</ol><p class="oz-cevap" aria-label="Cevaplar">Cevaplar: ' + " · ".join(f"{n}-{harf[y]}" for n, (_, _, y) in enumerate(S, 1)) + "</p></section>")
+             + '</ol><p class="oz-cevap" aria-label="Cevaplar">Cevaplar: ' + " · ".join(f"{n}-{harf[y]}" for n, (_, _, y) in enumerate(S, 1)) + "</p>"
+             # 📱 QR (Y13): başlık büyüyünce sıkışık özetler 2. sayfaya taşıyordu; Mini test kutusunun altı çoğu temada boş
+             + qr_blok(ozet_yol(t)[:-len("ozet/")], "konu anlatımı, video ve alıştırmalar", "eh-qr oz-qr") + "</section>")
     p.append("</div></div>")
     p.append('<div class="gr-gezin">'
              + (dugme(onceki[1], f"← {onceki[0]['no']}. tema özeti", "ikincil") if onceki else "<span></span>")
@@ -1308,6 +1314,7 @@ def kelime_govde(t, K, onceki, sonraki, konu_yol):
     p.append('<div class="ig-bas eh-cam kl-bas">'
              f'<span class="gr-kucuk">{sinif}. Sınıf İngilizce · {no}. Tema</span>'
              '<span class="kl-rozet">erayhocam.com</span>'
+             + qr_blok(kelime_yol(t), "okunuşları dinle, kelime oyunları") +
              f'<h1>{e(ad)} Kelimeleri <small>({e(t["titleTr"])})</small></h1>'
              f'<p class="kl-ozet">{kelime_say} kelime ve kalıp, Türkçe anlamlarıyla; konularına göre {len(K)} grup. 🔊 düğmesine basarak okunuşunu dinleyebilirsin.</p>'
              '<div class="cl-dugmeler">'

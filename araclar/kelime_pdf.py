@@ -3,7 +3,7 @@
   python -I araclar/kelime_pdf.py            değişen / eksik listeleri üretir (kelimeler/pdf/liste.json'daki özete bakar)
   python -I araclar/kelime_pdf.py --hepsi    hepsini yeniden üretir
 
-ÖNCE python -I araclar/seo_sayfalar.py (sayfalar ve PDF bağlantılarındaki ?v= özeti oradan gelir).
+ÖNCE python -I araclar/seo_sayfalar.py (kelime sayfalarını o üretir).
 PDF, sayfanın kendi yazdırma düzeniyle basılır (araclar/seo_ek/ingilizce.css → @media print, @page kelime):
 kâğıt tasarrufu için iki sütun, küçük yazı, yalnız liste; her sayfanın altında "erayhocam.com · sayfa no".
 Öğrencinin 🖨 Yazdır düğmesi de aynı düzeni kullanır. Düzen değişince seo_sayfalar.py'deki KELIME_PDF_SURUM'u artır.
@@ -55,7 +55,8 @@ def main():
         ad, o = SEO.kelime_pdf_ad(t), SEO.kelime_ozet(t, K)
         gecerli.add(ad)
         sayfa = os.path.join(KOK, *SEO.kelime_yol(t).strip("/").split("/"), "index.html")
-        if not os.path.exists(sayfa) or f"?v={o}" not in open(sayfa, encoding="utf-8").read():
+        # 17.12'de PDF bağlantılarındaki ?v= kaldırıldı; artık yalnız sayfanın var olduğu ve bu temanın PDF'ine bağlandığı denetlenir
+        if not os.path.exists(sayfa) or f"/kelimeler/pdf/{ad}.pdf" not in open(sayfa, encoding="utf-8").read():
             sys.exit(f"{SEO.kelime_yol(t)} sayfası eski ya da yok: önce python -I araclar/seo_sayfalar.py")
         hedef = os.path.join(CIKTI, ad + ".pdf")
         if not hepsi and liste.get(ad) == o and os.path.exists(hedef):

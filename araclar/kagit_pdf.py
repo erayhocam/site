@@ -17,13 +17,16 @@ Ekrana özgü yönerge ("Drag the correct word…") kâğıda uygun yazılır. K
 import hashlib, http.server, json, os, shutil, socketserver, subprocess, sys, threading
 from concurrent.futures import ThreadPoolExecutor
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from qr_kod import qr_blok
+
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERI = os.path.join(KOK, "calisma", "veri")
 CIKTI = os.path.join(KOK, "calisma", "pdf")
 GECICI = os.path.join(KOK, "_pdf_gecici")
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 PROFIL = r"D:\DevCache\chrome-kagit-pdf"   # C dolmasın
-SURUM = "6"   # yazdırma düzeni değişince artır (hepsi yeniden üretilir)
+SURUM = "16"   # yazdırma düzeni değişince artır (hepsi yeniden üretilir)
 ANAHTAR = '<div class="wpage"><div class="key">'
 YAZI = [("Drag the correct word under each picture.", "Write the correct word under each picture.")]
 # Worksheet 5–8 (yeni tarz, "Focus: New style"): ekrana özgü yönergeler kâğıda uygun yazılır; motordaki gibi border-box
@@ -45,7 +48,21 @@ html, body { margin: 0; padding: 0; background: #fff; }
 @page { @bottom-center { content: "erayhocam.com  ·  Eray Hocam İngilizce çalışma kâğıtları  ·  " counter(page) " / " counter(pages);
   font: 600 8.5pt Arial, sans-serif; color: #6b7a90; vertical-align: middle; } }
 """
-ROZET = ('</div></div><div class="wname">', '</div><span class="eh-bas">erayhocam.com</span></div><div class="wname">')
+ROZET = '</div></div><div class="wname">'
+# 📱 QR kod (20.12.2026, Y13): rozetin yerinde, kâğıdın ekrandaki hâline götürür (araclar/qr_kod.py)
+QR_CSS = """
+.ws .whead { position: relative; padding-right: 39mm; }   /* QR akışın dışında: başlık yüksekliği değişmesin, kâğıt bir sayfa taşmasın */
+.ws .whead .eh-qr { position: absolute; right: 3mm; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 6px; }
+.ws .renkli .whead { padding-right: calc(39mm + 14px); }
+.ws .wpage:not(.renkli) .whead .eh-qr { top: auto; bottom: 0; transform: none; }
+.ws .wpage:not(.renkli) .whead { min-height: 48px; }   /* düz başlıkta 16 mm QR sığsın: başlık 2px uzar (4px uzayınca 2 kâğıt bir sayfa taştı); 657 PDF sayfa sayısı denetlendi */
+.ws .whead .eh-qr-y { display: flex; flex-direction: column; text-align: right; width: 18mm; font: 600 8px/1.25 Arial, sans-serif; color: var(--acc); }
+.ws .whead .eh-qr-y b { font-size: 9px; font-weight: 800; }
+.ws .whead .eh-qr-y i { font-style: normal; font-weight: 800; }
+.ws .renkli .whead .eh-qr-y { color: #fff; }
+.ws .whead .eh-qr-k { background: #fff; border-radius: 6px; padding: 1.5px; line-height: 0; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+.ws .whead .eh-qr-k svg { display: block; width: 16mm; height: 16mm; }   /* 16 mm: bulanık fotokopide de okunur (14 mm okunmadı) */
+"""
 
 
 def resim_veri(yol):
@@ -86,7 +103,7 @@ def beklenen_resim(W):
     return len(set(re.findall(r'<img[^>]*src="([^"]+)"', html)))
 
 
-def sayfa(W):
+def sayfa(W, ad):
     html = W["html"]
     i = html.find(ANAHTAR)
     if i > 0:
@@ -98,10 +115,11 @@ def sayfa(W):
         import re
         for a, b in YENI_YAZI:
             html = re.sub(a, b, html)
-    html = html.replace(*ROZET, 1)
+    html = html.replace(ROZET, '</div>' + qr_blok(f"/calisma/#/t/{ad.split('/')[0]}/ks/{ad.split('/')[1]}",
+                        "ekranda çöz, cevapları gör") + '</div><div class="wname">', 1)
     html = resim_gom(html)
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>' + W.get("baslik", "") + "</title>"
-            '<link rel="stylesheet" href="/calisma/fonts/fonts.css"><style>' + W["css"] + EK_CSS + (YENI_CSS if yeni else "") + "</style></head>"
+            '<link rel="stylesheet" href="/calisma/fonts/fonts.css"><style>' + W["css"] + EK_CSS + QR_CSS + (YENI_CSS if yeni else "") + "</style></head>"
             '<body><div class="ws">' + html + "</div></body></html>")
 
 
@@ -224,7 +242,7 @@ def main():
     def uret(is_):
         ad, W, o, hedef = is_
         gecici = ad.replace("/", "_") + ".html"
-        open(os.path.join(GECICI, gecici), "w", encoding="utf-8").write(sayfa(W))
+        open(os.path.join(GECICI, gecici), "w", encoding="utf-8").write(sayfa(W, ad))
         os.makedirs(os.path.dirname(hedef), exist_ok=True)
         p = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-first-run", "--no-pdf-header-footer", "--hide-scrollbars",
                             f"--user-data-dir={PROFIL}-{threading.get_ident()}", "--virtual-time-budget=4000",

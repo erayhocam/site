@@ -1,5 +1,5 @@
 /* erayhocam.com — görünmeyen ziyaretçi sayacı. Çerez yok, kişi tanınmaz; sunucu yalnız günlük değişen bir özet tutar.
-   Kaydedilen: sayfa (yol), nereden gelindiği (Google, WhatsApp…), cihaz türü. Öğretmen sayfasına giriş yapılan cihaz sayılmaz. */
+   Kaydedilen: sayfa (yol), nereden gelindiği (Google, WhatsApp, kâğıttaki QR…), cihaz türü. Öğretmen sayfasına giriş yapılan cihaz sayılmaz. */
 (function () {
   try { if (localStorage.getItem('eh-sayma') === '1' || navigator.webdriver) return; } catch (e) {}
   var API = '/veli/rest/v1/rpc/ziyaret_kaydet';
@@ -8,7 +8,11 @@
     [/whatsapp|wa\.me$/, 'whatsapp'], [/instagram\.com$/, 'instagram'], [/facebook\.com$|fb\.me$|fb\.com$/, 'facebook'],
     [/youtube\.com$|youtu\.be$/, 'youtube'], [/^t\.co$|twitter\.com$|(^|\.)x\.com$/, 'x'], [/telegram|^t\.me$/, 'telegram'],
     [/eba\.gov\.tr$/, 'eba'], [/vercel\.app$/, 'eski-veli-portali'], [/github\.io$/, 'eski-sinav-sitesi']];
+  // 📱 basılı kâğıttaki QR (araclar/qr_kod.py, 20.12.2026): adres ?k=qr ile gelir; sayıldıktan sonra etiket adresten silinir (paylaşılınca yayılmasın)
+  var qr = /[?&]k=qr(&|$)/.test(location.search);
+  if (qr) try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])k=qr(&|$)/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {}
   function kaynak() {
+    if (qr) return 'kagit-qr';
     var r = document.referrer; if (!r) return 'dogrudan';
     var h; try { h = new URL(r).hostname.replace(/^www\./, ''); } catch (e) { return 'diger'; }
     if (/(^|\.)erayhocam\.com$/.test(h)) return 'ic';
