@@ -11,12 +11,20 @@
   // 📱 basılı kâğıttaki QR (araclar/qr_kod.py, 20.12.2026): adres ?k=qr ile gelir; sayıldıktan sonra etiket adresten silinir (paylaşılınca yayılmasın)
   var qr = /[?&]k=qr(&|$)/.test(location.search);
   if (qr) try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])k=qr(&|$)/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {}
+  // Meta uygulamalarının içindeki tarayıcı kendini tanıtır (21.12.2026): Instagram'ın tıklamaları da çoğu zaman
+  // l./lm.facebook.com geçidinden gelir ya da hiç geliş adresi taşımaz; uygulama adı asıl kaynağı söyler.
+  var UA = navigator.userAgent || '';
+  var META = /Instagram/.test(UA) ? 'instagram' : /FBAN|FBAV|FB_IAB|FBIOS/.test(UA) ? 'facebook' : '';
   function kaynak() {
     if (qr) return 'kagit-qr';
-    var r = document.referrer; if (!r) return 'dogrudan';
+    var r = document.referrer; if (!r) return META || 'dogrudan';
     var h; try { h = new URL(r).hostname.replace(/^www\./, ''); } catch (e) { return 'diger'; }
     if (/(^|\.)erayhocam\.com$/.test(h)) return 'ic';
-    for (var i = 0; i < KAYNAK.length; i++) if (KAYNAK[i][0].test(h)) return KAYNAK[i][1];
+    for (var i = 0; i < KAYNAK.length; i++) if (KAYNAK[i][0].test(h)) {
+      if (KAYNAK[i][1] !== 'facebook') return KAYNAK[i][1];
+      if (META) return META;                                       // uygulama belli: Instagram ya da Facebook
+      return /^lm?\.facebook\.com$/.test(h) ? 'facebook-gecit' : 'facebook';   // uygulama belli değil
+    }
     return 'diger:' + h;
   }
   function cihaz() {
