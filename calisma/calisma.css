@@ -438,3 +438,12 @@ a.ck-devam:hover, a.ck-devam:focus-visible { transform: translateY(-2px); box-sh
 /* ✓ / ✗ simgesi (20.12.2026): doğru ve yanlış yalnız renkle anlatılmasın (renk körlüğü) */
 .cl-secenek.dogru::after, .dk-secenek.dogru::after { content: " ✓"; font-weight: 800; }
 .cl-secenek.yanlis::after, .dk-secenek.yanlis::after { content: " ✗"; font-weight: 800; }
+/* 📖 Çizgi roman (20.12.2026 pilot) */
+.cz-dugmeler { justify-content: center; }
+.cz-sayfa { margin: 18px 0 8px; scroll-margin-top: 90px; }
+.cz-sayfa img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto 10px; border-radius: 14px; box-shadow: 0 4px 18px rgba(28,53,99,.16); background: #f4f1ea; }
+.cz-sayfa .dk-metin { max-width: 560px; margin: 0 auto; }
+.cz .dk-satir span { display: none; }
+.cz.tr .dk-satir span { display: block; }
+.dk-satir.calan { background: var(--eh-petrol-acik); box-shadow: inset 4px 0 0 var(--eh-petrol); }
+.cz-not { text-align: center; font-size: 12.5px; color: var(--eh-soluk); margin: 14px 0 0; }

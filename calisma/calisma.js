@@ -1755,7 +1755,7 @@
     dkSes.src = sesYolu(kod, ad); dkSes.playbackRate = dkYavas ? 0.75 : 1; dkSes.onended = bitince || null;
     var p = dkSes.play(); if (p && p.catch) p.catch(function () {});
   }
-  function dkDur() { if (dkSes) try { dkSes.pause(); dkSes.onended = null; } catch (e) {} }
+  function dkDur() { if (dkSes) try { dkSes.onplay = dkSes.onpause = null; dkSes.pause(); dkSes.onended = null; } catch (e) {} }   // onplay/onpause: çizgi roman bağlar
   var DK_ETK = { d1: 'Dinle, kutudan seç', d2: 'Dinle, eksik kelimeyi yaz', d3: 'Dinle, doğru cevabı seç' };
   var DK_SIMGE = { kutu: '🧩', yaz: '✍️', secim: '✅' };
   var KN_BOL = [['a', '🙋', 'Kendini anlat', 'Soruyu dinle, kendi cevabını söyle'], ['b', '🖼️', 'Resme bak, söyle', 'Resimle ilgili soruları cevapla'],
@@ -1763,12 +1763,80 @@
   function dkVeri(kod, ad) { return Promise.all([tema(kod), getir(kod + '/' + ad + '.json')]); }
 
   function dinlemeListesi(kod, ust) {
-    return getir(kod + '/dinleme.json').then(function (D) {
+    return Promise.all([getir(kod + '/dinleme.json'), getir('cizgi_temalar.json').catch(function () { return []; })]).then(function (r) {
+      var D = r[0], cz = (r[1] || []).indexOf(kod) >= 0;
       ciz(ust + '<p class="cl-not" style="margin:14px 4px 0">Kaydı istediğin kadar dinleyebilirsin; 🐢 düğmesiyle yavaşlatabilirsin. Cevaplarını kontrol edince konuşmanın metni Türkçesiyle açılır.</p>' +
         '<div class="cl-izgara">' + D.map(function (d, i) {
           return '<a class="cl-kart eh-cam" style="--renk:var(--eh-petrol)" href="#/t/' + kod + '/dinleme/' + d.id + '"><div class="ust"><span class="ikon">' + (DK_SIMGE[d.tur] || '🎧') + '</span>' + rozet(enIyi(kod, 'dinleme', d.id)) + '</div>' +
             '<h2>' + (i + 1) + '. ' + esc(d.ad) + '</h2><p>' + esc(DK_ETK[d.id] || '') + '</p></a>';
-        }).join('') + '</div>');
+        }).join('') +
+        (cz ? '<a class="cl-kart eh-cam" style="--renk:var(--eh-bronz)" href="#/t/' + kod + '/dinleme/cizgi"><div class="ust"><span class="ikon">📖</span><span class="cl-rozet">Yeni</span></div>' +
+          '<h2>Çizgi roman: ' + esc(D[0].ad) + '</h2><p>1. dinlemenin konuşmasını resimli oku, balonları dinle</p></a>' : '') + '</div>');
+    });
+  }
+
+  // ---------------- 📖 Çizgi roman (20.12.2026 pilot; resimler Gemini Notebook, metin ve ses dinleme d1'in kendisi) ----------------
+  // araclar/cizgi/cizgi_aktar.py üretir: calisma/veri/<kod>/cizgi.json + cizgi/<n>.webp, liste cizgi_temalar.json.
+  // Her sayfanın altında o sayfadaki replikler: dokununca yalnız o replik çalar; "Hepsini dinle" baştan sona okur, sırası gelen sayfaya kaydırır.
+  function cizgiGoster(kod) {
+    return Promise.all([tema(kod), getir(kod + '/cizgi.json'), getir(kod + '/dinleme.json')]).then(function (r) {
+      var t = r[0], C = r[1], d = (r[2] || []).filter(function (x) { return x.id === C.kaynak; })[0];
+      if (!t || !C || !d) return bulunamadi();
+      var L = d.metin, Z = L.map(function (s) { return s.z || 0; }), tr = oku('eh-cz-tr', false), N = C.sayfalar.length;
+      ciz(yol([['Tema ' + t.no, '#/t/' + kod], ['Dinleme', '#/t/' + kod + '/dinleme'], ['Çizgi roman']]) +
+        '<div class="cl-oyun dk cz eh-cam' + (tr ? ' tr' : '') + '"><h1 class="dk-baslik">📖 ' + esc(d.ad) + '</h1>' +
+        '<p class="dk-yon">Read and listen.<br><span>Resimlere bak, konuşmayı dinle. Bir cümleye dokunursan yalnız o cümle okunur. Önce 1. dinlemeyi çözersen daha iyi olur, çünkü cevaplar burada yazıyor.</span></p>' +
+        '<div class="dk-oynat cz-dugmeler"><button class="cl-dugme" id="cz-hep">▶ Hepsini dinle</button>' +
+        '<button class="cl-dugme ikincil kucuk" id="dk-y" aria-pressed="' + dkYavas + '">🐢 Yavaş: ' + (dkYavas ? 'açık' : 'kapalı') + '</button>' +
+        '<button class="cl-dugme ikincil kucuk" id="cz-tr" aria-pressed="' + tr + '">Türkçesi: ' + (tr ? 'açık' : 'kapalı') + '</button></div>' +
+        C.sayfalar.map(function (p, n) {
+          return '<section class="cz-sayfa" data-n="' + n + '"><img src="' + VERI + kod + '/cizgi/' + p.r + '?v=' + VERI_SURUM + '" width="' + p.w + '" height="' + p.h + '"' +
+            (n ? ' loading="lazy"' : '') + ' alt="Çizgi roman, sayfa ' + (n + 1) + ' / ' + N + '">' +
+            '<div class="dk-metin">' + p.s.map(function (i) {
+              var s = L[i]; return s ? '<button type="button" class="dk-satir" data-i="' + i + '"><b>' + esc(s.k) + ':</b> ' + esc(s.t) + '<span>' + esc(s.tr) + '</span></button>' : '';
+            }).join('') + '</div></section>';
+        }).join('') +
+        '<p class="cz-not">Resimler yapay zekâ ile (Gemini Notebook) çizildi; konuşma ve ses bu temanın 1. dinlemesiyle aynıdır.</p>' +
+        '<div class="cl-dugmeler" style="justify-content:center"><a class="cl-dugme" href="#/t/' + kod + '/dinleme/' + d.id + '">🧩 1. dinlemeyi çöz</a><a class="cl-dugme ikincil" href="#/t/' + kod + '/dinleme">Dinlemeye dön</a></div></div>');
+      dkDur();
+      if (!dkSes) dkSes = new Audio();
+      var A = dkSes, bitis = Infinity, hep = false, simdi = -1, sonSayfa = -1, dongu = 0, H = document.getElementById('cz-hep');
+      A.src = sesYolu(kod, d.ses); A.onended = function () { durdu(); isaretle(-1); };
+      function sayfaNo(i) { var e = $app.querySelector('.dk-satir[data-i="' + i + '"]'); return e ? +e.closest('.cz-sayfa').dataset.n : -1; }
+      function isaretle(i) {
+        if (i === simdi) return; simdi = i;
+        $app.querySelectorAll('.dk-satir.calan').forEach(function (e) { e.classList.remove('calan'); });
+        var e = i >= 0 && $app.querySelector('.dk-satir[data-i="' + i + '"]'); if (e) e.classList.add('calan');
+        var n = i >= 0 ? sayfaNo(i) : -1;
+        if (hep && n >= 0 && n !== sonSayfa) { sonSayfa = n; var s = $app.querySelector('.cz-sayfa[data-n="' + n + '"]'); if (s && s.scrollIntoView) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      }
+      function izle() {   // timeupdate 250 ms'de bir gelir; tek cümlede sonraki cümlenin başı duyulmasın diye kare kare izlenir
+        cancelAnimationFrame(dongu);
+        (function adim() {
+          if (!$app.contains(H) || A.paused) return;
+          var tt = A.currentTime, i = 0; while (i + 1 < Z.length && Z[i + 1] <= tt + 0.05) i++;
+          if (tt >= bitis) { A.pause(); return; }
+          isaretle(i); dongu = requestAnimationFrame(adim);
+        })();
+      }
+      function durdu() { cancelAnimationFrame(dongu); H.textContent = '▶ Hepsini dinle'; if (!hep) isaretle(-1); }
+      function cal(i, hepsi) {
+        hep = hepsi; sonSayfa = hepsi ? sayfaNo(i) : -1; bitis = hepsi || i + 1 >= Z.length ? Infinity : Z[i + 1] - 0.08;
+        try { A.currentTime = Math.max(0, Z[i] - 0.1); } catch (e) {}
+        A.playbackRate = dkYavas ? 0.75 : 1; var p = A.play(); if (p && p.catch) p.catch(function () {});
+      }
+      A.onplay = function () { A.playbackRate = dkYavas ? 0.75 : 1; if (hep) H.textContent = '⏸ Durdur'; izle(); };
+      A.onpause = durdu;
+      H.onclick = function () { if (!A.paused && hep) { A.pause(); return; } cal(hep && simdi > 0 && simdi < Z.length - 1 ? simdi : 0, true); };
+      $app.querySelectorAll('.cz .dk-satir').forEach(function (b) { b.onclick = function () { cal(+b.dataset.i, false); }; });
+      document.getElementById('dk-y').onclick = function () {
+        dkYavas = !dkYavas; yaz('eh-dk-yavas', dkYavas); A.playbackRate = dkYavas ? 0.75 : 1;
+        this.textContent = '🐢 Yavaş: ' + (dkYavas ? 'açık' : 'kapalı'); this.setAttribute('aria-pressed', dkYavas);
+      };
+      document.getElementById('cz-tr').onclick = function () {
+        tr = !tr; yaz('eh-cz-tr', tr); $app.querySelector('.cz').classList.toggle('tr', tr);
+        this.textContent = 'Türkçesi: ' + (tr ? 'açık' : 'kapalı'); this.setAttribute('aria-pressed', tr);
+      };
     });
   }
 
@@ -2051,6 +2119,7 @@
     else if (h[0] === 'tekrar') is = h[1] === 'dilbilgisi' ? dbGoster() : tekrarGoster();
     else if (h[0] === 't' && h[2] === 'ks' && h[3]) is = kagitGoster(h[1], h[3]);
     else if (h[0] === 't' && h[2] === 'oyun' && h[3]) is = oyunGoster(h[1], h[3]);
+    else if (h[0] === 't' && h[2] === 'dinleme' && h[3] === 'cizgi') is = cizgiGoster(h[1]);
     else if (h[0] === 't' && h[2] === 'dinleme' && h[3]) is = dinlemeGoster(h[1], h[3]);
     else if (h[0] === 't' && h[2] === 'konusma' && h[3]) is = konusmaGoster(h[1], h[3]);
     else if (h[0] === 't' && h[2] === 'k' && h[3] != null && h[4]) {
