@@ -248,7 +248,7 @@
     return temalar().then(function (T) {
       var l = T.filter(function (x) { return x.sinif === s; }).sort(function (a, b) { return a.no - b.no; });
       ciz(yol([['Sınıflar', '#/s'], [s + '. Sınıf']]) +
-        '<div class="cl-baslik"><h1>' + s + '. Sınıf temaları</h1><p>Çalışmak istediğin temayı seç.</p></div>' +
+        '<div class="cl-baslik"><h1>' + s + '. Sınıf temaları</h1><p>Çalışmak istediğin temayı seç.</p></div>' + krGiris(s) +
         '<div class="cl-izgara cl-iki-sabit">' + l.map(function (t) {
           var bitti = t.kategoriler.filter(function (k) { return ogeEnIyi(t.kod, 'k' + k.i) != null; }).length +
                       t.kagitlar.filter(function (k) { return enIyi(t.kod, 'kagit', k.id) != null; }).length;
@@ -1639,6 +1639,128 @@
     });
   }
 
+  // ---------------- 🎲 karışık dil bilgisi (Y7, 20.12.2026) ----------------
+  // Konu sayfalarındaki "Hızlı kontrol" soruları (gramer.json quick) karışık sırayla: Karışık 10 = sınıfın işlenen temalarından,
+  // Zaman karıştırma = bu ve önceki sınıfların zaman konularından (geniş / şimdiki / geçmiş / gelecek, eşit dağılım).
+  // Sonuç: her tema için calisma_kaydet(tema, 'karisik', 'k10' | 'zaman'); son sonuçlar bu cihazda (eh-cl-karisik, İlerlemem'de ayrı).
+  // Yanlış yapılan soru 📝 dil bilgisi tekrar kutusuna girer (Y6).
+  var KR_ISLENEN = { 5: 4, 6: 4, 7: 5, 8: 5 };   // 1. dönemde işlenen tema sayısı; 2. dönem başından (8 Şubat 2027) bütün temalar
+  function krIslenen(s) { return gunStr(0) >= '2027-02-08' ? 99 : KR_ISLENEN[s] || 99; }
+  var KR_ZAMAN = [['genis', 'Geniş zaman', /Geniş Zaman|Simple Present|Rutin|Alışkanlık/], ['simdiki', 'Şimdiki zaman', /Şimdiki Zaman|Present Continuous|Bu Aralar/],
+    ['gecmis', 'Geçmiş zaman', /Geçmiş Zaman|was \/ were|Biyografi Dili|Simple Past|did/], ['gelecek', 'Gelecek (will / going to)', /going to|will/]];
+  var KR_STIL = '<style id="kr-css">.kr-serit{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:14px 0 4px}' +
+    '.kr-serit a{display:flex;gap:12px;align-items:center;padding:14px 16px;text-decoration:none;color:var(--eh-lacivert);border-left:5px solid var(--eh-petrol)}' +
+    '.kr-serit a span.i{font-size:28px}.kr-serit b{display:block;font-size:16.5px}.kr-serit small{color:var(--eh-soluk);font-weight:600}' +
+    '.kr-uyari{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#fff6e0;color:#7a5410;font-weight:600;font-size:14px}' +
+    '.kr-gecmis{display:flex;flex-wrap:wrap;gap:8px}.kr-gecmis span{padding:6px 10px;border-radius:10px;background:rgba(28,53,99,.06);font-size:13px;font-weight:700}</style>';
+  function krStil() { if (!document.getElementById('kr-css')) document.head.insertAdjacentHTML('beforeend', KR_STIL); }
+  function krGiris(s) {
+    if (veliGor()) return '';
+    krStil();
+    return '<div class="kr-serit"><a class="eh-cam" href="#/karisik/' + s + '"><span class="i">🎲</span><span><b>Karışık 10 · dil bilgisi</b><small>Temalardan karışık 10 soru: önce hangi yapı gerektiğine karar ver</small></span></a>' +
+      '<a class="eh-cam" href="#/karisik/' + s + '/zaman"><span class="i">⏳</span><span><b>Zaman karıştırma</b><small>Geniş, şimdiki, geçmiş, gelecek: hangi zaman gerekiyor?</small></span></a></div>';
+  }
+  function krSiraSorusu(q) {
+    var k = q.ops.map(function (o) { return String(o).toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean).sort().join(' '); });
+    return k.every(function (x) { return x === k[0]; });
+  }
+  function krGecmis() { return oku('eh-cl-karisik', []); }
+  function dbEkle(tema, soru) {   // 📝 dil bilgisi tekrar kutusuna (Y6; konu sayfasındaki ingilizce.js ile aynı kayıt)
+    if (!oturum || veliGor()) return;
+    if (oturum.tur === 'misafir') { var m = oku('eh-cl-gtekrar', {}); m[tema + '|' + soru] = { tema: tema, soru: soru, kutu: 1, sonraki: gunStr(1) }; yaz('eh-cl-gtekrar', m); return; }
+    rpc('dilbilgisi_tekrar_ekle', { p_token: oturum.token, p_tema: tema, p_soru: soru }).catch(function () {});
+  }
+  function karisikGoster(s, mod) {
+    krStil();
+    var zaman = mod === 'zaman', ad = zaman ? 'Zaman karıştırma' : 'Karışık 10';
+    if (!(s >= 5 && s <= 8)) {
+      ciz(yol([['Sınıflar', '#/s'], [ad]]) + '<div class="cl-baslik"><h1>' + (zaman ? '⏳ ' : '🎲 ') + ad + '</h1><p>Sınıfını seç.</p></div><div class="cl-dugmeler">' +
+        [5, 6, 7, 8].map(function (n) { return '<a class="cl-dugme ikincil" href="#/karisik/' + n + (zaman ? '/zaman' : '') + '">' + n + '. Sınıf</a>'; }).join('') + '</div>');
+      return Promise.resolve();
+    }
+    var ust = yol([['Sınıflar', '#/s'], [s + '. Sınıf', '#/s/' + s], [ad]]) + '<div class="cl-baslik"><h1>' + (zaman ? '⏳ ' : '🎲 ') + ad + '</h1><p>' +
+      (zaman ? 'Bu ve önceki sınıfların zaman konularından karışık 10 soru. Her soruda önce hangi zamanın gerektiğine karar ver.'
+        : s + '. sınıfta şimdiye kadar işlenen temaların dil bilgisi sorularından karışık 10 soru. Hangi konudan geldiği soruda yazmaz; yapıyı sen bulursun.') + '</p></div>';
+    return Promise.all([temalar(), yollar()]).then(function (R) {
+      var T = R[0], Y = R[1] || {}, sinir = krIslenen(s);
+      var secili = T.filter(function (t) { return zaman ? (t.sinif < s || t.sinif === s && t.no <= sinir) : t.sinif === s && t.no <= sinir; });
+      return Promise.all(secili.map(function (t) { return getir(t.kod + '/gramer.json').catch(function () { return null; }); })).then(function (G) {
+        var gruplar = {};   // tema (karışık 10) ya da zaman türü → sorular
+        secili.forEach(function (t, ti) {
+          ((G[ti] && G[ti].topics) || []).forEach(function (tp, i) {
+            var kat = null;
+            if (zaman) { if (/Edilgen/.test(tp.tr)) return; KR_ZAMAN.some(function (z) { if (z[2].test(tp.tr)) { kat = z[0]; return true; } }); if (!kat) return; }
+            else kat = t.kod;
+            (tp.quick || []).forEach(function (q) {
+              if (!q || !q.ops || q.a == null) return;
+              if (zaman && krSiraSorusu(q)) return;   // "often watches / watches often": zaman değil kelime sırası
+              (gruplar[kat] = gruplar[kat] || []).push({ tema: t.kod, q: q, konu: tp.tr, yol: (Y[t.kod] && Y[t.kod].g && Y[t.kod].g[i]) || '', tno: t.no, tsinif: t.sinif });
+            });
+          });
+        });
+        var anahtar = Object.keys(gruplar).filter(function (k) { return gruplar[k].length >= (zaman ? 3 : 1); });
+        anahtar.forEach(function (k) { gruplar[k] = karistir(gruplar[k]); });
+        var sorular = [], gor = {};
+        for (var tur = 0; sorular.length < 10 && tur < 40; tur++) {   // gruplara eşit dağıt
+          karistir(anahtar).forEach(function (k) { var x = gruplar[k][tur]; if (x && sorular.length < 10 && !gor[x.q.q]) { gor[x.q.q] = 1; sorular.push(x); } });
+        }
+        sorular = karistir(sorular);
+        if (sorular.length < 4) { ciz(ust + '<div class="cl-panel eh-cam">Bu sınıf için yeterli soru bulunamadı.</div>'); return; }
+        var i = 0, dogru = 0, sonuc = [], bas = Date.now();
+        function soru() {
+          if (i >= sorular.length) return bitir();
+          var o = sorular[i], sira = karistir(o.q.ops.map(function (_, j) { return j; }));
+          $app.querySelector('.cl-oyun').innerHTML = ilerlemeCubugu(i, sorular.length, dogru) +
+            '<div class="cl-soru"><div class="yonerge">' + (o.q.q.indexOf('__') >= 0 ? 'Boşluğa uyan seçeneği bul' : 'Doğru seçeneği bul') + '</div>' +
+            '<div class="metin" lang="en" style="font-size:22px">' + dbMd(o.q.q) + '</div></div>' +
+            '<div class="cl-secenekler">' + sira.map(function (j) { return '<button class="cl-secenek" lang="en" data-j="' + j + '">' + esc(o.q.ops[j]) + '</button>'; }).join('') + '</div><div id="kr-alt"></div>';
+          $app.querySelectorAll('.cl-secenek').forEach(function (bt) {
+            bt.onclick = function () {
+              var ok = +bt.dataset.j === o.q.a;
+              $app.querySelectorAll('.cl-secenek').forEach(function (y) { y.disabled = true; if (+y.dataset.j === o.q.a) y.classList.add('dogru'); });
+              if (!ok) { bt.classList.add('yanlis'); dbEkle(o.tema, o.q.q); }
+              if (ok) dogru++;
+              sonuc.push({ tema: o.tema, ok: ok });
+              bip(ok);
+              // yalnız doğrunun gerekçesi; konu adı cevaptan sonra açılır (önce yazsa yapıyı ele verirdi)
+              document.getElementById('kr-alt').innerHTML = '<div class="cl-cevap ' + (ok ? 'dogru' : 'yanlis') + '" style="text-align:left">' + (ok ? '✓ Doğru! ' : '✗ Doğrusu yeşil olan. ') +
+                (o.q.why ? '<span style="font-weight:600">' + dbMd(o.q.why) + '</span>' : '') +
+                '<br><small style="opacity:.8">Konu: ' + esc(o.konu) + ' · ' + o.tsinif + '. sınıf, Tema ' + o.tno + (ok ? '' : ' · 📝 Dil bilgisi tekrar kutuna eklendi') + '</small></div>' +
+                '<div class="cl-dugmeler" style="justify-content:center"><button class="cl-dugme petrol" id="kr-ileri">' + (i + 1 < sorular.length ? 'Sonraki soru →' : 'Bitir') + '</button>' +
+                (!ok && o.yol ? '<a class="cl-dugme ikincil" href="' + esc(o.yol) + '" target="_blank" rel="noopener">📘 Konuyu yeniden oku</a>' : '') + '</div>';
+              var il = document.getElementById('kr-ileri'); il.focus(); il.onclick = function () { i++; soru(); };
+            };
+          });
+        }
+        function bitir() {
+          var n = sorular.length, temaSay = {}, sure = (Date.now() - bas) / 1000;
+          sonuc.forEach(function (r) { var x = temaSay[r.tema] = temaSay[r.tema] || { d: 0, n: 0 }; x.n++; if (r.ok) x.d++; });
+          Object.keys(temaSay).forEach(function (k) { var x = temaSay[k]; kaydet(k, 'karisik', zaman ? 'zaman' : 'k10', x.d, x.n - x.d, x.n, sure * x.n / n); });
+          var g = krGecmis(); g.push({ g: gunStr(0), m: zaman ? 'zaman' : 'k10', s: s, d: dogru, n: n }); yaz('eh-cl-karisik', g.slice(-20));
+          var yanlis = n - dogru;
+          $app.querySelector('.cl-oyun').innerHTML = '<div class="cl-sonuc"><div class="yuzde">' + dogru + ' / ' + n + '</div>' +
+            '<p>' + (dogru >= 8 ? '👏 Harika! Yapıları karışık gelince de ayırt edebiliyorsun.' : dogru >= 5 ? '👍 İyi gidiyor. Karışık alıştırma başta zor gelir ama daha kalıcıdır.' :
+              'Karışık alıştırma başta zor gelir ama daha kalıcıdır; konu konu çalışmaktan düşük çıkması normal.') + '</p>' +
+            (yanlis ? '<p>📝 Yanlış yaptığın ' + yanlis + ' soru dil bilgisi tekrar kutuna eklendi; birkaç gün sonra yeniden sorulacak.</p>' : '') + '</div>' +
+            '<div class="cl-dugmeler" style="justify-content:center"><button class="cl-dugme petrol" id="kr-yeni">🔁 Yeni 10 soru</button>' +
+            '<a class="cl-dugme ikincil" href="#/karisik/' + s + (zaman ? '' : '/zaman') + '">' + (zaman ? '🎲 Karışık 10' : '⏳ Zaman karıştırma') + '</a>' +
+            '<a class="cl-dugme ikincil" href="#/s/' + s + '">Temalara dön</a></div>';
+          document.getElementById('kr-yeni').onclick = function () { karisikGoster(s, mod); };
+        }
+        ciz(ust + '<div class="kr-uyari">💡 Karışık alıştırmada puan, konu konu çalışmaktan biraz düşük çıkar; bu normal. Ama böyle öğrendiğin daha kalıcı olur.</div><div class="cl-oyun eh-cam"></div>');
+        soru();
+      });
+    });
+  }
+  function krIlerlemeHtml() {
+    var g = krGecmis().slice(-8).reverse();
+    return '<section class="il-kutu eh-cam"><h2>🎲 Karışık alıştırmalar</h2><p>Konuların karışık sorulduğu alıştırmalar. Puan, konu konu çalışmaktan biraz düşük çıkar; bu gerileme değil, daha zor ve daha kalıcı bir çalışma.' +
+      (oturum && oturum.tur === 'ogrenci' ? ' (Son sonuçlar bu cihazdakilerdir.)' : '') + '</p>' +
+      (g.length ? '<div class="kr-gecmis">' + g.map(function (x) { return '<span>' + (x.m === 'zaman' ? '⏳' : '🎲') + ' ' + x.d + '/' + x.n + ' · ' + esc(gunYaz(x.g).split(' ').slice(0, 2).join(' ')) + '</span>'; }).join('') + '</div>' : '') +
+      (veliGor() ? '' : '<div class="cl-dugmeler" style="margin-top:10px"><a class="cl-dugme ikincil" href="#/karisik/' + (benimSinif() || '') + '">🎲 Karışık 10</a>' +
+        '<a class="cl-dugme ikincil" href="#/karisik/' + (benimSinif() ? benimSinif() + '/' : '0/') + 'zaman">⏳ Zaman karıştırma</a></div>') + '</section>';
+  }
+
   // ---------------- 📈 İlerlemem ----------------
   // Kaynak: ilerleme (tema|etkinlik|öğe → en iyi puan, kaç kez) + öğrencide çalıştığı günler (ogrenci_gunler; misafirde yok)
   var IL_STIL = '<style id="il-css">.il-ozet{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:16px}' +
@@ -1723,6 +1845,7 @@
           : ogr ? esc(oturum.ad) + ', çalışmaların burada.' : (misafirAdi() ? esc(misafirAdi()) + ', bu cihazda' : 'Bu cihazda') + ' misafir olarak yaptığın çalışmalar.') + '</p></div>' +
         ozet + rozetHtml +
         (ogr ? '<section class="il-kutu eh-cam"><h2>🗓️ Son 5 hafta</h2><p>Her gün biraz çalışmak, bir günde çok çalışmaktan daha etkilidir.</p>' + (takvim || '<p>' + S('Çalıştığın', 'Çalıştığı') + ' günler yüklenemedi.</p>') + '</section>' : '') +
+        (krStil(), krIlerlemeHtml()) +
         '<section class="il-kutu eh-cam" id="tk-bolum"><h2>🧠 Kelime tekrar ' + S('kutun', 'kutusu') + '</h2><p>' + S('Yanlış yaptığın', 'Yanlış yaptığı') + ' kelimeler burada; bildikçe bir sonraki kutuya geçer ve daha seyrek sorulur.</p><p class="cl-not" style="margin:0">Yükleniyor…</p></section>' +
         '<section class="il-kutu eh-cam"><h2>🔁 Tekrar ' + S('etmen', 'etmesi') + ' gerekenler</h2><p>En iyi sonucu %70\'in altında kalan kelime grupları ve çalışma kâğıtları.</p>' + tekrarHtml + '</section>' +
         '<section class="il-kutu eh-cam"><h2>🗂️ Temalarda ilerleme</h2><p>' + S('Bir temaya dokun, kaldığın yerden devam et.', 'Her temada en az bir kez çalışılan kelime grubu ve çalışma kâğıdı oranı.') + '</p>' +
@@ -2117,6 +2240,7 @@
     else if (h[0] === 's') is = temalarGoster(parseInt(h[1], 10));
     else if (h[0] === 'ilerleme') is = ilerlemeGoster(parseInt(h[1], 10) || 0);
     else if (h[0] === 'tekrar') is = h[1] === 'dilbilgisi' ? dbGoster() : tekrarGoster();
+    else if (h[0] === 'karisik') is = karisikGoster(parseInt(h[1], 10) || benimSinif() || 0, h[2]);
     else if (h[0] === 't' && h[2] === 'ks' && h[3]) is = kagitGoster(h[1], h[3]);
     else if (h[0] === 't' && h[2] === 'oyun' && h[3]) is = oyunGoster(h[1], h[3]);
     else if (h[0] === 't' && h[2] === 'dinleme' && h[3] === 'cizgi') is = cizgiGoster(h[1]);
