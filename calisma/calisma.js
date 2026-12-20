@@ -132,7 +132,7 @@
     Promise.all([temalar(), calisilanGunler()]).then(function (r) {
       var l = EHRozet.hesapla({ ilerleme: ilerleme, temalar: r[0], gunler: r[1] }), y = EHRozet.yeniler(rozetAnahtar(), l);
       if (y.ilk) EHRozet.tost('🏅', 'Rozetlerin hazır: ' + y.sayi + ' rozet kazandın!', 'Hepsini İlerlemem sayfasında gör →');
-      else if (y.yeni.length) EHRozet.tost(y.yeni[0].ikon, 'Yeni rozet: ' + y.yeni[0].ad + (y.yeni.length > 1 ? ' (+' + (y.yeni.length - 1) + ')' : ''), y.yeni[0].aciklama);
+      else if (y.yeni.length) EHRozet.tost(y.yeni[0].ikon, 'Yeni rozet: ' + y.yeni[0].ad + (y.yeni.length > 1 ? ' (+' + (y.yeni.length - 1) + ')' : ''), y.yeni[0].ogrendin || y.yeni[0].aciklama);
     }).catch(function () {});
   }
   function misafirAdi() { return (window.EHOturum && EHOturum.misafirAd && EHOturum.misafirAd()) || ''; }

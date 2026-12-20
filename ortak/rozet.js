@@ -62,8 +62,23 @@
     var sr = seri(G, o.bugun), hafta = {}, enCokHafta = 0;
     G.forEach(function (g) { var n = gunNo(g), h = n - ((new Date(n * 864e5).getUTCDay() + 6) % 7); hafta[h] = (hafta[h] || 0) + 1; if (hafta[h] > enCokHafta) enCokHafta = hafta[h]; });
     var temaSay = Object.keys(temaSet).length;
+    // Y22 (20.12.2026): kazanılan rozet ne öğrendiğini söyler (bilgi veren dil); koşul (aciklama) kazanılmamışta ve title'da kalır
+    var OGRENDIN = {
+      'ilk-adim': 'İngilizce çalışmaya başladın; her büyük iş ilk adımla başlar.',
+      'ilk-kagit': 'Bir çalışma kâğıdının bütün sorularını sonuna kadar çözdün.',
+      'tam-isabet': 'Bir kâğıdın bütün sorularını doğru çözdün; o konuyu iyi kavramışsın.',
+      'seri-3': '3 gün üst üste çalıştın; kısa ama düzenli tekrar, öğrendiğini kalıcı yapar.',
+      'gezgin': '3 farklı temanın kelimeleri ve konularıyla tanıştın.',
+      'kelime-100': 'Toplam 100 kelimelik grupları %70 ve üstüyle geçtin; kelime dağarcığın büyüyor.',
+      'duzenli': 'Bir haftada 4 gün çalıştın; düzenli çalışmak öğrendiğini unutmamanı sağlar.',
+      'caliskan': '50 alıştırma bitirdin; bu kadar tekrar öğrendiklerini sağlamlaştırdı.',
+      'kelime-ustasi': 'Bir temanın bütün kelime gruplarını geçtin; o temanın kelimelerini öğrendin.',
+      'tema-sampiyonu': 'Bir temanın bütün çalışma kâğıtlarını geçtin; o temanın konularını kavradın.',
+      'seri-7': '7 gün üst üste çalıştın; İngilizce çalışmak artık alışkanlığın oldu.',
+      'kelime-500': 'Toplam 500 kelimelik grupları %70 ve üstüyle geçtin; geniş bir kelime dağarcığın var.'
+    };
     function r(id, ikon, ad, aciklama, deger, hedef, ilerlemeYazi) {
-      return { id: id, ikon: ikon, ad: ad, aciklama: aciklama, kazandi: deger >= hedef, ilerleme: deger >= hedef ? '' : (ilerlemeYazi || (Math.min(deger, hedef) + '/' + hedef)) };
+      return { id: id, ikon: ikon, ad: ad, aciklama: aciklama, ogrendin: OGRENDIN[id] || aciklama, kazandi: deger >= hedef, ilerleme: deger >= hedef ? '' : (ilerlemeYazi || (Math.min(deger, hedef) + '/' + hedef)) };
     }
     return [
       r('ilk-adim', '🌱', 'İlk adım', 'İlk alıştırmanı tamamla.', toplam, 1),
@@ -99,7 +114,7 @@
     var l = liste.filter(function (x) { return x.kazandi; }).concat(kucuk ? [] : liste.filter(function (x) { return !x.kazandi; }));
     return (document.getElementById('rz-css') ? '' : STIL) + '<div class="rz-izgara">' + l.map(function (x) {
       return '<div class="rz' + (x.kazandi ? '' : ' yok') + '" title="' + esc(x.aciklama) + '"><span class="rz-ikon" aria-hidden="true">' + x.ikon + '</span><span><b>' + esc(x.ad) + '</b>' +
-        '<small>' + (x.kazandi ? esc(x.aciklama) : 'Henüz değil · ' + esc(x.ilerleme)) + '</small></span></div>';
+        '<small>' + (x.kazandi ? esc(kucuk ? x.aciklama : x.ogrendin) : 'Henüz değil · ' + esc(x.ilerleme)) + '</small></span></div>';
     }).join('') + '</div>';
   }
 
