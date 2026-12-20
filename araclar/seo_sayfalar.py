@@ -55,7 +55,7 @@ ARAMA_SURUM = "6"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()
 
-SABIT = [("/", "1.0"), ("/kelimeler/", "0.9"), ("/calisma/", "0.9"), ("/sinav/", "0.8"), ("/veli/", "0.7"), ("/tahta/", "0.6")]  # /sinav/odev/ giriş sayfası (noindex): haritada olmamalı
+SABIT = [("/", "1.0"), ("/kelimeler/", "0.9"), ("/calisma/", "0.9"), ("/sinav/", "0.8"), ("/veli/", "0.7"), ("/tahta/", "0.6"), ("/kvkk/", "0.3")]  # /sinav/odev/ giriş sayfası (noindex): haritada olmamalı
 SINAV_KOK = r"D:\Projelerim\sinav-hazirlik"   # deneme sayfaları buradan okunur (site haritası için)
 YASAK = re.compile(r"E-Ray\b|(?i:bart[ıi]n|ortaokulu)")  # okul adı vb. sızmasın (calisma_aktar.py ile aynı ilke)
 
@@ -170,7 +170,7 @@ def sayfa(yol, baslik, aciklama, kirinti, govde, govde_sinif="", ld_ek=(), resim
 {govde}
 </main>
 <footer class="eh-alt">
-  <span>© {datetime.date.today().year} Eray Hocam</span>
+  <span>© {datetime.date.today().year} Eray Hocam · <a href="/kvkk/">Kişisel verilerin korunması</a></span>
   <span><a href="/ingilizce/">Konu Anlatımları</a> · <a href="/kelimeler/">Kelime Listeleri</a> · <a href="/calisma/">Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</a></span>
 </footer>
 <script src="/ingilizce/ingilizce.js?v={SURUM}" defer></script>
