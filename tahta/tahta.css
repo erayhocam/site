@@ -12,13 +12,13 @@ button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
 .soluk { color: #5f6b7d; }
 
 /* Üst çubuk */
-.tu { display: flex; align-items: center; justify-content: space-between; padding: 10px 18px; background: #14264a; color: #fff; }
-.tu-marka { display: flex; align-items: center; color: #fff; text-decoration: none; font-size: 20px; font-weight: 700; }
-.tu-marka img { margin-right: 10px; border-radius: 10px; background: #fff; }
-.tu-marka b { color: #f1c27d; margin-left: 6px; }
+.tu { display: flex; align-items: center; justify-content: space-between; padding: 8px 18px; background: #fff; color: #14264a; border-bottom: 1px solid #e1e7ef; box-shadow: 0 2px 12px rgba(20,38,74,.08); }
+.tu-marka { display: flex; align-items: center; color: #14264a; text-decoration: none; font-size: 21px; font-weight: 800; }
+.tu-marka img { margin-right: 10px; }
+.tu-marka b { color: #a8722f; margin-left: 6px; }
 .tu-araclar { display: flex; align-items: center; }
-.tu-d { margin-left: 10px; font-size: 19px; font-weight: 700; padding: 10px 18px; border-radius: 999px; border: 0; background: rgba(255,255,255,.14); color: #fff; }
-.tu-d:hover, .tu-d:focus { background: rgba(255,255,255,.26); }
+.tu-d { margin-left: 10px; font-size: 19px; font-weight: 700; padding: 10px 18px; border-radius: 999px; border: 2px solid #d5dde8; background: #f7f9fc; color: #1c3563; }
+.tu-d:hover, .tu-d:focus { background: #e6ebf4; }
 .tu-sure-cip { font-size: 24px; font-weight: 800; padding: 6px 16px; border-radius: 999px; background: #f1c27d; color: #14264a; cursor: pointer; font-variant-numeric: tabular-nums; }
 .tu-sure-cip.bitti { background: #d9483b; color: #fff; }
 
