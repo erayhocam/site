@@ -45,6 +45,41 @@ main { padding: 18px 2.2vw 24px; }
 .kucuk-d { font-size: 19px; font-weight: 700; padding: 11px 20px; border-radius: 14px; border: 2px solid #c9d4e3; background: #fff; color: #1c3563; }
 .kur-alt { margin: 16px 0 0; font-size: 16px; color: #5f6b7d; }
 
+/* Kurulum adımları (20.12.2026 sadeleştirme): her ekranda tek soru, büyük düğmeler */
+.kur-soru { font-size: 44px; margin: 6px 0 22px; text-align: center; }
+.sinif-izgara { display: flex; justify-content: center; margin: 10px -10px 6px; }
+.sinif-izgara .sec { width: 250px; height: 230px; margin: 12px; font-size: 110px; font-weight: 900; line-height: 1; border-radius: 26px;
+  border: 0; color: #fff; background: #1c3563; box-shadow: 0 7px 0 #0c1a35; }
+.sinif-izgara .sec small { display: block; font-size: 34px; font-weight: 800; margin-top: 6px; opacity: .9; }
+.sinif-izgara .sec:nth-child(2) { background: #2b6f88; box-shadow: 0 7px 0 #164557; }
+.sinif-izgara .sec:nth-child(3) { background: #a8722f; box-shadow: 0 7px 0 #7a5020; }
+.sinif-izgara .sec:nth-child(4) { background: #2f7d57; box-shadow: 0 7px 0 #1f5a3d; }
+.sinif-izgara .sec:active, .tema-izgara .sec:active { -webkit-transform: translateY(4px); transform: translateY(4px); }
+.tema-izgara { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 12px; }
+.tema-izgara .sec { display: flex; align-items: center; text-align: left; padding: 14px 18px; border-radius: 18px; font-size: 24px; }
+.tema-izgara .tno { flex: none; width: 54px; height: 54px; line-height: 54px; text-align: center; border-radius: 50%; background: #1c3563; color: #fff; font-size: 26px; font-weight: 900; margin-right: 16px; }
+.tema-izgara .tad small { display: block; font-size: 17px; font-weight: 600; color: #5f6b7d; margin-top: 2px; }
+.geri-d { font-size: 18px; font-weight: 700; padding: 8px 16px; border-radius: 12px; border: 0; background: #eef2f7; color: #1c3563; }
+.ozet { text-align: center; margin: 4px 0 26px; }
+.ozet small { display: block; font-size: 22px; font-weight: 700; color: #a8722f; }
+.ozet b { display: block; font-size: 56px; color: #14264a; line-height: 1.15; }
+.ozet span { font-size: 24px; color: #5f6b7d; }
+.takim-sor { display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; color: #14264a; }
+.takim-sor > span { margin-right: 18px; }
+.takim-sor .sec { font-size: 30px; width: 76px; padding: 12px 0; }
+.basla-d { display: block; margin: 26px auto 8px; font-size: 38px; padding: 20px 80px; }
+.kur-hata { text-align: center; }
+.diger { margin-top: 24px; border-top: 1px solid #e6ebf2; padding-top: 12px; }
+.diger summary { font-size: 19px; font-weight: 700; color: #5f6b7d; cursor: pointer; padding: 6px 0; }
+.diger-ic { padding: 6px 0 0; }
+.diger-satir { display: flex; align-items: center; flex-wrap: wrap; padding: 10px 0; border-top: 1px solid #f0f3f7; font-size: 19px; }
+.diger-satir > b { width: 170px; flex: none; color: #14264a; }
+.diger-satir label { display: inline-block; margin: 4px 22px 4px 0; cursor: pointer; }
+.diger-satir input[type=checkbox] { width: 22px; height: 22px; vertical-align: -4px; margin-right: 4px; }
+.diger-satir .sec { font-size: 18px; padding: 8px 16px; }
+.diger-satir .takim-adlar { margin: 0; }
+.diger-satir .takim-adlar input { width: 190px; font-size: 18px; padding: 8px 12px; }
+
 /* Oyun: puan tablosu */
 .puanlar { display: flex; margin: 0 -8px 16px; }
 .takim { flex: 1 1 0; margin: 0 8px; border-radius: 20px; padding: 10px 16px 12px; background: #fff; border: 4px solid transparent; box-shadow: 0 4px 16px rgba(20,38,74,.10); text-align: center; position: relative; }
@@ -123,6 +158,19 @@ main { padding: 18px 2.2vw 24px; }
   .kur { padding: 18px; }
   .kur-satir { display: block; }
   .kur-ad { padding: 0 0 6px; }
+  .kur-soru { font-size: 30px; }
+  .sinif-izgara { flex-wrap: wrap; }
+  .sinif-izgara .sec { width: 130px; height: 130px; font-size: 54px; }
+  .sinif-izgara .sec small { font-size: 20px; }
+  .tema-izgara { grid-template-columns: 1fr; }
+  .tema-izgara .sec { font-size: 19px; }
+  .ozet b { font-size: 36px; }
+  .takim-sor { font-size: 20px; }
+  .takim-sor > span { margin-right: 8px; white-space: nowrap; }
+  .takim-sor .secim { flex-wrap: nowrap; }
+  .takim-sor .sec { width: 54px; font-size: 24px; padding: 10px 0; }
+  .basla-d { font-size: 28px; padding: 16px 50px; }
+  .diger-satir > b { width: 100%; margin-bottom: 4px; }
   .kutular { grid-template-columns: repeat(4, 1fr) !important; grid-gap: 10px; }
   .kutu { height: 12vh; font-size: 5vh; }
   .puanlar { flex-wrap: wrap; margin-top: 8px; }
