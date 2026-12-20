@@ -47,7 +47,7 @@ SITE = "https://erayhocam.com"
 PAYLASIM_GORSELI = "/ortak/paylasim.jpg?v=1"
 PAYLASIM_OLCU = ('<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                  '<meta property="og:image:alt" content="Eray Hocam · 5–8. sınıf İngilizce">\n')
-SURUM = "19"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
+SURUM = "20"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
 ARAMA_SURUM = "6"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()
@@ -2058,8 +2058,12 @@ def main():
                  + (f'<section class="ig-bolum" id="denemeler"><h2>✏️ {s}. sınıf yazılı deneme sınavları</h2>'
                     '<p>Ortak yazılıya hazırlık için deneme sınavları: ekranda incele, yazdır ya da cevap anahtarıyla kontrol et. '
                     '1. Dönem 2. Ortak Yazılı için her senaryoya bir sınav var: okulunun senaryosu belli olunca yalnız onu çöz.</p>'
-                    + "".join(f'<div class="cl-dugmeler">{dugme(yazili_yol(*a), f"🎯 {a[1]}. Dönem {a[2]}. Yazılıda neler çıkar?", "kucuk")}</div>'
+                    + "".join(f'<a class="ig-arac-k bronz yz-tanit" href="{yazili_yol(*a)}"><span class="i" aria-hidden="true">🎯</span>'
+                              f'<span class="m"><b>{a[1]}. Dönem {a[2]}. Yazılıda neler çıkar?</b>'
+                              '<small>Senaryonu seç: hangi kazanımdan kaç soru gelecek, kazanım ne demek, hangi konu anlatımı ve kâğıtla çalışmalısın, hepsi tek sayfada.</small></span>'
+                              '<span class="yz-tanit-git">Senaryoları incele <span aria-hidden="true">→</span></span></a>'
                               for a in sorted(yazili_kume, key=lambda a: (-a[1], -a[2])) if a[0] == s)
+                    + ('<h3 class="yz-sinavlar-bas">✏️ Hazırlık sınavları</h3>' if any(a[0] == s for a in yazili_kume) else "")
                     + '<div class="ig-izgara">'
                     + "".join(f'<a class="ig-konu eh-cam" href="{e(x["adres"])}"><span style="font-size:22px">✏️</span>'
                               f'<span><strong>{e(x["kisa"])}</strong><small>{e(x["donem"])}'
