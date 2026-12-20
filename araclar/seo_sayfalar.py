@@ -578,13 +578,31 @@ _EK_AYRAC = re.compile(r"\s*\((?:\d+|tekrar|resim anlatırken|Giriş)\)")
 _EK_SIL = re.compile(r"\s*\((?:…[^)]*|[^)]*\?)\)")   # "(… için / … mek için)", "(Have you ever been to …?)"
 
 
+# 🔎 Y3 (20.12.2026): Search Console'da gösterim alıp tıklanmayan aramalar için başlığa aranan söz (sınıf, konu adı → başlığın baş kısmı)
+ARAMA_BASLIK = {
+    (5, "Yapabilirim / Yapamam: can"): "Yapabilirim / Yapamam Cümleleri: can / can't Konu Anlatımı",
+    (5, "Nesne Zamirleri: me / him / her / us / them"): "Nesne Zamirleri (me, him, her, us, them) Nerede Kullanılır?",
+    (5, "Emir Cümleleri · Hadi …"): "Emir Cümleleri ve Let's (Hadi …) Konu Anlatımı",
+    (6, "Emir Cümleleri · Hadi …"): "Emir Cümleleri ve Let's (Hadi …) Konu Anlatımı",
+}
+
+
 def konu_baslik(k, sinif, tema=None):
     """<title>: 'Konu adı Konu Anlatımı — 5. Sınıf İngilizce'; arama sonucunda ~60 harf görünür, site adı yalnız sığarsa eklenir."""
+    ozel = ARAMA_BASLIK.get((int(sinif), k["tr"].strip()))
+    if ozel:
+        return f"{ozel} — {sinif}. Sınıf İngilizce{f', {tema}' if tema else ''}"
     ad = k["tr"].strip()
     ara = " " if re.search(r"[0-9A-Za-zçğıöşüÇĞİÖŞÜ)]$", ad) else " · "
     b = f"{ad}{ara}Konu Anlatımı — {sinif}. Sınıf İngilizce{f', {tema}' if tema else ''}"
     return b + (" | Eray Hocam" if len(b) <= 48 else "")
 
+
+
+def kelime_baslik(sinif, ad):
+    """Kelime sayfası <title>: aranan kalıp '8. sınıf (ingilizce) friendship kelimeleri (ve anlamları)'."""
+    b = f"{sinif}. Sınıf İngilizce {ad} Kelimeleri ve Anlamları"
+    return b + (" (PDF)" if len(b) <= 54 else "")
 
 def yapi_adi(k):
     """'Örnek cümleler' başlığına girecek kısa yapı adı ('will', 'have to / has to', 'Geniş Zaman'); uygun değilse None."""
@@ -2016,9 +2034,9 @@ def main():
         konceki = (ayni[j - 1], kelime_yol(ayni[j - 1])) if j else None
         ksonraki = (ayni[j + 1], kelime_yol(ayni[j + 1])) if j + 1 < len(ayni) else None
         yaz(ky, sayfa(
-            ky, f"{sinif}. Sınıf İngilizce {t['no']}. Tema {ad} Kelimeleri (PDF) — Eray Hocam",
-            kisalt(f"{sinif}. sınıf İngilizce {t['no']}. tema {ad} ({t['titleTr']}) kelime listesi: {kelime_say} kelime ve kalıp, "
-                   f"Türkçe anlamları ve okunuşlarıyla. PDF olarak kaydet ya da yazdır."),
+            ky, kelime_baslik(sinif, ad),
+            kisalt(f"{sinif}. sınıf İngilizce {t['no']}. ünite {ad} ({t['titleTr']}) kelimeleri ve anlamları: {kelime_say} kelime ve kalıp, "
+                   f"Türkçe anlamları ve okunuşlarıyla. PDF olarak indir ya da yazdır, kelime oyunlarıyla çalış."),
             [("Ana sayfa", "/"), ("Kelime Listeleri", "/kelimeler/"), (f"{sinif}. Sınıf", f"/kelimeler/{sinif}-sinif/"), (f"{t['no']}. Tema: {ad}", ky)],
             kelime_govde(t, K, konceki, ksonraki, tyol[kod]), "kl-sayfa"))
         adresler.append((ky, "0.7")); say["kelime"] += 1
@@ -2098,8 +2116,9 @@ def main():
                            + pdf_bag(t) + "</div>" for t in ts)
                  + "</div>")
         yaz(f"/kelimeler/{s}-sinif/", sayfa(
-            f"/kelimeler/{s}-sinif/", f"{s}. Sınıf İngilizce Kelime Listeleri (PDF) — Eray Hocam",
-            kisalt(f"{s}. sınıf İngilizce kelime listeleri: " + ", ".join(baslik_harf(t["title"]) for t in ts) + " temalarının kelimeleri Türkçe anlamlarıyla, PDF olarak."),
+            f"/kelimeler/{s}-sinif/", f"{s}. Sınıf İngilizce Kelimeleri ve Anlamları: Ünite Ünite (PDF)",
+            kisalt(f"{s}. sınıf İngilizce kelimeleri ünite ünite: {sum(t['_ksay'] for t in ts)} kelime ve kalıp, Türkçe anlamları ve okunuşlarıyla. "
+                   f"Her temanın listesini PDF olarak indir ya da yazdır; kelime oyunlarıyla çalış."),
             [("Ana sayfa", "/"), ("Kelime Listeleri", "/kelimeler/"), (f"{s}. Sınıf", f"/kelimeler/{s}-sinif/")], govde))
         adresler.append((f"/kelimeler/{s}-sinif/", "0.8"))
     # 📖 Kelime Listeleri: genel sayfa
@@ -2170,8 +2189,8 @@ def main():
     # 📚 Dil Bilgisi Dizini
     yaz(DIZIN_YOL, sayfa(
         DIZIN_YOL, "İngilizce Dil Bilgisi Konuları (5–8. Sınıf): Konu Dizini — Eray Hocam",
-        kisalt(f"5–8. sınıf İngilizce dil bilgisi konuları tek sayfada: zamanlar, can, must, have to, should, zamirler, karşılaştırma, "
-               f"there is / are ve daha fazlası. {len(dbilgi)} konu anlatımı, sınıf ve temalarıyla."),
+        kisalt(f"5–8. sınıf İngilizce dil bilgisi konuları Türkçe adlarıyla tek sayfada: geniş zaman (olumsuz, soru), şimdiki zaman, emir cümleleri, "
+               f"nesne zamirleri, iyelik sıfatları, dönüşlü zamirler, can, must, karşılaştırma… {len(dbilgi)} konu anlatımı."),
         [("Ana sayfa", "/"), ("İngilizce", "/ingilizce/"), ("Dil Bilgisi Dizini", DIZIN_YOL)], dizin_govde(dizin, dbilgi, konu_video)))
     adresler.insert(1, (DIZIN_YOL, "0.8"))
     # ✍️ cümle sayfaları dizinden SONRA (konu bağlantılarını dizin sayfasından alır); 📘 kitap yönergeleri konu sayfalarından sonra
