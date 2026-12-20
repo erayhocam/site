@@ -98,7 +98,7 @@ def kisalt(s, n=155):
 
 
 TEMA_RESIM = {}   # 🖼 adres öneki → (temanın paylaşım görseli, alt metni); main() doldurur (Y14, araclar/paylasim_gorsel.py)
-PAYLAS_ONEK = ("/ingilizce/", "/kelimeler/", "/yazili/", "/videolar/", "/rehber/")   # 💬 "Sınıfına gönder" düğmesi olan sayfalar
+PAYLAS_ONEK = ("/ingilizce/", "/kelimeler/", "/hikaye-kitaplari/", "/yazili/", "/videolar/", "/rehber/")   # 💬 "Sınıfına gönder" düğmesi olan sayfalar
 
 
 def paylas_kutusu(yol, baslik):
@@ -1767,6 +1767,58 @@ def tatil_govde(s, gunler):
     return "\n".join(p)
 
 
+
+# ---------------------------------------------------------------- 📚 MEB hikâye kitaplarına eşlikçi sayfalar (Y18, 20.12.2026)
+HIKAYE_YOL = "/hikaye-kitaplari/"
+HIKAYE_VERI = os.path.join(KOK, "araclar", "hikaye_kitaplari.json")
+
+
+def hikayeleri_yaz(sozluk, temalar, tyol, adresler):
+    """Kitabın künyesi alıntıyı yasaklıyor: sayfada kitaptan cümle, soru ya da görsel yok. Özet ve sorular bizim; kelimeler sözlüğümüzden."""
+    if not os.path.exists(HIKAYE_VERI): return 0
+    H = json.load(open(HIKAYE_VERI, encoding="utf-8"))["kitaplar"]
+    km = {m["k"]: m for m in sozluk if m["sayfa_var"]}
+    tk = {t["kod"]: t for t in temalar}
+    cikti = os.path.join(KOK, "hikaye-kitaplari")
+    if os.path.isdir(cikti): shutil.rmtree(cikti)
+    kir0 = [("Ana sayfa", "/"), ("İngilizce", "/ingilizce/"), ("Hikâye kitapları", HIKAYE_YOL)]
+    def yolu(k): return f"{HIKAYE_YOL}{k['sinif']}-sinif/{k['slug']}/"
+    for i, k in enumerate(H):
+        y = yolu(k)
+        K = [km[w] for w in k["kelimeler"] if w in km]
+        tablo = ('<table class="ig-kelimeler"><tbody>' + "".join(
+            f'<tr><td><button class="ig-ses" type="button" data-soyle="{e(m["en"])}"{ses_att(m["yol"][len(SOZLUK_YOL):-1])} aria-label="{e(m["en"])} — dinle">🔊</button>'
+            f'<a class="sz-bag" href="{m["yol"]}" lang="en">{e(m["en"])}</a></td><td>{e("; ".join(m["tr"][:2]))}</td></tr>' for m in K) + '</tbody></table>')
+        tema_d = "".join(dugme(tyol[x], f"📘 {tk[x]['sinif']}. sınıf {baslik_harf(tk[x]['title'])}", "ikincil kucuk") for x in k.get("temalar", []) if x in tyol)
+        govde = (f'<div class="ig-bas eh-cam hk-bas"><span class="gr-kucuk">MEB {k["sinif"]}. Sınıf İngilizce Hikâye Kitabı {k["no"]}</span>'
+                 f'<h1><span lang="en">{e(k["ad"])}</span> <small>({e(k["ad_tr"])})</small></h1>'
+                 f'<p>{e(k["ozet"])}</p>'
+                 '<div class="cl-dugmeler">' + dugme(k["pdf"], "📕 Kitabı aç (MEB, PDF)") + (dugme(k["tymm"], "MEB sayfası", "ikincil kucuk") if k.get("tymm") else "") + '</div>'
+                 '<p class="sz-not">Kitap Millî Eğitim Bakanlığının; metni, soruları ve görselleri yalnız MEB\'in sayfasındadır. Bu sayfadaki özet ve sorular Eray Hocam\'ın, kelimeler sitedeki sözlükten.</p></div>'
+                 + kart("📖", f"Hikâyenin kelimeleri <small>· {len(K)}</small>", '<p class="sz-not">Kitabı okumadan önce bir göz at; 🔊 ile dinle, kelimeye dokununca sözlük sayfası açılır.</p>' + tablo)
+                 + kart("✅", "Hikâyeyi anladın mı?", '<p class="sz-not">Kitabı okuduktan sonra çöz.</p>' + "".join(video_soru(q) for q in k["sorular"]))
+                 + (f'<section class="ig-bolum"><h2>📚 İlgili temalar</h2><div class="cl-dugmeler">{tema_d}</div></section>' if tema_d else "")
+                 + '<div class="gr-gezin">'
+                 + (dugme(yolu(H[i - 1]), f"← {e(H[i - 1]['ad'])}", "ikincil") if i else "<span></span>")
+                 + dugme(HIKAYE_YOL, "📚 Bütün kitaplar", "ikincil")
+                 + (dugme(yolu(H[i + 1]), f"{e(H[i + 1]['ad'])} →") if i + 1 < len(H) else "<span></span>") + '</div>')
+        yaz(y, sayfa(y, f"{k['sinif']}. Sınıf İngilizce Hikâye Kitabı {k['no']}: {k['ad']} — Kelimeler, Özet ve Sorular",
+                     kisalt(f"MEB {k['sinif']}. sınıf İngilizce hikâye kitabı {k['no']} ({k['ad']}): Türkçe özet, hikâyenin kelimeleri ve okunuşları, anlama soruları."),
+                     kir0 + [(k["ad"], y)], govde))
+        adresler.append((y, "0.6"))
+    kartlar = "".join(f'<a class="cl-kart eh-cam" href="{yolu(k)}"><span class="gr-kucuk">{k["sinif"]}. Sınıf · Kitap {k["no"]}</span>'
+                      f'<h2 lang="en">{e(k["ad"])}</h2><p>{e(k["ad_tr"])} · {len([w for w in k["kelimeler"] if w in km])} kelime · {len(k["sorular"])} soru</p></a>' for k in H)
+    govde = ('<div class="ig-bas eh-cam"><span class="gr-kucuk">Ortaokul İngilizce</span><h1>MEB İngilizce Hikâye Kitapları</h1>'
+             '<p>Millî Eğitim Bakanlığının 6. sınıf İngilizce hikâye kitaplarına yardımcı sayfalar: her kitabın kısa Türkçe özeti, '
+             'okumadan önce bakılacak kelimeleri (sesli) ve okuduktan sonra anlama soruları. Kitapların kendisi MEB\'in sitesinde.</p></div>'
+             f'<div class="cl-izgara ig-iki">{kartlar}</div>')
+    yaz(HIKAYE_YOL, sayfa(HIKAYE_YOL, "6. Sınıf İngilizce Hikâye Kitapları (MEB) — Kelimeler, Özetler ve Sorular — Eray Hocam",
+                          "MEB 6. sınıf İngilizce hikâye kitapları Teamwork, On the Stage, The School Ceremony ve Saving Nature için Türkçe özet, kelimeler ve anlama soruları.",
+                          kir0, govde))
+    adresler.append((HIKAYE_YOL, "0.7"))
+    return len(H)
+
+
 def tatili_yaz(temalar, yollar, adresler):
     P = tatil_plani(temalar, yollar)
     cikti = os.path.join(KOK, "tatil")
@@ -2163,6 +2215,11 @@ def main():
                               f'<span><strong>{e(x["kisa"])}</strong><small>{e(x["donem"])}'
                               + (f' · {e(x["temalar"])}' if x["temalar"] else "") + '</small></span></a>' for x in ds)
                     + '</div></section>' if ds else ""))
+        if s == 6 and os.path.exists(HIKAYE_VERI):   # 📚 Y18: MEB hikâye kitaplarına eşlikçi sayfalar
+            govde += ('<section class="ig-bolum"><h2>📚 Hikâye kitapları</h2><a class="ig-arac-k yz-tanit" href="' + HIKAYE_YOL + '"><span class="i" aria-hidden="true">📚</span>'
+                      '<span class="m"><b>MEB 6. sınıf İngilizce hikâye kitapları</b><small>Teamwork, On the Stage, The School Ceremony, Saving Nature: '
+                      'Türkçe özet, okumadan önce kelimeler (sesli), okuduktan sonra anlama soruları.</small></span>'
+                      '<span class="yz-tanit-git">Kitaplara git <span aria-hidden="true">→</span></span></a></section>')
         yaz(f"/ingilizce/{s}-sinif/", sayfa(
             f"/ingilizce/{s}-sinif/", f"{s}. Sınıf İngilizce Konu Anlatımları — Eray Hocam",
             kisalt(f"{s}. sınıf İngilizce konu anlatımları: {len(ts)} tema, {sum(len(t.get('gramer', [])) for t in ts)} dil bilgisi konusu. "
@@ -2282,6 +2339,7 @@ def main():
     say["fiil"] = len(fiiller)
     say["sozluk"] = sozlugu_yaz(sozluk, temalar, tyol, adresler)
     say["tatil"] = len(tatili_yaz(temalar, yollar, adresler))
+    say["hikaye"] = hikayeleri_yaz(sozluk, temalar, tyol, adresler)
     say["yazili"] = yazililari_yaz(temalar, yollar, adresler, arama)
     # 📋 Yönergeler (19.12.2026)
     yaz(YONERGE_YOL, sayfa(

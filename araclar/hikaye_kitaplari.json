@@ -1,0 +1,389 @@
+{
+ "_not": "Y18 (20.12.2026): MEB 6. sınıf İngilizce hikâye kitaplarına eşlikçi sayfalar. Kitapların künyesi: 'metni, soruları ve görselleri kısmen de olsa hiçbir surette alınıp yayımlanamaz'. Bu yüzden burada kitaptan alıntı YOK: özet ve sorular bizim yazımımız, kelimeler sitemizin sözlüğünden (sayfası olanlar). Ses yok. PDF yalnız MEB'in adresine bağlanır.",
+ "kitaplar": [
+  {
+   "sinif": 6,
+   "no": 1,
+   "slug": "teamwork",
+   "ad": "Teamwork",
+   "ad_tr": "Takım Çalışması",
+   "tymm": "https://tymm.meb.gov.tr/kitap/337/ingilizce-dersi-6sinif-hikaye-kitabi-1-teamwork",
+   "pdf": "https://cdn.eba.gov.tr/temel-egitim/yayin/2026-2027/hikaye/Ingilizce6_1.pdf",
+   "temalar": [
+    "6-1"
+   ],
+   "ozet": "Duru ve arkadaşları Laura, Doruk ve Henry, okullarını tanıtan kısa bir film hazırlamak için görev alır. Çekimde birkaç aksilik yaşanır ama birbirlerine destek olarak filmi bitirirler ve 29 Ekim Cumhuriyet Bayramı kutlamasının programını da birlikte hazırlarlar. Hikâyenin mesajı: birlikte çalışan bir ekip, tek başına çalışan birinden daha çok iş başarır.",
+   "kelimeler": [
+    "teamwork",
+    "task",
+    "leader",
+    "volunteer",
+    "support",
+    "greet",
+    "instruction",
+    "review",
+    "practise",
+    "work in groups",
+    "work in pairs",
+    "film",
+    "record",
+    "website",
+    "school ceremony",
+    "celebration",
+    "national anthem",
+    "speech",
+    "parade",
+    "flag",
+    "choir",
+    "drama club",
+    "music club",
+    "costume",
+    "creative",
+    "effective",
+    "successful",
+    "organise"
+   ],
+   "sorular": [
+    {
+     "q": "What does the team prepare to introduce the school?",
+     "ops": [
+      "a school newspaper",
+      "a short school film",
+      "a school website game"
+     ],
+     "a": 1,
+     "why": "Okul yeni açıldığı için onu tanıtmak üzere kısa bir film hazırlanır ve okulun internet sitesinde paylaşılır."
+    },
+    {
+     "q": "Why do they finish the film with a video camera?",
+     "ops": [
+      "The drone hits the roof and falls.",
+      "The teacher doesn't like drones.",
+      "The camera is cheaper."
+     ],
+     "a": 0,
+     "why": "Drone okulun çatısına çarpıp düşer, tamire götürülür; bu yüzden çekime video kamerayla devam ederler."
+    },
+    {
+     "q": "Why can't Henry read the scenario well that day?",
+     "ops": [
+      "He is ill.",
+      "He doesn't like reading.",
+      "He forgot his glasses at home."
+     ],
+     "a": 2,
+     "why": "Henry gözlüğünü evde unuttuğu için metni iyi göremez; okumayı Doruk üstlenir."
+    },
+    {
+     "q": "Which national day do they celebrate in the story?",
+     "ops": [
+      "23 April",
+      "29 October Republic Day",
+      "30 August Victory Day"
+     ],
+     "a": 1,
+     "why": "Ekip, filmden sonra 29 Ekim Cumhuriyet Bayramı kutlamasının programını hazırlar."
+    },
+    {
+     "q": "What is the main message of the story?",
+     "ops": [
+      "Working together makes us stronger.",
+      "Drones are dangerous.",
+      "Music is better than films."
+     ],
+     "a": 0,
+     "why": "Hikâye boyunca ekip birbirine destek olur ve işleri birlikte başarır; ana fikir takım çalışmasıdır."
+    }
+   ]
+  },
+  {
+   "sinif": 6,
+   "no": 2,
+   "slug": "on-the-stage",
+   "ad": "On the Stage",
+   "ad_tr": "Sahnede",
+   "tymm": "https://tymm.meb.gov.tr/kitap/338/ingilizce-dersi-6sinif-hikaye-kitabi-2-on-the-stage",
+   "pdf": "https://cdn.eba.gov.tr/temel-egitim/yayin/2026-2027/hikaye/Ingilizce6_2.pdf",
+   "temalar": [],
+   "ozet": "Sınıf, okulun tiyatro gününde meslekleri anlatan bir oyun sergileyecektir. Her öğrenci bir meslek seçer, kostüm odasında rolüne uygun kıyafeti dener ve repliklerini çalışır. Sahneden çekinen Henry, öğretmenlerinin ve okulun kedisi Boncuk'un desteğiyle korkusunu yener ve oyun büyük alkış alır.",
+   "kelimeler": [
+    "stage",
+    "play",
+    "theatre",
+    "role",
+    "audience",
+    "curtain",
+    "line",
+    "aloud",
+    "secret",
+    "costume",
+    "try on",
+    "fit",
+    "uniform",
+    "coat",
+    "glove",
+    "dress",
+    "wardrobe",
+    "job",
+    "routine",
+    "dentist",
+    "teacher",
+    "cook",
+    "grow up",
+    "brave"
+   ],
+   "sorular": [
+    {
+     "q": "What is the theme of the class play?",
+     "ops": [
+      "Animals at school",
+      "Healthy food",
+      "Job routines"
+     ],
+     "a": 2,
+     "why": "Oyunun konusu mesleklerin günlük işleridir; öğrenciler diş hekimi, öğretmen, hemşire ve aşçı olur."
+    },
+    {
+     "q": "Why does Henry feel nervous?",
+     "ops": [
+      "The stage is big and many people will watch.",
+      "He doesn't like his costume.",
+      "He can't find the library."
+     ],
+     "a": 0,
+     "why": "Henry sahnenin büyük olduğunu ve oyunu çok kişinin izleyeceğini düşünüp korkar."
+    },
+    {
+     "q": "What does Mr Demir advise Henry to do?",
+     "ops": [
+      "To stay at home",
+      "To take a deep breath and look at a friendly face",
+      "To read his lines very fast"
+     ],
+     "a": 1,
+     "why": "Kostüm sorumlusu, ilk oyunundan önce kendisinin de korktuğunu söyler; derin nefes alıp kalabalıkta dost bir yüze bakmayı önerir."
+    },
+    {
+     "q": "Why does Doruk change his first white coat?",
+     "ops": [
+      "It is too large for him.",
+      "It is dirty.",
+      "It is the wrong colour."
+     ],
+     "a": 0,
+     "why": "İlk beyaz önlük Doruk'a büyük gelir; daha küçüğünü dener ve o tam olur."
+    },
+    {
+     "q": "How does the play end?",
+     "ops": [
+      "Henry runs away.",
+      "The curtain doesn't open.",
+      "Everybody claps loudly."
+     ],
+     "a": 2,
+     "why": "Oyun bitince seyirciler uzun uzun alkışlar; öğrenciler sahneden mutlu ve gururlu ayrılır."
+    }
+   ]
+  },
+  {
+   "sinif": 6,
+   "no": 3,
+   "slug": "the-school-ceremony",
+   "ad": "The School Ceremony",
+   "ad_tr": "Okul Töreni",
+   "tymm": null,
+   "pdf": "https://cdn.eba.gov.tr/temel-egitim/yayin/2026-2027/hikaye/Ingilizce6_3.pdf",
+   "temalar": [
+    "6-5",
+    "6-6"
+   ],
+   "ozet": "23 Nisan kutlamasında okula yabancı misafirler gelir; dört arkadaş onlarla gelenekler, yemekler ve ulaşım üzerine konuşur, başka ülkelerin ulusal günlerini anlatır. Ardından Adana'daki Kültür Yolu Festivali'nde verdikleri konseri hatırlarlar: yağmur yüzünden trafik sıkışıktır ama festival, yöresel yemekleri ve misafirperver insanlarıyla herkes için unutulmaz olur.",
+   "kelimeler": [
+    "national day",
+    "school ceremony",
+    "guest",
+    "visitor",
+    "tradition",
+    "traditional",
+    "cuisine",
+    "dish",
+    "street food",
+    "main course",
+    "appetiser",
+    "dessert",
+    "spicy",
+    "flavourful",
+    "homemade",
+    "fresh",
+    "local",
+    "hospitable",
+    "historic",
+    "mosque",
+    "bridge",
+    "festival",
+    "concert",
+    "experience",
+    "transportation",
+    "public transport",
+    "traffic jam",
+    "vehicle",
+    "lorry",
+    "motorcycle",
+    "van",
+    "underground",
+    "overpass",
+    "on foot",
+    "double-decker",
+    "drive"
+   ],
+   "sorular": [
+    {
+     "q": "Which national day do the children celebrate with guests at the start of the story?",
+     "ops": [
+      "29 October Republic Day",
+      "23 April National Sovereignty and Children's Day",
+      "15 July Democracy and National Unity Day"
+     ],
+     "a": 1,
+     "why": "Hikâye, okulda 23 Nisan Ulusal Egemenlik ve Çocuk Bayramı kutlamasının ertesi günü başlar; misafirler o gün gelmiştir."
+    },
+    {
+     "q": "What surprises Doruk about transportation in England?",
+     "ops": [
+      "People drive on the left.",
+      "There are no buses.",
+      "Everybody rides a bike."
+     ],
+     "a": 0,
+     "why": "İngiliz bir öğrenci, İngiltere'de trafiğin soldan aktığını anlatır; Doruk bunu bilmiyordur."
+    },
+    {
+     "q": "Why is there a traffic jam on the festival day?",
+     "ops": [
+      "The roads are closed for a parade.",
+      "It is snowy.",
+      "There are too many vehicles and it is rainy."
+     ],
+     "a": 2,
+     "why": "Festival alanına çok fazla araç gelir ve yağmur yağar; bu yüzden hem trafik hem toplu taşıma gecikir."
+    },
+    {
+     "q": "What do the children do at the festival in Adana?",
+     "ops": [
+      "They give a mini concert.",
+      "They sell toys.",
+      "They join a football match."
+     ],
+     "a": 0,
+     "why": "Festival komitesi onları davet eder; en sevdikleri şarkılarla küçük bir konser verirler."
+    },
+    {
+     "q": "How do the guests describe the people in Adana?",
+     "ops": [
+      "Busy and quiet",
+      "Hospitable and friendly",
+      "Shy and serious"
+     ],
+     "a": 1,
+     "why": "Misafirler, Adanalıların kendilerine yol gösterdiğini ve yardım ettiğini, çok konuksever olduklarını anlatır."
+    }
+   ]
+  },
+  {
+   "sinif": 6,
+   "no": 4,
+   "slug": "saving-nature",
+   "ad": "Saving Nature",
+   "ad_tr": "Doğayı Korumak",
+   "tymm": "https://tymm.meb.gov.tr/kitap/340/ingilizce-dersi-6sinif-hikaye-kitabi-4-saving-nature",
+   "pdf": "https://cdn.eba.gov.tr/temel-egitim/yayin/2026-2027/hikaye/Ingilizce6_4.pdf",
+   "temalar": [
+    "6-7"
+   ],
+   "ozet": "Dört arkadaş okulun düzenlediği doğa kampına gider; göl kenarında çadır kurar, fotoğraf çeker ve yerdeki plastikleri toplar. Müzik öğretmenleriyle birlikte doğa üzerine bir şarkı yazar, sonra bunu Aspendos'taki konserde söylerler. Okulda hazırladıkları afiş ve gazetede çıkan haber, küçük adımların büyük fark yaratabileceğini gösterir.",
+   "kelimeler": [
+    "nature",
+    "camp",
+    "hiking",
+    "climbing",
+    "forest",
+    "lake",
+    "mountain",
+    "tent",
+    "backpack",
+    "take photos",
+    "pick up",
+    "protect",
+    "environment",
+    "pollution",
+    "recycling",
+    "plastic",
+    "rubbish",
+    "waste",
+    "clean",
+    "planet",
+    "save",
+    "poster",
+    "concert",
+    "song",
+    "singer",
+    "guitar",
+    "newspaper",
+    "canteen",
+    "weekend"
+   ],
+   "sorular": [
+    {
+     "q": "Where is the nature camp?",
+     "ops": [
+      "Near the sea in a big city",
+      "In a school garden",
+      "In a forest near a lake"
+     ],
+     "a": 2,
+     "why": "Kamp, dağlarda bir gölün yanındaki ormanda kurulur; çadırlar güneşli bir yere dikilir."
+    },
+    {
+     "q": "What do the friends find near the water?",
+     "ops": [
+      "Plastic bottles and rubbish",
+      "A lost cat",
+      "An old boat"
+     ],
+     "a": 0,
+     "why": "Gölün kenarında plastik şişeler ve çöp görürler; ormanı temiz tutmak için hepsini toplarlar."
+    },
+    {
+     "q": "Who helps them write a song about nature?",
+     "ops": [
+      "Their P.E. teacher",
+      "Their music teacher, Mrs Soylu",
+      "The headmaster"
+     ],
+     "a": 1,
+     "why": "Doğayı korumayı çok önemseyen müzik öğretmenleri kampa gelir ve kamp ateşinin başında şarkıyı birlikte yazarlar."
+    },
+    {
+     "q": "Where do they sing their song?",
+     "ops": [
+      "At Aspendos Theatre",
+      "In the school canteen",
+      "On a TV show"
+     ],
+     "a": 0,
+     "why": "Müzik kulübünün Aspendos'taki konserine katılırlar ve doğa şarkılarını orada yüzlerce kişiye söylerler."
+    },
+    {
+     "q": "What do the friends learn at the end?",
+     "ops": [
+      "Camping is boring.",
+      "Concerts are only for adults.",
+      "Small actions can make a big difference."
+     ],
+     "a": 2,
+     "why": "Afişleri ve gazetedeki haber sayesinde, küçük bir projenin bile bütün okula örnek olabileceğini görürler."
+    }
+   ]
+  }
+ ]
+}
