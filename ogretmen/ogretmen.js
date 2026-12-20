@@ -1727,7 +1727,7 @@
           var n = k.grup[m.gonderildi] || 1;
           return ayrac + '<div class="og-sh-b hoca"><div class="m" data-msac>' + emo(m.metin) + '</div><div class="alt">' + (n > 1 ? '<span title="Aynı anda ' + n + ' öğrenciye gönderildi">📣 toplu · ' + n + ' kişi</span> · ' : '') + saat + ' · ' +
             (m.okundu ? '<span class="ok" title="Gördü: ' + esc(tarih(m.okundu)) + '">✓✓ gördü' + (m.okuyan === 'veli' ? ' (veli)' : '') + '</span>' : '<span title="Siteye girince görecek">✓ henüz görmedi</span>') +
-            ' <button type="button" class="og-sh-kucuk" data-shgerial="' + m.id + '" title="Öğrencinin ekranından geri al">Geri al</button></div>' +
+            ' <button type="button" class="og-sh-kucuk" data-shgerial="' + m.id + '" title="Bu mesajı sil (öğrencinin ekranından da kalkar)">Sil</button></div>' +
             (m.tepki ? '<div class="og-sh-tp" title="' + esc(msAd(k.ad)) + ' tepki verdi">' + emo(m.tepki) + '</div>' : '') + '</div>';
         }
         var sonMu = i === k.O.length - 1, acikTp = sonMu && !m.hoca_tepki;
@@ -1752,6 +1752,7 @@
     var sohbet = k ? '<div class="og-sh-sohbet">' +
         '<div class="og-sh-bas"><button type="button" class="og-sh-geri" data-shgeri aria-label="Sohbetlere dön">‹</button>' + foto(k.no, k.ad || k.no) +
           '<span class="ad"><b>' + esc(k.ad || ('No ' + k.no)) + '</b><span class="sol">' + (k.sinif ? esc(k.sinif) + ' · ' : '') + 'No ' + esc(k.no) + '</span></span>' +
+          (k.L.length ? '<button type="button" class="og-sh-kucuk og-sh-sohbetsil" data-shtumsil title="Bu öğrenciyle bütün mesajlaşmayı sil">🗑<span> Sohbeti sil</span></button>' : '') +
           '<button type="button" class="og-sh-kucuk" data-shogr="' + esc(k.no) + '">Öğrenci sayfası ›</button></div>' +
         '<div class="og-sh-akis" id="sh-akis">' + akis + '</div>' + yazKutu + '</div>'
       : '<div class="og-sh-sohbet bos"><p>💬 Soldan bir öğrenci seçin.<br><span class="sol">Yeni sohbet için yukarıdaki kutuya adını yazın.</span></p></div>';
@@ -1825,10 +1826,20 @@
     $akis.querySelectorAll('[data-shgerial]').forEach(function (b) {
       b.onclick = function () {
         var m = bul(+b.dataset.shgerial);
-        if (!confirm('Bu mesaj ' + (msAd(k.ad) || 'öğrenci') + '\'nin ekranından geri alınsın mı?' + (m && m.cevap ? '\n\nÖğrencinin bu mesaja yazdığı cevap da silinir.' : ''))) return;
-        rpc('ogretmen_mesaj_sil', { p_token: token, p_id: +b.dataset.shgerial }).then(yenile).catch(function () { alert('Geri alınamadı.'); });
+        if (!confirm('Bu mesaj silinsin mi? ' + (msAd(k.ad) || 'Öğrenci') + ' de artık göremez.' + (m && m.cevap ? '\n\nÖğrencinin bu mesaja yazdığı cevap da silinir.' : ''))) return;
+        rpc('ogretmen_mesaj_sil', { p_token: token, p_id: +b.dataset.shgerial }).then(yenile).catch(function () { alert('Silinemedi.'); });
       };
     });
+    var $tum = $app.querySelector('[data-shtumsil]');
+    if ($tum) $tum.onclick = function () {   // bütün sohbet: bu öğrencinin bütün satırları silinir (öğrenci de göremez)
+      var idler = k.L.map(function (m) { return m.id; });
+      if (!confirm((msAd(k.ad) || 'Bu öğrenci') + ' ile bütün mesajlaşma silinsin mi? (' + idler.length + ' mesaj)\n\nSizin mesajlarınız da öğrencinin yazdıkları da silinir; öğrenci de artık göremez. Geri alınamaz.')) return;
+      $tum.disabled = true; $tum.textContent = 'Siliniyor…';
+      Promise.all(idler.map(function (id) { return rpc('ogretmen_mesaj_sil', { p_token: token, p_id: id }); })).then(function (r) {
+        if (r.some(function (x) { return x === null; })) return oturumBitti();
+        MS_GIDEN = null; MS_BILGI = '✓ ' + (msAd(k.ad) || 'Öğrenci') + ' ile sohbet silindi.'; delete SH_TASLAK[k.no]; git('/mesaj');
+      }).catch(function () { MS_GIDEN = null; alert('Bazı mesajlar silinemedi. Bağlantınızı kontrol edip yeniden deneyin.'); mesajSohbet(k.no); });
+    };
     $akis.querySelectorAll('[data-shsil]').forEach(function (b) {
       b.onclick = function () {
         var kendi = !!b.dataset.shkendi;
@@ -1901,7 +1912,7 @@
       var okSay = L.filter(function (m) { return m.okundu; }).length, yuzde = Math.round(okSay * 100 / L.length);
       var tepkiOzet = {}; L.forEach(function (m) { if (m.tepki) tepkiOzet[m.tepki] = (tepkiOzet[m.tepki] || 0) + 1; });
       var gSinif = Array.from(new Set(L.map(function (m) { return m.sinif || '?'; }))).sort();
-      var cip = function (m) { return '<span class="og-ms-cip" title="' + esc((m.okundu ? 'Gördü: ' + tarih(m.okundu) : 'Henüz görmedi') + (m.okuyan === 'veli' ? ' (veli görünümü)' : '') + ' · dokununca sohbet açılır') + '" data-shno="' + esc(noSade(m.no)) + '">' + foto(m.no, m.ad || m.no) + '<span>' + esc(msAd(m.ad) || m.no) + (MS.gs || gSinif.length < 2 ? '' : ' <i>' + esc(m.sinif || '') + '</i>') + '</span>' + (m.tepki ? emo(m.tepki) : '') + '<button type="button" class="og-ms-cip-x" data-msgerial="' + m.id + '" title="Bu öğrenciden geri al" aria-label="Geri al">✕</button></span>'; };
+      var cip = function (m) { return '<span class="og-ms-cip" title="' + esc((m.okundu ? 'Gördü: ' + tarih(m.okundu) : 'Henüz görmedi') + (m.okuyan === 'veli' ? ' (veli görünümü)' : '') + ' · dokununca sohbet açılır') + '" data-shno="' + esc(noSade(m.no)) + '">' + foto(m.no, m.ad || m.no) + '<span>' + esc(msAd(m.ad) || m.no) + (MS.gs || gSinif.length < 2 ? '' : ' <i>' + esc(m.sinif || '') + '</i>') + '</span>' + (m.tepki ? emo(m.tepki) : '') + '<button type="button" class="og-ms-cip-x" data-msgerial="' + m.id + '" title="Yalnız bu öğrenciden sil" aria-label="Sil">✕</button></span>'; };
       var kume = function (baslik, L2, renk) { return L2.length ? '<div class="og-ms-kume"><div class="og-ms-kume-bas"><span class="og-nokta ' + renk + '"></span>' + baslik + ' (' + L2.length + ')</div><div class="og-ms-cipler">' + L2.map(cip).join('') + '</div></div>' : ''; };
       return '<div class="og-kutu eh-cam og-ms-grup"><div class="ust"><span class="sol">' + tarih(G.zaman) + '</span>' +
           '<span><b>' + L.length + '</b> öğrenci · ' + esc(gSinif.join(', ')) + '</span></div>' +
@@ -1913,11 +1924,11 @@
           (Object.keys(tepkiOzet).length ? '<span class="og-ms-tepkiler">' + Object.keys(tepkiOzet).map(function (e) { return emo(e) + '<small>' + tepkiOzet[e] + '</small>'; }).join(' ') + '</span>' : '') + '</div>' +
         '<details class="og-ms-katla"' + (gruplar.length === 1 ? ' open' : '') + '><summary>Kim gördü, kim görmedi?</summary>' +
           kume('✏️ Cevap yazanlar', cv, 'mavi') + kume('✓ Gördü', ok, 'yesil') + kume('⏳ Henüz görmedi', gor, 'kirmizi') +
-          (L.length > 1 ? '<div class="og-filtre"><button type="button" data-msgrupsil="' + gi + '">🗑 Bu mesajı ' + (MS.gs ? esc(MS.gs) + ' şubesindekilerin' : 'herkesin') + ' ekranından geri al</button></div>' : '') +
+          (L.length > 1 ? '<div class="og-filtre"><button type="button" data-msgrupsil="' + gi + '">🗑 Bu mesajı ' + (MS.gs ? esc(MS.gs) + ' şubesindekilerin' : 'herkesin') + ' ekranından sil</button></div>' : '') +
         '</details></div>';
     }).join('') : '<div class="cl-panel eh-cam" style="margin-top:16px">' + (HT.length ? 'Bu şubeye toplu mesaj yok.' : 'Henüz toplu mesaj göndermediniz. ✍️ Toplu mesaj yaz\'dan başlayın. (Tek bir öğrenciye yazdıklarınız 💬 Sohbetler\'de.)') + '</div>';
 
-    $app.innerHTML = msAltSekme('toplu') + '<div class="cl-baslik"><h1>📣 Toplu mesajlar</h1><p>Son 120 gün. Bir öğrencinin adına dokununca onunla sohbet açılır; ✕ mesajı yalnız onun ekranından geri alır. Cevaplar 💬 Sohbetler\'de.</p></div>' +
+    $app.innerHTML = msAltSekme('toplu') + '<div class="cl-baslik"><h1>📣 Toplu mesajlar</h1><p>Son 120 gün. Bir öğrencinin adına dokununca onunla sohbet açılır; ✕ mesajı yalnız ondan siler. Cevaplar 💬 Sohbetler\'de.</p></div>' +
       (MS_BILGI ? '<p class="og-ms-bilgi">' + esc(MS_BILGI) + '</p>' : '') +
       '<div class="og-filtre">' + (siniflar.length > 1 ? '<span class="sol" style="align-self:center;font-weight:750;font-size:14px">Şube:</span><button data-msgs="" class="' + (!MS.gs ? 'on' : '') + '">Hepsi</button>' +
         siniflar.map(function (s) { return '<button data-msgs="' + esc(s) + '" class="' + (MS.gs === s ? 'on' : '') + '">' + esc(s) + '</button>'; }).join('') : '') +
@@ -1933,10 +1944,10 @@
     var sil = function (idler) {
       return Promise.all(idler.map(function (id) { return rpc('ogretmen_mesaj_sil', { p_token: token, p_id: id }); })).then(function () { MS_GIDEN = null; mesajToplu(); }).catch(function () { alert('Geri alınamadı.'); });
     };
-    $app.querySelectorAll('[data-msgerial]').forEach(function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); if (confirm('Bu mesaj öğrenciden geri alınsın mı?')) sil([+b.dataset.msgerial]); }; });
+    $app.querySelectorAll('[data-msgerial]').forEach(function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); if (confirm('Bu mesaj bu öğrenciden silinsin mi? Artık göremez.')) sil([+b.dataset.msgerial]); }; });
     $app.querySelectorAll('.og-ms-cip[data-shno]').forEach(function (c) { c.onclick = function () { git('/mesaj/kisi/' + c.dataset.shno); }; });
     $app.querySelectorAll('[data-msgrupsil]').forEach(function (b) {
-      b.onclick = function () { var L = gruplar[+b.dataset.msgrupsil].liste; if (confirm('Bu mesaj ' + L.length + ' öğrencinin ekranından geri alınsın mı?')) sil(L.map(function (m) { return m.id; })); };
+      b.onclick = function () { var L = gruplar[+b.dataset.msgrupsil].liste; if (confirm('Bu mesaj ' + L.length + ' öğrenciden silinsin mi? Artık göremezler.')) sil(L.map(function (m) { return m.id; })); };
     });
   }
 
