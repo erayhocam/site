@@ -24,7 +24,8 @@
     ['/sinav/', '✏️', 'Sınava Hazırlık'],
     ['/lgs/', '🧭', 'LGS Yolculuğu'],
     ['/sinav/odev/', '📷', 'Ödev Gönder'],
-    ['/veli/', '👨‍👩‍👧', 'Veli Portalı']
+    ['/veli/', '👨‍👩‍👧', 'Veli Portalı'],
+    ['/tahta/', '📺', 'Tahta Modu (sınıfta oyun)']
   ];
   var SIMGE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>';
   var STIL = '' +
@@ -121,6 +122,7 @@
     kamera: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
     grafik: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
     nota: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    ekran: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>'
   };
   // 3B renkli simgeler (13.12.2026): tek resim /ortak/ikon/menu-ikon.webp, 9 simge yan yana bu sırayla; "menu" SVG kalır
@@ -138,7 +140,8 @@
     ['/sinav/', 'Sınava Hazırlık', 'Sınav', 'sinav', '#a8722f', '#fbf0e2', 'Çalış', 1],
     ['/lgs/', 'LGS Yolculuğu', 'LGS', 'pusula', '#a8722f', '#f8efdc', 'Çalış'],
     ['/sinav/odev/', 'Ödev Gönder', 'Ödev', 'kamera', '#5a63b0', '#eceefb', 'Gönder ve takip et'],
-    ['/veli/', 'Veli Portalı', 'Veli', 'grafik', '#2b6f88', '#e3f1f5', 'Gönder ve takip et']
+    ['/veli/', 'Veli Portalı', 'Veli', 'grafik', '#2b6f88', '#e3f1f5', 'Gönder ve takip et'],
+    ['/tahta/', 'Tahta Modu', 'Tahta', 'ekran', '#14264a', '#e6ebf4', 'Öğretmenler için', 1]   // 20.12.2026 akıllı tahtada takım yarışması
   ];
   var ALT = ['/', '/ingilizce/', '/videolar/', '/calisma/', '/sinav/', '/lgs/'];
   function renk(b) { return ' style="--r:' + b[4] + ';--ra:' + b[5] + '"'; }
