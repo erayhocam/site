@@ -18,7 +18,10 @@ ANAHTAR = anahtarlar[0]
 
 harita = re.findall(r"<loc>([^<]+)</loc>", open(os.path.join(KOK, "sitemap.xml"), encoding="utf-8").read())
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
-if "--hepsi" in sys.argv:
+# Yalnız verilen adresler (20.12.2026): stil sürümü değişince binlerce sayfa "değişmiş" görünür; içeriği değişenleri elle ver.
+if args and all(a.startswith("https://") for a in args):
+    adresler = [u for u in args if u in harita]
+elif "--hepsi" in sys.argv:
     adresler = harita
 else:
     taban = args[0] if args else "HEAD~1"
