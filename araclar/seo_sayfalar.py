@@ -47,7 +47,7 @@ SITE = "https://erayhocam.com"
 PAYLASIM_GORSELI = "/ortak/paylasim.jpg?v=1"
 PAYLASIM_OLCU = ('<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                  '<meta property="og:image:alt" content="Eray Hocam · 5–8. sınıf İngilizce">\n')
-SURUM = "17"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
+SURUM = "19"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
 ARAMA_SURUM = "6"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()
@@ -1709,6 +1709,207 @@ def tatili_yaz(temalar, yollar, adresler):
     return P
 
 
+# ---------------------------------------------------------------- 🎯 "Bu yazılıda neler çıkar?" (20.12.2026)
+# /yazili/<s>-sinif-<d>-donem-<y>-yazili/: senaryo tablosu (sinav-hazirlik/veri.js "kazanimlar", Türkçesi kazanim_tr.js),
+# kazanım kazanım çalışma bağlantıları ve hazırlık sınavındaki örnek sorular (/sinav/<kod>/#s<n>).
+# Yeni yazılı dönemi: veri.js'e o yazılının senaryo sınavları ("yazili", "donem", "kazanimlar") girince sayfa kendiliğinden çıkar.
+YAZILI_YOL = "/yazili/"
+BECERI = {"R": "Okuma", "W": "Yazma", "V": "Kelime", "G": "Dil bilgisi", "L": "Dinleme", "S": "Konuşma"}
+BECERI_IKON = {"R": "📖", "W": "✍️", "V": "🔤", "G": "🧩", "L": "🎧", "S": "🗣️"}
+BECERI_ALT = {"R2": "göz gezdirerek okuma", "R3": "dikkatli okuma", "W3": "örneğe bakarak yazma", "W4": "kendi başına yazma"}
+
+
+def kazanim_tr():
+    f = os.path.join(SINAV_KOK, "kazanim_tr.js")
+    if not os.path.isfile(f):
+        return {}
+    return {k: v.replace("\\'", "'") for k, v in re.findall(r"'([A-Z0-9.]+)':\s*'((?:[^'\\]|\\.)*)'", open(f, encoding="utf-8").read())}
+
+
+def kazanim_parca(kod):
+    """'ENG.5.1.R2' → (5, 1, 'R2') · 'E7.2.R1' → (7, 2, 'R1')"""
+    p = kod.split(".")
+    return (int(p[1]), int(p[2]), p[3]) if p[0] == "ENG" else (int(p[0][1:]), int(p[1]), p[2])
+
+
+def yazili_listesi():
+    """veri.js'teki senaryo sınavları → {(sınıf, dönem, yazılı): [sınav, ...]} (senaryo sırasıyla)."""
+    vj = os.path.join(SINAV_KOK, "veri.js")
+    if not os.path.isfile(vj):
+        return {}
+    m = open(vj, encoding="utf-8").read()
+    Y = {}
+    for x in json.loads(m[m.index("["):m.rindex("]") + 1]):
+        if x.get("ders") != "ingilizce" or not x.get("kazanimlar") or not x.get("senaryo") or not sinav_sayfasi_var(x["kod"]):
+            continue
+        d = int(x["donem"][0])
+        Y.setdefault((x["sinif"], d, x.get("yazili", 1)), []).append(x)
+    for l in Y.values():
+        l.sort(key=lambda x: x["senaryo"])
+    # yalnız "her senaryoya bir sınav" olan yazılılar (1. yazılıdaki tek senaryolu deneme 1-2-3'ler tabloya uymaz)
+    return {a: l for a, l in Y.items() if len(l) >= 2 and len({x["senaryo"] for x in l}) == len(l)}
+
+
+def yazili_yol(s, d, y):
+    return f"{YAZILI_YOL}{s}-sinif-{d}-donem-{y}-yazili/"
+
+
+def yazili_govde(s, d, y, sinavlar, temalar, yollar, KTR):
+    T = {t["no"]: t for t in temalar if t["sinif"] == s}
+    kitap = set(kitap_temalari())
+    # kazanım → {tema, metin, senaryolar: {senaryo: (adet, [soru no])}, tipler}
+    K = {}
+    for x in sinavlar:
+        for z in x["kazanimlar"]:
+            k = K.setdefault(z["kod"], {"metin": z["metin"], "tema": z["tema"], "sen": {}, "tip": []})
+            k["sen"][x["senaryo"]] = (z["adet"], [i + 1 for i, q in enumerate(x["sorular"]) if q.get("kazanim") == z["kod"]])
+        for q in x["sorular"]:
+            if q.get("kazanim") in K and q.get("soru_tipi") and q["soru_tipi"] not in K[q["kazanim"]]["tip"]:
+                K[q["kazanim"]]["tip"].append(q["soru_tipi"])
+    sira = sorted(K, key=lambda c: (kazanim_parca(c)[1], kazanim_parca(c)[2]))
+    tema_nolar = list(dict.fromkeys(kazanim_parca(c)[1] for c in sira))
+    n_sen = len(sinavlar)
+    oyss = s in (5, 6)
+    ad = f"{d}. Dönem {y}. Yazılı"
+    sen_ad = {x["senaryo"]: f"Senaryo {x['senaryo']}" for x in sinavlar}
+
+    def tema_ad(no):
+        return baslik_harf(T[no]["title"]) if no in T else ""
+
+    p = [f'<div class="ig-bas eh-cam yz-bas"><span class="gr-kucuk">{s}. Sınıf İngilizce · {d}. Dönem {y}. Ortak Yazılı</span>'
+         f'<h1>{s}. Sınıf İngilizce {ad}da Neler Çıkar?</h1>'
+         f'<p>Bu yazılıda <b>{len(tema_nolar)} tema</b> var: '
+         + ", ".join(f'<a href="{e(yollar[T[no]["kod"]]["tema"])}">{e(tema_ad(no))}</a>' for no in tema_nolar if no in T)
+         + f'. MEB bu sınav için <b>{n_sen} senaryo</b> hazırladı. Okulunun hangi senaryoyu seçtiğini İngilizce öğretmenin söyler; '
+         'aşağıda o senaryonun bölümüne bak: hangi kazanımdan kaç soru geleceği, kazanımın ne anlama geldiği ve nasıl çalışacağın orada.</p>'
+         '<p class="yz-not">' + ("ℹ️ 5. ve 6. sınıfta bu sınav MEB'in Okul Geneli Ortak Sınav sistemiyle yapılır: soruların 2'sini okulun öğretmenleri hazırlar, "
+                                "kalanı MEB'in soru havuzundan gelir." if oyss else
+                                f"ℹ️ {s}. sınıfta soruların hepsini okulun İngilizce öğretmenleri hazırlar.")
+         + " Hazırlık sınavları örnektir; yazılıdaki sorular bunlarla aynı olmaz.</p>"
+         '<nav class="yz-git" aria-label="Senaryolar">' + "".join(f'<a href="#senaryo-{x["senaryo"]}">Senaryo {x["senaryo"]}<small>{sum(z["adet"] for z in x["kazanimlar"])} soru</small></a>' for x in sinavlar)
+         + '</nav><div class="cl-dugmeler">' + dugme("#dagilim", "📊 Bütün senaryolar tek tabloda", "ikincil kucuk")
+         + dugme(YAZILI_YOL, "Öteki sınıflar", "ikincil kucuk") + "</div></div>"]
+
+    def calis(c):
+        _, tno, bc = kazanim_parca(c)
+        t, bag = T.get(tno), []
+        if not t:
+            return bag
+        kod_, Y = t["kod"], yollar[t["kod"]]
+        ids = {x["id"] for x in t["kagitlar"]}
+        def kagit(i, metin):
+            if i in ids:
+                bag.append((metin, f"/calisma/#/t/{kod_}/ks/{i}"))
+        G = json.load(open(os.path.join(VERI, kod_, "gramer.json"), encoding="utf-8"))["topics"]
+        hedef = [i for i, g in enumerate(G) if g.get("group") == "hedef"] or list(range(len(G)))
+        h = bc[0]
+        if h == "R":
+            kagit("ws4", "📝 Okuma kâğıdı")
+            kagit("ws7", "📰 Gerçek hayat metinleri")
+            if f"{s}-{tno}" in kitap:
+                bag.append(("📘 Kitaptaki yönergeler", Y["tema"] + "kitap/"))
+        elif h == "V":
+            bag.append(("🔤 Kelime listesi", Y["k"]))
+            bag.append(("🎯 Kelime alıştırması", f"/calisma/#/t/{kod_}/k/hepsi"))
+            kagit("ws2", "📝 Kelime kâğıdı")
+        elif h in ("G", "W"):
+            for i in hedef[:3 if h == "G" else 2]:
+                bag.append(("🧩 " + G[i]["tr"], Y["g"][i]))
+            kagit("ws3" if h == "G" else "ws1", "📝 Dil bilgisi kâğıdı" if h == "G" else "📝 Karma tekrar kâğıdı")
+        bag.append(("📄 Tema özeti", Y["tema"] + "ozet/"))
+        return bag
+
+    # 📚 senaryo senaryo (20.12.2026 kullanıcı: "1. senaryonun kazanımları, 2. senaryonun kazanımları gibi")
+    for x in sinavlar:
+        n = x["senaryo"]
+        kz = sorted(x["kazanimlar"], key=lambda z: (min(K[z["kod"]]["sen"][n][1] or [99]), kazanim_parca(z["kod"])[1:]))
+        temalar_ = ", ".join(dict.fromkeys(tema_ad(kazanim_parca(z["kod"])[1]) for z in sorted(x["kazanimlar"], key=lambda z: kazanim_parca(z["kod"])[1:])))
+        kartlar = []
+        for z in kz:
+            c = z["kod"]
+            k, (_, tno, bc) = K[c], kazanim_parca(c)
+            sorular = k["sen"][n][1]
+            tr = KTR.get(c)
+            bag = calis(c)
+            kartlar.append(
+                f'<section class="eh-cam yz-kaz" id="senaryo-{n}-{slug(c)}"><header><code>{e(c)}</code>'
+                f'<span class="yz-bec">{BECERI_IKON.get(bc[0], "")} {BECERI.get(bc[0], bc)}{(" · " + BECERI_ALT[bc]) if bc in BECERI_ALT and c.startswith("ENG.") else ""}</span>'
+                f'<span class="yz-adet">{z["adet"]} soru</span>'
+                f'<span class="yz-sen">{tno}. Tema · {e(tema_ad(tno))}</span>'
+                + ('<span class="yz-her">⭐ Bütün senaryolarda var</span>' if len(k["sen"]) == n_sen else "") + '</header>'
+                + (f'<p class="yz-tr">{e(tr)}</p><p class="yz-en" lang="en">{e(k["metin"])}</p>' if tr else f'<p class="yz-tr" lang="en">{e(k["metin"])}</p>')
+                + (f'<p class="yz-ornek"><b>Hazırlık sınavında:</b> ' + " · ".join(f'<a href="/sinav/{x["kod"]}/#s{q}">{q}. soru</a>' for q in sorular) + '</p>' if sorular else "")
+                + ('<div class="yz-bag"><b>Çalış:</b> ' + "".join(f'<a href="{e(y_)}">{e(m_)}</a>' for m_, y_ in bag) + '</div>' if bag else "")
+                + '</section>')
+        p.append(f'<section class="ig-bolum yz-senaryo" id="senaryo-{n}"><h2>✏️ Senaryo {n}</h2>'
+                 f'<p><b>{sum(z["adet"] for z in x["kazanimlar"])} soru</b> · {len(x["kazanimlar"])} kazanım · Temalar: {e(temalar_)}</p>'
+                 + "".join(kartlar)
+                 + f'<div class="cl-dugmeler">{dugme("/sinav/" + x["kod"] + "/", f"✏️ Senaryo {n} hazırlık sınavını çöz", "")}'
+                 + dugme("#", "↑ Başa dön", "ikincil kucuk") + '</div></section>')
+
+    # 📊 bütün senaryolar tek tabloda
+    bas = "".join(f'<th scope="col"><a href="#senaryo-{x["senaryo"]}">S{x["senaryo"]}</a></th>' for x in sinavlar)
+    satir, onceki = [], None
+    for c in sira:
+        k, (_, tno, bc) = K[c], kazanim_parca(c)
+        if tno != onceki:
+            satir.append(f'<tr class="yz-tema"><th colspan="{n_sen + 1}" scope="rowgroup">{tno}. Tema · {e(tema_ad(tno))}</th></tr>')
+            onceki = tno
+        hucre = "".join((f'<td class="var"><a href="#senaryo-{x["senaryo"]}-{slug(c)}">{k["sen"][x["senaryo"]][0]}</a></td>' if x["senaryo"] in k["sen"] else '<td class="yok">–</td>')
+                        for x in sinavlar)
+        satir.append(f'<tr><th scope="row"><code>{e(c)}</code>'
+                     f'<span class="yz-bec">{BECERI_IKON.get(bc[0], "")} {BECERI.get(bc[0], bc)}</span></th>{hucre}</tr>')
+    toplam = "".join(f'<td>{sum(z["adet"] for z in x["kazanimlar"])}</td>' for x in sinavlar)
+    p.append(f'<section class="ig-bolum" id="dagilim"><h2>📊 Bütün senaryolar tek tabloda</h2>'
+             '<p>Sayılar o kazanımdan kaç soru geleceğini gösterir; “–” o senaryoda o kazanım yok demek. Sayıya basınca o senaryodaki açıklamasına gidersin.</p>'
+             f'<div class="eh-cam yz-tablo-sar"><table class="yz-tablo"><thead><tr><th scope="col">Kazanım</th>{bas}</tr></thead>'
+             f'<tbody>{"".join(satir)}</tbody><tfoot><tr><th scope="row">Toplam soru</th>{toplam}</tr></tfoot></table></div></section>')
+    p.append(hakkinda(
+        "ℹ️ Bu sayfa hakkında",
+        [f"Tablo, MEB'in 2026-2027 {s}. sınıf İngilizce {d}. dönem {y}. ortak yazılı konu-soru dağılım tablosundan hazırlandı. "
+         "Kazanımların Türkçe açıklamaları kolay anlaşılsın diye sadeleştirildi; resmî metin İngilizcesidir."],
+        "",
+        [("Okulumda hangi senaryo çıkacak?", "Senaryoyu okulun İngilizce zümresi seçer; İngilizce öğretmenin sınavdan önce söyler. Bilmiyorsan ⭐ işaretli kazanımlarla başla: onlar bütün senaryolarda var."),
+         ("Hazırlık sınavındaki sorular yazılıda çıkar mı?", "Hayır. Hazırlık sınavları aynı kazanımlardan hazırlanmış örneklerdir; soru tipini ve çalışman gereken konuyu görmen için."),
+         ("Yazma sorularında puan nasıl verilir?", "Her hazırlık sınavında “Cevap anahtarı” bölümünde puanlamanın nasıl yapıldığı ve çözüm yolu yazıyor. Kendi cevabını onunla karşılaştır."),
+         ("Yazılı ne zaman?", "Tarihi okulun belirler; sınıfına yapılan duyuruya bak.")],
+        kimlik="yazili-hakkinda"))
+    return "\n".join(p), tema_nolar
+
+
+def yazililari_yaz(temalar, yollar, adresler, arama):
+    Y = yazili_listesi()
+    cikti = os.path.join(KOK, YAZILI_YOL.strip("/"))
+    if os.path.isdir(cikti): shutil.rmtree(cikti)
+    if not Y:
+        return 0
+    KTR = kazanim_tr()
+    T = {(t["sinif"], t["no"]): t for t in temalar}
+    kartlar = []
+    for (s, d, y), sinavlar in sorted(Y.items(), key=lambda a: (-a[0][1], -a[0][2], a[0][0])):
+        yol = yazili_yol(s, d, y)
+        govde, nolar = yazili_govde(s, d, y, sinavlar, temalar, yollar, KTR)
+        temalar_ad = ", ".join(baslik_harf(T[(s, n)]["title"]) for n in nolar if (s, n) in T)
+        baslik = f"{s}. Sınıf İngilizce {d}. Dönem {y}. Yazılıda Neler Çıkar? Konular ve Senaryolar"
+        yaz(yol, sayfa(yol, baslik + " — Eray Hocam",
+                       kisalt(f"{s}. sınıf İngilizce {d}. dönem {y}. yazılı konu-soru dağılımı: {len(sinavlar)} senaryo, kazanımların Türkçesi, "
+                              f"örnek sorular ve çalışma bağlantıları. Temalar: {temalar_ad}."),
+                       [("Ana sayfa", "/"), ("Yazılıda neler çıkar?", YAZILI_YOL), (f"{s}. Sınıf {d}. Dönem {y}. Yazılı", yol)], govde, govde_sinif="yz-sayfa"))
+        adresler.append((yol, "0.8"))
+        arama["S"].append([baslik, temalar_ad, s, yol])
+        kartlar.append(f'<a class="cl-kart eh-cam ig-renkli" style="{renk(SINIF_RENK.get(s, "#1c3563"), 0.2)}" href="{yol}">'
+                       f'<span class="gr-kucuk">{d}. Dönem {y}. Yazılı · {len(sinavlar)} senaryo</span><h2>{s}. Sınıf</h2><p>{e(temalar_ad)}</p></a>')
+    govde = ('<div class="ig-bas eh-cam yz-bas"><h1>İngilizce Yazılıda Neler Çıkar?</h1>'
+             '<p>5, 6, 7 ve 8. sınıf İngilizce ortak yazılılarının konu-soru dağılımı: hangi senaryoda hangi kazanımdan kaç soru var, '
+             'kazanımlar ne anlama geliyor, nasıl çalışmalısın. Sınıfını seç.</p></div>'
+             f'<div class="cl-izgara ig-iki">{"".join(kartlar)}</div>')
+    yaz(YAZILI_YOL, sayfa(YAZILI_YOL, "İngilizce Yazılıda Neler Çıkar? 5–8. Sınıf Konu-Soru Dağılımı — Eray Hocam",
+                          "5, 6, 7 ve 8. sınıf İngilizce ortak yazılı konu-soru dağılımı: senaryolar, kazanımların Türkçe açıklamaları, örnek sorular ve çalışma bağlantıları.",
+                          [("Ana sayfa", "/"), ("Yazılıda neler çıkar?", YAZILI_YOL)], govde, govde_sinif="yz-sayfa"))
+    adresler.insert(3, (YAZILI_YOL, "0.8"))
+    return len(Y)
+
+
 def yaz(yol, icerik):
     hedef = os.path.join(KOK, yol.strip("/").replace("/", os.sep), "index.html")
     os.makedirs(os.path.dirname(hedef), exist_ok=True)
@@ -1841,6 +2042,7 @@ def main():
 
     # sınıf sayfaları
     denemeler = deneme_listesi()
+    yazili_kume = set(yazili_listesi())   # 🎯 "Bu yazılıda neler çıkar?" sayfası olan (sınıf, dönem, yazılı)
     for s in siniflar:
         ts = [t for t in temalar if t["sinif"] == s]
         ds = sorted((x for x in denemeler if x["sinif"] == s), key=lambda x: (-x["yazili"], x["kisa"].startswith("Seçmeli")))   # en yeni yazılı üstte; önce İngilizce, sonra Seçmeli
@@ -1855,7 +2057,10 @@ def main():
                  + "</div>"
                  + (f'<section class="ig-bolum" id="denemeler"><h2>✏️ {s}. sınıf yazılı deneme sınavları</h2>'
                     '<p>Ortak yazılıya hazırlık için deneme sınavları: ekranda incele, yazdır ya da cevap anahtarıyla kontrol et. '
-                    '1. Dönem 2. Ortak Yazılı için her senaryoya bir sınav var: okulunun senaryosu belli olunca yalnız onu çöz.</p><div class="ig-izgara">'
+                    '1. Dönem 2. Ortak Yazılı için her senaryoya bir sınav var: okulunun senaryosu belli olunca yalnız onu çöz.</p>'
+                    + "".join(f'<div class="cl-dugmeler">{dugme(yazili_yol(*a), f"🎯 {a[1]}. Dönem {a[2]}. Yazılıda neler çıkar?", "kucuk")}</div>'
+                              for a in sorted(yazili_kume, key=lambda a: (-a[1], -a[2])) if a[0] == s)
+                    + '<div class="ig-izgara">'
                     + "".join(f'<a class="ig-konu eh-cam" href="{e(x["adres"])}"><span style="font-size:22px">✏️</span>'
                               f'<span><strong>{e(x["kisa"])}</strong><small>{e(x["donem"])}'
                               + (f' · {e(x["temalar"])}' if x["temalar"] else "") + '</small></span></a>' for x in ds)
@@ -1978,6 +2183,7 @@ def main():
     say["fiil"] = len(fiiller)
     say["sozluk"] = sozlugu_yaz(sozluk, temalar, tyol, adresler)
     say["tatil"] = len(tatili_yaz(temalar, yollar, adresler))
+    say["yazili"] = yazililari_yaz(temalar, yollar, adresler, arama)
     # 📋 Yönergeler (19.12.2026)
     yaz(YONERGE_YOL, sayfa(
         YONERGE_YOL, "İngilizce Yönergeler Ne Demek? Ders Kitabı ve Sınav Yönergeleri (5–8. Sınıf) — Eray Hocam",

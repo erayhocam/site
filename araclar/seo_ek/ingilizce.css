@@ -370,3 +370,46 @@ a.sz-bag { color: inherit; text-decoration: underline dotted rgba(28,53,99,.35);
 .ig-arac-k .o { flex: none; font-size: 1.4rem; font-weight: 700; color: var(--r); transition: transform .15s; }
 .ig-arac-k:hover .o { transform: translateX(4px); }
 @media (max-width: 760px) { .ig-arac { grid-template-columns: 1fr; gap: 10px; } .ig-arac-k { padding: 12px 14px; } .ig-arac-k .i { width: 44px; height: 44px; font-size: 24px; } }
+/* 🎯 Yazılıda neler çıkar? (20.12.2026; seo_sayfalar.py yazili_govde) */
+.yz-not { font-size: 14.5px !important; color: var(--eh-soluk) !important; }
+.yz-tablo-sar { margin-top: 10px; padding: 6px; overflow-x: auto; }
+.yz-tablo { width: 100%; border-collapse: collapse; font-size: 15px; }
+.yz-tablo th, .yz-tablo td { padding: 7px 10px; border-bottom: 1px solid rgba(28,53,99,.08); text-align: center; }
+.yz-tablo thead th { color: var(--eh-lacivert); font-size: 14px; }
+.yz-tablo thead th a { display: inline-block; min-width: 34px; padding: 3px 8px; border-radius: 99px; background: var(--eh-lacivert); color: #fff; text-decoration: none; }
+.yz-tablo tbody th { text-align: left; font-weight: 600; white-space: nowrap; }
+.yz-tablo tbody th a { color: var(--eh-lacivert); }
+.yz-tablo code, .yz-kaz code { font: 700 13.5px/1.2 ui-monospace, Consolas, monospace; }
+.yz-tablo .yz-bec { margin-left: 8px; font-size: 12.5px; color: var(--eh-soluk); font-weight: 600; }
+.yz-tablo td.var { font-weight: 800; color: var(--eh-lacivert); background: rgba(27,127,134,.08); }
+.yz-tablo td.yok { color: rgba(28,53,99,.3); }
+.yz-tablo tr.yz-tema th { text-align: left; padding-top: 12px; font-size: 13px; letter-spacing: .02em; color: var(--eh-petrol-koyu, #145f65); background: rgba(28,53,99,.04); }
+.yz-tablo tfoot th, .yz-tablo tfoot td { font-weight: 800; border-top: 2px solid rgba(28,53,99,.2); border-bottom: 0; }
+.yz-tablo tfoot th { text-align: left; }
+.yz-senaryolar { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); margin-top: 12px; }
+.yz-tema-bas { margin: 22px 4px 8px; font-size: 18px; color: var(--eh-lacivert); }
+.yz-kaz { padding: 14px 16px; margin: 0 0 10px; scroll-margin-top: 90px; }
+.yz-kaz:target { box-shadow: 0 0 0 3px rgba(185,119,47,.45); }
+.yz-kaz header { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.yz-kaz header code { padding: 3px 8px; border-radius: 8px; background: rgba(28,53,99,.08); color: var(--eh-lacivert); }
+.yz-kaz .yz-bec { font-size: 13.5px; font-weight: 700; color: var(--eh-yazi); }
+.yz-her { font-size: 12.5px; font-weight: 800; padding: 2px 9px; border-radius: 99px; background: #fff1c9; color: #8a5a12; }
+.yz-sen { font-size: 12.5px; color: var(--eh-soluk); }
+.yz-tr { margin: 8px 0 2px; font-size: 16px; line-height: 1.5; }
+.yz-en { margin: 0; font-size: 13.5px; color: var(--eh-soluk); font-style: italic; }
+.yz-tip, .yz-ornek { margin: 6px 0 0; font-size: 14px; }
+.yz-ornek a { white-space: nowrap; }
+.yz-bag { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 10px; font-size: 14px; align-items: center; }
+.yz-bag a { padding: 4px 10px; border-radius: 99px; background: rgba(27,127,134,.1); color: var(--eh-petrol-koyu, #145f65); text-decoration: none; font-weight: 650; }
+.yz-bag a:hover { background: rgba(27,127,134,.2); }
+@media (max-width: 560px) { .yz-tablo { font-size: 14px; } .yz-tablo th, .yz-tablo td { padding: 6px 6px; } .yz-tablo .yz-bec { display: block; margin: 2px 0 0; } }
+@media print { .yz-sayfa .eh-ust-sar, .yz-sayfa .cl-yol, .yz-sayfa .eh-alt, .yz-sayfa .cl-dugmeler, .yz-sayfa .hk, .yz-sayfa .yz-bag, .yz-sayfa .yz-senaryolar { display: none !important; } .yz-kaz { break-inside: avoid; box-shadow: none !important; } }
+.yz-git { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+.yz-git a { display: flex; flex-direction: column; align-items: center; min-width: 92px; padding: 8px 14px; border-radius: 14px; background: var(--eh-lacivert); color: #fff; text-decoration: none; font-weight: 800; }
+.yz-git a small { font-weight: 600; font-size: 12px; opacity: .85; }
+.yz-git a:hover { background: var(--eh-lacivert-koyu, #13264a); }
+.yz-senaryo { scroll-margin-top: 90px; }
+.yz-senaryo > h2 { font-size: 25px; }
+.yz-adet { font-size: 12.5px; font-weight: 800; padding: 2px 9px; border-radius: 99px; background: var(--eh-lacivert); color: #fff; }
+.yz-tablo td.var a { display: block; color: inherit; text-decoration: none; }
+@media print { .yz-sayfa .yz-git { display: none !important; } }
