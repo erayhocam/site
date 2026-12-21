@@ -58,20 +58,30 @@
       ev.preventDefault();
       location.href = '/teacher/hesap/?islem=kayit&geri=' + encodeURIComponent(a.href);
     });
-    // Sınıf seçici
-    var secici = document.querySelector('.tc-secici');
-    if (secici) secici.addEventListener('click', function (ev) {
-      var b = ev.target.closest('button'); if (!b) return;
-      [].forEach.call(secici.children, function (x) { x.classList.toggle('secili', x === b); });
-      var s = b.getAttribute('data-sinif');
-      [].forEach.call(document.querySelectorAll('.tc-tema'), function (t) { t.hidden = !!s && t.getAttribute('data-sinif') !== s; });
-    });
+    // Sınıf kutuları: yalnız seçilen sınıfın temaları görünür; seçim bu cihazda hatırlanır. #t7-4 gibi adresler o temayı açar.
+    var kutular = document.querySelector('.tc-kutular');
+    function sinifSec(s) {
+      var dugme = kutular.querySelector('[data-sinif="' + s + '"]'); if (!dugme) return;
+      [].forEach.call(kutular.children, function (x) { x.classList.toggle('secili', x === dugme); x.setAttribute('aria-pressed', x === dugme ? 'true' : 'false'); });
+      [].forEach.call(document.querySelectorAll('.tc-sinif'), function (t) { t.hidden = t.getAttribute('data-sinif') !== s; });
+    }
+    if (kutular) {
+      kutular.addEventListener('click', function (ev) {
+        var b = ev.target.closest('button'); if (!b) return;
+        var s = b.getAttribute('data-sinif'); sinifSec(s);
+        try { localStorage.setItem('tc-sinif', s); } catch (e) {}
+      });
+      var hedef = /^#t([5-8])-\d+$/.exec(location.hash), son = '';
+      try { son = localStorage.getItem('tc-sinif') || ''; } catch (e) {}
+      if (hedef) { sinifSec(hedef[1]); var h = document.getElementById(location.hash.slice(1)); if (h) h.scrollIntoView(); }
+      else if (/^[5-8]$/.test(son)) sinifSec(son);
+    }
     // Önizlemeyi büyüt
     var dlg = document.getElementById('tcBuyut');
     document.addEventListener('click', function (ev) {
-      var b = ev.target.closest && ev.target.closest('.tc-oniz');
+      var b = ev.target.closest && ev.target.closest('[data-buyuk]');
       if (!b || !dlg || !dlg.showModal) return;
-      var img = dlg.querySelector('img'); img.src = b.getAttribute('data-buyuk'); img.alt = b.querySelector('img').alt;
+      var img = dlg.querySelector('img'); img.src = b.getAttribute('data-buyuk'); img.alt = b.getAttribute('data-ad') || '';
       dlg.showModal();
     });
     if (dlg) dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close(); });
