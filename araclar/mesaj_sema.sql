@@ -229,7 +229,6 @@ begin
   if v_no is null then return null; end if;
   p_metin := left(regexp_replace(trim(coalesce(p_metin, '')), '\s*\n\s*\n\s*(\n\s*)+', E'\n\n', 'g'), 300);
   if p_metin = '' then return 'bos'; end if;
-  if (select count(*) from public.ogrenci_mesaj where ogrenci_no = v_no and cevap_zaman > now() - interval '1 day') >= 10 then return 'sinir'; end if;
   update public.ogrenci_mesaj set cevap = p_metin, cevap_zaman = now(), cevap_gorunum = case when p_gorunum = 'veli' then 'veli' else 'ogrenci' end,
          okundu = coalesce(okundu, now()), okuyan = coalesce(okuyan, case when p_gorunum = 'veli' then 'veli' else 'ogrenci' end)
    where ogrenci_no = v_no and id = p_id and cevap_zaman is null;
@@ -237,7 +236,7 @@ begin
   return case when exists (select 1 from public.ogrenci_mesaj where ogrenci_no = v_no and id = p_id) then 'var' else 'bos' end;
 end $$;
 
--- Eray Hocam'a yaz: öğrencinin kendiliğinden mesajı (yon 'ogrenci'). Dönen: 'tamam' | 'sinir' (günde 3) | 'bos' | null (oturum yok)
+-- Eray Hocam'a yaz: öğrencinin kendiliğinden mesajı (yon 'ogrenci'). Dönen: 'tamam' | 'bos' (21.12.2026: günlük sınır kaldırıldı) | null (oturum yok)
 create or replace function public.ogrenci_hocaya_yaz(p_token text, p_metin text, p_gorunum text default 'ogrenci') returns text
 language plpgsql volatile security definer set search_path = public as $$
 declare v_no text := public._ogrenci(p_token); v_g text := case when p_gorunum = 'veli' then 'veli' else 'ogrenci' end;
@@ -245,7 +244,6 @@ begin
   if v_no is null then return null; end if;
   p_metin := left(regexp_replace(trim(coalesce(p_metin, '')), '\s*\n\s*\n\s*(\n\s*)+', E'\n\n', 'g'), 300);
   if p_metin = '' then return 'bos'; end if;
-  if (select count(*) from public.ogrenci_mesaj where ogrenci_no = v_no and yon = 'ogrenci' and gonderildi > now() - interval '1 day') >= 3 then return 'sinir'; end if;
   insert into public.ogrenci_mesaj (ogrenci_no, metin, tur, yon, okundu, okuyan, cevap, cevap_zaman, cevap_gorunum)
   values (v_no, '✍️', 'ogrenci', 'ogrenci', now(), v_g, p_metin, now(), v_g);
   return 'tamam';

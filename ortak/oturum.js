@@ -436,7 +436,7 @@
       '<div data-ckutu hidden><textarea maxlength="300" rows="2" placeholder="' + (veli ? 'Cevabınızı yazın…' : 'Cevabını yaz…') + '"></textarea>' +
       '<div class="sat"><small>Her mesaja bir kez cevap yazılabilir · <span data-csay>0</span>/300</small><button type="button" data-cgonder disabled>Gönder</button></div></div></div>';
   }
-  // ✍️ Eray Hocam'a yaz (19.12.2026): öğrencinin kendiliğinden mesajı (yon 'ogrenci'; günde 3, ≤300). Listede yeşil "Sen" kartı.
+  // ✍️ Eray Hocam'a yaz (19.12.2026): öğrencinin kendiliğinden mesajı (yon 'ogrenci'; ≤300, günlük sınır yok — 21.12.2026). Listede yeşil "Sen" kartı.
   function benimKart(m, veli) {
     return '<div class="eh-mp-m ben" data-id="' + m.id + '"><div class="z"><b>' + (veli ? 'Siz → Eray Hocam' : 'Sen → Eray Hocam') + '</b> · ' + esc(mesajTarih(m.gonderildi)) + '</div><p>' + emo(m.cevap || '') + '</p>' +
       (m.hoca_tepki ? '<div class="eh-mp-ht' + (m.hoca_yeni ? ' yeni' : '') + '"><span class="e" aria-hidden="true">' + emo(m.hoca_tepki) + '</span><span>Eray Hocam ' + (veli ? 'mesajınıza' : 'mesajına') + ' ' + emo(m.hoca_tepki) + ' ile karşılık verdi</span></div>' : '') + '</div>';
@@ -449,7 +449,7 @@
     $mp.innerHTML = '<div class="eh-mp-kutu"><div class="eh-mp-bas"><button type="button" class="eh-mp-kapat" aria-label="Kapat">✕</button><span class="zarf" aria-hidden="true">✍️</span><h2>Eray Hocam\'a ' + (veli ? 'yazın' : 'yaz') + '</h2>' +
       '<p>' + (veli ? 'Mesajınızı yalnız Eray Hocam görür.' : 'Mesajını yalnız Eray Hocam görür.') + '</p></div>' +
       '<div class="eh-mp-yaz"><textarea maxlength="300" placeholder="' + (veli ? 'Mesajınızı yazın…' : 'Sorunu, isteğini ya da aklındakini yaz…') + '"></textarea>' +
-      '<small><span data-say>0</span>/300 · günde en çok 3 mesaj</small></div>' +
+      '<small><span data-say>0</span>/300</small></div>' +
       '<div class="eh-mp-alt"><button type="button" class="ikinci" data-vazgec>Vazgeç</button><button type="button" data-gonder disabled>Gönder</button></div></div>';
     document.body.appendChild($mp);
     var onceki = document.activeElement, $ta = $mp.querySelector('textarea'), $g = $mp.querySelector('[data-gonder]'), $say = $mp.querySelector('[data-say]'), gitti = false;
@@ -476,7 +476,7 @@
           $mp.querySelector('[data-tamam]').onclick = kapat; $mp.querySelector('[data-tamam]').focus();
         } else {
           $g.disabled = false; $ta.disabled = false; $g.textContent = 'Gönder';
-          alert(s === 'sinir' ? (veli ? 'Bugün 3 mesaj yazdınız; yarın yeniden yazabilirsiniz.' : 'Bugün 3 mesaj yazdın; yarın yeniden yazabilirsin.') : s === null ? 'Oturumun bitmiş; yeniden giriş yap.' : 'Gönderilemedi.');
+          alert(s === null ? 'Oturumun bitmiş; yeniden giriş yap.' : 'Gönderilemedi.');
         }
       }).catch(function () { $g.disabled = false; $ta.disabled = false; $g.textContent = 'Gönder'; alert('Gönderilemedi. Bağlantını kontrol edip yeniden dene.'); });
     };
@@ -553,7 +553,7 @@
               $c.replaceWith.apply($c, Array.prototype.slice.call(yer.childNodes));
             } else {
               $g.disabled = false; $ta.disabled = false; $g.textContent = 'Gönder';
-              alert(s === 'sinir' ? 'Bugün çok cevap yazdın; yarın yeniden dene.' : 'Gönderilemedi.');
+              alert('Gönderilemedi.');
             }
           }).catch(function () { $g.disabled = false; $ta.disabled = false; $g.textContent = 'Gönder'; alert('Gönderilemedi. Bağlantını kontrol edip yeniden dene.'); });
         };
