@@ -181,7 +181,7 @@
     perde.addEventListener('click', function () { cekmece(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && h.classList.contains('eh-yan-acik')) { cekmece(false); md.focus(); } });
     // ana sayfa dışında, giriş yapılmamışsa üst çubukta küçük "Giriş" (giriş kutusu ana sayfada; kendi girişi olan sayfalarda yok)
-    var p = location.pathname, kendiGirisi = /^\/(calisma|lgs|veli|sinav\/odev)(\/|$)/.test(p);
+    var p = location.pathname, kendiGirisi = /^\/(calisma|lgs|veli|sinav\/odev|teacher)(\/|$)/.test(p);
     var ust = document.querySelector('header.eh-ust');
     if (ust && !burada('/') && !kendiGirisi && !girisli()) {
       var g = document.createElement('a'); g.className = 'eh-ust-giris'; g.href = '/#karsilama'; g.title = 'Öğrenci / veli girişi';

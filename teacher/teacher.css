@@ -1,0 +1,77 @@
+/* 👩‍🏫 erayhocam.com/teacher/ — vitrin ve hesap sayfaları */
+.tc-sayfa { max-width: 1120px; }
+.tc-bas h1 { margin: .2em 0 .35em; }
+.tc-bas p { max-width: 760px; }
+.tc-hesap { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+.tc-merhaba { margin-right: 4px; }
+.tc-dugme, .tc-indir {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+  border: 0; border-radius: 12px; padding: 10px 18px;
+  background: linear-gradient(90deg, #6d4bd8, #d6457f); color: #fff;
+  box-shadow: 0 4px 14px rgba(109, 75, 216, .25);
+}
+.tc-dugme:hover, .tc-indir:hover { filter: brightness(1.06); }
+.tc-ikincil { background: #fff; color: #4b3aa8; border: 1.5px solid #cfc6f3; box-shadow: none; }
+.tc-adimlar { list-style: none; counter-reset: a; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0; margin: 16px 0; }
+.tc-adimlar li { counter-increment: a; background: rgba(255, 255, 255, .75); border: 1px solid #e3e7ef; border-radius: 14px; padding: 12px 14px 12px 52px; position: relative; }
+.tc-adimlar li::before { content: counter(a); position: absolute; left: 14px; top: 12px; width: 28px; height: 28px; border-radius: 50%; background: #6d4bd8; color: #fff; font-weight: 700; display: grid; place-items: center; }
+.tc-adimlar b { display: block; }
+.tc-adimlar span { color: #5b6577; font-size: .93em; }
+.tc-yazili { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: center; padding: 16px 18px; margin: 6px 0 18px; border-radius: 18px; }
+.tc-yazili h2 { margin: .15em 0 .3em; }
+.tc-yazili p { margin: 0 0 12px; }
+.tc-secici { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; position: sticky; top: 8px; z-index: 5; }
+.tc-secici button { font: inherit; font-weight: 600; border: 1.5px solid #d6dbe6; background: #fff; color: #39445a; border-radius: 99px; padding: 6px 16px; cursor: pointer; }
+.tc-secici button.secili { background: #39445a; border-color: #39445a; color: #fff; }
+.tc-tema { margin: 20px 0 8px; scroll-margin-top: 70px; }
+.tc-tema h2 { font-size: 1.3em; margin: 0 0 10px; }
+.tc-ust { display: block; font-size: .62em; font-weight: 600; color: #6b7a90; letter-spacing: .02em; }
+.tc-izgara { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1000px) { .tc-izgara { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tc-kart { background: #fff; border: 1px solid #e3e7ef; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.tc-oniz { display: block; width: 100%; padding: 0; border: 0; background: #eef1f6; cursor: zoom-in; aspect-ratio: 3 / 2.3; overflow: hidden; }
+.tc-oniz img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.tc-yazili .tc-oniz { border-radius: 12px; aspect-ratio: 3 / 3.4; border: 1px solid #e3e7ef; }
+.tc-kart-yazi { padding: 10px 12px 12px; display: flex; flex-direction: column; flex: 1; }
+.tc-kart h3 { font-size: 1em; margin: 0 0 4px; }
+.tc-kart p { font-size: .88em; color: #5b6577; margin: 0 0 10px; flex: 1; }
+.tc-alt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.tc-bilgi { font-size: .8em; color: #7b8698; }
+.tc-indir { padding: 7px 14px; font-size: .92em; border-radius: 10px; }
+.tc-indir.tc-buyuk { padding: 10px 18px; font-size: 1em; }
+body:not(.tc-uye) .tc-indir::after { content: '🔒'; font-size: .85em; }
+.tc-not { color: #6b7a90; font-size: .92em; margin: 22px 0 6px; }
+.tc-buyut { border: 0; border-radius: 14px; padding: 0; max-width: min(96vw, 920px); max-height: 94vh; overflow: auto; }
+.tc-buyut::backdrop { background: rgba(20, 24, 33, .7); }
+.tc-buyut img { display: block; width: 100%; height: auto; }
+.tc-kapat { position: sticky; top: 8px; float: right; margin: 8px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.25); font-size: 18px; cursor: pointer; }
+@media (max-width: 720px) {
+  .tc-adimlar { grid-template-columns: 1fr; }
+  .tc-yazili { grid-template-columns: 1fr; }
+  .tc-yazili .tc-oniz { max-width: 260px; }
+  .tc-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tc-kart p { display: none; }
+  .tc-alt { flex-direction: column; align-items: stretch; }
+}
+
+/* ---------- hesap sayfası ---------- */
+.tc-form-sayfa { max-width: 520px; }
+.tc-form { background: #fff; border: 1px solid #e3e7ef; border-radius: 18px; padding: 20px 22px; margin: 10px 0 18px; }
+.tc-form h1 { font-size: 1.45em; margin: 0 0 6px; }
+.tc-form p.tc-ac { color: #5b6577; margin: 0 0 14px; }
+.tc-alan { display: flex; flex-direction: column; gap: 4px; margin: 0 0 12px; font-weight: 600; font-size: .95em; }
+.tc-alan input, .tc-alan select { font: inherit; font-weight: 400; padding: 10px 12px; border: 1.5px solid #cfd5e2; border-radius: 10px; background: #fff; }
+.tc-alan input:focus, .tc-alan select:focus { outline: 3px solid #d9d0fb; border-color: #6d4bd8; }
+.tc-alan small { font-weight: 400; color: #6b7a90; }
+.tc-kutu { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 10px; font-size: .95em; }
+.tc-kutu input { width: 20px; height: 20px; margin-top: 2px; flex: none; }
+.tc-form .tc-dugme { width: 100%; margin-top: 6px; padding: 12px; }
+.tc-hata { color: #b3261e; font-weight: 600; margin: 8px 0 0; min-height: 1.2em; }
+.tc-tamam { color: #1d7a43; font-weight: 600; }
+.tc-baglar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 14px; font-size: .95em; }
+.tc-sifre-sar { position: relative; display: flex; }
+.tc-sifre-sar input { flex: 1; padding-right: 64px; }
+.tc-goster { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: #4b3aa8; font: inherit; font-size: .85em; font-weight: 600; cursor: pointer; padding: 6px; }
+.tc-ts { margin: 6px 0 4px; min-height: 0; }
+.tc-bilgi-kutu { background: #f4f1ff; border: 1px solid #ddd3fb; border-radius: 12px; padding: 12px 14px; margin: 12px 0; }

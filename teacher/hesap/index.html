@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="tr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Öğretmen üyeliği — Eray Hocam</title>
+<meta name="theme-color" content="#f4f7fa">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/ortak/logo/favicon.ico" sizes="any">
+<link rel="icon" href="/ortak/logo/es-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/ortak/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/ortak/tema.css?v=2">
+<link rel="stylesheet" href="/calisma/calisma.css?v=20">
+<link rel="stylesheet" href="/ingilizce/ingilizce.css?v=29">
+<link rel="stylesheet" href="/teacher/teacher.css?v=1">
+</head>
+<body class="eh-zemin tc-govde">
+<div class="eh-ust-sar">
+  <header class="eh-ust eh-cam">
+    <a class="eh-marka" href="/" aria-label="Eray Hocam ana sayfa">
+      <img src="/ortak/logo/es-128.png" alt="" width="40" height="40">
+      <span><span class="eh-marka-ad">Eray Hocam</span><br><span class="eh-marka-alt">İngilizce</span></span>
+    </a>
+    <nav class="eh-menu" aria-label="Bölümler">
+      <a href="/teacher/" class="eh-vurgu">Öğretmenler için</a>
+    </nav>
+  </header>
+</div>
+<main class="ig-sayfa tc-form-sayfa">
+<nav class="cl-yol" aria-label="Konum"><a href="/">Ana sayfa</a><span aria-hidden="true">›</span><a href="/teacher/">Öğretmenler için</a><span aria-hidden="true">›</span><span id="tcYol">Üyelik</span></nav>
+<div id="tcEkran" class="tc-form" aria-live="polite"><p>Yükleniyor…</p></div>
+</main>
+<footer class="eh-alt">
+  <span>© 2026 Eray Hocam · <a href="/kvkk/#ogretmen">Kişisel verilerin korunması</a></span>
+  <span><a href="/teacher/">Öğretmenler için materyaller</a></span>
+</footer>
+<script src="/teacher/teacher.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  /* Cloudflare Turnstile site anahtarı: boşsa kutu gösterilmez (sunucuda TURNSTILE_SECRET de boş olmalı) */
+  var TS_SITE = '';
+  var ILLER = ['Adana','Adıyaman','Afyonkarahisar','Ağrı','Aksaray','Amasya','Ankara','Antalya','Ardahan','Artvin','Aydın','Balıkesir','Bartın','Batman','Bayburt','Bilecik','Bingöl','Bitlis','Bolu','Burdur','Bursa','Çanakkale','Çankırı','Çorum','Denizli','Diyarbakır','Düzce','Edirne','Elazığ','Erzincan','Erzurum','Eskişehir','Gaziantep','Giresun','Gümüşhane','Hakkari','Hatay','Iğdır','Isparta','İstanbul','İzmir','Kahramanmaraş','Karabük','Karaman','Kars','Kastamonu','Kayseri','Kilis','Kırıkkale','Kırklareli','Kırşehir','Kocaeli','Konya','Kütahya','Malatya','Manisa','Mardin','Mersin','Muğla','Muş','Nevşehir','Niğde','Ordu','Osmaniye','Rize','Sakarya','Samsun','Siirt','Sinop','Sivas','Şanlıurfa','Şırnak','Tekirdağ','Tokat','Trabzon','Tunceli','Uşak','Van','Yalova','Yozgat','Zonguldak','Yurt dışı'];
+  var $ = function (s) { return document.querySelector(s); };
+  var E = $('#tcEkran'), esc = TC.esc;
+  var q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1));
+  var islem = q.get('islem') || 'giris', jeton = h.get('t') || '';
+  if (jeton) history.replaceState(null, '', location.pathname + location.search);   // bağlantıdaki jeton adres çubuğunda kalmasın
+  /* Giriş sonrası dönülecek yer: yalnız bizim adreslerimiz */
+  var geri = q.get('geri') || '';
+  if (!/^https:\/\/odev\.erayhocam\.com\/teacher\/|^\/teacher\/|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/teacher\//.test(geri)) geri = '';
+  var geriQ = geri ? '&geri=' + encodeURIComponent(geri) : '';
+
+  function bitti() {   // oturum açıldı: kaldığı yere
+    if (/\.pdf$/.test(geri)) location.href = '/teacher/#indir=' + encodeURIComponent(geri);
+    else location.href = geri || '/teacher/';
+  }
+  var tsKimlik = null;
+  function tsKoy() {
+    if (!TS_SITE) return;
+    var yer = $('.tc-ts'); if (!yer) return;
+    function ciz() { tsKimlik = window.turnstile.render(yer, { sitekey: TS_SITE, language: 'tr', appearance: 'interaction-only' }); }
+    if (window.turnstile) ciz();
+    else { var s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.onload = ciz; document.head.appendChild(s); }
+  }
+  function tsDeger() { return TS_SITE && window.turnstile && tsKimlik != null ? window.turnstile.getResponse(tsKimlik) : ''; }
+  function tsSifirla() { if (TS_SITE && window.turnstile && tsKimlik != null) window.turnstile.reset(tsKimlik); }
+  function sifreAlani(id, etiket, ipucu, oto) {
+    return '<label class="tc-alan" for="' + id + '">' + etiket + '<span class="tc-sifre-sar"><input id="' + id + '" type="password" minlength="8" maxlength="200" required autocomplete="' + oto + '">' +
+      '<button type="button" class="tc-goster" data-hedef="' + id + '">Göster</button></span>' + (ipucu ? '<small>' + ipucu + '</small>' : '') + '</label>';
+  }
+  E.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.tc-goster'); if (!b) return;
+    var i = document.getElementById(b.getAttribute('data-hedef')); i.type = i.type === 'password' ? 'text' : 'password'; b.textContent = i.type === 'password' ? 'Göster' : 'Gizle';
+  });
+  function hata(m) { var x = $('.tc-hata'); if (x) x.innerHTML = m || ''; }
+  function gonder(form, fn) {
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var d = form.querySelector('button[type=submit]'); d.disabled = true; hata('');
+      fn().then(function () { d.disabled = false; }, function () { d.disabled = false; });
+    });
+  }
+  function yol(t) { $('#tcYol').textContent = t; document.title = t + ' — Eray Hocam'; }
+
+  var EKRAN = {
+    giris: function () {
+      yol('Giriş');
+      E.innerHTML = '<h1>Öğretmen girişi</h1><p class="tc-ac">Materyalleri indirmek için giriş yapın.</p>' +
+        '<form id="f" novalidate><label class="tc-alan" for="eposta">E-posta<input id="eposta" type="email" maxlength="200" required autocomplete="email"></label>' +
+        sifreAlani('sifre', 'Şifre', '', 'current-password') + '<div class="tc-ts"></div>' +
+        '<button type="submit" class="tc-dugme">Giriş yap</button><p class="tc-hata"></p></form>' +
+        '<div class="tc-baglar"><a href="?islem=unuttum' + geriQ + '">Şifremi unuttum</a><a href="?islem=kayit' + geriQ + '">Üye değil misiniz? Ücretsiz üye olun</a></div>';
+      tsKoy();
+      gonder($('#f'), function () {
+        return TC.istek('/giris', { eposta: $('#eposta').value, sifre: $('#sifre').value, ts: tsDeger() }).then(function (j) {
+          if (j.ok) return bitti();
+          tsSifirla();
+          if (j.error === 'dogrulanmadi') hata(esc(j.msg) + ' <a href="#" id="tekrar">Bağlantıyı yeniden gönder</a>');
+          else hata(esc(j.msg || 'Giriş yapılamadı.'));
+          var t = $('#tekrar'); if (t) t.onclick = function (e) { e.preventDefault(); TC.istek('/dogrulama-tekrar', { eposta: $('#eposta').value }).then(function () { hata('<span class="tc-tamam">Doğrulama bağlantısını yeniden gönderdik. Gelen kutunuza (ve spam klasörüne) bakın.</span>'); }); };
+        });
+      });
+    },
+    kayit: function () {
+      yol('Üye ol');
+      E.innerHTML = '<h1>Ücretsiz öğretmen üyeliği</h1><p class="tc-ac">Üyelik İngilizce öğretmenleri içindir. Bütün materyaller ücretsizdir.</p>' +
+        '<form id="f" novalidate><label class="tc-alan" for="ad">Ad soyad<input id="ad" maxlength="80" required autocomplete="name"></label>' +
+        '<label class="tc-alan" for="eposta">E-posta<input id="eposta" type="email" maxlength="200" required autocomplete="email"><small>Doğrulama bağlantısı bu adrese gelir.</small></label>' +
+        sifreAlani('sifre', 'Şifre', 'En az 8 karakter.', 'new-password') +
+        '<label class="tc-alan" for="il">Görev yaptığınız il<select id="il" required><option value="">Seçin</option>' + ILLER.map(function (i) { return '<option>' + i + '</option>'; }).join('') + '</select></label>' +
+        '<label class="tc-kutu"><input type="checkbox" id="ogretmen" required><span>İngilizce öğretmeniyim.</span></label>' +
+        '<label class="tc-kutu"><input type="checkbox" id="duyuru"><span>Yeni materyaller eklenince bana e-posta gönderilebilir. <small>(İsteğe bağlı; istediğiniz zaman vazgeçebilirsiniz.)</small></span></label>' +
+        '<div class="tc-ts"></div><button type="submit" class="tc-dugme">Üye ol</button><p class="tc-hata"></p>' +
+        '<p class="tc-ac" style="font-size:.88em;margin-top:10px">Bilgileriniz Türkiye’deki sunucumuzda saklanır, kimseyle paylaşılmaz. Ayrıntı: <a href="/kvkk/#ogretmen">Kişisel verilerin korunması</a>.</p></form>' +
+        '<div class="tc-baglar"><a href="?islem=giris' + geriQ + '">Zaten üye misiniz? Giriş yapın</a></div>';
+      tsKoy();
+      gonder($('#f'), function () {
+        if (!$('#ogretmen').checked) { hata('Üyelik İngilizce öğretmenleri içindir; kutuyu işaretleyin.'); return Promise.resolve(); }
+        var kaynak = ''; try { kaynak = sessionStorage.getItem('tc-kaynak') || ''; } catch (e) {}
+        var eposta = $('#eposta').value.trim();
+        return TC.istek('/kayit', { ad: $('#ad').value, eposta: eposta, sifre: $('#sifre').value, il: $('#il').value, ogretmen: true,
+          duyuru: $('#duyuru').checked, kaynak: kaynak, ts: tsDeger() }).then(function (j) {
+          if (!j.ok) { tsSifirla(); return hata(esc(j.msg || 'Üye olunamadı.')); }
+          EKRAN.gonderildi(j.eposta || eposta);
+        });
+      });
+    },
+    gonderildi: function (eposta) {
+      yol('E-postanızı denetleyin');
+      E.innerHTML = '<h1>📬 E-postanızı denetleyin</h1><p><b>' + esc(eposta) + '</b> adresine bir doğrulama bağlantısı gönderdik. Bağlantıya tıklayınca üyeliğiniz açılır.</p>' +
+        '<div class="tc-bilgi-kutu">Birkaç dakikada gelmezse <b>Spam / Gereksiz</b> ya da <b>Promosyonlar</b> klasörüne bakın. Gönderen: Eray Hocam (eray@erayhocam.com).</div>' +
+        '<button type="button" class="tc-dugme tc-ikincil" id="tekrar">Bağlantıyı yeniden gönder</button><p class="tc-hata"></p>';
+      $('#tekrar').onclick = function () {
+        TC.istek('/dogrulama-tekrar', { eposta: eposta }).then(function (j) { hata(j.ok ? '<span class="tc-tamam">Yeniden gönderdik.</span>' : esc(j.msg || 'Gönderilemedi.')); });
+      };
+    },
+    dogrula: function () {
+      yol('Üyelik doğrulama');
+      E.innerHTML = '<p>Doğrulanıyor…</p>';
+      TC.istek('/dogrula', { t: jeton }).then(function (j) {
+        if (j.ok) E.innerHTML = '<h1>✅ Üyeliğiniz açıldı</h1><p>Hoş geldiniz, <b>' + esc(j.ad) + '</b>. Artık bütün materyalleri indirebilirsiniz.</p><a class="tc-dugme" href="/teacher/">Materyallere git</a>';
+        else E.innerHTML = '<h1>Bağlantı geçersiz</h1><p class="tc-hata">' + esc(j.msg || 'Doğrulanamadı.') + '</p><div class="tc-baglar"><a href="?islem=giris">Giriş yap</a></div>';
+      });
+    },
+    unuttum: function () {
+      yol('Şifremi unuttum');
+      E.innerHTML = '<h1>Şifremi unuttum</h1><p class="tc-ac">E-posta adresinizi yazın; şifrenizi yenilemeniz için bağlantı gönderelim.</p>' +
+        '<form id="f" novalidate><label class="tc-alan" for="eposta">E-posta<input id="eposta" type="email" maxlength="200" required autocomplete="email"></label>' +
+        '<button type="submit" class="tc-dugme">Bağlantı gönder</button><p class="tc-hata"></p></form><div class="tc-baglar"><a href="?islem=giris' + geriQ + '">Girişe dön</a></div>';
+      gonder($('#f'), function () {
+        return TC.istek('/sifre-unuttum', { eposta: $('#eposta').value }).then(function (j) {
+          if (!j.ok) return hata(esc(j.msg || 'Gönderilemedi.'));
+          E.innerHTML = '<h1>📬 E-postanızı denetleyin</h1><p>Bu adresle bir üyelik varsa şifre yenileme bağlantısı gönderdik (24 saat geçerli).</p>' +
+            '<div class="tc-bilgi-kutu">Gelmezse <b>Spam / Gereksiz</b> klasörüne bakın.</div><div class="tc-baglar"><a href="?islem=giris' + geriQ + '">Girişe dön</a></div>';
+        });
+      });
+    },
+    sifre: function () {
+      yol('Yeni şifre');
+      E.innerHTML = '<h1>Şifrenizi belirleyin</h1><p class="tc-ac">Yeni şifrenizi yazın.</p><form id="f" novalidate>' +
+        sifreAlani('sifre', 'Yeni şifre', 'En az 8 karakter.', 'new-password') +
+        '<button type="submit" class="tc-dugme">Şifreyi kaydet</button><p class="tc-hata"></p></form>';
+      gonder($('#f'), function () {
+        return TC.istek('/sifre-yenile', { t: jeton, sifre: $('#sifre').value }).then(function (j) {
+          if (!j.ok) return hata(esc(j.msg || 'Kaydedilemedi.'));
+          E.innerHTML = '<h1>✅ Şifreniz kaydedildi</h1><p>Giriş yaptınız, <b>' + esc(j.ad) + '</b>.</p><a class="tc-dugme" href="/teacher/">Materyallere git</a>';
+        });
+      });
+    },
+    hesap: function () {
+      yol('Hesabım');
+      TC.ben().then(function (b) {
+        if (!b) return EKRAN.giris();
+        E.innerHTML = '<h1>Hesabım</h1><p><b>' + esc(b.ad) + '</b><br>' + esc(b.eposta) + (b.il ? '<br>' + esc(b.il) : '') + '</p>' +
+          '<a class="tc-dugme" href="/teacher/">Materyallere git</a>' +
+          '<div class="tc-baglar"><a href="#" id="cikis">Çıkış yap</a><a href="?islem=unuttum">Şifremi değiştir</a></div>' +
+          '<details style="margin-top:18px"><summary>Üyeliğimi sil</summary><form id="f" novalidate style="margin-top:10px"><p class="tc-ac">Adınız, e-postanız ve indirme kayıtlarınız silinir. Bu geri alınamaz.</p>' +
+          sifreAlani('sifre', 'Şifreniz', '', 'current-password') + '<button type="submit" class="tc-dugme" style="background:#b3261e">Üyeliğimi sil</button><p class="tc-hata"></p></form></details>';
+        $('#cikis').onclick = function (e) { e.preventDefault(); TC.istek('/cikis', {}).then(function () { location.href = '/teacher/'; }); };
+        gonder($('#f'), function () {
+          return TC.istek('/hesap-sil', { sifre: $('#sifre').value }).then(function (j) {
+            if (!j.ok) return hata(esc(j.msg || 'Silinemedi.'));
+            E.innerHTML = '<h1>Üyeliğiniz silindi</h1><p>Bilgileriniz sistemden kaldırıldı.</p><a class="tc-dugme tc-ikincil" href="/teacher/">Öğretmen sayfasına dön</a>';
+          });
+        });
+      });
+    }
+  };
+  // Oturumu açık öğretmen giriş/kayıt sayfasına gelirse doğrudan devam etsin
+  if (islem === 'giris' || islem === 'kayit') TC.ben().then(function (b) { if (b) bitti(); else EKRAN[islem](); });
+  else (EKRAN[islem] || EKRAN.giris)();
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /ogretmen/
+Disallow: /teacher/hesap/
 Disallow: /veli/rest/
 Disallow: /calisma/oyun/
 Disallow: /lgs/
