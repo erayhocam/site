@@ -25,6 +25,8 @@
     ['/lgs/', '🧭', 'LGS Yolculuğu'],
     ['/sinav/odev/', '📷', 'Ödev Gönder'],
     ['/veli/', '👨‍👩‍👧', 'Veli Portalı'],
+    ['/teacher/', '📁', 'Öğretmenler İçin Materyaller'],
+    ['/teacher/yazili/', '🧾', 'Açık Uçlu Yazılı Hazırlayıcı'],
     ['/tahta/', '📺', 'Tahta Modu (sınıfta oyun)']
   ];
   var SIMGE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>';
@@ -57,6 +59,8 @@
     var p = location.pathname;
     if (yol === '/') return p === '/' || p === '/index.html';
     if (yol === '/sinav/' && p.indexOf('/sinav/odev') === 0) return false;   // Ödev Gönder ayrı bir sayfa
+    if (yol.indexOf('/teacher/hesap/') === 0) return p.indexOf('/teacher/hesap') === 0;
+    if (yol === '/teacher/' && /^\/teacher\/(hesap|yazili)/.test(p)) return false;   // bunların kendi satırı var
     return p.indexOf(yol) === 0;
   }
   var acik = [];
@@ -127,7 +131,9 @@
   };
   // 3B renkli simgeler (13.12.2026): tek resim /ortak/ikon/menu-ikon.webp, 9 simge yan yana bu sırayla; "menu" SVG kalır
   var IK3 = ['ev', 'kitap', 'liste', 'video', 'kalem', 'sinav', 'pusula', 'kamera', 'grafik'];
-  function ik(n) { var i = IK3.indexOf(n); return i < 0 ? svg(n) : '<span class="eh-ik3" aria-hidden="true" style="background-position:' + (i * 12.5) + '% 0"></span>'; }
+  // Tek resimlik 3B simgeler (21.12.2026, "Öğretmenler için" grubu): /ortak/ikon/<ad>.webp
+  var IK1 = { tcdosya: 'ogretmen-materyal', tctahta: 'ogretmen-tahta', tckart: 'ogretmen-giris', tcyazili: 'ogretmen-yazili' };
+  function ik(n) { if (IK1[n]) return '<span class="eh-ik3" aria-hidden="true" style="background:url(/ortak/ikon/' + IK1[n] + '.webp?v=1) center/contain no-repeat"></span>'; var i = IK3.indexOf(n); return i < 0 ? svg(n) : '<span class="eh-ik3" aria-hidden="true" style="background-position:' + (i * 12.5) + '% 0"></span>'; }
   function svg(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + IK[n] + '</svg>'; }
   // [adres, ad, kısa ad (alt şerit), simge, renk, açık renk, grup, YENİ]
   var YAN = [
@@ -141,7 +147,10 @@
     ['/lgs/', 'LGS Yolculuğu', 'LGS', 'pusula', '#a8722f', '#f8efdc', 'Çalış'],
     ['/sinav/odev/', 'Ödev Gönder', 'Ödev', 'kamera', '#5a63b0', '#eceefb', 'Gönder ve takip et'],
     ['/veli/', 'Veli Portalı', 'Veli', 'grafik', '#2b6f88', '#e3f1f5', 'Gönder ve takip et'],
-    ['/tahta/', 'Tahta Modu', 'Tahta', 'ekran', '#14264a', '#e6ebf4', 'Öğretmenler için', 1]   // 20.12.2026 akıllı tahtada takım yarışması
+    ['/teacher/', 'Ders Materyalleri', 'Materyal', 'tcdosya', '#1c3563', '#e6ebf4', 'Öğretmenler için', 1],   // 21.12.2026 öğretmen materyalleri vitrini
+    ['/teacher/yazili/', 'Açık Uçlu Yazılı Hazırlayıcı', 'Yazılı', 'tcyazili', '#5a63b0', '#eceefb', 'Öğretmenler için', 1],
+    ['/tahta/', 'Tahta Modu', 'Tahta', 'tctahta', '#14264a', '#e6ebf4', 'Öğretmenler için', 1],   // 20.12.2026 akıllı tahtada takım yarışması
+    ['/teacher/hesap/?islem=giris', 'Öğretmen Girişi', 'Giriş', 'tckart', '#5a63b0', '#eceefb', 'Öğretmenler için']   // üye öğretmen girişi; Eray Hoca'nın paneli (/ogretmen/) menüye konmaz
   ];
   var ALT = ['/', '/ingilizce/', '/videolar/', '/calisma/', '/sinav/', '/lgs/'];
   function renk(b) { return ' style="--r:' + b[4] + ';--ra:' + b[5] + '"'; }
@@ -154,7 +163,7 @@
       if (b[6] && b[6] !== grup) m += '<div class="eh-yan-grup">' + b[6] + '</div>';
       grup = b[6];
       m += '<a class="eh-yo" href="' + b[0] + '"' + renk(b) + (burada(b[0]) ? ' aria-current="page"' : '') + '><span class="eh-yo-ik">' + ik(b[3]) +
-        '</span><span class="eh-yo-ad">' + b[1] + '</span>' + (b[7] ? '<span class="eh-yo-yeni">YENİ</span>' : '') + '</a>';
+        '</span><span class="eh-yo-ad"' + (b[1].length > 22 ? ' style="white-space:normal;line-height:1.2"' : '') + '>' + b[1] + '</span>' + (b[7] ? '<span class="eh-yo-yeni">YENİ</span>' : '') + '</a>';
     });
     var yan = document.createElement('aside');
     yan.className = 'eh-yan'; yan.id = 'eh-yan'; yan.setAttribute('aria-label', 'Site menüsü');
