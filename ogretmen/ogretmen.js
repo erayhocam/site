@@ -527,9 +527,11 @@
       var durum = d.durum === 'aktif' ? 'katılıyor' : d.durum === 'durduruldu' ? 'durduruldu' : 'kendisi bıraktı';
       $app.innerHTML = '<nav class="cl-yol"><a href="#" id="geri">‹ LGS Yolculuğu</a></nav>' +
         '<div class="cl-baslik"><h1>' + foto(no, o.ad, true) + '<span>' + esc(o.ad || no) + '</span></h1><p>' + esc(d.sube || '') + ' · Okul no ' + esc(no) + ' · ' + durum + ' · ' + ogrendi + '/' + (d.harita || []).length + ' kazanım öğrenildi' + (d.seri ? ' · 🔥 ' + d.seri + ' hafta seri' : '') + '</p></div>' +
+        '<div class="og-filtre"><button type="button" id="lgs-site">📊 Bütün sitedeki çalışmasını gör</button></div>' +
         lgsKutu('🗺️ Kazanım haritası', '', haritaHtml) +
         (setler || '<div class="cl-panel eh-cam" style="margin-top:16px">Henüz set yok.</div>');
       document.getElementById('geri').onclick = function (e) { e.preventDefault(); geri('/lgs'); };
+      document.getElementById('lgs-site').onclick = function () { git('/veli/' + noSade(no).replace(/^900[5-8]$/, '9000')); };
       $app.querySelectorAll('.og-set-bas').forEach(function (h) {
         h.onclick = function () { var x = $app.querySelector('.og-set[data-set="' + h.dataset.set + '"]'); x.hidden = !x.hidden; h.lastChild.textContent = x.hidden ? 'aç ▾' : 'kapat ▴'; };
       });
@@ -606,17 +608,164 @@
       }).join('') + '</tbody></table></div>';
   }
 
+  // ---------- 📊 Site analizi (22.12.2026; sunucuda araclar/ogrenci_analiz_sema.sql → ogretmen_ogrenci_analiz) ----------
+  // Öğrenciye tıklayınca (Alıştırma takibi, Bugün sitede, Veli girişleri) en üstte: hangi bölümü ne kadar tamamladı, vaktini nerede geçirdi,
+  // hangi günler çalıştı, hangi etkinlikte ne kadar doğru yaptı, tema tema durum. Paydalar temalar.json + arama.json'dan (site büyüdükçe kendiliğinden değişir).
+  var SA_DIZIN = null, SA_GECME = 70, SA_KELIME = ['kart', 'en-tr', 'tr-en', 'dinle', 'yaz', 'kagit'];   // ortak/rozet.js ile aynı ölçü
+  function saDizin() {
+    if (!SA_DIZIN) SA_DIZIN = fetch('/ingilizce/arama.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { SA_DIZIN = null; return null; });
+    return SA_DIZIN;
+  }
+  // sayfa adresi → sitenin bölümü
+  var SA_BOLUM = [[/\/oyun(\/|$)/, '🎮 Oyunlar'], [/^\/calisma\/#\/t\/[^/]+\/(ks\/|kagit)/, '📄 Çalışma kâğıtları'], [/^\/calisma\/#\/t\/[^/]+\/dinleme/, '🎧 Dinleme'],
+    [/^\/calisma\/#\/t\/[^/]+\/konusma/, '🗣️ Konuşma'], [/^\/calisma\/#\/(t\/[^/]+\/(k\/|kelime)|tekrar)|^\/(kelimeler|sozluk)/, '🔤 Kelime çalışması'],
+    [/^\/calisma\/#\/(karisik|t\/[^/]+\/g)|^\/ingilizce/, '📘 Konu anlatımı ve dil bilgisi'], [/^\/lgs/, '🧭 LGS Yolculuğu'], [/^\/sinav\/odev/, '📸 Ödev'],
+    [/^\/(sinav|yazili)/, '📝 Yazılıya hazırlık'], [/^\/videolar/, '🎬 Videolar'], [/^\/veli/, '📊 Veli Portalı (sonuçlar)']];
+  function saBolum(yol) { for (var i = 0; i < SA_BOLUM.length; i++) if (SA_BOLUM[i][0].test(yol)) return SA_BOLUM[i][1]; return '🏠 Ana sayfa ve menüler'; }
+  function saSure(sn) { return sureYaz(sn) || '0 dk'; }
+
+  function analizYeri(no) { return '<section id="site-analizi" data-sano="' + esc(noSade(no)) + '" aria-label="Site analizi"><p class="cl-yukleniyor">Site analizi hazırlanıyor…</p></section>'; }
+  function analizDoldur(no) {
+    var yer = function () { var e = document.getElementById('site-analizi'); return e && e.dataset.sano === noSade(no) ? e : null; };
+    Promise.all([rpc('ogretmen_ogrenci_analiz', { p_token: token, p_no: no }), saDizin()]).then(function (r) {
+      var e = yer(); if (!e) return;   // bu arada başka ekrana geçildi
+      if (r[0] === null) return oturumBitti();
+      e.innerHTML = analizHtml(r[0], r[1]);
+    }).catch(function () { var e = yer(); if (e) e.innerHTML = '<div class="cl-panel eh-cam" style="margin-top:16px">📊 Site analizi yüklenemedi. Sayfayı yenile.</div>'; });
+  }
+
+  function analizHtml(A, D) {
+    var duzey = parseInt(A.sinif, 10) || 0, I = {}, Y = A.yollar || [], G = A.gunler || [];
+    (A.ilerleme || []).forEach(function (x) { I[x.tema + '|' + x.etkinlik + '|' + x.oge] = x; });
+    if (!Y.length && !(A.ilerleme || []).length && !(A.lgs || []).some(function (l) { return l.basladi; }) && !(A.video || []).length)
+      return '<div class="cl-panel eh-cam" style="margin-top:16px">📊 <b>Site analizi</b> <span class="sol">· Bu öğrenci henüz siteye girmemiş; gösterilecek kayıt yok.</span></div>';
+    var topla = function (l, a) { return l.reduce(function (s, x) { return s + (+x[a] || 0); }, 0); };
+    var kutu = function (baslik, alt, ic) { return '<div class="og-kutu eh-cam sa-kutu"><h3>' + baslik + '</h3>' + (alt ? '<p class="sol sa-alt">' + alt + '</p>' : '') + ic + '</div>'; };
+    var T = Object.keys(TEMA).map(function (k) { return TEMA[k]; }).filter(function (t) { return t.sinif === duzey; }).sort(function (a, b) { return a.no - b.no; });
+
+    // --- bir öğenin durumu: 2 = tamamladı (en iyi sonuç %70 ve üstü), 1 = başladı / baktı, 0 = dokunmadı
+    var durum = function (tema, etkler, oge) {
+      var m = null; etkler.forEach(function (e) { var x = I[tema + '|' + e + '|' + oge]; if (x) m = Math.max(m || 0, x.en_iyi); });
+      return m == null ? 0 : m >= SA_GECME ? 2 : 1;
+    };
+    var acilan = {}; Y.forEach(function (y) { acilan[y.yol.split('?')[0]] = 1; });
+    var oyunlar = Object.keys(OYUN_AD);
+    var konular = {};   // tema adresi → konu sayfaları
+    if (D) (D.K || []).forEach(function (k) { var t = D.T[k[2]]; if (t) (konular[t[2] + '|' + String(t[0]).toLowerCase()] = konular[t[2] + '|' + String(t[0]).toLowerCase()] || []).push(t[3] + k[3]); });
+    var SUTUN = [
+      ['🔤 Kelime grupları', 'Kelime', function (t) { return (t.kategoriler || []).map(function (c) { return durum(t.kod, SA_KELIME, 'k' + c.i); }); }],
+      ['📄 Çalışma kâğıtları', 'Kâğıt', function (t) { return (t.kagitlar || []).map(function (k) { return durum(t.kod, ['kagit'], k.id); }); }],
+      ['🎧 Dinleme', 'Dinleme', function (t) { return ['d1', 'd2', 'd3'].map(function (d) { return durum(t.kod, ['dinleme'], d); }); }],
+      ['🗣️ Konuşma', 'Konuşma', function (t) { return ['a', 'b', 'c', 'd'].map(function (d) { return durum(t.kod, ['konusma'], d); }); }],
+      ['🎮 Oyunlar', 'Oyun', function (t) { return oyunlar.map(function (o) { return acilan['/calisma/#/t/' + t.kod + '/oyun/' + o] ? 1 : 0; }); }, 'oynadı'],
+      ['📘 Konu anlatımı', 'Konu', function (t) { return (konular[t.sinif + '|' + String(t.title).toLowerCase()] || []).map(function (u) { return acilan[u] ? 1 : 0; }); }, 'baktı']
+    ];
+    var say = function (l) { return { n: l.length, tam: l.filter(function (x) { return x === 2; }).length, bas: l.filter(function (x) { return x === 1; }).length }; };
+
+    // --- bölüm bölüm tamamlama
+    var satirlarB = SUTUN.map(function (s) {
+      var h = []; T.forEach(function (t) { h = h.concat(s[2](t)); });
+      var x = say(h); x.ad = s[0]; x.fiil = s[3]; return x;
+    });
+    if (D) {
+      var vid = {}; (D.V || []).forEach(function (v) { if (/^\/videolar\/(?!site-rehberi|yazili-hazirlik)[^/]+\/[^/]+\/$/.test(v[2])) vid[v[2]] = 0; });
+      (A.video || []).forEach(function (v) { if (v.yol in vid && v.izlenen_sn >= 10) vid[v.yol] = v.sure_sn && v.izlenen_sn >= 0.8 * v.sure_sn ? 2 : 1; });
+      var vs = say(Object.keys(vid).map(function (k) { return vid[k]; })); vs.ad = '🎬 Ders videoları'; satirlarB.push(vs);
+      var sn = say((D.S || []).filter(function (s) { return s[2] === duzey && /^\/sinav\//.test(s[3]); }).map(function (s) { return acilan[s[3]] ? 1 : 0; }));
+      sn.ad = '📝 Hazırlık sınavları'; sn.fiil = 'baktı'; satirlarB.push(sn);
+    }
+    var L = (A.lgs || []), pzt = function (z) { var d = new Date(z); d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); return d.getTime() - (d.getUTCDay() + 6) % 7 * 864e5; };
+    var bugun = new Date(A.bugun + 'T12:00:00'), biten = L.filter(function (l) { return l.bitti; });
+    if (A.lgs_katildi) satirlarB.push({ ad: '🧭 LGS haftaları', n: Math.max(L.length, Math.round((pzt(bugun) - pzt(A.lgs_katildi)) / (7 * 864e5)) + 1), tam: biten.length, bas: L.filter(function (l) { return l.basladi && !l.bitti; }).length });
+    satirlarB = satirlarB.filter(function (x) { return x.n; });
+    var yz = function (a, n) { var p = 100 * a / n; return a && p < 1 ? '<1' : String(Math.round(p)); };
+    var bolumHtml = satirlarB.map(function (x) {
+      var yazi = [x.tam ? x.tam + ' tamamladı' : '', x.bas ? x.bas + ' ' + (x.fiil || 'başladı') : ''].filter(Boolean).join(' · ') || 'hiç açmadı';
+      return '<div class="sa-satir' + (x.tam + x.bas ? '' : ' bos') + '" title="' + esc(x.ad + ': ' + x.n + ' taneden ' + yazi) + '"><span class="ad">' + x.ad + '</span><span class="sa-cubuk">' +
+        (x.tam ? '<i class="tam" style="width:' + 100 * x.tam / x.n + '%"></i>' : '') + (x.bas ? '<i class="bas" style="width:' + 100 * x.bas / x.n + '%"></i>' : '') + '</span>' +
+        '<b>%' + yz(x.tam + x.bas, x.n) + '</b><span class="sol">' + yazi + ' / ' + x.n + '</span></div>';
+    }).join('');
+    var acik = '<div class="sa-acik"><span><i class="tam"></i>Tamamladı (en iyi sonuç %70 ve üstü; videoda %80\'ini izledi; LGS\'de seti bitirdi)</span><span><i class="bas"></i>Başladı, baktı ya da oynadı</span></div>';
+
+    // --- vakti nerede geçti (süre yoksa açılan sayfa sayısı)
+    var B = {}, sureli = topla(Y, 'sn') >= 60;
+    Y.forEach(function (y) { var a = saBolum(y.yol), x = B[a] || (B[a] = { ad: a, sn: 0, n: 0 }); x.sn += y.sn; x.n += y.n; });
+    var BL = Object.keys(B).map(function (a) { return B[a]; }), olcu = sureli ? 'sn' : 'n';
+    if (sureli) BL = BL.filter(function (x) { return x.sn >= 30; });
+    BL.sort(function (a, b) { return b[olcu] - a[olcu]; });
+    var vakitHtml = BL.length ? BL.map(function (x) {
+      return '<div class="sa-satir iki" title="' + esc(x.ad + ': ' + saSure(x.sn) + ', ' + x.n + ' sayfa açılışı') + '"><span class="ad">' + x.ad + '</span><span class="sa-cubuk"><i class="tam" style="width:' + Math.max(1, 100 * x[olcu] / BL[0][olcu]) + '%"></i></span><b>' +
+        (sureli ? saSure(x.sn) : x.n + ' kez') + '</b></div>';
+    }).join('') : '<p class="sol">Henüz sayfa kaydı yok.</p>';
+
+    // --- son 5 hafta takvimi
+    var gunSay = {}; G.forEach(function (g) { gunSay[g.gun] = g; });
+    var bu = Date.parse(A.bugun + 'T12:00:00Z'), ilk = bu - ((new Date(bu).getUTCDay() + 6) % 7 + 28) * 864e5, takvim = '';
+    for (var d = 0; d < 35; d++) {
+      var z = new Date(ilk + d * 864e5), k = z.toISOString().slice(0, 10), g = gunSay[k], is = g ? +g.alistirma + 10 * g.lgs : 0;
+      takvim += '<i class="' + (!g ? '' : is >= 10 ? 'g3' : is ? 'g2' : 'g1') + (k === A.bugun ? ' bugun' : '') + (z.getTime() > bu ? ' gelecek' : '') + '" title="' + esc(z.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long', timeZone: 'UTC' }) + ': ' +
+        (g ? [g.sayfa + ' sayfa', +g.sn ? saSure(g.sn) : '', +g.alistirma ? g.alistirma + ' alıştırma' : '', +g.lgs ? 'LGS setini bitirdi' : ''].filter(Boolean).join(', ') : 'girmedi')) + '">' + z.getUTCDate() + '</i>';
+    }
+    takvim = '<div class="sa-takvim">' + ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'].map(function (x) { return '<b>' + x + '</b>'; }).join('') + takvim + '</div>' +
+      '<div class="sa-acik"><span><i class="g1"></i>Girdi, alıştırma yapmadı</span><span><i class="g2"></i>1–9 alıştırma</span><span><i class="g3"></i>10+ alıştırma ya da LGS seti</span></div>';
+
+    // --- etkinlik türüne göre doğru oranı
+    var E = {}; (A.ilerleme || []).forEach(function (x) { if (x.etkinlik === 'pdf' || !+x.toplam) return; var e = E[x.etkinlik] || (E[x.etkinlik] = { k: x.etkinlik, d: 0, t: 0, n: 0 }); e.d += +x.dogru; e.t += +x.toplam; e.n += +x.kez; });
+    var EL = Object.keys(E).map(function (a) { E[a].p = Math.round(100 * E[a].d / E[a].t); return E[a]; }).sort(function (a, b) { return a.p - b.p; });
+    var etkHtml = EL.length ? EL.map(function (x) {
+      return '<div class="sa-satir" title="' + esc(x.d + '/' + x.t + ' doğru') + '"><span class="ad">' + esc(ETK[x.k] || x.k) + '</span><span class="sa-cubuk"><i class="tam" style="width:' + x.p + '%"></i></span><b>%' + x.p + '</b><span class="sol">' + x.n + ' kez · ' + x.d + '/' + x.t + ' doğru</span></div>';
+    }).join('') : '<p class="sol">Henüz sonuçlu alıştırma yok.</p>';
+    var lgsHtml = biten.length ? '<h4 class="og-alt">🧭 LGS setleri (20 soruda doğru)</h4><div class="sa-lgs">' + biten.slice(-8).map(function (l) {
+      return '<div title="' + esc(lgsHafta(l.hafta) + ': ' + l.dogru + ' doğru, ' + l.yanlis + ' yanlış, ' + l.bos + ' boş · ' + saSure(l.sure_sn)) + '"><b>' + l.dogru + '</b><i style="height:' + Math.max(3, 4 * l.dogru) + 'px"></i><span class="sol">' + esc(lgsHafta(l.hafta)) + '</span></div>';
+    }).join('') + '</div>' : '';
+
+    // --- tema tema tablo: hücre = dokunduğu / toplam
+    var sutunlar = SUTUN.filter(function (s) { return T.some(function (t) { return s[2](t).length; }); });
+    var temaHtml = T.length ? '<div class="sa-kaydir"><table class="sa-tablo"><thead><tr><th scope="col">Tema</th>' + sutunlar.map(function (s) { return '<th scope="col">' + s[1] + '</th>'; }).join('') + '</tr></thead><tbody>' + T.map(function (t) {
+      return '<tr><th scope="row">' + t.no + '. ' + esc(t.title) + '<small>' + esc(t.titleTr) + '</small></th>' + sutunlar.map(function (s) {
+        var x = say(s[2](t)), v = x.tam + x.bas, o = x.n ? v / x.n : 0;
+        return '<td class="' + (!v ? 's0' : o < 0.34 ? 's1' : o < 0.67 ? 's2' : 's3') + '" title="' + esc(t.title + ' · ' + s[1] + ': ' + x.n + ' taneden ' + v + (s[3] ? ' ' + s[3] : ' çalıştı, ' + x.tam + ' tamamladı')) + '">' + (x.n ? v + '/' + x.n : '—') + '</td>';
+      }).join('') + '</tr>';
+    }).join('') + '</tbody></table></div>' : '<p class="sol">Öğrencinin sınıfı kayıtlı olmadığı için tema tablosu gösterilemiyor.</p>';
+    var baska = {}; (A.ilerleme || []).forEach(function (x) { var t = TEMA[x.tema]; if (t && t.sinif !== duzey) baska[t.sinif] = (baska[t.sinif] || 0) + +x.kez; });
+    var baskaYazi = Object.keys(baska).map(function (s) { return s + '. sınıf: ' + baska[s] + ' alıştırma'; }).join(' · ');
+
+    // --- üst kutular + kısa özet
+    var alis = topla((A.ilerleme || []).filter(function (x) { return x.etkinlik !== 'pdf'; }), 'kez'), dT = topla(EL, 't'), otuz = new Date(bu - 29 * 864e5).toISOString().slice(0, 10);
+    var son30 = G.filter(function (x) { return x.gun >= otuz && x.gun <= A.bugun; }), gun30 = son30.length, calisan30 = son30.filter(function (x) { return (+x.alistirma || +x.lgs); }).length;
+    var tile = function (b, s) { return '<div class="eh-cam"><b>' + b + '</b><span>' + s + '</span></div>'; };
+    var hic = satirlarB.filter(function (x) { return !(x.tam + x.bas); }).map(function (x) { return x.ad.replace(/^\S+\s/, ''); });
+    if (!A.lgs_katildi) hic.push('LGS Yolculuğu (katılmadı)');
+    var oz = [], zayif = EL.filter(function (x) { return x.t >= 20 && x.p < SA_GECME; })[0];
+    var enCok = BL.filter(function (x) { return x.ad.indexOf('Ana sayfa') < 0; })[0];
+    if (enCok) oz.push('<b>En çok ' + (sureli ? 'vakit geçirdiği' : 'açtığı') + ' bölüm:</b> ' + enCok.ad + ' (' + (sureli ? saSure(enCok.sn) : enCok.n + ' kez') + ')');
+    if (hic.length) oz.push('<b>Hiç kullanmadığı:</b> ' + esc(hic.join(', ')));
+    if (zayif) oz.push('<b>En çok zorlandığı etkinlik:</b> ' + esc(ETK[zayif.k] || zayif.k) + ' (%' + zayif.p + ' doğru)');
+    var veliSn = topla(Y, 'veli_sn'), veliN = topla(Y, 'veli_n');
+    return '<h2 class="sa-baslik">📊 Site analizi</h2>' +
+      '<div class="og-ozet">' + tile(gun30 + ' gün', 'son 30 günde siteye girdi') + tile(calisan30 + ' gün', 'son 30 günde çalıştı') + tile(topla(Y, 'sn') ? saSure(topla(Y, 'sn')) : '—', 'sitede geçirdiği süre*') + tile(alis, 'alıştırma') +
+        (dT ? tile('%' + Math.round(100 * topla(EL, 'd') / dT), 'doğru oranı') : '') + '</div>' +
+      (oz.length ? '<div class="cl-panel eh-cam sa-ozet">' + oz.map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</div>' : '') +
+      kutu('Hangi bölümün ne kadarını yaptı?', (duzey ? duzey + '. sınıfın bütün yılına göre (henüz işlenmeyen temalar da toplamda). Yüzde: tamamladığı ve başladığı birlikte; koyu kısım tamamladığı.' : 'Sınıfı kayıtlı değil.'), bolumHtml + acik) +
+      '<div class="sa-izgara">' + kutu('Vaktini nerede geçirdi?', sureli ? 'Sayfa ekrandayken geçen süre' : 'Açılan sayfa sayısı (süre kaydı yok)', vakitHtml) + kutu('Son 5 hafta', 'Fareyle günün üstüne gelince ayrıntısı çıkar', takvim) + '</div>' +
+      kutu('Hangi etkinlikte ne kadar doğru yaptı?', 'Bütün denemeleri birlikte; en düşük en üstte', etkHtml + lgsHtml) +
+      kutu('Tema tema durum', 'Kutudaki sayı: çalıştığı / toplam. Renk koyulaştıkça o temada daha çok çalışmış.' + (baskaYazi ? ' Başka sınıfların temalarında: ' + baskaYazi + '.' : ''), temaHtml) +
+      '<p class="cl-not" style="margin:8px 4px 0">* Süre 16 Aralık 2026 akşamından, sayfa kaydı 5 Aralık 2026\'dan beri tutuluyor. Giriş yapmadan ya da kâğıt üzerinde çalıştıkları görünmez.' +
+        (veliN ? ' Veli ve öğrenci aynı numarayla girdiği için ikisi birlikte sayılır; veli görünümünde ' + veliN + ' sayfa' + (veliSn >= 60 ? ', ' + saSure(veliSn) : '') + ' var.' : '') + '</p>';
+  }
+
   function ogrenci(no) {
     var o = OGRENCI.filter(function (x) { return x.no === no; })[0] || { ad: no };
     $app.innerHTML = '<p class="cl-yukleniyor">Yükleniyor…</p>';
     rpc('ogretmen_ogrenci', { p_token: token, p_no: no }).then(function (k) {
       if (k === null) return oturumBitti();
       $app.innerHTML = '<nav class="cl-yol"><a href="#" id="geri">‹ Alıştırma takibi</a></nav>' +
-        '<div class="cl-baslik"><h1>' + foto(no, o.ad, true) + '<span>' + esc(o.ad) + '</span></h1><p>' + esc(o.sinif || '') + ' · Okul no ' + esc(no) + ' · ' + k.length + ' etkinlik</p></div>' + gozlemDugmeleri(no) +
+        '<div class="cl-baslik"><h1>' + foto(no, o.ad, true) + '<span>' + esc(o.ad) + '</span></h1><p>' + esc(o.sinif || '') + ' · Okul no ' + esc(no) + ' · ' + k.length + ' etkinlik</p></div>' + gozlemDugmeleri(no) + analizYeri(no) +
         (k.some(function (x) { return x.etkinlik === 'kagit'; }) ? beceriOzeti(k) : '') +
         rozetKutusu(k) +
         (k.length ? satirlar(k, false) : '<div class="cl-panel eh-cam" style="margin-top:16px">Bu öğrenci henüz giriş yapıp çalışmadı.</div>');
       document.getElementById('geri').onclick = function (e) { e.preventDefault(); geri('/alistirma'); };
+      analizDoldur(no);
     });
   }
 
@@ -810,9 +959,11 @@
       }).join('');
       $app.innerHTML = '<nav class="cl-yol"><a href="#" id="geri">‹ Veli girişleri</a></nav>' +
         '<div class="cl-baslik"><h1>' + foto(no, ad, true) + '<span>' + esc(ad) + '</span></h1><p>' + esc(sinif) + (sinif ? ' · ' : '') + 'Okul no ' + esc(no) + ' · ' + veliGun + ' gün veli görünümünde giriş · ' +
-        'bu numarayla yapılan bütün girişler (veli ve öğrenci görünümü), en yeni önce</p></div>' + gozlemDugmeleri(no) +
+        'bu numarayla yapılan bütün girişler (veli ve öğrenci görünümü), en yeni önce</p></div>' + gozlemDugmeleri(no) + analizYeri(no) +
+        '<h2 class="sa-baslik">🧾 Gün gün bütün kayıtlar</h2>' +
         (gunHtml || '<div class="cl-panel eh-cam" style="margin-top:16px">Bu numarayla giriş kaydı yok.</div>');
       document.getElementById('geri').onclick = function (e) { e.preventDefault(); geri('/veli'); };
+      analizDoldur(no);
     }).catch(function () { $app.innerHTML = '<p class="cl-yukleniyor">Yüklenemedi. Sayfayı yenile.</p>'; });
   }
 
