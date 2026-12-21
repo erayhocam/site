@@ -536,10 +536,10 @@ begin
   return (
     with k as (select * from public.lgs_katilimci where sinif = p_sinif),
          d as (select k.ogrenci_no, k.durum, x.* from k, public._lgs_kazanim(k.ogrenci_no) x
-                where k.ogrenci_no !~ '^900[0-9]$'),   -- her öğrenci için bir kez; öğretmen hesabı (9005-9008) sayılmaz
+                where k.ogrenci_no !~ '^(900[0-9]|8[0-9]{4})$'),   -- her öğrenci için bir kez; öğretmen hesabı (9005-9008) ve dışarıdan öğrenciler (80001+) sayılmaz
          c as (select c.kazanim, count(*) as n, count(*) filter (where c.dogru) as dg, round(avg(nullif(c.sure_sn, 0))) as sure
                  from public.lgs_cevap c join public.lgs_set z on z.id = c.set_id
-                where z.bitti is not null and z.sinif = p_sinif and z.ogrenci_no !~ '^900[0-9]$' group by c.kazanim)
+                where z.bitti is not null and z.sinif = p_sinif and z.ogrenci_no !~ '^(900[0-9]|8[0-9]{4})$' group by c.kazanim)
     select json_build_object(
       'hafta', public._lgs_haftasi(now()),
       'ayar', (select row_to_json(a) from public.lgs_ayar a where sinif = p_sinif),

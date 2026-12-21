@@ -242,6 +242,7 @@ language plpgsql volatile security definer set search_path = public as $$
 declare v_no text := public._ogrenci(p_token); v_g text := case when p_gorunum = 'veli' then 'veli' else 'ogrenci' end;
 begin
   if v_no is null then return null; end if;
+  if v_no ~ '^8[0-9]{4}$' then return 'kapali'; end if;   -- dışarıdan öğrenci (dis_ogrenci_sema.sql): yazışma yalnız kendi sınıflarına açık
   p_metin := left(regexp_replace(trim(coalesce(p_metin, '')), '\s*\n\s*\n\s*(\n\s*)+', E'\n\n', 'g'), 300);
   if p_metin = '' then return 'bos'; end if;
   insert into public.ogrenci_mesaj (ogrenci_no, metin, tur, yon, okundu, okuyan, cevap, cevap_zaman, cevap_gorunum)

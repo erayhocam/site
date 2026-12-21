@@ -186,6 +186,9 @@
       sureGonder(); o.sinif = s; yaz(o); location.reload();
     }).catch(function () { if (b) { b.disabled = false; b.textContent = n; } alert('Sınıf düzeyi değiştirilemedi. Bağlantını kontrol edip yeniden dene.'); });
   }
+  // 🌍 dışarıdan öğrenci (başvuru: /takip/): şube "6Z". Ödev ve öğretmene mesaj kapalı; "6. sınıf" diye gösterilir.
+  function disari(o) { return /^[5-8]Z$/.test(String(o && o.sinif || '')); }
+  function sinifYaz(o) { return disari(o) ? o.sinif.charAt(0) + '. sınıf' : o.sinif || ''; }
   function sinifNo(o) { var m = /^([5-8])/.exec(String(o && o.sinif || '')); return m ? +m[1] : null; }
 
   // Türkçe ilgi eki: Ali'nin, Mert'in, Ayşe'nin, Onur'un, Göktürk'ün
@@ -342,21 +345,21 @@
       $kim = document.createElement('div'); $kim.className = 'eh-kim';
       $kim.innerHTML = '<button type="button" class="eh-kim-dugme" aria-haspopup="true" aria-expanded="false">' +
         simge(g, 24) + '<span>' + esc(o.ad || 'Hesabım') + '</span>' + (okunmamis().length ? '<i class="eh-mnokta" title="Okunmamış mesaj"></i>' : '') + '<span aria-hidden="true">▾</span></button>' +
-        '<div class="eh-kim-menu" hidden><div class="baslik"><b>' + esc(o.ad || '') + (o.sinif ? ' · ' + esc(o.sinif) : '') + '</b>' +
+        '<div class="eh-kim-menu" hidden><div class="baslik"><b>' + esc(o.ad || '') + (o.sinif ? ' · ' + esc(sinifYaz(o)) : '') + '</b>' +
         (g === 'veli' ? 'Veli görünümündesiniz' : 'Öğrenci görünümündesin') + '</div>' +
         (ogretmenHesabi(o) ? '<div class="eh-duzey"><span>👨‍🏫 Sınıf düzeyi</span>' + [5, 6, 7, 8].map(function (n) {
           return '<button type="button" data-duzey="' + n + '"' + (sinifNo(o) === n ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + n + '</button>'; }).join('') + '</div>' : '') +
         '<button type="button" data-g="' + diger + '">' + simge(diger, 26) + (diger === 'veli' ? 'Veli görünümüne geç' : 'Öğrenci görünümüne geç') + '</button>' +
-        '<button type="button" data-mesajlar>💌 Eray Hocam\'dan mesajlar' + (okunmamis().length ? '<span class="eh-msay">' + okunmamis().length + '</span>' : '') + '</button>' +
-        '<button type="button" data-hocayaz>✍️ Eray Hocam\'a yaz</button>' +
+        (disari(o) ? '' : '<button type="button" data-mesajlar>💌 Eray Hocam\'dan mesajlar' + (okunmamis().length ? '<span class="eh-msay">' + okunmamis().length + '</span>' : '') + '</button>' +
+        '<button type="button" data-hocayaz>✍️ Eray Hocam\'a yaz</button>') +
         '<button type="button" class="cikis" data-cikis>↩ Çıkış yap</button></div>';
       $sag.appendChild($kim);
       var d = $kim.querySelector('.eh-kim-dugme'), m = $kim.querySelector('.eh-kim-menu');
       d.onclick = function () { var ac = m.hidden; m.hidden = !ac; d.setAttribute('aria-expanded', String(ac)); if (ac) m.querySelector('button').focus(); };
       m.querySelector('[data-g]').onclick = function () { gorunum(diger); };
       m.querySelector('[data-cikis]').onclick = function () { cikis(); };
-      m.querySelector('[data-mesajlar]').onclick = function () { menuKapat(); mesajPencere(null); };
-      m.querySelector('[data-hocayaz]').onclick = function () { menuKapat(); yazPencere(); };
+      if (!disari(o)) m.querySelector('[data-mesajlar]').onclick = function () { menuKapat(); mesajPencere(null); };
+      if (!disari(o)) m.querySelector('[data-hocayaz]').onclick = function () { menuKapat(); yazPencere(); };
       Array.prototype.forEach.call(m.querySelectorAll('[data-duzey]'), function (b) { b.onclick = function () { duzeyDegistir(+b.getAttribute('data-duzey'), b); }; });
     }
     // görünüm şeridi (üst menünün hemen altında)
@@ -364,7 +367,7 @@
     if (o) {
       var ust = ($menu && $menu.closest('.eh-ust-sar')) || document.querySelector('.eh-ust-sar');
       $serit = document.createElement('div'); $serit.className = 'eh-serit';
-      var sinif = o.sinif ? ' (' + esc(o.sinif) + ')' : '';
+      var sinif = o.sinif ? ' (' + esc(sinifYaz(o)) + ')' : '';
       $serit.innerHTML = g === 'veli'
         ? '<div class="veli" role="status">' + simge('veli', 30) + '<span class="yazi"><b>' + esc(ilgi(o.ad || 'Öğrenci')) + '</b>' + sinif + ' velisi olarak görüntülüyorsunuz.</span><button type="button" data-g="ogrenci">Öğrenci görünümüne geç</button></div>'
         : '<div class="ogrenci" role="status">' + simge('ogrenci', 30) + '<span class="yazi"><b>' + esc(o.ad || 'Öğrenci') + '</b>' + sinif + ' olarak girdin.</span><button type="button" data-g="veli">Veli görünümüne geç</button></div>';
@@ -378,7 +381,7 @@
     if (gozlemde(o) && document.body) {
       var digerG = g === 'veli' ? 'ogrenci' : 'veli';
       $gozlem = document.createElement('div'); $gozlem.className = 'eh-gozlem'; $gozlem.setAttribute('role', 'status');
-      $gozlem.innerHTML = '<span>👁 <b>Simülasyon</b> · ' + esc(o.ad_soyad || o.ad || '') + (o.sinif ? ' (' + esc(o.sinif) + ')' : '') + ' · ' +
+      $gozlem.innerHTML = '<span>👁 <b>Simülasyon</b> · ' + esc(o.ad_soyad || o.ad || '') + (o.sinif ? ' (' + esc(sinifYaz(o)) + ')' : '') + ' · ' +
         (g === 'veli' ? '👨‍👩‍👧 veli gözünden' : '🎒 öğrenci gözünden') + '</span><span class="not">Hiçbir şey kaydedilmez, giriş kaydına yazılmaz.</span>' +
         '<button type="button" class="ikinci" data-g="' + digerG + '">' + (digerG === 'veli' ? '👨‍👩‍👧 Veli gözüne geç' : '🎒 Öğrenci gözüne geç') + '</button>' +
         '<button type="button" data-cikis>Simülasyondan çık</button>';
@@ -563,7 +566,7 @@
   }
 
   window.EHOturum = { yenile: duyur, oku: oku, giris: giris, cikis: cikis, gorunum: gorunum, misafir: misafir, misafirMi: misafirMi,
-                      gorunumu: function () { return gorunumu(oku()); }, sinifNo: function () { return sinifNo(oku()); }, ilgi: ilgi, rpc: rpc,
+                      gorunumu: function () { return gorunumu(oku()); }, sinifNo: function () { return sinifNo(oku()); }, disari: function () { return disari(oku()); }, sinifYaz: function () { var o = oku(); return o ? sinifYaz(o) : ''; }, ilgi: ilgi, rpc: rpc,
                       misafirAd: misafirAd, misafirAdYaz: misafirAdYaz, misafirKaydet: misafirKaydet, gozlemde: function () { return gozlemde(); },
                       etkin: sureEtkin, videoKaydet: videoKaydet };   // etkin(): video oynarken süre sayımı durmasın
   siniflar();
