@@ -151,6 +151,8 @@
   .secenekler .s-dugmeler { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; }
   .s-rehber { flex-basis: 100%; text-align: center; font-size: 14px; font-weight: 750; color: var(--eh-petrol-koyu); text-decoration: none; }
   .s-rehber:hover { text-decoration: underline; }
+  .s-ogretmen { flex-basis: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding-top: 10px; border-top: 1px solid rgba(28,53,99,.12); font-size: 14px; line-height: 1.4; color: var(--eh-soluk); text-decoration: none; }
+  .s-ogretmen b { color: var(--eh-lacivert); } .s-ogretmen:hover span { text-decoration: underline; }
   .s-rehber span { font-weight: 500; color: var(--eh-soluk); }
   .secenek { font: inherit; font-size: 14.5px; font-weight: 750; cursor: pointer; border: 1px solid var(--eh-cizgi); border-radius: 999px; padding: 5px 14px 5px 5px;
              display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.85); color: var(--renk); white-space: nowrap;
@@ -299,6 +301,7 @@
           <button type="button" class="secenek misafir" data-rol="misafir">Misafir olarak gez</button>
         </span>
         <a class="s-rehber" href="/videolar/site-rehberi/siteyi-nasil-kullanirim/">▶ Siteyi nasıl kullanırım? <span>(7 dk video)</span></a>
+        <a class="s-ogretmen" href="/teacher/"><img src="/ortak/ikon/ogretmen-materyal.webp?v=1" alt="" width="30" height="30"><span><b>İngilizce öğretmeni misiniz?</b> Planlar, materyaller ve yazılı hazırlayıcı →</span></a>
       </div>
       <form class="giris-form" id="giris-form" hidden novalidate>
         <h2 id="gf-baslik"></h2>

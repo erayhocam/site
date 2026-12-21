@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/ortak/tema.css?v=2">
 <link rel="stylesheet" href="/calisma/calisma.css?v=20">
 <link rel="stylesheet" href="/ingilizce/ingilizce.css?v=29">
-<link rel="stylesheet" href="/teacher/teacher.css?v=4">
+<link rel="stylesheet" href="/teacher/teacher.css?v=6">
 </head>
 <body class="eh-zemin tc-govde">
 <div class="eh-ust-sar">
@@ -36,7 +36,7 @@
   <span>© 2026 Eray Hocam · <a href="/kvkk/#ogretmen">Kişisel verilerin korunması</a></span>
   <span><a href="/teacher/">Öğretmenler için materyaller</a></span>
 </footer>
-<script src="/teacher/teacher.js?v=4"></script>
+<script src="/teacher/teacher.js?v=6"></script>
 <script>
 (function () {
   'use strict';
@@ -89,7 +89,7 @@
   var geriQ = geri ? '&geri=' + encodeURIComponent(geri) : '';
 
   function bitti() {   // oturum açıldı: kaldığı yere
-    if (/\.pdf$/.test(geri)) location.href = '/teacher/#indir=' + encodeURIComponent(geri);
+    if (/\.(pdf|docx)$/.test(geri)) location.href = '/teacher/#indir=' + encodeURIComponent(geri);
     else location.href = geri || '/teacher/';
   }
   var tsKimlik = null;
@@ -120,7 +120,16 @@
   }
   function yol(t) { $('#tcYol').textContent = t; document.title = t + ' — Eray Hocam'; }
 
+  var ONAY = '<div class="tc-onay-kutu"><b>⏳ Cevap anahtarları ve yazılı hazırlayıcı onay bekliyor</b><p>Bunlar öğrencilerin eline geçmesin diye her üyeliği Eray Hoca tek tek kontrol ediyor. Onaylanınca size e-posta göndereceğiz; sizin yapmanız gereken bir şey yok.</p></div>';
   var EKRAN = {
+    onay: function () {
+      yol('Onay bekliyor');
+      TC.ben().then(function (b) {
+        if (!b) return EKRAN.giris();
+        if (b.onay) { E.innerHTML = '<h1>✅ Üyeliğiniz onaylı</h1><p>Cevap anahtarları ve yazılı hazırlayıcı size açık.</p><a class="tc-dugme" href="/teacher/">Materyallere git</a>'; return; }
+        E.innerHTML = '<h1>Biraz sonra açılacak</h1>' + ONAY + '<p>Bu arada planları, ders akışını, konuşma kartlarını, kelime listelerini ve çalışma kâğıtlarını indirebilirsiniz. Kâğıtların cevap sayfaları da onaydan sonra eklenir.</p><a class="tc-dugme" href="/teacher/">Materyallere git</a>';
+      });
+    },
     giris: function () {
       yol('Giriş');
       E.innerHTML = '<h1>Öğretmen girişi</h1><p class="tc-ac">Materyalleri indirmek için giriş yapın.</p>' +
@@ -130,7 +139,7 @@
         '<div class="tc-baglar"><a href="?islem=unuttum' + geriQ + '">Şifremi unuttum</a><a href="?islem=kayit' + geriQ + '">Üye değil misiniz? Ücretsiz üye olun</a></div>';
       tsKoy();
       gonder($('#f'), function () {
-        return TC.istek('/giris', { eposta: $('#eposta').value, sifre: $('#sifre').value, ts: tsDeger() }).then(function (j) {
+        return TC.istek('/giris', { eposta: $('#eposta').value, sifre: $('#sifre').value, ts: tsDeger(), cihaz: TC.cihaz() }).then(function (j) {
           if (j.ok) return bitti();
           tsSifirla();
           if (j.error === 'dogrulanmadi') hata(esc(j.msg) + ' <a href="#" id="tekrar">Bağlantıyı yeniden gönder</a>');
@@ -141,7 +150,9 @@
     },
     kayit: function () {
       yol('Üye ol');
-      E.innerHTML = '<h1>Ücretsiz öğretmen üyeliği</h1><p class="tc-ac">Üyelik İngilizce öğretmenleri içindir. Bütün materyaller ücretsizdir.</p>' +
+      E.innerHTML = '<h1>Ücretsiz öğretmen üyeliği</h1><p class="tc-ac">Bütün materyaller ücretsizdir.</p>' +
+        '<div class="tc-bilgi-kutu"><b>Bu üyelik yalnız İngilizce öğretmenleri içindir.</b> Öğrenci misiniz? Konu anlatımları, kelimeler ve alıştırmalar için <a href="/">üye olmanıza gerek yok</a>.</div>' +
+        '<p class="tc-ac">Planlar ve ders materyalleri üye olunca hemen açılır. Cevap anahtarları ve yazılı hazırlayıcı, üyeliğiniz onaylanınca açılır.</p>' +
         '<form id="f" novalidate><label class="tc-alan" for="ad">Ad soyad<input id="ad" maxlength="80" required autocomplete="name"></label>' +
         '<label class="tc-alan" for="eposta">E-posta<input id="eposta" type="email" maxlength="200" required autocomplete="email"><small>Doğrulama bağlantısı bu adrese gelir.</small></label>' +
         sifreAlani('sifre', 'Şifre', 'En az 8 karakter.', 'new-password') +
@@ -159,7 +170,7 @@
         var kaynak = ''; try { kaynak = sessionStorage.getItem('tc-kaynak') || ''; } catch (e) {}
         var eposta = $('#eposta').value.trim();
         return TC.istek('/kayit', { ad: $('#ad').value, eposta: eposta, sifre: $('#sifre').value, il: $('#il').value, ilce: ilceDeger(), okul: $('#okul').value, okul_kod: okulKodu(), ogretmen: true,
-          duyuru: $('#duyuru').checked, kaynak: kaynak, ts: tsDeger() }).then(function (j) {
+          duyuru: $('#duyuru').checked, kaynak: kaynak, ts: tsDeger(), cihaz: TC.cihaz() }).then(function (j) {
           if (!j.ok) { tsSifirla(); return hata(esc(j.msg || 'Üye olunamadı.')); }
           EKRAN.gonderildi(j.eposta || eposta);
         });
@@ -177,8 +188,8 @@
     dogrula: function () {
       yol('Üyelik doğrulama');
       E.innerHTML = '<p>Doğrulanıyor…</p>';
-      TC.istek('/dogrula', { t: jeton }).then(function (j) {
-        if (j.ok) E.innerHTML = '<h1>✅ Üyeliğiniz açıldı</h1><p>Hoş geldiniz, <b>' + esc(j.ad) + '</b>. Artık bütün materyalleri indirebilirsiniz.</p><a class="tc-dugme" href="/teacher/">Materyallere git</a>';
+      TC.istek('/dogrula', { t: jeton, cihaz: TC.cihaz() }).then(function (j) {
+        if (j.ok) E.innerHTML = '<h1>✅ Üyeliğiniz açıldı</h1><p>Hoş geldiniz, <b>' + esc(j.ad) + '</b>. ' + (j.onay ? 'Artık bütün materyalleri indirebilirsiniz.</p>' : 'Planları ve ders materyallerini şimdi indirebilirsiniz.</p>' + ONAY) + '<a class="tc-dugme" href="/teacher/">Materyallere git</a>';
         else E.innerHTML = '<h1>Bağlantı geçersiz</h1><p class="tc-hata">' + esc(j.msg || 'Doğrulanamadı.') + '</p><div class="tc-baglar"><a href="?islem=giris">Giriş yap</a></div>';
       });
     },
@@ -211,7 +222,7 @@
       yol('Hesabım');
       TC.ben().then(function (b) {
         if (!b) return EKRAN.giris();
-        E.innerHTML = '<h1>Hesabım</h1><p><b>' + esc(b.ad) + '</b><br>' + esc(b.eposta) + (b.okul ? '<br>' + esc(b.okul) : '') + (b.il ? '<br>' + esc(b.ilce ? b.ilce + ' / ' + b.il : b.il) : '') + '</p>' +
+        E.innerHTML = '<h1>Hesabım</h1><p><b>' + esc(b.ad) + '</b><br>' + esc(b.eposta) + (b.okul ? '<br>' + esc(b.okul) : '') + (b.il ? '<br>' + esc(b.ilce ? b.ilce + ' / ' + b.il : b.il) : '') + '</p>' + (b.onay ? '<p><b>✅ Üyeliğiniz onaylı</b></p>' : ONAY) +
           '<a class="tc-dugme" href="/teacher/">Materyallere git</a>' +
           '<div class="tc-baglar"><a href="#" id="cikis">Çıkış yap</a><a href="?islem=unuttum">Şifremi değiştir</a></div>' +
           '<details style="margin-top:18px"><summary>Üyeliğimi sil</summary><form id="f" novalidate style="margin-top:10px"><p class="tc-ac">Adınız, e-postanız ve indirme kayıtlarınız silinir. Bu geri alınamaz.</p>' +

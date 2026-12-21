@@ -26,11 +26,19 @@
       return r.json().catch(function () { return {}; }).then(function (j) { j._s = r.status; return j; });
     }, function () { return { _s: 0, msg: 'Bağlantı kurulamadı. İnternetinizi denetleyip yeniden deneyin.' }; });
   }
+  /* Bu cihazda öğrenci / veli girişi yapılmış mı? İzi /ortak/menu.js bırakır; açık oturuma da bakılır. Yalnız bilgi olarak gönderilir, engellemez. */
+  function cihaz() {
+    try {
+      var o = JSON.parse(localStorage.getItem('eh-cl-oturum') || 'null'), iz = localStorage.getItem('eh-cihaz') || '';
+      if (o && o.tur === 'ogrenci' && o.token && !o.gozlem) { if (iz !== 'ogrenci') iz = o.gorunum === 'veli' ? 'veli' : 'ogrenci'; }
+      return iz === 'ogrenci' || iz === 'veli' ? iz : '';
+    } catch (e) { return ''; }
+  }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   var ben = null;
   var benSoz = istek('/ben').then(function (j) { ben = j.ok ? j : null; return ben; });
-  window.TC = { istek: istek, ben: function () { return benSoz; }, esc: esc, DOSYA: DOSYA };
+  window.TC = { istek: istek, ben: function () { return benSoz; }, esc: esc, cihaz: cihaz, DOSYA: DOSYA };
 
   /* ---------- vitrin ---------- */
   var hesap = document.getElementById('tcHesap');
@@ -41,13 +49,18 @@
         '<a class="tc-dugme tc-ikincil" href="/teacher/hesap/?islem=hesap">Hesabım</a><button type="button" class="tc-dugme tc-ikincil" id="tcCikis">Çıkış</button>';
       document.getElementById('tcCikis').onclick = function () { istek('/cikis', {}).then(function () { location.reload(); }); };
       document.body.classList.add('tc-uye');
+      if (!b.onay) {   // onay bekliyor: neyin açık, neyin beklediği görünsün
+        document.body.classList.add('tc-bekliyor');
+        hesap.insertAdjacentHTML('afterend', '<div class="tc-onay-kutu" role="status"><b>⏳ Üyeliğiniz onay bekliyor</b><p>Planları ve ders materyallerini şimdi indirebilirsiniz. <b>Cevap anahtarları</b> ve <b>yazılı hazırlayıcı</b>, öğrencilerin eline geçmesin diye Eray Hoca onaylayınca açılır. Onaylanınca size e-posta göndereceğiz.</p></div>');
+        [].forEach.call(document.querySelectorAll('a.tc-indir[data-onayli]'), function (a) { a.classList.add('tc-bekle'); a.textContent = 'Onay bekliyor'; a.href = '/teacher/hesap/?islem=onay'; });
+      }
     });
     // Girişten dönüş: kaldığı dosyayı indir (#indir=<adres>)
     var ind = /^#indir=(.+)$/.exec(location.hash);
     if (ind) benSoz.then(function (b) {
       var url = decodeURIComponent(ind[1]);
       history.replaceState(null, '', location.pathname + location.search);
-      if (b && /^https:\/\/odev\.erayhocam\.com\/teacher\/d\/[a-z0-9-]+\.pdf$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/teacher\/d\/[a-z0-9-]+\.pdf$/.test(url)) location.href = url;
+      if (b && /^https:\/\/odev\.erayhocam\.com\/teacher\/d\/[a-z0-9-]+\.(pdf|docx)$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/teacher\/d\/[a-z0-9-]+\.(pdf|docx)$/.test(url)) location.href = url;
     });
     // Yerelde dosya adresleri deneme sunucusuna
     if (yerel) [].forEach.call(document.querySelectorAll('a.tc-indir'), function (a) { a.href = a.href.replace('https://odev.erayhocam.com', DOSYA); });
