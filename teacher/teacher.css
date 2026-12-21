@@ -64,6 +64,7 @@ body:not(.tc-uye) .tc-indir::after { content: '🔒'; font-size: .85em; }
 .tc-alan input, .tc-alan select { font: inherit; font-weight: 400; padding: 10px 12px; border: 1.5px solid #cfd5e2; border-radius: 10px; background: #fff; }
 .tc-alan input:focus, .tc-alan select:focus { outline: 3px solid #d9d0fb; border-color: #6d4bd8; }
 .tc-alan small { font-weight: 400; color: #6b7a90; }
+#ilceYer { display: flex; flex-direction: column; }
 .tc-kutu { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 10px; font-size: .95em; }
 .tc-kutu input { width: 20px; height: 20px; margin-top: 2px; flex: none; }
 .tc-form .tc-dugme { width: 100%; margin-top: 6px; padding: 12px; }

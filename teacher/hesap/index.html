@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/ortak/tema.css?v=2">
 <link rel="stylesheet" href="/calisma/calisma.css?v=20">
 <link rel="stylesheet" href="/ingilizce/ingilizce.css?v=29">
-<link rel="stylesheet" href="/teacher/teacher.css?v=1">
+<link rel="stylesheet" href="/teacher/teacher.css?v=2">
 </head>
 <body class="eh-zemin tc-govde">
 <div class="eh-ust-sar">
@@ -43,6 +43,41 @@
   /* Cloudflare Turnstile site anahtarı: boşsa kutu gösterilmez (sunucuda TURNSTILE_SECRET de boş olmalı) */
   var TS_SITE = '';
   var ILLER = ['Adana','Adıyaman','Afyonkarahisar','Ağrı','Aksaray','Amasya','Ankara','Antalya','Ardahan','Artvin','Aydın','Balıkesir','Bartın','Batman','Bayburt','Bilecik','Bingöl','Bitlis','Bolu','Burdur','Bursa','Çanakkale','Çankırı','Çorum','Denizli','Diyarbakır','Düzce','Edirne','Elazığ','Erzincan','Erzurum','Eskişehir','Gaziantep','Giresun','Gümüşhane','Hakkari','Hatay','Iğdır','Isparta','İstanbul','İzmir','Kahramanmaraş','Karabük','Karaman','Kars','Kastamonu','Kayseri','Kilis','Kırıkkale','Kırklareli','Kırşehir','Kocaeli','Konya','Kütahya','Malatya','Manisa','Mardin','Mersin','Muğla','Muş','Nevşehir','Niğde','Ordu','Osmaniye','Rize','Sakarya','Samsun','Siirt','Sinop','Sivas','Şanlıurfa','Şırnak','Tekirdağ','Tokat','Trabzon','Tunceli','Uşak','Van','Yalova','Yozgat','Zonguldak','Yurt dışı'];
+  /* İl → ilçe → okul. Liste: /teacher/okullar/<il>.json = { "İlçe": [["kurum kodu","Okul adı"], ...] } (MEB okul listesinden).
+     Dosya yoksa ya da okul listede yoksa öğretmen elle yazar; o zaman okul_kod boş gider. */
+  var OKUL = null;
+  function ilDosya(il) { return il.toLocaleLowerCase('tr').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/[^a-z]/g,''); }
+  function ilceDeger() { var e = $('#ilce'); return e ? e.value.trim() : ''; }
+  function okulKodu() {
+    var ilce = ilceDeger(), ad = $('#okul').value.trim().toLocaleLowerCase('tr'), l = OKUL && OKUL[ilce];
+    if (!l) return '';
+    for (var i = 0; i < l.length; i++) if (l[i][1].toLocaleLowerCase('tr') === ad) return l[i][0];
+    return '';
+  }
+  function okulDoldur() {
+    var l = (OKUL && OKUL[ilceDeger()]) || [];
+    $('#okulListe').innerHTML = l.map(function (o) { return '<option value="' + esc(o[1]) + '">'; }).join('');
+    $('#okulNot').textContent = l.length ? 'Yazmaya başlayın, listeden seçin. Okulunuz listede yoksa adını tam yazın.' : 'Okulunuzun adını yazın.';
+  }
+  function okulKur() {
+    $('#il').onchange = function () {
+      var il = this.value; OKUL = null; $('#okul').value = '';
+      $('#okulAlani').hidden = !il;
+      if (!il) return;
+      var yd = il === 'Yurt dışı';
+      $('#ilceYer').innerHTML = '<input id="ilce" maxlength="40" ' + (yd ? 'placeholder="Ülke / şehir (isteğe bağlı)"' : 'required') + ' autocomplete="off">';
+      $('#ilce').oninput = okulDoldur; okulDoldur();
+      if (yd) return;
+      fetch('/teacher/okullar/' + ilDosya(il) + '.json').then(function (c) { return c.ok ? c.json() : null; }).then(function (v) {
+        if (!v || $('#il').value !== il) return;
+        OKUL = v;
+        var ilceler = Object.keys(v).sort(function (a, b) { return a.localeCompare(b, 'tr'); });
+        $('#ilceYer').innerHTML = '<select id="ilce" required><option value="">Seçin</option>' + ilceler.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('') + '</select>';
+        $('#ilce').onchange = function () { $('#okul').value = ''; okulDoldur(); };
+        okulDoldur();
+      }).catch(function () {});
+    };
+  }
   var $ = function (s) { return document.querySelector(s); };
   var E = $('#tcEkran'), esc = TC.esc;
   var q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1));
@@ -111,17 +146,19 @@
         '<label class="tc-alan" for="eposta">E-posta<input id="eposta" type="email" maxlength="200" required autocomplete="email"><small>Doğrulama bağlantısı bu adrese gelir.</small></label>' +
         sifreAlani('sifre', 'Şifre', 'En az 8 karakter.', 'new-password') +
         '<label class="tc-alan" for="il">Görev yaptığınız il<select id="il" required><option value="">Seçin</option>' + ILLER.map(function (i) { return '<option>' + i + '</option>'; }).join('') + '</select></label>' +
+        '<div id="okulAlani" hidden><label class="tc-alan" for="ilce">İlçe<span id="ilceYer"></span></label>' +
+        '<label class="tc-alan" for="okul">Okulunuz<input id="okul" maxlength="120" required autocomplete="off" list="okulListe"><datalist id="okulListe"></datalist><small id="okulNot">Yazmaya başlayın; listeden seçin.</small></label></div>' +
         '<label class="tc-kutu"><input type="checkbox" id="ogretmen" required><span>İngilizce öğretmeniyim.</span></label>' +
         '<label class="tc-kutu"><input type="checkbox" id="duyuru"><span>Yeni materyaller eklenince bana e-posta gönderilebilir. <small>(İsteğe bağlı; istediğiniz zaman vazgeçebilirsiniz.)</small></span></label>' +
         '<div class="tc-ts"></div><button type="submit" class="tc-dugme">Üye ol</button><p class="tc-hata"></p>' +
         '<p class="tc-ac" style="font-size:.88em;margin-top:10px">Bilgileriniz Türkiye’deki sunucumuzda saklanır, kimseyle paylaşılmaz. Ayrıntı: <a href="/kvkk/#ogretmen">Kişisel verilerin korunması</a>.</p></form>' +
         '<div class="tc-baglar"><a href="?islem=giris' + geriQ + '">Zaten üye misiniz? Giriş yapın</a></div>';
-      tsKoy();
+      tsKoy(); okulKur();
       gonder($('#f'), function () {
         if (!$('#ogretmen').checked) { hata('Üyelik İngilizce öğretmenleri içindir; kutuyu işaretleyin.'); return Promise.resolve(); }
         var kaynak = ''; try { kaynak = sessionStorage.getItem('tc-kaynak') || ''; } catch (e) {}
         var eposta = $('#eposta').value.trim();
-        return TC.istek('/kayit', { ad: $('#ad').value, eposta: eposta, sifre: $('#sifre').value, il: $('#il').value, ogretmen: true,
+        return TC.istek('/kayit', { ad: $('#ad').value, eposta: eposta, sifre: $('#sifre').value, il: $('#il').value, ilce: ilceDeger(), okul: $('#okul').value, okul_kod: okulKodu(), ogretmen: true,
           duyuru: $('#duyuru').checked, kaynak: kaynak, ts: tsDeger() }).then(function (j) {
           if (!j.ok) { tsSifirla(); return hata(esc(j.msg || 'Üye olunamadı.')); }
           EKRAN.gonderildi(j.eposta || eposta);
@@ -174,7 +211,7 @@
       yol('Hesabım');
       TC.ben().then(function (b) {
         if (!b) return EKRAN.giris();
-        E.innerHTML = '<h1>Hesabım</h1><p><b>' + esc(b.ad) + '</b><br>' + esc(b.eposta) + (b.il ? '<br>' + esc(b.il) : '') + '</p>' +
+        E.innerHTML = '<h1>Hesabım</h1><p><b>' + esc(b.ad) + '</b><br>' + esc(b.eposta) + (b.okul ? '<br>' + esc(b.okul) : '') + (b.il ? '<br>' + esc(b.ilce ? b.ilce + ' / ' + b.il : b.il) : '') + '</p>' +
           '<a class="tc-dugme" href="/teacher/">Materyallere git</a>' +
           '<div class="tc-baglar"><a href="#" id="cikis">Çıkış yap</a><a href="?islem=unuttum">Şifremi değiştir</a></div>' +
           '<details style="margin-top:18px"><summary>Üyeliğimi sil</summary><form id="f" novalidate style="margin-top:10px"><p class="tc-ac">Adınız, e-postanız ve indirme kayıtlarınız silinir. Bu geri alınamaz.</p>' +
