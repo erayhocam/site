@@ -90,53 +90,57 @@
     al(VERI + 'ingilizce_yollar.json?v=7', function (d) { YOLLAR = d; bitti(); }, bitti);
     al(VERI + 'dinleme_temalar.json?v=7', function (d) { DINLE = d; bitti(); }, bitti);
   }
+  function foto(t) { return '<span class="foto" style="background-image:url(/tahta/gorsel/' + t.kod + '.jpg)"></span>'; }
   function sinifGoster() {
-    var h = ''; for (var s = 5; s <= 8; s++) h += '<button type="button" class="sec" data-s="' + s + '">' + s + '.<small>sınıf</small></button>';
+    var h = ''; for (var s = 5; s <= 8; s++) {
+      for (var n = 0, i = 0; i < TEMALAR.length; i++) if (TEMALAR[i].sinif === s) n++;
+      h += '<button type="button" class="sec cam parlak s' + s + '" data-s="' + s + '"><span class="rakam">' + s + '</span><span>' + s + '. Sınıf</span><small>' + n + (s < 7 ? ' tema' : ' ünite') + '</small></button>';
+    }
     $('sSinif').innerHTML = h;
     var t = tema(AY.tema); $('dSon').hidden = !t;
-    if (t) $('dSon').innerHTML = '↻ Son açılan: <b>' + t.sinif + '. Sınıf · ' + kac(turAd(t) + ' ' + bas(t)) + '</b> ›';
+    if (t) $('dSon').innerHTML = foto(t) + '<span class="son-y"><small>Kaldığınız yer</small>' + kac(bas(t)) + '<i>' + t.sinif + '. Sınıf · ' + turAd(t) + '</i></span><span class="son-g">Devam et ›</span>';
     ekran('eSinif');
   }
   function temaGoster() {
-    var h = '';
+    var h = '', n = 0;
     for (var i = 0; i < TEMALAR.length; i++) {
-      var t = TEMALAR[i]; if (t.sinif !== AY.sinif) continue;
-      h += '<button type="button" class="sec" data-k="' + t.kod + '"><span class="tno">' + t.no + '</span><span class="tad">' + kac(bas(t)) + '<small>' + kac(t.titleTr) + '</small></span></button>';
+      var t = TEMALAR[i]; if (t.sinif !== AY.sinif) continue; n++;
+      h += '<button type="button" class="sec cam" data-k="' + t.kod + '">' + foto(t) + '<span class="tno">' + t.no + '</span><span class="tad">' + kac(bas(t)) + '<small>' + kac(t.titleTr) + '</small></span></button>';
     }
-    $('a2Sinif').textContent = AY.sinif + '. sınıf'; $('sTema').innerHTML = h; ekran('eTema');
+    $('a2Sinif').textContent = AY.sinif + '. Sınıf'; $('sTema').innerHTML = h; $('sTema').className = n > 8 ? 'on' : ''; ekran('eTema');
   }
-  function icerikler(t) {   // [simge, ad, açıklama, renk, adres] — adres '' ise konu listesi
+  function icerikler(t) {   // [ikon, ad, açıklama, adres] — adres '' ise konu listesi
     var Y = YOLLAR[t.kod] || {}, C = '/calisma/?ogretmen=1#/t/' + t.kod, L = [], dk = DINLE.indexOf(t.kod) >= 0;
-    if (Y.g && Y.g.length) L.push(['📘', 'Konu Anlatımı', Y.g.length + ' konu', '#b8574c', '']);
-    L.push(['📝', 'Çalışma Kâğıtları', t.kagitlar.length + ' kâğıt, dokunarak çözülür', '#2f7d57', C + '/kagit']);
-    if (Y.k) L.push(['📖', 'Kelime Listesi', 'Sesli, Türkçe anlamlı', '#2b6f88', Y.k]);
-    L.push(['🔤', 'Kelime Alıştırmaları', 'Kart, test, yazma', '#4a53a3', C]);
-    if (dk) { L.push(['🎧', 'Dinleme', 'Metinler ve sorular', '#1f7f86', C + '/dinleme']); L.push(['🗣️', 'Konuşma', 'Cümle ve diyaloglar', '#a8722f', C + '/konusma']); }
-    L.push(['🎮', 'Oyunlar', 'Temanın kelimeleriyle', '#8a4fb0', C + '/oyun']);
-    L.push(['🏆', 'Takım Yarışması', '2–4 takım, soru kutuları', '#1c3563', '/tahta/yarisma/?tema=' + t.kod]);
-    if (Y.oz) L.push(['📄', 'Tema Özeti', 'Tekrar için tek sayfa', '#5f6b7d', Y.oz]);
+    if (Y.g && Y.g.length) L.push(['sbook', 'Konu Anlatımı', Y.g.length + ' konu', '']);
+    L.push(['exams', 'Çalışma Kâğıtları', t.kagitlar.length + ' kâğıt, dokunarak çözülür', C + '/kagit']);
+    if (Y.k) L.push(['dict', 'Kelime Listesi', 'Sesli, Türkçe anlamlı', Y.k]);
+    L.push(['cards', 'Kelime Alıştırmaları', 'Kart, test, yazma', C]);
+    if (dk) { L.push(['listening', 'Dinleme', 'Metinler ve sorular', C + '/dinleme']); L.push(['speaking', 'Konuşma', 'Cümle ve diyaloglar', C + '/konusma']); }
+    L.push(['games', 'Oyunlar', 'Temanın kelimeleriyle', C + '/oyun']);
+    L.push(['team', 'Takım Yarışması', '2–4 takım, soru kutuları', '/tahta/yarisma/?tema=' + t.kod]);
+    if (Y.oz) L.push(['list', 'Tema Özeti', 'Tekrar için tek sayfa', Y.oz]);
     return L;
   }
   var LISTE = [];
   function menuGoster() {
     var t = tema(AY.tema); if (!t) { sinifGoster(); return; }
     cerceveKapat(); LISTE = icerikler(t);
-    $('ozet').innerHTML = '<small>' + t.sinif + '. Sınıf · ' + turAd(t) + '</small><b>' + kac(bas(t)) + '</b>';
+    $('ozet').innerHTML = foto(t) + '<span class="oz-y"><small>' + t.sinif + '. Sınıf · ' + turAd(t) + '</small><b>' + kac(bas(t)) + '</b>' + kac(t.titleTr) + '</span>';
     var h = '';
     for (var i = 0; i < LISTE.length; i++) { var x = LISTE[i];
-      h += '<button type="button" class="sec ic" data-i="' + i + '" style="background:' + x[3] + '"><span class="ic-s">' + x[0] + '</span><span class="ic-a">' + x[1] + '<small>' + x[2] + '</small></span></button>'; }
+      h += '<button type="button" class="sec cam parlak" data-i="' + i + '"><img src="/tahta/gorsel/ikon/' + x[0] + '.png" alt=""><span>' + x[1] + '<small>' + x[2] + '</small></span></button>'; }
     $('sIcerik').innerHTML = h; ekran('eMenu');
   }
   function konuGoster() {
     var t = tema(AY.tema), g = (YOLLAR[t.kod] || {}).g || [], h = ''; cerceveKapat();
     for (var i = 0; i < g.length; i++) { var x = t.gramer[i] || {};
-      h += '<button type="button" class="sec" data-y="' + kac(g[i]) + '"><span class="tno">' + (i + 1) + '</span><span class="tad">' + kac(x.tr || '') + '<small lang="en">' + kac(x.en || '') + '</small></span></button>'; }
-    $('sKonu').innerHTML = h; ekran('eKonu');
+      h += '<button type="button" class="sec cam" data-y="' + kac(g[i]) + '"><span class="tno">' + (i + 1) + '</span><span class="tad">' + kac(x.tr || '') + '<small lang="en">' + kac(x.en || '') + '</small></span></button>'; }
+    $('sKonu').innerHTML = h; $('sKonu').className = g.length > 8 ? 'cok' : ''; ekran('eKonu');
   }
   $('dSon').addEventListener('click', function () { var t = tema(AY.tema); AY.sinif = t.sinif; menuGoster(); });
   secimBagla($('sSinif'), function (b) { AY.sinif = +b.getAttribute('data-s'); temaGoster(); });
   secimBagla($('sTema'), function (b) { AY.tema = b.getAttribute('data-k'); sakla(); menuGoster(); });
-  secimBagla($('sIcerik'), function (b) { var x = LISTE[+b.getAttribute('data-i')]; if (!x[4]) konuGoster(); else cerceveAc(x[4], menuGoster); });
+  secimBagla($('sIcerik'), function (b) { var x = LISTE[+b.getAttribute('data-i')]; if (!x[3]) konuGoster(); else cerceveAc(x[3], menuGoster); });
   secimBagla($('sKonu'), function (b) { cerceveAc(b.getAttribute('data-y') + '#tahta1', konuGoster); });
   $('dTema').addEventListener('click', menuGoster);
   $('dGeri').addEventListener('click', function () {

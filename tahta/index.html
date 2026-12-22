@@ -5,12 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tahta Modu: Akıllı Tahtada İngilizce Dersi (5–8. Sınıf) — Eray Hocam</title>
 <meta name="description" content="Akıllı tahta için sade öğretmen ekranı: MEB 5, 6, 7 ve 8. sınıf İngilizce temalarının konu anlatımı, etkileşimli çalışma kâğıtları, kelimeler, dinleme, oyunlar ve takım yarışması. Öğretmenlere ücretsiz üyelikle.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#c6dbec">
 <link rel="icon" href="/ortak/logo/favicon.ico" sizes="any">
 <link rel="icon" href="/ortak/logo/es-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/ortak/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="/tahta/tahta.css?v=4">
-<link rel="stylesheet" href="/tahta/merkez.css?v=5">
+<link rel="stylesheet" href="/tahta/tahta.css?v=5">
+<link rel="stylesheet" href="/tahta/merkez.css?v=6">
+<script>
+(function () { // ölçü: 1920×1080 = 16px; küçük ekranda en az 12.8px, büyük tahtada orantılı büyür
+  function o() { document.documentElement.style.fontSize = 16 * Math.max(0.8, Math.min(window.innerWidth / 1920, window.innerHeight / 1000, 2)) + 'px'; }
+  o(); window.addEventListener('resize', o);
+})();
+</script>
 <link rel="canonical" href="https://erayhocam.com/tahta/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Eray Hocam">
@@ -32,28 +38,29 @@
   <div class="tu-sol">
     <span class="tu-marka"><img src="/ortak/logo/es-128.png" alt="" width="44" height="44"><span>Eray Hocam <b>Tahta Modu</b></span></span>
     <button type="button" class="tu-d tu-geri" id="dGeri" hidden>‹ Geri</button>
-    <button type="button" class="tu-d" id="dTema" hidden>▦ <span id="dTemaAd"></span></button>
+    <button type="button" class="tu-d" id="dTema" hidden><img src="/tahta/gorsel/ikon/sbook.png" alt=""><span id="dTemaAd"></span></button>
   </div>
   <div class="tu-araclar" id="araclar" hidden>
     <span id="sureCip" class="tu-sure-cip" hidden></span>
-    <button type="button" class="tu-d" id="dCek" title="Öğrenci seç">🎲 <span>Öğrenci seç</span></button>
-    <button type="button" class="tu-d" id="dSure" title="Zamanlayıcı">⏱ <span>Zamanlayıcı</span></button>
-    <button type="button" class="tu-d" id="dTam" title="Tam ekran">⛶ <span>Tam ekran</span></button>
-    <button type="button" class="tu-d tu-cik" id="dCik" title="Çıkış">⏻ <span>Çıkış</span></button>
+    <button type="button" class="tu-d" id="dCek" title="Öğrenci seç"><img src="/tahta/gorsel/ikon/dice.png" alt=""><span>Öğrenci seç</span></button>
+    <button type="button" class="tu-d" id="dSure" title="Zamanlayıcı"><img src="/tahta/gorsel/ikon/timer.png" alt=""><span>Zamanlayıcı</span></button>
+    <button type="button" class="tu-d" id="dTam" title="Tam ekran"><img src="/tahta/gorsel/ikon/full.png" alt=""><span>Tam ekran</span></button>
+    <button type="button" class="tu-d tu-cik" id="dCik">Çıkış</button>
   </div>
 </header>
 <div class="uyari" id="uyari" hidden><span id="uyariYazi"></span><button type="button" class="kucuk-d" id="dUzat">Bir ders daha uzat</button></div>
 
 <main id="ekran">
-  <section class="kur" id="kapi">
-    <h1>📺 Tahta Modu</h1>
-    <p class="kur-acik">Akıllı tahta için sade öğretmen ekranı. Sınıfı ve temayı seçin, dersi buradan işleyin.</p>
+  <section class="cam" id="kapi">
+    <h1>Tahta Modu</h1>
+    <p>Akıllı tahta için öğretmen ekranı. Sınıfı ve temayı seçin, dersi buradan işleyin.</p>
     <ul class="kapi-liste">
-      <li>📘 <b>Konu anlatımı</b> tahta boyunda, adım adım</li>
-      <li>📝 <b>Çalışma kâğıtları</b> dokunarak çözülür</li>
-      <li>🔤 <b>Kelimeler, dinleme ve konuşma</b></li>
-      <li>🎮 <b>Oyunlar</b> ve 🏆 <b>takım yarışması</b></li>
-      <li>🎲 <b>Öğrenci seç</b> ve ⏱ <b>zamanlayıcı</b> hep üstte</li>
+      <li><img src="/tahta/gorsel/ikon/sbook.png" alt="">Konu anlatımı</li>
+      <li><img src="/tahta/gorsel/ikon/exams.png" alt="">Çalışma kâğıtları</li>
+      <li><img src="/tahta/gorsel/ikon/cards.png" alt="">Kelimeler</li>
+      <li><img src="/tahta/gorsel/ikon/listening.png" alt="">Dinleme ve konuşma</li>
+      <li><img src="/tahta/gorsel/ikon/games.png" alt="">Oyunlar</li>
+      <li><img src="/tahta/gorsel/ikon/team.png" alt="">Takım yarışması</li>
     </ul>
     <div id="kapiGiris">
       <a class="buyuk-d" href="/teacher/hesap/?islem=giris&amp;tahta=1&amp;geri=%2Ftahta%2F">Öğretmen girişi</a>
@@ -63,25 +70,25 @@
     <div id="kapiHata" hidden><p class="kur-hata">Bağlantı kurulamadı. İnterneti denetleyin.</p><button type="button" class="buyuk-d" id="dYine">Yeniden dene</button></div>
   </section>
 
-  <section class="kur" id="eSinif" hidden>
-    <button type="button" class="son-d" id="dSon" hidden></button>
-    <h1 class="kur-soru">Hangi sınıf?</h1>
-    <div class="sinif-izgara" id="sSinif"></div>
+  <section id="eSinif" hidden>
+    <h1 class="bas">Hangi sınıfla derstesiniz?</h1>
+    <div id="sSinif"></div>
+    <button type="button" class="cam son" id="dSon" hidden></button>
   </section>
 
-  <section class="kur" id="eTema" hidden>
-    <h1 class="kur-soru"><span id="a2Sinif"></span>: hangi tema?</h1>
-    <div class="tema-izgara" id="sTema"></div>
+  <section id="eTema" hidden>
+    <h1 class="bas"><span id="a2Sinif"></span><em>Temayı seçin</em></h1>
+    <div id="sTema"></div>
   </section>
 
-  <section class="kur" id="eMenu" hidden>
-    <div class="ozet" id="ozet"></div>
-    <div class="icerik" id="sIcerik"></div>
+  <section id="eMenu" hidden>
+    <div class="cam" id="ozet"></div>
+    <div id="sIcerik"></div>
   </section>
 
-  <section class="kur" id="eKonu" hidden>
-    <h1 class="kur-soru">📘 Hangi konu?</h1>
-    <div class="tema-izgara" id="sKonu"></div>
+  <section id="eKonu" hidden>
+    <h1 class="bas">Konu Anlatımı<em>Konuyu seçin</em></h1>
+    <div id="sKonu"></div>
   </section>
 </main>
 <div id="cerceve" hidden></div>
@@ -90,12 +97,12 @@
 <div class="pencere" id="cekP" hidden>
   <div class="arac-kutu">
     <button type="button" class="kapat" data-kapat="cekP" aria-label="Kapat">✕</button>
-    <h2>🎲 Öğrenci seç</h2>
+    <h2><img src="/tahta/gorsel/ikon/dice.png" alt="">Öğrenci seç</h2>
     <div class="cek-ayar"><label for="cekUst">Sınıfta kaç öğrenci var?</label> <button type="button" class="kucuk-d" id="dCekAz" aria-label="Bir azalt">−</button> <input type="number" id="cekUst" value="30" min="2" max="60" inputmode="numeric"> <button type="button" class="kucuk-d" id="dCekCok" aria-label="Bir artır">+</button></div>
     <div class="cek-sayi" id="cekSayi">?</div>
     <div class="cek-yazi" id="cekYazi"></div>
     <div class="arac-dugmeler">
-      <button type="button" class="buyuk-d" id="dCekBas">🎲 Seç</button>
+      <button type="button" class="buyuk-d" id="dCekBas">Seç</button>
       <button type="button" class="kucuk-d" id="dCekSifir">↺ Baştan</button>
     </div>
     <div class="cek-gecmis" id="cekGecmis"></div>
@@ -107,7 +114,7 @@
 <div class="pencere" id="sureP" hidden>
   <div class="arac-kutu">
     <button type="button" class="kapat" data-kapat="sureP" aria-label="Kapat">✕</button>
-    <h2>⏱ Zamanlayıcı</h2>
+    <h2><img src="/tahta/gorsel/ikon/timer.png" alt="">Zamanlayıcı</h2>
     <div class="secim sure-hazir" id="sureHazir">
       <button type="button" class="sec" data-s="30">30 sn</button><button type="button" class="sec" data-s="60">1 dk</button><button type="button" class="sec" data-s="120">2 dk</button><button type="button" class="sec" data-s="180">3 dk</button><button type="button" class="sec" data-s="300">5 dk</button><button type="button" class="sec" data-s="600">10 dk</button>
     </div>
@@ -134,6 +141,6 @@
   </div>
 </div>
 
-<script src="/tahta/merkez.js?v=4"></script>
+<script src="/tahta/merkez.js?v=5"></script>
 </body>
 </html>
