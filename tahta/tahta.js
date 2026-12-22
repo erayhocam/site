@@ -1,4 +1,4 @@
-/* 📺 Tahta modu (20.12.2026): takım yarışması + numara çek + zamanlayıcı.
+/* 🏆 Tahta Modu > Takım Yarışması (/tahta/yarisma/, kabuğun çerçevesinde). Numara çek + zamanlayıcı: merkez.js.
    Giriş yok, sunucuya hiçbir şey gönderilmez; yalnız ayarlar cihazda (localStorage 'eh-tahta').
    Sorular: /calisma/veri/temalar.json, /calisma/veri/<kod>/kelime.json (İngilizcesi / Türkçesi ne?) ve
    gramer.json "quick" soruları (boşluk doldur, 3 seçenek; doğru şık sırası verideki gibi).
@@ -318,110 +318,15 @@
     ayaraDon();
   });
 
-  // ---------- Numara çek ----------
-  var CEK = { alt: 1, ust: 30, havuz: null, gecmis: [], don: null };
-  function cekSifirla() {
-    var a = parseInt($('cekAlt').value, 10) || 1, u = parseInt($('cekUst').value, 10) || 30;
-    if (u < a) { var x = a; a = u; u = x; }
-    if (u - a > 998) u = a + 998;
-    CEK.alt = a; CEK.ust = u; CEK.havuz = []; CEK.gecmis = [];
-    for (var i = a; i <= u; i++) CEK.havuz.push(i);
-    $('cekSayi').textContent = '?'; $('cekGecmis').innerHTML = '';
-  }
-  $('cekAlt').addEventListener('change', cekSifirla); $('cekUst').addEventListener('change', cekSifirla);
-  $('dCekSifir').addEventListener('click', cekSifirla);
-  $('dCekBas').addEventListener('click', function () {
-    if (CEK.don) return;
-    if (!CEK.havuz) cekSifirla();
-    if (!CEK.havuz.length) { $('cekSayi').textContent = '✓'; $('cekGecmis').innerHTML = '<span>Bütün numaralar çekildi. “Baştan”a basın.</span>'; return; }
-    var el = $('cekSayi'), adim = 0;
-    el.classList.add('donuyor');
-    CEK.don = setInterval(function () {
-      el.textContent = CEK.alt + Math.floor(Math.random() * (CEK.ust - CEK.alt + 1));
-      if (++adim >= 18) {
-        clearInterval(CEK.don); CEK.don = null; el.classList.remove('donuyor');
-        var s = CEK.havuz.splice(Math.floor(Math.random() * CEK.havuz.length), 1)[0];
-        el.textContent = s; CEK.gecmis.push(s); zil(1);
-        $('cekGecmis').innerHTML = CEK.gecmis.map(function (n) { return '<span>' + n + '</span>'; }).join('');
-      }
-    }, 65);
-  });
-
-  // ---------- Zamanlayıcı ----------
-  var Z = { top: 60, kalan: 60, bitis: 0, ar: null };
-  function mmss(s) { s = Math.max(0, Math.ceil(s)); var m = Math.floor(s / 60), r = s % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
-  function sureCiz() {
-    var el = $('sureSayi'), k = Z.ar ? (Z.bitis - Date.now()) / 1000 : Z.kalan;
-    el.textContent = mmss(k);
-    el.classList.toggle('az', k <= 10 && k > 0);
-    $('dSureBas').textContent = Z.ar ? '⏸ Durdur' : (Z.kalan > 0 && Z.kalan < Z.top ? '▶ Sürdür' : '▶ Başlat');
-    var cip = $('sureCip');
-    cip.hidden = !Z.ar && !(Z.kalan <= 0);
-    cip.textContent = '⏱ ' + mmss(k); cip.classList.toggle('bitti', k <= 0);
-    isaretle($('sureHazir'), function (b) { return +b.getAttribute('data-s') === Z.top; });
-  }
-  function sureDur() { if (Z.ar) { Z.kalan = Math.max(0, (Z.bitis - Date.now()) / 1000); clearInterval(Z.ar); Z.ar = null; } }
-  function sureAyarla(s) { sureDur(); Z.top = s; Z.kalan = s; $('sureSayi').classList.remove('bitti'); sureCiz(); }
-  secimBagla($('sureHazir'), function (b) { sureAyarla(+b.getAttribute('data-s')); });
-  $('dSureBas').addEventListener('click', function () {
-    if (Z.ar) { sureDur(); sureCiz(); return; }
-    if (Z.kalan <= 0) Z.kalan = Z.top;
-    $('sureSayi').classList.remove('bitti');
-    Z.bitis = Date.now() + Z.kalan * 1000;
-    Z.ar = setInterval(function () {
-      if (Date.now() >= Z.bitis) { clearInterval(Z.ar); Z.ar = null; Z.kalan = 0; sureCiz(); $('sureSayi').classList.add('bitti'); zil(3); return; }
-      sureCiz();
-    }, 250);
-    sureCiz();
-  });
-  function sureEkle(d) {
-    if (Z.ar) { Z.bitis = Math.max(Date.now() + 1000, Z.bitis + d * 1000); }
-    else { Z.kalan = Math.max(0, Z.kalan + d); if (Z.kalan > Z.top) Z.top = Z.kalan; if (Z.kalan === 0) Z.kalan = 30; }
-    sureCiz();
-  }
-  $('dSureAz').addEventListener('click', function () { sureEkle(-30); });
-  $('dSureCok').addEventListener('click', function () { sureEkle(30); });
-  $('dSureSifir').addEventListener('click', function () { sureAyarla(Z.top); });
-  $('sureCip').addEventListener('click', function () { $('sureP').hidden = false; });
-
-  var SK = null;
-  function zil(kez) {
-    try {
-      var C = window.AudioContext || window.webkitAudioContext; if (!C) return;
-      SK = SK || new C();
-      if (SK.resume) SK.resume();
-      for (var i = 0; i < kez; i++) {
-        var o = SK.createOscillator(), g = SK.createGain(), t = SK.currentTime + i * 0.45;
-        o.type = 'sine'; o.frequency.value = kez > 1 ? 880 : 660;
-        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
-        o.connect(g); g.connect(SK.destination); o.start(t); o.stop(t + 0.4);
-      }
-    } catch (e) {}
-  }
-
-  // ---------- Pencereler, tam ekran ----------
-  $('dCek').addEventListener('click', function () { $('cekP').hidden = false; });
-  $('dSure').addEventListener('click', function () { sureCiz(); $('sureP').hidden = false; });
-  document.addEventListener('click', function (e) {
-    var k = e.target.getAttribute && e.target.getAttribute('data-kapat'); if (k) { $(k).hidden = true; return; }
-    if ((e.target.id === 'cekP' || e.target.id === 'sureP')) e.target.hidden = true;   // dışına basınca kapanır (soru penceresi kapanmaz)
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' || e.keyCode === 27) { $('cekP').hidden = true; $('sureP').hidden = true; }
-  });
-  $('dTam').addEventListener('click', function () {
-    var d = document, h = d.documentElement;
-    if (d.fullscreenElement || d.webkitFullscreenElement) { (d.exitFullscreen || d.webkitExitFullscreen).call(d); return; }
-    var f = h.requestFullscreen || h.webkitRequestFullscreen; if (f) f.call(h);
-  });
-
   // Element.closest yoksa (çok eski tarayıcı) basit yedek
   if (!Element.prototype.closest) Element.prototype.closest = function (s) { var e = this; while (e && e.nodeType === 1) { if ((e.matches || e.msMatchesSelector || e.webkitMatchesSelector).call(e, s)) return e; e = e.parentNode; } return null; };
 
-  kurulumCiz(); sureCiz();
+  kurulumCiz();
   al(VERI + 'temalar.json', function (d) {
     TEMALAR = d.slice().sort(function (a, b) { return a.sinif - b.sinif || a.no - b.no; });
     temaCiz();
+    var is = /[?&]tema=(\d-\d+)/.exec(location.search);   // kabuktaki seçili tema
+    if (is && tema(is[1])) { AY.tema = is[1]; AY.sinif = tema(is[1]).sinif; }
     if (tema(AY.tema)) { veriYukle(AY.tema); adim(3); } else { AY.tema = ''; adim(1); }
   }, function () { temaCiz(); });
 })();

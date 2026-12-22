@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="tr" translate="no">
+<head>
+<meta charset="utf-8"><meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takım Yarışması — Tahta Modu — Eray Hocam</title>
+<meta name="robots" content="noindex">
+<script>if (window.top === window.self) location.replace("/tahta/");</script>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/ortak/logo/favicon.ico" sizes="any">
+<link rel="icon" href="/ortak/logo/es-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/ortak/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/tahta/tahta.css?v=4">
+<link rel="canonical" href="https://erayhocam.com/tahta/">
+</head>
+<body>
+<!-- 🏆 Takım yarışması (20.12.2026; 22.12.2026'da Tahta Modu'nun içine taşındı). Yalnız /tahta/ kabuğunun çerçevesinde açılır (?tema=6-4). ES5. -->
+<main id="ekran">
+  <!-- 1. Kurulum: üç adım (sınıf → tema → takım + Başla); öteki ayarlar "Diğer ayarlar" altında kapalı -->
+  <section id="kurulum" class="kur">
+    <div id="adim1">
+      <h1 class="kur-soru">Hangi sınıf?</h1>
+      <div class="sinif-izgara" id="sSinif"></div>
+      <p class="kur-alt">📺 Takım yarışması: takımlar sırayla bir kutu seçer, soru tahtada açılır. Puanlar yalnız bu ekranda kalır.</p>
+    </div>
+
+    <div id="adim2" hidden>
+      <button type="button" class="geri-d" data-adim="1">← Sınıflar</button>
+      <h1 class="kur-soru"><span id="a2Sinif"></span>: hangi tema?</h1>
+      <div class="tema-izgara" id="sTema"></div>
+    </div>
+
+    <div id="adim3" hidden>
+      
+      <div class="ozet" id="ozet"></div>
+      <div class="takim-sor">
+        <span>Kaç takım?</span>
+        <div class="secim" id="sTakimSay"><button type="button" class="sec" data-n="2">2</button><button type="button" class="sec" data-n="3">3</button><button type="button" class="sec" data-n="4">4</button></div>
+      </div>
+      <p class="kur-hata" id="kurHata" hidden></p>
+      <button type="button" class="buyuk-d basla-d" id="dBasla">▶ Başla</button>
+      <details class="diger">
+        <summary>⚙ Diğer ayarlar</summary>
+        <div class="diger-ic">
+          <div class="diger-satir"><b>Soru türleri</b>
+            <span id="sTur">
+              <label><input type="checkbox" data-tur="tr"> 🔤 İngilizcesi ne?</label>
+              <label><input type="checkbox" data-tur="en"> 💬 Türkçesi ne?</label>
+              <label><input type="checkbox" data-tur="gr"> ✍️ Boşluğu doldur</label>
+            </span>
+          </div>
+          <div class="diger-satir"><b>Takım adları</b><span class="takim-adlar" id="takimAdlar"></span></div>
+          <div class="diger-satir"><b>Kutu sayısı</b>
+            <span class="secim" id="sKutu"><button type="button" class="sec" data-n="12">12</button><button type="button" class="sec" data-n="16">16</button><button type="button" class="sec" data-n="20">20</button><button type="button" class="sec" data-n="24">24</button></span>
+          </div>
+          <div class="diger-satir"><b>Sürpriz kutular</b>
+            <span><label><input type="checkbox" id="sSurpriz"> ⭐ çift puan · 🎁 hediye puan · 🔄 öndekiyle puan değiş</label></span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 2. Oyun -->
+  <section id="oyun" class="oyun" hidden>
+    <div class="puanlar" id="puanlar"></div>
+    <div class="kutular" id="kutular"></div>
+    <div class="oyun-alt">
+      <span id="oyunBilgi" class="soluk"></span>
+      <button type="button" class="kucuk-d" id="dYeni">↺ Yeni oyun</button>
+    </div>
+  </section>
+</main>
+
+<!-- Soru penceresi -->
+<div class="pencere" id="soruP" hidden>
+  <div class="soru-kutu">
+    <div class="soru-ust"><span id="soruTur"></span><span id="soruSira"></span></div>
+    <div class="soru-surpriz" id="soruSurpriz" hidden></div>
+    <div class="soru-metin" id="soruMetin"></div>
+    <div class="soru-sec" id="soruSec"></div>
+    <div class="soru-cevap" id="soruCevap" hidden></div>
+    <div class="soru-dugmeler" id="soruDugmeler"></div>
+  </div>
+</div>
+
+<div class="pencere" id="bitisP" hidden>
+  <div class="arac-kutu bitis">
+    <div class="bitis-kupa">🏆</div>
+    <h2 id="bitisBaslik"></h2>
+    <div id="bitisListe" class="bitis-liste"></div>
+    <div class="arac-dugmeler">
+      <button type="button" class="buyuk-d" id="dTekrar">↺ Aynı ayarla yeniden</button>
+      <button type="button" class="kucuk-d" id="dAyar">⚙ Ayarlara dön</button>
+    </div>
+  </div>
+</div>
+
+<script src="/tahta/tahta.js?v=3"></script>
+</body>
+</html>

@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8"><meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tahta Modu: Sınıfta İngilizce Takım Yarışması (5–8. Sınıf) — Eray Hocam</title>
-<meta name="description" content="Akıllı tahta için ücretsiz İngilizce takım yarışması: MEB 5, 6, 7 ve 8. sınıf temalarından kelime ve dil bilgisi soruları, puan tablosu, numara çekme ve sınıf zamanlayıcısı. Giriş gerekmez.">
+<title>Tahta Modu: Akıllı Tahtada İngilizce Dersi (5–8. Sınıf) — Eray Hocam</title>
+<meta name="description" content="Akıllı tahta için sade öğretmen ekranı: MEB 5, 6, 7 ve 8. sınıf İngilizce temalarının konu anlatımı, etkileşimli çalışma kâğıtları, kelimeler, dinleme, oyunlar ve takım yarışması. Öğretmenlere ücretsiz üyelikle.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/ortak/logo/favicon.ico" sizes="any">
 <link rel="icon" href="/ortak/logo/es-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/ortak/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="/tahta/tahta.css?v=3">
+<link rel="stylesheet" href="/tahta/tahta.css?v=4">
+<link rel="stylesheet" href="/tahta/merkez.css?v=5">
 <link rel="canonical" href="https://erayhocam.com/tahta/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Eray Hocam">
 <meta property="og:locale" content="tr_TR">
-<meta property="og:title" content="Tahta Modu: Sınıfta İngilizce Takım Yarışması — Eray Hocam">
-<meta property="og:description" content="Akıllı tahta için İngilizce takım yarışması, numara çekme ve sınıf zamanlayıcısı. MEB 5–8. sınıf temaları, giriş gerekmez.">
+<meta property="og:title" content="Tahta Modu: Akıllı Tahtada İngilizce Dersi — Eray Hocam">
+<meta property="og:description" content="Konu anlatımı, etkileşimli çalışma kâğıtları, kelimeler, dinleme, oyunlar ve takım yarışması tek sade ekranda. MEB 5–8. sınıf temaları.">
 <meta property="og:url" content="https://erayhocam.com/tahta/">
 <meta property="og:image" content="https://erayhocam.com/ortak/paylasim/tahta.jpg?v=2">
 <meta property="og:image:alt" content="Eray Hocam · Tahta modu">
@@ -24,101 +25,81 @@
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<!-- 📺 Tahta modu (20.12.2026): akıllı tahta için takım yarışması + numara çek + zamanlayıcı.
-     Giriş yok, hiçbir şey sunucuya gönderilmez; puanlar yalnız bu ekranda. Sorular /calisma/veri/<kod>/ verisinden.
-     Eski tahta tarayıcıları için ES5, XMLHttpRequest, flex-gap / clamp / aspect-ratio yok. -->
+<!-- 📺 Tahta Modu (22.12.2026): akıllı tahta için öğretmen ekranı. Üye öğretmen girer; sınıf → tema → içerik. İçerikler alttaki
+     çerçevede açılır (üst çubuk, zamanlayıcı ve tam ekran sayfa değişince bozulmasın); sitenin menüsü ve öğrenci bölümleri gizlenir.
+     Öğretmene hiçbir çalışma kaydı tutulmaz. Eski tahta tarayıcıları için ES5, XMLHttpRequest; flex-gap / clamp / aspect-ratio yok. -->
 <header class="tu">
-  <a class="tu-marka" href="/" title="Eray Hocam ana sayfa"><img src="/ortak/logo/es-128.png" alt="" width="44" height="44"><span>Eray Hocam <b>Tahta Modu</b></span></a>
-  <div class="tu-araclar">
+  <div class="tu-sol">
+    <span class="tu-marka"><img src="/ortak/logo/es-128.png" alt="" width="44" height="44"><span>Eray Hocam <b>Tahta Modu</b></span></span>
+    <button type="button" class="tu-d tu-geri" id="dGeri" hidden>‹ Geri</button>
+    <button type="button" class="tu-d" id="dTema" hidden>▦ <span id="dTemaAd"></span></button>
+  </div>
+  <div class="tu-araclar" id="araclar" hidden>
     <span id="sureCip" class="tu-sure-cip" hidden></span>
-    <button type="button" class="tu-d" id="dCek">🎲 <span>Numara çek</span></button>
-    <button type="button" class="tu-d" id="dSure">⏱ <span>Zamanlayıcı</span></button>
+    <button type="button" class="tu-d" id="dCek" title="Öğrenci seç">🎲 <span>Öğrenci seç</span></button>
+    <button type="button" class="tu-d" id="dSure" title="Zamanlayıcı">⏱ <span>Zamanlayıcı</span></button>
     <button type="button" class="tu-d" id="dTam" title="Tam ekran">⛶ <span>Tam ekran</span></button>
+    <button type="button" class="tu-d tu-cik" id="dCik" title="Çıkış">⏻ <span>Çıkış</span></button>
   </div>
 </header>
+<div class="uyari" id="uyari" hidden><span id="uyariYazi"></span><button type="button" class="kucuk-d" id="dUzat">Bir ders daha uzat</button></div>
 
 <main id="ekran">
-  <!-- 1. Kurulum: üç adım (sınıf → tema → takım + Başla); öteki ayarlar "Diğer ayarlar" altında kapalı -->
-  <section id="kurulum" class="kur">
-    <div id="adim1">
-      <h1 class="kur-soru">Hangi sınıf?</h1>
-      <div class="sinif-izgara" id="sSinif"></div>
-      <p class="kur-alt">📺 Takım yarışması: takımlar sırayla bir kutu seçer, soru tahtada açılır. Giriş gerekmez, puanlar yalnız bu ekranda kalır.</p>
+  <section class="kur" id="kapi">
+    <h1>📺 Tahta Modu</h1>
+    <p class="kur-acik">Akıllı tahta için sade öğretmen ekranı. Sınıfı ve temayı seçin, dersi buradan işleyin.</p>
+    <ul class="kapi-liste">
+      <li>📘 <b>Konu anlatımı</b> tahta boyunda, adım adım</li>
+      <li>📝 <b>Çalışma kâğıtları</b> dokunarak çözülür</li>
+      <li>🔤 <b>Kelimeler, dinleme ve konuşma</b></li>
+      <li>🎮 <b>Oyunlar</b> ve 🏆 <b>takım yarışması</b></li>
+      <li>🎲 <b>Öğrenci seç</b> ve ⏱ <b>zamanlayıcı</b> hep üstte</li>
+    </ul>
+    <div id="kapiGiris">
+      <a class="buyuk-d" href="/teacher/hesap/?islem=giris&amp;tahta=1&amp;geri=%2Ftahta%2F">Öğretmen girişi</a>
+      <p class="kur-alt">Üye değil misiniz? <a href="/teacher/hesap/?islem=kayit">Ücretsiz üye olun</a>. MEB 5, 6, 7 ve 8. sınıf İngilizce temaları.</p>
     </div>
-
-    <div id="adim2" hidden>
-      <button type="button" class="geri-d" data-adim="1">← Sınıflar</button>
-      <h1 class="kur-soru"><span id="a2Sinif"></span>: hangi tema?</h1>
-      <div class="tema-izgara" id="sTema"></div>
-    </div>
-
-    <div id="adim3" hidden>
-      <button type="button" class="geri-d" data-adim="2">← Temalar</button>
-      <div class="ozet" id="ozet"></div>
-      <div class="takim-sor">
-        <span>Kaç takım?</span>
-        <div class="secim" id="sTakimSay"><button type="button" class="sec" data-n="2">2</button><button type="button" class="sec" data-n="3">3</button><button type="button" class="sec" data-n="4">4</button></div>
-      </div>
-      <p class="kur-hata" id="kurHata" hidden></p>
-      <button type="button" class="buyuk-d basla-d" id="dBasla">▶ Başla</button>
-      <details class="diger">
-        <summary>⚙ Diğer ayarlar</summary>
-        <div class="diger-ic">
-          <div class="diger-satir"><b>Soru türleri</b>
-            <span id="sTur">
-              <label><input type="checkbox" data-tur="tr"> 🔤 İngilizcesi ne?</label>
-              <label><input type="checkbox" data-tur="en"> 💬 Türkçesi ne?</label>
-              <label><input type="checkbox" data-tur="gr"> ✍️ Boşluğu doldur</label>
-            </span>
-          </div>
-          <div class="diger-satir"><b>Takım adları</b><span class="takim-adlar" id="takimAdlar"></span></div>
-          <div class="diger-satir"><b>Kutu sayısı</b>
-            <span class="secim" id="sKutu"><button type="button" class="sec" data-n="12">12</button><button type="button" class="sec" data-n="16">16</button><button type="button" class="sec" data-n="20">20</button><button type="button" class="sec" data-n="24">24</button></span>
-          </div>
-          <div class="diger-satir"><b>Sürpriz kutular</b>
-            <span><label><input type="checkbox" id="sSurpriz"> ⭐ çift puan · 🎁 hediye puan · 🔄 öndekiyle puan değiş</label></span>
-          </div>
-        </div>
-      </details>
-    </div>
+    <p class="kur-acik" id="kapiBekle" hidden>Açılıyor…</p>
+    <div id="kapiHata" hidden><p class="kur-hata">Bağlantı kurulamadı. İnterneti denetleyin.</p><button type="button" class="buyuk-d" id="dYine">Yeniden dene</button></div>
   </section>
 
-  <!-- 2. Oyun -->
-  <section id="oyun" class="oyun" hidden>
-    <div class="puanlar" id="puanlar"></div>
-    <div class="kutular" id="kutular"></div>
-    <div class="oyun-alt">
-      <span id="oyunBilgi" class="soluk"></span>
-      <button type="button" class="kucuk-d" id="dYeni">↺ Yeni oyun</button>
-    </div>
+  <section class="kur" id="eSinif" hidden>
+    <button type="button" class="son-d" id="dSon" hidden></button>
+    <h1 class="kur-soru">Hangi sınıf?</h1>
+    <div class="sinif-izgara" id="sSinif"></div>
+  </section>
+
+  <section class="kur" id="eTema" hidden>
+    <h1 class="kur-soru"><span id="a2Sinif"></span>: hangi tema?</h1>
+    <div class="tema-izgara" id="sTema"></div>
+  </section>
+
+  <section class="kur" id="eMenu" hidden>
+    <div class="ozet" id="ozet"></div>
+    <div class="icerik" id="sIcerik"></div>
+  </section>
+
+  <section class="kur" id="eKonu" hidden>
+    <h1 class="kur-soru">📘 Hangi konu?</h1>
+    <div class="tema-izgara" id="sKonu"></div>
   </section>
 </main>
+<div id="cerceve" hidden></div>
 
-<!-- Soru penceresi -->
-<div class="pencere" id="soruP" hidden>
-  <div class="soru-kutu">
-    <div class="soru-ust"><span id="soruTur"></span><span id="soruSira"></span></div>
-    <div class="soru-surpriz" id="soruSurpriz" hidden></div>
-    <div class="soru-metin" id="soruMetin"></div>
-    <div class="soru-sec" id="soruSec"></div>
-    <div class="soru-cevap" id="soruCevap" hidden></div>
-    <div class="soru-dugmeler" id="soruDugmeler"></div>
-  </div>
-</div>
-
-<!-- Numara çek -->
+<!-- Öğrenci seç: sınıf listesindeki sıraya göre (okul numarası değil) -->
 <div class="pencere" id="cekP" hidden>
   <div class="arac-kutu">
     <button type="button" class="kapat" data-kapat="cekP" aria-label="Kapat">✕</button>
-    <h2>🎲 Numara çek</h2>
-    <div class="cek-ayar">Numara aralığı: <input type="number" id="cekAlt" value="1" min="1" max="999"> – <input type="number" id="cekUst" value="30" min="1" max="999"></div>
+    <h2>🎲 Öğrenci seç</h2>
+    <div class="cek-ayar"><label for="cekUst">Sınıfta kaç öğrenci var?</label> <button type="button" class="kucuk-d" id="dCekAz" aria-label="Bir azalt">−</button> <input type="number" id="cekUst" value="30" min="2" max="60" inputmode="numeric"> <button type="button" class="kucuk-d" id="dCekCok" aria-label="Bir artır">+</button></div>
     <div class="cek-sayi" id="cekSayi">?</div>
+    <div class="cek-yazi" id="cekYazi"></div>
     <div class="arac-dugmeler">
-      <button type="button" class="buyuk-d" id="dCekBas">🎲 Çek</button>
+      <button type="button" class="buyuk-d" id="dCekBas">🎲 Seç</button>
       <button type="button" class="kucuk-d" id="dCekSifir">↺ Baştan</button>
     </div>
     <div class="cek-gecmis" id="cekGecmis"></div>
-    <p class="soluk kur-not">Çekilen numara bu turda bir daha çıkmaz.</p>
+    <p class="soluk kur-not">Seçilen öğrenci bu turda bir daha çıkmaz.</p>
   </div>
 </div>
 
@@ -141,18 +122,18 @@
   </div>
 </div>
 
-<div class="pencere" id="bitisP" hidden>
-  <div class="arac-kutu bitis">
-    <div class="bitis-kupa">🏆</div>
-    <h2 id="bitisBaslik"></h2>
-    <div id="bitisListe" class="bitis-liste"></div>
+<!-- Çıkış (kalıcı oturumda sorulur) -->
+<div class="pencere" id="cikP" hidden>
+  <div class="arac-kutu">
+    <button type="button" class="kapat" data-kapat="cikP" aria-label="Kapat">✕</button>
+    <h2>Bu cihaz kimin?</h2>
     <div class="arac-dugmeler">
-      <button type="button" class="buyuk-d" id="dTekrar">↺ Aynı ayarla yeniden</button>
-      <button type="button" class="kucuk-d" id="dAyar">⚙ Ayarlara dön</button>
+      <button type="button" class="buyuk-d" id="dCikOturum">Okul tahtası: oturumu kapat</button>
+      <button type="button" class="kucuk-d" id="dCikMod">Benim bilgisayarım: yalnız Tahta Modu’ndan çık</button>
     </div>
   </div>
 </div>
 
-<script src="/tahta/tahta.js?v=2"></script>
+<script src="/tahta/merkez.js?v=4"></script>
 </body>
 </html>

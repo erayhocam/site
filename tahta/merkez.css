@@ -1,0 +1,35 @@
+/* 📺 Tahta Modu kabuğu (22.12.2026); ortak parçalar tahta.css'te. Eski tarayıcılar: flex-gap, clamp(), aspect-ratio yok. */
+.tu-sol { display: flex; align-items: center; min-width: 0; }
+.tu-sol .tu-d { white-space: nowrap; }
+.tu-geri { background: #1c3563; border-color: #1c3563; color: #fff; }
+.tu-geri:hover, .tu-geri:focus { background: #2a4b86; }
+.tu-cik { color: #b3261e; }
+.uyari { display: flex; align-items: center; justify-content: center; padding: 8px 18px; background: #fff1c9; color: #6b4700; font-size: 20px; font-weight: 700; }
+.uyari button { margin-left: 18px; }
+#cerceve iframe { display: block; width: 100%; height: 100%; border: 0; }
+#kapi { text-align: center; }
+#kapi a.buyuk-d { display: inline-block; text-decoration: none; }
+.kapi-liste { display: inline-block; text-align: left; list-style: none; margin: 0; padding: 0; font-size: 24px; line-height: 1.8; }
+.son-d { display: block; width: 100%; margin: 0 0 18px; padding: 16px 22px; font-size: 24px; font-weight: 600; text-align: center; border-radius: 18px; border: 2px solid #ecc998; background: #fffaf3; color: #97560f; }
+.icerik { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 16px; }
+.icerik .ic { display: flex; align-items: center; text-align: left; min-height: 124px; padding: 14px 20px; border: 0; border-radius: 22px; color: #fff; font-size: 27px; font-weight: 800; line-height: 1.15; box-shadow: 0 5px 0 rgba(12,26,53,.35); }
+.icerik .ic:active { -webkit-transform: translateY(3px); transform: translateY(3px); }
+.ic-s { flex: none; font-size: 50px; margin-right: 16px; }
+.icerik .ic small { display: block; font-size: 17px; font-weight: 600; margin-top: 5px; }
+#eMenu .ozet { margin-bottom: 18px; }
+#eMenu .ozet b { font-size: 46px; }
+@media (max-width: 1180px) { .tu-araclar .tu-d span { display: none; } .tu-d { padding: 10px 14px; margin-left: 8px; } .icerik .ic { font-size: 22px; } .ic-s { font-size: 40px; } }
+@media (max-width: 900px) { .icerik { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 10px; } .icerik .ic { min-height: 90px; font-size: 18px; padding: 10px 12px; } .ic-s { font-size: 30px; margin-right: 10px; } .icerik .ic small { display: none; } .tu { padding: 8px 10px; } .tu-sol #dTemaAd { display: none; } }
+/* büyük tahta (1920×1080): seçim ekranları arkadan da okunsun */
+@media (min-width: 1500px) and (min-height: 760px) { #ekran .kur { zoom: 1.32; } }
+html.cerceveli, html.cerceveli body { overflow: hidden; height: 100%; }
+/* üst çubuk tek satırda kalsın */
+.tu-sol { flex: 1 1 auto; }
+.tu-araclar { flex: none; display: flex; align-items: center; }
+.tu-d { white-space: nowrap; flex: none; }
+#dTema { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1450px) { .cerceveli .tu-marka > span { display: none; } }
+@media (max-width: 560px) { .tu .tu-d { padding: 8px 10px; margin-left: 5px; } .tu-marka img { width: 32px; height: 32px; } #dTema { display: none; } .icerik .ic { font-size: 16px; padding: 10px 8px; } .ic-s { font-size: 24px; margin-right: 7px; } }
+.cek-yazi { min-height: 44px; margin-bottom: 8px; font-size: 30px; font-weight: 800; color: #14264a; }
+.cek-ayar .kucuk-d { min-width: 52px; font-size: 24px; }
+#cekP .cek-sayi { font-size: 26vh; }

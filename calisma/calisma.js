@@ -369,7 +369,7 @@
       if (k && enIyi(kod, 'kagit', k.id) < 80) { etiket = S('Puanını yükselt', 'Puanı en düşük kâğıt'); dugme = 'Yeniden çöz'; } else k = null;
     }
     var ilerle = '<div class="ck-genel"><div class="ck-genel-cubuk"><i style="width:' + yuzde(cozulen, l.length) + '%"></i></div><small>' +
-      (cozulen ? l.length + ' kâğıttan ' + cozulen + '\'' + ekKesme(cozulen) + ' çözüldü' : l.length + ' kâğıt seni bekliyor') + '</small></div>';
+      (cozulen ? l.length + ' kâğıttan ' + cozulen + '\'' + ekKesme(cozulen) + ' çözüldü' : l.length + (oturum && oturum.ogretmen ? ' kâğıt var' : ' kâğıt seni bekliyor')) + '</small></div>';
     if (!k) return '<div class="ck-devam eh-cam bitti"><div class="ck-devam-resim bos" aria-hidden="true"><span>🏆</span></div><div class="ck-devam-orta">' +
       '<small>' + S('Tebrikler!', 'Tema tamamlandı') + '</small><b>' + S('Bu temanın bütün kâğıtlarını çözdün.', 'Bu temanın bütün kâğıtları çözüldü.') + '</b>' + ilerle + '</div></div>';
     var c = cesit(k), kp = kapakYolu(kod, k);
@@ -620,14 +620,14 @@
   function sonucGoster(kod, ki, etk, K, dogru, toplam, yanlislar, sure) {
     if (!toplam) { location.hash = '#/t/' + kod + '/k/' + ki; return; }
     var p = yuzde(dogru, toplam), yil = p >= 90 ? '⭐⭐⭐' : p >= 70 ? '⭐⭐' : p >= 40 ? '⭐' : '';
-    var durum = '<p id="kayit-d">' + (oturum && oturum.tur === 'ogrenci' ? 'Kaydediliyor…' : 'Bu cihaza kaydedildi.') + '</p>';
+    var durum = '<p id="kayit-d">' + (oturum && oturum.tur === 'ogrenci' ? 'Kaydediliyor…' : (oturum && oturum.ogretmen ? '' : 'Bu cihaza kaydedildi.')) + '</p>';
     kaydet(kod, etk, K.oge, dogru, toplam - dogru, toplam, sure, yanlislar.length ? { yanlis: yanlislar.slice(0, 40).map(function (w) { return w[0]; }) } : null)
       .then(function (ok) { var d = document.getElementById('kayit-d'); if (d && oturum && oturum.tur === 'ogrenci') d.textContent = ok ? 'Çalışman kaydedildi ✓' : 'Kaydedilemedi (bağlantı); sonuç yalnız ekranda.'; });
     sonYanlislar = { kod: kod, ki: ki, etk: etk, liste: yanlislar.slice() };
     if (yanlislar.length) tekrarEkle(kod, yanlislar);   // 🧠 yanlış yapılan kelimeler tekrar kutusuna: yarın sorulur
     $app.querySelector('.cl-oyun').innerHTML = '<div class="cl-sonuc"><div class="yuzde">%' + p + '</div><div class="yildiz">' + yil + '</div>' +
       '<p>' + (etk === 'kart' ? toplam + ' karttan ' + dogru + ' tanesini biliyorsun.' : toplam + ' sorudan ' + dogru + ' doğru.') + '</p>' + durum +
-      (yanlislar.length ? '<p style="font-size:14px">🧠 ' + (etk === 'kart' ? 'Tekrar çalışacağın' : 'Yanlış yaptığın') + ' kelimeler <a href="#/tekrar">tekrar kutuna</a> eklendi; yarın yeniden sorulacak.</p>' : '') + '</div>' +
+      (yanlislar.length && !(oturum && oturum.ogretmen) ? '<p style="font-size:14px">🧠 ' + (etk === 'kart' ? 'Tekrar çalışacağın' : 'Yanlış yaptığın') + ' kelimeler <a href="#/tekrar">tekrar kutuna</a> eklendi; yarın yeniden sorulacak.</p>' : '') + '</div>' +
       (yanlislar.length ? '<div class="cl-yanlislar"><h3>' + (etk === 'kart' ? 'Tekrar çalışacakların' : 'Yanlış yaptıkların') + '</h3><div class="cl-kelimeler eh-cam">' +
         yanlislar.map(function (w, i) { return '<div class="cl-kelime"><button class="cl-ses" data-i="' + i + '">🔊</button><span class="en">' + esc(w[0]) + '</span><span class="tr">' + esc(w[1]) + '</span></div>'; }).join('') + '</div></div>' : '') +
       '<div class="cl-dugmeler" style="justify-content:center">' +
@@ -1355,8 +1355,8 @@
     return tema(kod).then(function (t) {
       var o = OYUNLAR.filter(function (x) { return x[0] === g; })[0];
       if (!t || !o) return bulunamadi();
-      var ad = oturum && oturum.tur === 'ogrenci' && oturum.ad ? oturum.ad : (misafirAdi() || 'Misafir');
-      if (oturum && oturum.tur === 'misafir' && window.EHOturum && EHOturum.misafirKaydet) EHOturum.misafirKaydet(kod, 'oyun', g, 0, 0, 0, 0);   // öğretmen: hangi oyunu açtı
+      var ad = oturum && oturum.tur === 'ogrenci' && oturum.ad ? oturum.ad : oturum && oturum.ogretmen ? 'Sınıf' : (misafirAdi() || 'Misafir');
+      if (oturum && oturum.tur === 'misafir' && !oturum.ogretmen && window.EHOturum && EHOturum.misafirKaydet) EHOturum.misafirKaydet(kod, 'oyun', g, 0, 0, 0, 0);   // öğretmen: hangi oyunu açtı
       ciz(yol([['Sınıflar', '#/s'], [t.sinif + '. Sınıf', '#/s/' + t.sinif], ['Tema ' + t.no, '#/t/' + kod + '/oyun'], [o[2]]]) +
         '<div class="cl-oyun-sar eh-cam"><iframe class="cl-oyun-cerceve" title="' + esc(o[2]) + '" src="/calisma/oyun/oyun.html?v=7&t=' + encodeURIComponent(kod) +
         '&g=' + g + '&ad=' + encodeURIComponent(ad) + '" allow="autoplay; fullscreen" allowfullscreen></iframe></div>');
@@ -1375,6 +1375,7 @@
   function gunStr(ek) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + (ek || 0)); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function gunYaz(s) { var d = new Date(String(s).slice(0, 10) + 'T12:00:00'); return isNaN(d) ? s : d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' }); }
   function tekrarEkle(kod, kelimeler) {
+    if (oturum && oturum.ogretmen) return;
     var L = [], g = {};
     kelimeler.forEach(function (w) { if (w && w[0] && !g[w[0]]) { g[w[0]] = 1; L.push([w[0], w[1] || '']); } });
     L = L.slice(0, 40);
@@ -2142,7 +2143,7 @@
           cv.insertAdjacentText('afterbegin', ok ? '✓ ' : '✗ ');
         });
         var p = yuzde(dogru, M.length);
-        var durum = oturum && oturum.tur === 'ogrenci' ? 'Kaydediliyor…' : 'Bu cihaza kaydedildi.';
+        var durum = oturum && oturum.tur === 'ogrenci' ? 'Kaydediliyor…' : (oturum && oturum.ogretmen ? '' : 'Bu cihaza kaydedildi.');
         document.getElementById('dk-sonuc').innerHTML = '<div class="cl-sonuc"><div class="yuzde">%' + p + '</div><div class="yildiz">' + (p >= 90 ? '⭐⭐⭐' : p >= 70 ? '⭐⭐' : p >= 40 ? '⭐' : '') + '</div>' +
           '<p>' + M.length + ' sorudan ' + dogru + ' doğru.</p><p id="dk-kd">' + durum + '</p></div>' +
           '<h2 class="dk-alt">📜 Konuşmanın metni</h2><p class="cl-not">Bir satıra dokunursan kayıt o satırdan çalar.</p>' +
@@ -2320,7 +2321,7 @@
       function bitir() {
         kayitBirak(); dkDur();
         var top = sayilan || 1, p = yuzde(basardi, top);
-        var durum = oturum && oturum.tur === 'ogrenci' ? 'Kaydediliyor…' : 'Bu cihaza kaydedildi.';
+        var durum = oturum && oturum.tur === 'ogrenci' ? 'Kaydediliyor…' : (oturum && oturum.ogretmen ? '' : 'Bu cihaza kaydedildi.');
         $i.innerHTML = '<div class="cl-sonuc"><div class="yuzde">%' + p + '</div><div class="yildiz">' + (p >= 90 ? '⭐⭐⭐' : p >= 70 ? '⭐⭐' : p >= 40 ? '⭐' : '') + '</div>' +
           '<p>' + (b === 'c' ? sayilan + ' cümlenin ' + basardi + ' tanesinde doğru kelimeyi seçtin.' : b === 'd' ? 'Sıra sendeyken ' + sayilan + ' cümlenin ' + basardi + ' tanesini söyleyebildin.' : sayilan + ' sorunun ' + basardi + ' tanesini söyleyebildin.') + '</p><p id="kn-kd">' + durum + '</p></div>' +
           '<div class="cl-dugmeler" style="justify-content:center"><button class="cl-dugme" id="kn-t">Yeniden</button><a class="cl-dugme ikincil" href="#/t/' + kod + '/konusma">Konuşmaya dön</a></div>';

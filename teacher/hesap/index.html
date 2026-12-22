@@ -85,9 +85,10 @@
   if (jeton) history.replaceState(null, '', location.pathname + location.search);   // bağlantıdaki jeton adres çubuğunda kalmasın
   /* Giriş sonrası dönülecek yer: yalnız bizim adreslerimiz */
   var geri = q.get('geri') || '';
-  if (!/^https:\/\/odev\.erayhocam\.com\/teacher\/|^\/teacher\/|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/teacher\//.test(geri)) geri = '';
+  if (!/^https:\/\/odev\.erayhocam\.com\/teacher\/|^\/teacher\/|^\/tahta\/$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/teacher\//.test(geri)) geri = '';
   var geriQ = geri ? '&geri=' + encodeURIComponent(geri) : '';
 
+  var tahtada = q.get('tahta') === '1';   // Tahta Modu'ndan gelindi
   function bitti() {   // oturum açıldı: kaldığı yere
     if (/\.(pdf|docx)$/.test(geri)) location.href = '/teacher/#indir=' + encodeURIComponent(geri);
     else location.href = geri || '/teacher/';
@@ -122,6 +123,10 @@
 
   var ONAY = '<div class="tc-onay-kutu"><b>⏳ Cevap anahtarları, dinleme sınavları ve yazılı hazırlayıcı onay bekliyor</b><p>Bunlar öğrencilerin eline geçmesin diye her üyeliği Eray Hoca tek tek kontrol ediyor. Onaylanınca size e-posta göndereceğiz; sizin yapmanız gereken bir şey yok.</p></div>';
   var EKRAN = {
+    tahta: function () {
+      yol('Akıllı tahta oturumu');
+      E.innerHTML = '<h1>Bu dosya tahtada açılmaz</h1><p>Cevap anahtarları, sınav dosyaları ve yazılı hazırlayıcı, öğrencilerin eline geçmesin diye akıllı tahta oturumunda kapalıdır. Kendi bilgisayarınızdan giriş yapınca açılır.</p><a class="tc-dugme" href="/tahta/">Tahta Modu’na dön</a>';
+    },
     onay: function () {
       yol('Onay bekliyor');
       TC.ben().then(function (b) {
@@ -135,12 +140,16 @@
       E.innerHTML = '<h1>Öğretmen girişi</h1><p class="tc-ac">Materyalleri indirmek için giriş yapın.</p>' +
         '<form id="f" novalidate><label class="tc-alan" for="eposta">E-posta<input id="eposta" type="email" maxlength="200" required autocomplete="email"></label>' +
         sifreAlani('sifre', 'Şifre', '', 'current-password') + '<div class="tc-ts"></div>' +
+        '<label class="tc-kutu"><input type="checkbox" id="tahta"' + (tahtada ? ' checked' : '') + '><span>Bu bir akıllı tahta. <small>(Oturum 45 dakika sonra kendiliğinden kapanır; Tahta Modu açılır.)</small></span></label>' +
         '<button type="submit" class="tc-dugme">Giriş yap</button><p class="tc-hata"></p></form>' +
         '<div class="tc-baglar"><a href="?islem=unuttum' + geriQ + '">Şifremi unuttum</a><a href="?islem=kayit' + geriQ + '">Üye değil misiniz? Ücretsiz üye olun</a></div>';
       tsKoy();
+      var tk = $('#tahta');
+      function tahtaAyar() { $('#eposta').setAttribute('autocomplete', tk.checked ? 'off' : 'email'); $('#sifre').setAttribute('autocomplete', tk.checked ? 'new-password' : 'current-password'); }   // ortak tahta: tarayıcı şifreyi önermesin
+      tk.onchange = tahtaAyar; tahtaAyar();
       gonder($('#f'), function () {
-        return TC.istek('/giris', { eposta: $('#eposta').value, sifre: $('#sifre').value, ts: tsDeger(), cihaz: TC.cihaz() }).then(function (j) {
-          if (j.ok) return bitti();
+        return TC.istek('/giris', { eposta: $('#eposta').value, sifre: $('#sifre').value, tahta: tk.checked, ts: tsDeger(), cihaz: TC.cihaz() }).then(function (j) {
+          if (j.ok) { if (j.tahta) location.href = '/tahta/'; else bitti(); return; }
           tsSifirla();
           if (j.error === 'dogrulanmadi') hata(esc(j.msg) + ' <a href="#" id="tekrar">Bağlantıyı yeniden gönder</a>');
           else hata(esc(j.msg || 'Giriş yapılamadı.'));

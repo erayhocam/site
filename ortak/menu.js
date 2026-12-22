@@ -34,7 +34,7 @@
     ['/teacher/planlar/', '🗓️', 'Yıllık ve Günlük Planlar'],
     ['/teacher/dinleme/', '🎧', 'Dinleme Sınavları (Ses Kayıtlı)'],
     ['/teacher/yazili/', '🧾', 'Açık Uçlu Yazılı Hazırlayıcı'],
-    ['/tahta/', '📺', 'Tahta Modu (sınıfta oyun)']
+    ['/tahta/', '📺', 'Tahta Modu (akıllı tahta)']
   ];
   var SIMGE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>';
   var STIL = '' +
@@ -161,7 +161,7 @@
     ['/teacher/planlar/', 'Planlar', 'Planlar', 'tcplan', '#a8722f', '#f8efdc', 'Öğretmenler için', 1],   // 22.12.2026 yıllık + günlük planlar
     ['/teacher/dinleme/', 'Dinleme Sınavı', 'Dinleme', 'tcdinle', '#1f7f86', '#ddf1f2', 'Öğretmenler için', 1],   // 22.12.2026 kâğıt + ses kayıtları + cevap anahtarı
     ['/teacher/yazili/', 'Açık Uçlu Yazılı Hazırlayıcı', 'Yazılı', 'tcyazili', '#5a63b0', '#eceefb', 'Öğretmenler için', 1],
-    ['/tahta/', 'Tahta Modu', 'Tahta', 'tctahta', '#14264a', '#e6ebf4', 'Öğretmenler için', 1]   // 20.12.2026 akıllı tahtada takım yarışması
+    ['/tahta/', 'Tahta Modu', 'Tahta', 'tctahta', '#14264a', '#e6ebf4', 'Öğretmenler için', 1]   // 22.12.2026 akıllı tahta için öğretmen ekranı
   ];
   // Instagram (22.12.2026): menünün altında her yerde; üst çubukta yalnız giriş yapılmamışken (öğrencinin çalışması bölünmesin). Sınav kâğıtlarında yok.
   var IG = 'https://www.instagram.com/erayhocam/';
