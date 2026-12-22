@@ -148,6 +148,23 @@
 .eh-yo[aria-current="page"] { background: #fff; box-shadow: 0 3px 12px rgba(20, 38, 74, .08); color: var(--eh-lacivert); font-weight: 750; }
 .eh-yo[aria-current="page"]::before { content: ""; position: absolute; left: -12px; top: 7px; bottom: 7px; width: 4px; border-radius: 0 4px 4px 0; background: var(--r); }
 .eh-yo-yeni { font-size: 9px; font-weight: 800; background: #e2553f; color: #fff; border-radius: 6px; padding: 2px 5px; letter-spacing: .05em; flex: none; }
+/* Instagram (22.12.2026): menünün altı + üst çubuk (menu.js) */
+.eh-ig-ik { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; flex: none; color: #fff;
+  background: linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888); }
+.eh-ig-ik svg { width: 18px; height: 18px; display: block; }
+.eh-yan-ig { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 8px; border-radius: 12px; text-decoration: none;
+  background: rgba(255, 255, 255, .75); border: 1px solid var(--eh-cizgi); color: var(--eh-soluk); font-size: 12px; line-height: 1.25; flex: none; }
+.eh-yan-ig b { display: block; font-size: 14px; color: var(--eh-lacivert); }
+.eh-ust-ig { display: inline-flex; align-items: center; gap: 8px; height: 38px; box-sizing: border-box; padding: 0 14px 0 5px; margin-left: auto; flex: none;
+  border-radius: 999px; border: 1px solid var(--eh-cizgi); background: rgba(255, 255, 255, .8); color: var(--eh-lacivert); font-size: 14px; font-weight: 700; text-decoration: none; }
+.eh-ust-ig .eh-ig-ik { border-radius: 50%; }
+.eh-ust-ig:hover, .eh-yan-ig:hover { background: #fff; border-color: #dc2743; }
+.eh-ust-ig:focus-visible, .eh-yan-ig:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(61, 138, 166, .45); }
+.eh-ust-ig + .eh-g-dugme { margin-left: 0; }
+html.eh-girisli .eh-ust-ig { display: none; }
+@media (max-width: 1099px) { .eh-ust-ig { width: 38px; padding: 0; justify-content: center; } .eh-ig-ad { display: none; } }
+@media (max-width: 350px) { .eh-ust-ig { display: none; } }   /* çok dar telefon: menünün altında var */
+@media print { .eh-ust-ig { display: none !important; } }
 .eh-yan-alt { margin-top: auto; padding: 14px 10px 0; font-size: 11.5px; color: #97a0ad; }
 .eh-altbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; background: rgba(255, 255, 255, .97);
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--eh-cizgi);

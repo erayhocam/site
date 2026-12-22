@@ -159,6 +159,9 @@
     ['/teacher/yazili/', 'Açık Uçlu Yazılı Hazırlayıcı', 'Yazılı', 'tcyazili', '#5a63b0', '#eceefb', 'Öğretmenler için', 1],
     ['/tahta/', 'Tahta Modu', 'Tahta', 'tctahta', '#14264a', '#e6ebf4', 'Öğretmenler için', 1]   // 20.12.2026 akıllı tahtada takım yarışması
   ];
+  // Instagram (22.12.2026): menünün altında her yerde; üst çubukta yalnız giriş yapılmamışken (öğrencinin çalışması bölünmesin). Sınav kâğıtlarında yok.
+  var IG = 'https://www.instagram.com/erayhocam/';
+  var IG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><path d="M17.4 6.6h.01"/></svg>';
   var ALT = ['/', '/ingilizce/', '/videolar/', '/calisma/', '/sinav/', '/lgs/'];
   function renk(b) { return ' style="--r:' + b[4] + ';--ra:' + b[5] + '"'; }
   function girisli() { try { var o = JSON.parse(localStorage.getItem('eh-cl-oturum') || 'null'); return !!(o && o.token); } catch (e) { return false; } }
@@ -175,7 +178,7 @@
     var yan = document.createElement('aside');
     yan.className = 'eh-yan'; yan.id = 'eh-yan'; yan.setAttribute('aria-label', 'Site menüsü');
     yan.innerHTML = '<a class="eh-yan-marka" href="/" aria-label="Eray Hocam ana sayfa"><img src="/ortak/logo/es-128.png" alt="" width="40" height="40"><span class="eh-marka-ad">Eray Hocam</span></a>' +
-      '<nav class="eh-yan-menu" aria-label="Bölümler">' + m + '</nav><div class="eh-yan-alt">© ' + new Date().getFullYear() + ' Eray Hocam</div>';
+      '<nav class="eh-yan-menu" aria-label="Bölümler">' + m + '</nav><a class="eh-yan-ig" href="' + IG + '" target="_blank" rel="noopener" aria-label="Instagram: @erayhocam (yeni sekmede açılır)"><span class="eh-ig-ik">' + IG_SVG + '</span><span>Instagram<b>@erayhocam</b></span></a><div class="eh-yan-alt">© ' + new Date().getFullYear() + ' Eray Hocam</div>';
     var alt = document.createElement('nav');
     alt.className = 'eh-altbar'; alt.setAttribute('aria-label', 'Hızlı geçiş');
     var digerde = true;
@@ -328,8 +331,17 @@
     window.addEventListener('storage', function (e) { if (e.key === GK) { gUygula(gOku()); if (!p.hidden) ciz(); } });
   }
 
+  function igKur() {   // üst çubuk, "Aa"nın soluna: bilgisayarda simge + @erayhocam, telefonda yalnız simge
+    var aa = document.querySelector('header.eh-ust .eh-g-dugme');
+    if (!aa || girisli() || document.body.classList.contains('sinav-ici')) return;
+    var a = document.createElement('a');
+    a.className = 'eh-ust-ig'; a.href = IG; a.target = '_blank'; a.rel = 'noopener'; a.title = "Instagram'da @erayhocam";
+    a.setAttribute('aria-label', 'Instagram: @erayhocam (yeni sekmede açılır)');
+    a.innerHTML = '<span class="eh-ig-ik">' + IG_SVG + '</span><span class="eh-ig-ad">@erayhocam</span>';
+    aa.parentNode.insertBefore(a, aa);
+  }
   function basla() {
-    try { menuKur(); } finally { try { gorunumKur(); gSigdir(); } catch (e) {} }
+    try { menuKur(); } finally { try { gorunumKur(); gSigdir(); igKur(); } catch (e) {} }
   }
   function menuKur() {
     if (!document.body.classList.contains('sinav-ici')) { yanKur(); return; }
