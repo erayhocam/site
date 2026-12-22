@@ -83,6 +83,41 @@ def resim_kopyala(kay, hedef):
     im.save(hedef, "JPEG", quality=80, optimize=True, progressive=True)
 
 
+def gramer_yaz(gf, kod, hdir, resimler):
+    """gramer.js → gramer.json (özetler, hızlı kontrol) + anlatim.json (konu sırasıyla: konu sayfasındaki adım adım anlatımın HTML'i; 22.12.2026)."""
+    G = js(gf).get("THEME_GRAMMAR")
+    if not G or not G.get("topics"):
+        return []
+    konular, anlatim = [], []
+    for t in G["topics"]:
+        k = {a: t.get(a) for a in ("group", "en", "tr", "intro", "use", "rules", "examples", "mistakes", "quick", "ws") if t.get(a) is not None}
+        imgs = []
+        for src in ([t["img"]] if isinstance(t.get("img"), str) else (t.get("img") or [])):
+            resimler.add(src); imgs.append(f"/calisma/veri/{kod}/img/{hedef_ad(src)}")
+        if imgs:
+            k["img"] = imgs
+        konular.append(k); anlatim.append(t["html"])
+    metin = json.dumps([konular, anlatim], ensure_ascii=False)
+    metin = re.sub(r"Bart[ıi]n", "Ankara", metin).replace("BARTIN", "ANKARA")
+    assert not YASAK.search(metin), f"{kod} gramer: yasak ifade: {YASAK.search(metin).group(0)}"
+    konular, anlatim = json.loads(metin)
+    for ad, veri in (("gramer.json", {"groups": G.get("groups", {}), "topics": konular}), ("anlatim.json", anlatim)):
+        json.dump(veri, open(os.path.join(hdir, ad), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    return [{"i": i, "group": k.get("group", ""), "tr": k.get("tr", ""), "en": k.get("en", ""), "ws": k.get("ws"), "n": len(k.get("quick") or [])}
+            for i, k in enumerate(konular)]
+
+
+def yalniz_gramer():
+    """--gramer: kelime, kâğıt ve resimlere dokunmadan yalnız dil bilgisi verisini yeniler."""
+    for T in js(os.path.join(KAYNAK, "temalar.js"))["TEMALAR"]:
+        kod = f"{int(T['grade'].split('.')[0])}-{T['no']}"
+        gf = os.path.join(KAYNAK, T["path"].replace("/", os.sep), "gramer.js")
+        if os.path.exists(gf):
+            print(kod, len(gramer_yaz(gf, kod, os.path.join(HEDEF, kod), set())), "konu")
+    import subprocess
+    subprocess.run([sys.executable, "-I", "-X", "utf8", os.path.join(os.path.dirname(os.path.abspath(__file__)), "sik_duzelt.py"), HEDEF, "--yaz"], check=True)
+
+
 def main():
     temalar = js(os.path.join(KAYNAK, "temalar.js"))["TEMALAR"]
     os.makedirs(HEDEF, exist_ok=True)
@@ -110,25 +145,7 @@ def main():
         gf = os.path.join(tdir, "gramer.js")
         resimler = set()
         if os.path.exists(gf):
-            G = js(gf).get("THEME_GRAMMAR")
-            if G and G.get("topics"):
-                konular = []
-                for t in G["topics"]:
-                    k = {a: t.get(a) for a in ("group", "en", "tr", "intro", "use", "form", "rules", "examples", "mistakes", "tip", "quick", "ws") if t.get(a) is not None}
-                    imgs = []
-                    for src in ([t["img"]] if isinstance(t.get("img"), str) else (t.get("img") or [])):
-                        resimler.add(src); imgs.append(f"/calisma/veri/{kod}/img/{hedef_ad(src)}")
-                    if imgs:
-                        k["img"] = imgs
-                    konular.append(k)
-                metin = json.dumps(konular, ensure_ascii=False)
-                metin = re.sub(r"Bart[ıi]n", "Ankara", metin).replace("BARTIN", "ANKARA")
-                assert not YASAK.search(metin), f"{kod} gramer: yasak ifade: {YASAK.search(metin).group(0)}"
-                konular = json.loads(metin)
-                json.dump({"groups": G.get("groups", {}), "topics": konular}, open(os.path.join(hdir, "gramer.json"), "w", encoding="utf-8"),
-                          ensure_ascii=False, separators=(",", ":"))
-                gramer_ozet = [{"i": i, "group": k.get("group", ""), "tr": k.get("tr", ""), "en": k.get("en", ""), "ws": k.get("ws"), "n": len(k.get("quick") or [])}
-                               for i, k in enumerate(konular)]
+            gramer_ozet = gramer_yaz(gf, kod, hdir, resimler)
 
         kagitlar = []
         gruplar = [("ws", "worksheet", "THEME_WORKSHEET", "Çalışma Kâğıdı"),
@@ -178,4 +195,4 @@ def main():
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    main()
+    yalniz_gramer() if "--gramer" in sys.argv else main()

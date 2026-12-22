@@ -50,12 +50,12 @@ SITE = "https://erayhocam.com"
 PAYLASIM_GORSELI = "/ortak/paylasim.jpg?v=2"
 PAYLASIM_OLCU = ('<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                  '<meta property="og:image:alt" content="Eray Hocam · 5–8. sınıf İngilizce">\n')
-SURUM = "29"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
+SURUM = "30"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
 ARAMA_SURUM = "6"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 BUGUN = datetime.date.today().isoformat()
 
-SABIT = [("/", "1.0"), ("/kelimeler/", "0.9"), ("/calisma/", "0.9"), ("/sinav/", "0.8"), ("/veli/", "0.7"), ("/tahta/", "0.6"), ("/teacher/", "0.7"), ("/takip/", "0.6"), ("/teacher/yazili/", "0.7"), ("/teacher/planlar/", "0.7"), ("/teacher/dinleme/", "0.7"), ("/kvkk/", "0.3")]  # /sinav/odev/ giriş sayfası (noindex): haritada olmamalı
+SABIT = [("/", "1.0"), ("/kelimeler/", "0.9"), ("/calisma/", "0.9"), ("/sinav/", "0.8"), ("/veli/", "0.7"), ("/tahta/", "0.6"), ("/teacher/", "0.7"), ("/takip/", "0.6"), ("/teacher/yazili/", "0.7"), ("/teacher/konu-anlatimi/", "0.7"), ("/teacher/planlar/", "0.7"), ("/teacher/dinleme/", "0.7"), ("/kvkk/", "0.3")]  # /sinav/odev/ giriş sayfası (noindex): haritada olmamalı
 SINAV_KOK = r"D:\Projelerim\sinav-hazirlik"   # deneme sayfaları buradan okunur (site haritası için)
 YASAK = re.compile(r"E-Ray\b|(?i:bart[ıi]n|ortaokulu)")  # okul adı vb. sızmasın (calisma_aktar.py ile aynı ilke)
 
@@ -148,7 +148,7 @@ def sayfa(yol, baslik, aciklama, kirinti, govde, govde_sinif="", ld_ek=(), resim
 <link rel="stylesheet" href="/ortak/tema.css?v=2">
 <link rel="stylesheet" href="/calisma/calisma.css?v=20">
 <link rel="stylesheet" href="/ingilizce/ingilizce.css?v={SURUM}">
-<link rel="canonical" href="{url}">
+{'<link rel="stylesheet" href="/ingilizce/anlatim.css?v=' + SURUM + '">' + chr(10) if 'class="ka"' in govde else ''}<link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Eray Hocam">
 <meta property="og:locale" content="tr_TR">
@@ -183,7 +183,7 @@ def sayfa(yol, baslik, aciklama, kirinti, govde, govde_sinif="", ld_ek=(), resim
   <span><a href="/ingilizce/">Konu Anlatımları</a> · <a href="/kelimeler/">Kelime Listeleri</a> · <a href="/calisma/">Çalışma Kâğıtları, Kelime Alıştırmaları ve Oyunlar</a></span>
 </footer>
 <script src="/ingilizce/ingilizce.js?v={SURUM}" defer></script>
-{'<script src="/ortak/arama.js?v=' + ARAMA_SURUM + '" defer></script>' + chr(10) if 'data-arama' in govde else ''}<script src="/ortak/menu.js?v=1" defer></script>
+{'<script src="/ingilizce/anlatim.js?v=' + SURUM + '" defer></script>' + chr(10) if 'class="ka"' in govde else ''}{'<script src="/ortak/arama.js?v=' + ARAMA_SURUM + '" defer></script>' + chr(10) if 'data-arama' in govde else ''}<script src="/ortak/menu.js?v=1" defer></script>
 <script src="/ortak/sayac.js?v=1" defer></script>
 </body>
 </html>
@@ -685,18 +685,13 @@ def yapi_adi(k):
 
 
 def konu_aciklama(k, sinif, videolu=False):
-    """meta description: giriş 'Kitapta …' diye başlıyorsa arama sonucunda bir şey anlatmaz; içeriği sayan cümle yazılır."""
-    giris = k.get("intro") or ""
-    if giris and not giris.startswith("Kitap"):
-        return kisalt(giris)
-    parca = [m for a, m in (("use", "ne zaman kullanılır"), ("form", "nasıl kurulur"), ("examples", "örnek cümleler"),
-                            ("mistakes", "sık yapılan hatalar")) if k.get(a)]
-    liste = (", ".join(parca[:-1]) + " ve " + parca[-1]) if len(parca) > 1 else (parca[0] if parca else "konu anlatımı")
+    """meta description: konu adı + anlatımdaki adım başlıkları (her başlık kuralın kendisidir)."""
     ad = _EK_AYRAC.sub("", _EK_SIL.sub("", k["tr"])).replace(" …", "").strip()
     if ":" in ad:   # "Tavsiye: should" → "Tavsiye (should)": cümlede iki tane iki nokta olmasın
         once, sonra = (x.strip() for x in ad.split(":", 1))
         ad = f"{once} ({sonra})"
-    return kisalt(f"{ad}: {liste}. {sinif}. sınıf İngilizce{', videolu' if videolu else ''} konu anlatımı.")
+    basliklar = [html.unescape(re.sub(r"<[^>]+>", "", x)) for x in re.findall(r'<h2 class="ka-ab">(.*?)</h2>', k["html"])]
+    return kisalt(f"{ad}, {sinif}. sınıf İngilizce{' videolu' if videolu else ''} konu anlatımı. " + " ".join(basliklar[:4]))
 
 
 def konu_resmi(src, alt, ilk):
@@ -1114,32 +1109,15 @@ def konu_govde(t, G, i, k, tyol, kyollar, ek="", son=""):
     p.append('<div class="gr-ust eh-cam">'
              f'<span class="gr-kucuk">{sinif}. Sınıf · {no}. Tema: <span lang="en">{e(ad)}</span> · {e(G["groups"].get(k["group"], ""))}</span>'
              f'<h1>{e(k["tr"])}</h1><p class="gr-alt">{e(k["en"])}</p>'
-             + (f'<p class="gr-giris">{md(k["intro"])}</p>' if k.get("intro") else "")
              + "".join(konu_resmi(s, k["tr"], n == 0) for n, s in enumerate(k.get("img", [])))
              + '<div class="cl-dugmeler">'
+             '<button class="cl-dugme kucuk" type="button" data-ka="ac">🖥 Tahtada aç</button>'
+             '<button class="cl-dugme ikincil kucuk" type="button" data-ka="yaz">🖨 Yazdır</button>'
              + (dugme(f"/calisma/#/t/{t['kod']}/ks/{ks['id']}", "📝 Bu konunun çalışma kâğıdını çöz", "petrol kucuk") if ks else "")
              + "</div></div>")
     if ek:
         p.append(ek)   # 🎬 bu konunun video dersi
-    if k.get("use"):
-        p.append(kart("🎯", "Ne zaman kullanırız?", "".join(
-            f'<div class="gr-kullan"><div class="gr-kbas">{md(u["tr"])}</div>' + (ornek(u["ex"][0], u["ex"][1]) if u.get("ex") else "") + "</div>"
-            for u in k["use"])))
-    if k.get("form"):
-        p.append(kart("🧩", "Nasıl kurarız?", '<div class="gr-tablo">' + "".join(
-            f'<div class="gr-satir"><div class="gr-sbas">{md(f[0])}</div><div>' + "".join(f"<div>{md(x)}</div>" for x in f[1:]) + "</div></div>"
-            for f in k["form"]) + "</div>"))
-    if k.get("rules"):
-        p.append(kart("📏", "Kurallar", '<ol class="gr-kurallar">' + "".join(f"<li>{md(x)}</li>" for x in k["rules"]) + "</ol>"))
-    if k.get("examples"):
-        ya = yapi_adi(k)
-        p.append(kart("💬", f"{ya} ile ilgili örnek cümleler" if ya else "Örnek cümleler", "".join(ornek(x[0], x[1]) for x in k["examples"])))
-    if k.get("mistakes"):
-        p.append(kart("⚠️", "Dikkat! Sık yapılan hatalar", "".join(
-            f'<div class="gr-hata"><span class="gr-yanlis">✗ {e(m[0])}</span><span class="gr-dogru">✓ {md(m[1])}</span>'
-            + (f"<small>{e(m[2])}</small>" if len(m) > 2 and m[2] else "") + "</div>" for m in k["mistakes"])))
-    if k.get("tip"):
-        p.append(f'<div class="gr-ipucu eh-cam">💡 {md(k["tip"])}</div>')
+    p.append(k["html"])   # adım adım anlatım + mini alıştırma (anlatim.json ← Erayhocam/konu-anlatimi-ornek/ortak.py)
     if k.get("quick"):
         p.append(kart("✅", "Hızlı kontrol", "".join(
             f'<div class="gr-soru" data-t="{t["kod"]}" data-q="{e(q["q"])}"><div class="gr-sor">{md(q["q"])}</div><div class="gr-sec">'
@@ -1177,7 +1155,7 @@ def tema_govde(t, K, G, kyollar, onceki, sonraki):
              + "</div></div>")
     # dil bilgisi
     p.append('<section class="ig-bolum" id="dil-bilgisi"><h2>📘 Dil bilgisi konuları</h2>'
-             '<p>Konuya tıkla; anlatım, örnek cümleler, sık yapılan hatalar ve hızlı kontrol soruları açılır.</p>')
+             '<p>Konuya tıkla; tablolarla adım adım anlatım, mini alıştırma ve hızlı kontrol soruları açılır. Her konu tahtada açılabilir ve yazdırılabilir.</p>')
     grup = None
     for i, k in enumerate(G["topics"]):
         if k["group"] != grup:
@@ -2102,7 +2080,7 @@ def main():
     if os.path.isdir(CIKTI):
         shutil.rmtree(CIKTI)
     os.makedirs(CIKTI)
-    for f in ("ingilizce.css", "ingilizce.js"):
+    for f in ("ingilizce.css", "ingilizce.js", "anlatim.css", "anlatim.js"):
         shutil.copy(os.path.join(EK, f), os.path.join(CIKTI, f))
     # 📖 Kelime Listeleri: sayfalar her seferinde yeniden kurulur, pdf/ (kelime_pdf.py çıktısı) korunur
     os.makedirs(KCIKTI, exist_ok=True)
@@ -2153,6 +2131,9 @@ def main():
         kod, sinif = t["kod"], t["sinif"]
         K = json.load(open(os.path.join(VERI, kod, "kelime.json"), encoding="utf-8"))
         G = json.load(open(os.path.join(VERI, kod, "gramer.json"), encoding="utf-8"))
+        A = json.load(open(os.path.join(VERI, kod, "anlatim.json"), encoding="utf-8"))   # adım adım anlatım (konu sırasıyla)
+        assert len(A) == len(G["topics"]), kod
+        for k, h in zip(G["topics"], A): k["html"] = h
         ad = baslik_harf(t["title"])
         kyollar = konu_yollari(G, tyol[kod])   # konu adresleri (tema içinde benzersiz)
         assert DIZIN_YOL not in kyollar

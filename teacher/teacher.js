@@ -87,6 +87,7 @@
       var hedef = /^#t([5-8])-\d+$/.exec(location.hash), son = '';
       try { son = localStorage.getItem('tc-sinif') || ''; } catch (e) {}
       if (hedef) { sinifSec(hedef[1]); var h = document.getElementById(location.hash.slice(1)); if (h) h.scrollIntoView(); }
+      else if (/[?&]sinif=[5-8]\b/.test(location.search)) sinifSec(/sinif=(\d)/.exec(location.search)[1]);   // vitrindeki 'Konuları gör'
       else if (/^[5-8]$/.test(son)) sinifSec(son);
     }
     // Önizlemeyi büyüt

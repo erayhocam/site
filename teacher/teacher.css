@@ -146,3 +146,13 @@ a.tc-dugme { box-sizing: border-box; }
 
 /* Dinleme sınavı kartı: tek satır */
 .tc-dinle .tc-liste { grid-template-columns: 1fr; }
+/* 📘 Konu Anlatımları sayfası (/teacher/konu-anlatimi/): tema kartında konular alt alta (22.12.2026) */
+.tc-konu { align-self: start; }
+.tc-konu .tc-tema-bas { justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; padding: 14px 22px; }
+.tc-konu .tc-tema-bas h2 { margin: 0; font-size: 1.45rem; line-height: 1.15; color: var(--eh-lacivert); }
+.tc-konu .tc-tema-bas h2 span { display: block; font-size: 1rem; font-weight: 800; color: var(--r); margin-bottom: 3px; }
+.tc-konu .tc-liste li { padding: 9px 0; }
+.tc-kno { flex: none; width: 1.9em; height: 1.9em; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .95em; color: var(--r); background: linear-gradient(120deg, var(--b1), var(--b2)); }
+.tc-konu .tc-yazi { flex: 1; min-width: 0; } .tc-konu .tc-yazi h3 { margin: 0; font-size: 1.05rem; line-height: 1.25; color: var(--eh-lacivert); }
+.tc-konu .tc-bak { white-space: nowrap; }
+.tc-konu-git { padding: 7px 16px; font-size: .95em; border-radius: 10px; }

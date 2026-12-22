@@ -460,3 +460,10 @@ a.sz-bag { color: inherit; text-decoration: underline dotted rgba(28,53,99,.35);
 .eh-paylas a.cl-dugme { background: #25d366; color: #0b3d1f; }
 .eh-paylas p { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--eh-soluk); }
 @media print { .eh-paylas { display: none; } }
+/* 📐 yeni konu anlatımı (anlatim.css): kartlar sayfanın akışında; yazdırınca yalnız anlatım çıkar (22.12.2026) */
+.gr-ders > .ka { margin: 16px 0 6px; }
+@media print {
+  .gr-ders:has(> .ka) > :not(.ka), body:has(.gr-ders > .ka) :is(.eh-ust-sar, .cl-yol, .eh-alt) { display: none !important; }
+  .gr-ders > .ka { margin: 0; }
+  body:has(.gr-ders > .ka) { background: #fff !important; } .ig-sayfa:has(.gr-ders > .ka) { padding: 0; max-width: none; margin: 0; }
+}
