@@ -63,13 +63,18 @@
       if (b && /^https:\/\/odev\.erayhocam\.com\/teacher\/d\/[a-z0-9-]+\.(pdf|docx|zip)$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/teacher\/d\/[a-z0-9-]+\.(pdf|docx|zip)$/.test(url)) location.href = url;
     });
     // Yerelde dosya adresleri deneme sunucusuna
-    if (yerel) [].forEach.call(document.querySelectorAll('a.tc-indir:not(.tc-acik)'), function (a) { a.href = a.href.replace('https://odev.erayhocam.com', DOSYA); });
+    if (yerel) [].forEach.call(document.querySelectorAll('a.tc-indir'), function (a) { a.href = a.href.replace('https://odev.erayhocam.com', DOSYA); });
     // Üye değilse: önce üyelik (sonra kaldığı dosyaya döner)
     document.addEventListener('click', function (ev) {
-      var a = ev.target.closest && ev.target.closest('a.tc-indir:not(.tc-acik)');
+      var a = ev.target.closest && ev.target.closest('a.tc-indir, a.tc-bak');   // İndir / PDF + Ekranda aç / Tahtada aç (22.12.2026: hepsi üyelikle)
       if (!a || ben) return;
       ev.preventDefault();
-      location.href = '/teacher/hesap/?islem=kayit&geri=' + encodeURIComponent(a.href);
+      benSoz.then(function (b) {   // giriş bilgisi henüz gelmediyse bekle; üye boşuna üyelik sayfasına gitmesin
+        if (b) { if (a.hasAttribute('download')) a.click(); else location.href = a.href; return; }
+        var t = a.closest('[id^="t"]'), s = a.closest('.tc-sinif');   // sitedeki dosya ve sayfalar: üyelikten sonra aynı temaya dönülür
+        var geri = /\/teacher\/(d|yazili)\//.test(a.href) ? a.href : location.pathname + (s ? '?sinif=' + s.getAttribute('data-sinif') : '') + (t && /^t[5-8]-\d+$/.test(t.id) ? '#' + t.id : '');
+        location.href = '/teacher/hesap/?islem=kayit&geri=' + encodeURIComponent(geri);
+      });
     });
     // Sınıf kutuları: yalnız seçilen sınıfın temaları görünür; seçim bu cihazda hatırlanır. #t7-4 gibi adresler o temayı açar.
     var kutular = document.querySelector('.tc-kutular');

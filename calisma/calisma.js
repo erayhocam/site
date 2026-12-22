@@ -87,10 +87,22 @@
   // ---------------- oturum ve ilerleme ----------------
   var oturum = oku('eh-cl-oturum', null);          // {tur:'misafir'} | {tur:'ogrenci', token, ad, sinif}
   var ilerleme = {};                               // "tema|etkinlik|oge" → {en_iyi, kez}
+  // 👩‍🏫 Öğretmen kipi (22.12.2026): /teacher/ sayfalarındaki "Ekranda aç" ?ogretmen=1 ile gelir. Üyelik oturumu sunucuya sorulur;
+  // üye öğretmene giriş ekranı çıkmaz, hiçbir çalışma kaydı tutulmaz (cihazdaki öğrenci / misafir oturumuna da dokunulmaz). Üye değilse üyelik sayfasına gider.
+  var ogretmenKipi = /[?&]ogretmen=1(&|$)/.test(location.search);
+  function ogretmenDenetle() {
+    var yerel = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    return fetch((yerel ? 'http://localhost:3000' : 'https://odev.erayhocam.com') + '/api/teacher/ben', { credentials: 'include' }).then(function (r) {
+      if (r.ok) return r.json().then(function (j) { oturum = { tur: 'misafir', ogretmen: true, onay: !!j.onay, ad: j.ad || '' }; return true; });
+      if (r.status !== 401) throw new Error('sunucu');
+      location.replace('/teacher/hesap/?islem=giris&geri=' + encodeURIComponent('/teacher/calisma-kagitlari/'));
+      return false;
+    });
+  }
   function ilerlemeAnahtar(tema, etk, oge) { return tema + '|' + etk + '|' + oge; }
   function ilerlemeYukle() {
     ilerleme = {};
-    if (!oturum) return Promise.resolve();
+    if (!oturum || oturum.ogretmen) return Promise.resolve();
     if (oturum.tur === 'misafir') { ilerleme = oku('eh-cl-misafir', {}); return Promise.resolve(); }
     return rpc('ogrenci_ilerleme', { p_token: oturum.token }).then(function (l) {
       if (l === null) { oturumKapat(true); return; }
@@ -98,6 +110,7 @@
     }).catch(function () {});
   }
   function kaydet(tema, etk, oge, dogru, yanlis, toplam, sure, ayrinti) {
+    if (oturum && oturum.ogretmen) return Promise.resolve(true);
     var k = ilerlemeAnahtar(tema, etk, oge), p = yuzde(dogru, toplam), e = ilerleme[k] || { en_iyi: 0, kez: 0 };
     ilerleme[k] = { en_iyi: Math.max(e.en_iyi || 0, p), kez: (e.kez || 0) + 1 };
     if (!oturum || oturum.tur === 'misafir') {
@@ -142,6 +155,7 @@
     return m;
   }
   function oturumKapat(sessiz) {
+    if (oturum && oturum.ogretmen) { location.href = '/teacher/'; return; }
     if (oturum && oturum.tur === 'ogrenci') rpc('ogrenci_cikis', { p_token: oturum.token }).catch(function () {});
     oturum = null; sil('eh-cl-oturum'); ilerleme = {}; gunOnbellek = null;
     if (window.EHOturum && EHOturum.misafirMi && EHOturum.misafirMi()) EHOturum.misafir(false);   // "Giriş yap": ana sayfadaki misafir seçimi de biter
@@ -156,6 +170,7 @@
   function veliGor() { var o = oku('eh-cl-oturum', null); return !!(oturum && oturum.tur === 'ogrenci' && o && o.gorunum === 'veli'); }
   function S(sen, veli) { return veliGor() ? veli : sen; }
   function menuCiz() {
+    if (ogretmenKipi) { $menu.innerHTML = '<a href="/teacher/calisma-kagitlari/" class="eh-vurgu">👩‍🏫 Öğretmen materyalleri</a>'; return; }
     if (oturum && oturum.tur === 'ogrenci' && window.EHOturum) {   // ad + çıkış: ortak ad düğmesinde (/ortak/oturum.js)
       $menu.innerHTML = '<a href="/ingilizce/' + (benimSinif() ? benimSinif() + '-sinif/' : '') + '" class="eh-gizle-dar">Konu Anlatımları</a><a href="#/ilerleme">📈 ' + S('İlerlemem', 'Çalışma takibi') + '</a>';
       return;
@@ -647,8 +662,8 @@
         '<button class="cl-dugme ikincil kucuk" id="ks-temiz">↺ Temizle</button>' +
         '<button class="cl-dugme petrol kucuk" id="ks-bitir">Bitirdim ✓</button></div>' +
         (yeniTarz
-          ? '<p class="cl-not"style="margin:10px 4px 0">Boşluklara ve harf kutularına dokunup yaz. Bulmacada bir kareye ya da resme dokun, sonra harfleri yaz. Cümleyi sürükleyip balona ya da kutuya bırak (ya da önce cümleye, sonra kutuya dokun). Resimlere hikâye sırasıyla dokun. Yanlış kelimeye dokun, sonra doğrusunu yaz. Yazı küçükse <b>+</b> ile büyüt. 🔒 Cevaplar, bütün soruları cevapladıktan sonra açılır.</p>'
-          : '<p class="cl-not" style="margin:10px 4px 0">Kelimeyi sürükleyip boşluğa bırak — ya da önce kelimeye, sonra boşluğa dokun (telefonda en kolayı bu). Şıklara dokun; D/Y kutularına dokundukça değişir. Cümle kurmak için kelimelere sırayla dokun. Yazı küçükse <b>+</b> ile büyüt. 🔒 Cevaplar, bütün soruları cevapladıktan sonra açılır.</p>') +
+          ? '<p class="cl-not"style="margin:10px 4px 0">Boşluklara ve harf kutularına dokunup yaz. Bulmacada bir kareye ya da resme dokun, sonra harfleri yaz. Cümleyi sürükleyip balona ya da kutuya bırak (ya da önce cümleye, sonra kutuya dokun). Resimlere hikâye sırasıyla dokun. Yanlış kelimeye dokun, sonra doğrusunu yaz. Yazı küçükse <b>+</b> ile büyüt.' + (oturum && oturum.onay ? '' : ' 🔒 Cevaplar, bütün soruları cevapladıktan sonra açılır.') + '</p>'
+          : '<p class="cl-not" style="margin:10px 4px 0">Kelimeyi sürükleyip boşluğa bırak — ya da önce kelimeye, sonra boşluğa dokun (telefonda en kolayı bu). Şıklara dokun; D/Y kutularına dokundukça değişir. Cümle kurmak için kelimelere sırayla dokun. Yazı küçükse <b>+</b> ile büyüt.' + (oturum && oturum.onay ? '' : ' 🔒 Cevaplar, bütün soruları cevapladıktan sonra açılır.') + '</p>') +
         // lang="en": büyük harfe çevrilen yazılarda (bulmaca, şifre) "i" → "İ" olmasın · .yeni: Worksheet 5–8 (calisma.css'te border-box, motordaki gibi)
         '<div class="cl-ks-sar"><div class="ws live' + (yeniTarz ? ' yeni' : '') + '" id="ks" lang="en"></div></div>');
       var st = document.getElementById('ks-css'); if (st) st.remove();
@@ -656,7 +671,7 @@
       // 📄 PDF: öğrenci kâğıdı yazdırıp kâğıt üzerinde çalışabilsin (calisma/pdf, araclar/kagit_pdf.py üretir). Girişli öğrencide öğretmene "PDF olarak kaydetti" kaydı düşer.
       document.getElementById('ks-pdf').addEventListener('click', function () {
         if (oturum && oturum.tur === 'ogrenci') rpc('calisma_kaydet', { p_token: oturum.token, p_tema: kod, p_etkinlik: 'pdf', p_oge: id, p_dogru: 0, p_yanlis: 0, p_toplam: 0, p_sure: 0, p_ayrinti: null }).catch(function () {});
-        else if (oturum && oturum.tur === 'misafir' && window.EHOturum && EHOturum.misafirKaydet) EHOturum.misafirKaydet(kod, 'pdf', id, 0, 0, 0, 0);
+        else if (oturum && oturum.tur === 'misafir' && !oturum.ogretmen && window.EHOturum && EHOturum.misafirKaydet) EHOturum.misafirKaydet(kod, 'pdf', id, 0, 0, 0, 0);
       });
       kagitEtkilesim(document.getElementById('ks'), W, kod, id);
     });
@@ -763,7 +778,7 @@
     // Cevaplara bakılan kâğıt bu cihazda işaretlenir; "Temizle" ile yeniden çözülürse kayıtta cevap_goruldu: true olur (öğretmen sayfası belirtir).
     var GORULEN = 'eh-cl-cevap-goruldu', anahtarK = kod + '|' + id;
     function cevapDurumu() {
-      var n = hepsi().length, acik = n > 0 && ilk.size >= n;
+      var n = hepsi().length, acik = n > 0 && (ilk.size >= n || !!(oturum && oturum.onay));   // onaylı öğretmende cevaplar baştan açık (22.12.2026); onay bekleyende öğrencideki gibi kilitli
       cevapBtn.disabled = !acik;
       cevapBtn.title = acik ? '' : 'Önce bütün soruları cevapla';
       if (!acik) { cevapAcik = false; paper.classList.remove('show'); }
@@ -1182,7 +1197,7 @@
       var ayr = { tamamlanan: got.size, hatali: yanlisSay }; if (oncedenGordu) ayr.cevap_goruldu = true;
       bolumAyrinti(ayr);
       kaydet(kod, 'kagit', id, ilkDogru(), yanlisSay, n, (Date.now() - bas) / 1000, ayr).then(function (ok) {
-        skor.textContent = ozet(n) + ' · ' + (oturum && oturum.tur === 'ogrenci' ? (ok ? 'kaydedildi ✓' : 'kaydedilemedi') : 'bu cihaza kaydedildi');
+        skor.textContent = ozet(n) + (oturum && oturum.ogretmen ? '' : ' · ' + (oturum && oturum.tur === 'ogrenci' ? (ok ? 'kaydedildi ✓' : 'kaydedilemedi') : 'bu cihaza kaydedildi'));
       });
     }
     function secimBirak() { if (sel) sel.classList.remove('sel'); sel = null; paper.classList.remove('secimli'); }
@@ -1308,9 +1323,9 @@
     };
     window.addEventListener('resize', function () { if (document.body.contains(paper)) sigdir(); });
     cevapBtn.onclick = function () {
-      var n = hepsi().length; if (!n || ilk.size < n) return;   // kilitli
+      var n = hepsi().length, ogrt = !!(oturum && oturum.onay); if (!n || ilk.size < n && !ogrt) return;   // kilitli
       cevapAcik = !cevapAcik; paper.classList.toggle('show', cevapAcik);
-      if (cevapAcik) { var g = oku(GORULEN, []); if (g.indexOf(anahtarK) < 0) { g.push(anahtarK); yaz(GORULEN, g.slice(-500)); } }
+      if (cevapAcik && !ogrt) { var g = oku(GORULEN, []); if (g.indexOf(anahtarK) < 0) { g.push(anahtarK); yaz(GORULEN, g.slice(-500)); } }
       cevapDurumu();
     };
     document.getElementById('ks-temiz').onclick = function () { kur(); };
@@ -2351,12 +2366,16 @@
     else is = ben ? temalarGoster(ben) : siniflarGoster();
     if (is && is.catch) is.catch(function () { ciz('<div class="cl-baslik"><h1>Yüklenemedi</h1><p>İnternet bağlantını kontrol edip sayfayı yenile.</p></div>'); });
   }
-  window.addEventListener('hashchange', yonlendir);
+  window.addEventListener('hashchange', function () { if (!ogretmenKipi || (oturum && oturum.ogretmen)) yonlendir(); });
   document.addEventListener('eh-oturum', function () {   // şeritten görünüm değişince menü ve "Çalışma takibi" yeniden yazılır
     if (!oturum || oturum.tur !== 'ogrenci' || !window.EHOturum || !EHOturum.oku()) return;
     menuCiz(); if (/^#\/ilerleme/.test(location.hash)) yonlendir();
   });
   if (!oturum && window.EHOturum && EHOturum.misafirMi && EHOturum.misafirMi()) { oturum = { tur: 'misafir' }; yaz('eh-cl-oturum', oturum); }   // ana sayfada "Misafir" seçildi
   menuCiz();
-  ilerlemeYukle().then(function () { menuCiz(); yonlendir(); });
+  function basla() { ilerlemeYukle().then(function () { menuCiz(); yonlendir(); }); }
+  if (ogretmenKipi) ogretmenDenetle().then(function (uye) { if (uye) basla(); }, function () {   // üyelik sunucusuna ulaşılamadı
+    ciz('<div class="cl-baslik"><h1>Üyelik denetlenemedi</h1><p>İnternet bağlantınızı kontrol edip sayfayı yenileyin.</p></div>');
+  });
+  else basla();
 })();

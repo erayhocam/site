@@ -157,7 +157,7 @@
     ['/teacher/hesap/?islem=giris', 'Öğretmen Girişi', 'Giriş', 'tckart', '#5a63b0', '#eceefb', 'Öğretmenler için'],   // her zaman grubun en üstünde (22.12.2026); üye öğretmen girişi; Eray Hoca'nın paneli (/ogretmen/) menüye konmaz
     ['/teacher/', 'Ders Materyalleri', 'Materyal', 'tcdosya', '#1c3563', '#e6ebf4', 'Öğretmenler için', 1],   // 21.12.2026 öğretmen materyalleri vitrini
     ['/teacher/konu-anlatimi/', 'Konu Anlatımı', 'Konular', 'tckonu', '#b8574c', '#fbe9e6', 'Öğretmenler için', 1],   // 22.12.2026 235 konu: tahtada aç + PDF
-    ['/teacher/calisma-kagitlari/', 'Çalışma Kâğıtları', 'Kâğıtlar', 'tckagit', '#2f7d57', '#e1f3e9', 'Öğretmenler için', 1],   // 22.12.2026 352 kâğıt, üyeliksiz PDF
+    ['/teacher/calisma-kagitlari/', 'Çalışma Kâğıtları', 'Kâğıtlar', 'tckagit', '#2f7d57', '#e1f3e9', 'Öğretmenler için', 1],   // 22.12.2026 352 kâğıt, üyelikle
     ['/teacher/planlar/', 'Planlar', 'Planlar', 'tcplan', '#a8722f', '#f8efdc', 'Öğretmenler için', 1],   // 22.12.2026 yıllık + günlük planlar
     ['/teacher/dinleme/', 'Dinleme Sınavı', 'Dinleme', 'tcdinle', '#1f7f86', '#ddf1f2', 'Öğretmenler için', 1],   // 22.12.2026 kâğıt + ses kayıtları + cevap anahtarı
     ['/teacher/yazili/', 'Açık Uçlu Yazılı Hazırlayıcı', 'Yazılı', 'tcyazili', '#5a63b0', '#eceefb', 'Öğretmenler için', 1],
