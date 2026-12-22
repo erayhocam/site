@@ -143,3 +143,6 @@ body:not(.tc-uye) .tc-indir::after { content: '🔒'; font-size: .85em; }
 .tc-yalniz-bekleyen { display: none; } .tc-bekliyor .tc-yalniz-bekleyen { display: block; }
 a.tc-dugme { box-sizing: border-box; }
 .tc-indir.tc-bekle { opacity: .75; } .tc-indir.tc-bekle::after { content: " ⏳"; }
+
+/* Dinleme sınavı kartı: tek satır */
+.tc-dinle .tc-liste { grid-template-columns: 1fr; }

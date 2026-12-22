@@ -51,7 +51,7 @@
       document.body.classList.add('tc-uye');
       if (!b.onay) {   // onay bekliyor: neyin açık, neyin beklediği görünsün
         document.body.classList.add('tc-bekliyor');
-        hesap.insertAdjacentHTML('afterend', '<div class="tc-onay-kutu" role="status"><b>⏳ Üyeliğiniz onay bekliyor</b><p>Planları ve ders materyallerini şimdi indirebilirsiniz. <b>Cevap anahtarları</b> ve <b>yazılı hazırlayıcı</b>, öğrencilerin eline geçmesin diye Eray Hoca onaylayınca açılır. Onaylanınca size e-posta göndereceğiz.</p></div>');
+        hesap.insertAdjacentHTML('afterend', '<div class="tc-onay-kutu" role="status"><b>⏳ Üyeliğiniz onay bekliyor</b><p>Planları ve ders materyallerini şimdi indirebilirsiniz. <b>Cevap anahtarları</b>, <b>dinleme sınavları</b> ve <b>yazılı hazırlayıcı</b>, öğrencilerin eline geçmesin diye Eray Hoca onaylayınca açılır. Onaylanınca size e-posta göndereceğiz.</p></div>');
         [].forEach.call(document.querySelectorAll('a.tc-indir[data-onayli]'), function (a) { a.classList.add('tc-bekle'); a.textContent = 'Onay bekliyor'; a.href = '/teacher/hesap/?islem=onay'; });
       }
     });
@@ -60,7 +60,7 @@
     if (ind) benSoz.then(function (b) {
       var url = decodeURIComponent(ind[1]);
       history.replaceState(null, '', location.pathname + location.search);
-      if (b && /^https:\/\/odev\.erayhocam\.com\/teacher\/d\/[a-z0-9-]+\.(pdf|docx)$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/teacher\/d\/[a-z0-9-]+\.(pdf|docx)$/.test(url)) location.href = url;
+      if (b && /^https:\/\/odev\.erayhocam\.com\/teacher\/d\/[a-z0-9-]+\.(pdf|docx|zip)$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/teacher\/d\/[a-z0-9-]+\.(pdf|docx|zip)$/.test(url)) location.href = url;
     });
     // Yerelde dosya adresleri deneme sunucusuna
     if (yerel) [].forEach.call(document.querySelectorAll('a.tc-indir'), function (a) { a.href = a.href.replace('https://odev.erayhocam.com', DOSYA); });
