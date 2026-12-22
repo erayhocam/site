@@ -769,7 +769,7 @@
     $app.innerHTML = '<p class="cl-yukleniyor">Yükleniyor…</p>';
     rpc('ogretmen_ogrenci', { p_token: token, p_no: no }).then(function (k) {
       if (k === null) return oturumBitti();
-      $app.innerHTML = '<nav class="cl-yol"><a href="#" id="geri">‹ Alıştırma takibi</a></nav>' +
+      $app.innerHTML = '<nav class="cl-yol"><a href="#" id="geri">‹ ' + (history.state && history.state.og ? 'Geri' : 'Alıştırma takibi') + '</a></nav>' +
         '<div class="cl-baslik"><h1>' + foto(no, o.ad, true) + '<span>' + esc(o.ad) + '</span></h1><p>' + esc(sinifYaz(o.sinif)) + (disari(no) ? ' · No ' : ' · Okul no ') + esc(no) + ' · ' + k.length + ' etkinlik</p></div>' + gozlemDugmeleri(no) + analizYeri(no) +
         (k.some(function (x) { return x.etkinlik === 'kagit'; }) ? beceriOzeti(k) : '') +
         rozetKutusu(k) +
@@ -1255,8 +1255,65 @@
     if ($s.scrollWidth > $s.clientWidth + 1) $s.classList.add('dar');
     if ($s.scrollWidth > $s.clientWidth + 1 && window.innerWidth > 560) { $s.classList.remove('dar'); $s.classList.add('sar'); }   // iki satırda tam boy: alt satıra tek düğme kalmaz
   }
+  // ---------- 🔎 öğrenci arama (her ekranın üstünde; 22.12.2026) ----------
+  // Adın/soyadın başı, okul no ya da şube ("ali 6a"); Türkçe harf şart değil (cagla = Çağla). Seçilince öğrencinin sayfası açılır.
+  var ARA_EN_COK = 12;
+  function araSade(s) { return trKucuk(s).replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function araBul(q) {
+    var p = araSade(q).split(' ').filter(Boolean); if (!p.length) return [];
+    return OGRENCI.filter(function (o) {
+      var ad = araSade(o.ad).split(' '), no = noSade(o.no), sb = araSade(o.sinif).replace(/[^0-9a-z]/g, '');
+      return p.every(function (k) {
+        if (/^\d+$/.test(k)) return no.indexOf(noSade(k)) === 0;
+        return ad.some(function (a) { return a.indexOf(k) === 0; }) || sb === k.replace(/[^0-9a-z]/g, '');
+      });
+    }).sort(function (a, b) {   // tam numara en üstte, sonra ada göre
+      var t = noSade(p[0]); return (noSade(b.no) === t) - (noSade(a.no) === t) || String(a.ad).localeCompare(String(b.ad), 'tr');
+    });
+  }
+  function araGoster(acik) {
+    document.getElementById('og-ara').hidden = !acik;
+    araKapat(); document.getElementById('og-ara-k').value = '';
+  }
+  function araKapat() {
+    var k = document.getElementById('og-ara-k'), l = document.getElementById('og-ara-l');
+    l.hidden = true; l.innerHTML = ''; k.setAttribute('aria-expanded', 'false'); k.removeAttribute('aria-activedescendant');
+  }
+  function araKur() {
+    var $k = document.getElementById('og-ara-k'), $l = document.getElementById('og-ara-l');
+    var ogeler = function () { return Array.from($l.querySelectorAll('.og-ara-oge')); };
+    var sec = function (i, kaydir) {
+      ogeler().forEach(function (e, n) {
+        e.classList.toggle('on', n === i); e.setAttribute('aria-selected', n === i ? 'true' : 'false');
+        if (n === i) { $k.setAttribute('aria-activedescendant', e.id); if (kaydir) e.scrollIntoView({ block: 'nearest' }); }
+      });
+    };
+    var ac = function (e) { var no = e.dataset.no; $k.blur(); git('/ogrenci/' + no); };
+    var ciz = function () {
+      if (!$k.value.trim()) return araKapat();
+      var b = araBul($k.value);
+      $l.innerHTML = b.length ? b.slice(0, ARA_EN_COK).map(function (o, i) {
+        return '<div class="og-ara-oge" role="option" id="og-ara-' + i + '" data-no="' + esc(o.no) + '">' + kisi(o.no, o.ad, '<b>' + esc(o.ad) + '</b> <span class="sol">' + esc(noSade(o.no)) + '</span>') + '<span class="sol">' + esc(benim(o) ? OGR_AD : sinifYaz(o.sinif)) + '</span></div>';
+      }).join('') + (b.length > ARA_EN_COK ? '<p class="og-ara-not">' + (b.length - ARA_EN_COK) + ' öğrenci daha var; biraz daha yaz.</p>' : '') : '<p class="og-ara-not">Bu aramaya uyan öğrenci yok.</p>';
+      $l.hidden = false; $l.scrollTop = 0; $k.setAttribute('aria-expanded', 'true'); $k.removeAttribute('aria-activedescendant');
+      if (b.length) sec(0); fotoDoldur();
+    };
+    $k.oninput = ciz; $k.onfocus = ciz;
+    $k.onblur = araKapat;
+    $k.onkeydown = function (e) {
+      var l = ogeler(), i = l.findIndex(function (x) { return x.classList.contains('on'); });
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (l.length) { e.preventDefault(); sec((i + (e.key === 'ArrowDown' ? 1 : l.length - 1)) % l.length, true); } }
+      else if (e.key === 'Enter') { if (l[i]) { e.preventDefault(); ac(l[i]); } }
+      else if (e.key === 'Escape') { e.preventDefault(); $k.value = ''; araKapat(); }
+    };
+    $l.onmousedown = function (e) { e.preventDefault(); };   // tıklarken kutu odağı kaybedip listeyi kapatmasın
+    $l.onclick = function (e) { var o = e.target.closest('.og-ara-oge'); if (o) ac(o); };
+    $l.onmousemove = function (e) { var o = e.target.closest('.og-ara-oge'); if (o && !o.classList.contains('on')) sec(ogeler().indexOf(o)); };
+  }
+
   function sekmeCiz(r) {
     var $s = document.getElementById('bolumler'); if (!$s) return;
+    araGoster(r != null);
     if (r == null) { $s.hidden = true; $s.innerHTML = ''; return; }
     var etkin = r === '/' ? '/' : /^\/ogrenci\//.test(r) ? '/alistirma' : '/' + r.split('/')[1];
     var dugme = function (b, kucuk) {
@@ -2161,6 +2218,6 @@
   window.addEventListener('popstate', function () { yonlendir(true); });
   window.addEventListener('resize', function () { var $s = document.getElementById('bolumler'); if ($s && !$s.hidden) sekmeSigdir($s); });
 
-  menuCiz();
+  araKur(); menuCiz();
   if (token) ana(); else girisGoster();
 })();
