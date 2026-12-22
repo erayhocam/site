@@ -30,6 +30,7 @@
     ['/veli/', '👨‍👩‍👧', 'Veli Portalı'],
     ['/teacher/', '📁', 'Öğretmenler İçin Materyaller'],
     ['/teacher/konu-anlatimi/', '📘', 'Konu Anlatımı PDF’leri'],
+    ['/teacher/calisma-kagitlari/', '📄', 'Çalışma Kâğıdı PDF’leri'],
     ['/teacher/planlar/', '🗓️', 'Yıllık ve Günlük Planlar'],
     ['/teacher/dinleme/', '🎧', 'Dinleme Sınavları (Ses Kayıtlı)'],
     ['/teacher/yazili/', '🧾', 'Açık Uçlu Yazılı Hazırlayıcı'],
@@ -66,7 +67,7 @@
     if (yol === '/') return p === '/' || p === '/index.html';
     if (yol === '/sinav/' && p.indexOf('/sinav/odev') === 0) return false;   // Ödev Gönder ayrı bir sayfa
     if (yol.indexOf('/teacher/hesap/') === 0) return p.indexOf('/teacher/hesap') === 0;
-    if (yol === '/teacher/' && /^\/teacher\/(hesap|yazili|planlar|dinleme|konu-anlatimi)/.test(p)) return false;   // bunların kendi satırı var
+    if (yol === '/teacher/' && /^\/teacher\/(hesap|yazili|planlar|dinleme|konu-anlatimi|calisma-kagitlari)/.test(p)) return false;   // bunların kendi satırı var
     return p.indexOf(yol) === 0;
   }
   var acik = [];
@@ -138,7 +139,7 @@
   // 3B renkli simgeler (13.12.2026): tek resim /ortak/ikon/menu-ikon.webp, 9 simge yan yana bu sırayla; "menu" SVG kalır
   var IK3 = ['ev', 'kitap', 'liste', 'video', 'kalem', 'sinav', 'pusula', 'kamera', 'grafik'];
   // Tek resimlik 3B simgeler (21.12.2026, "Öğretmenler için" grubu): /ortak/ikon/<ad>.webp
-  var IK1 = { tcdosya: 'ogretmen-materyal', tctahta: 'ogretmen-tahta', tckart: 'ogretmen-giris', tcyazili: 'ogretmen-yazili', tcplan: 'ogretmen-planlar', tcdinle: 'ogretmen-dinleme', tckonu: 'ogretmen-konu' };
+  var IK1 = { tcdosya: 'ogretmen-materyal', tctahta: 'ogretmen-tahta', tckart: 'ogretmen-giris', tcyazili: 'ogretmen-yazili', tcplan: 'ogretmen-planlar', tcdinle: 'ogretmen-dinleme', tckonu: 'ogretmen-konu', tckagit: 'ogretmen-kagit' };
   function ik(n) { if (IK1[n]) return '<span class="eh-ik3" aria-hidden="true" style="background:url(/ortak/ikon/' + IK1[n] + '.webp?v=1) center/contain no-repeat"></span>'; var i = IK3.indexOf(n); return i < 0 ? svg(n) : '<span class="eh-ik3" aria-hidden="true" style="background-position:' + (i * 12.5) + '% 0"></span>'; }
   function svg(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + IK[n] + '</svg>'; }
   // [adres, ad, kısa ad (alt şerit), simge, renk, açık renk, grup, YENİ]
@@ -156,6 +157,7 @@
     ['/teacher/hesap/?islem=giris', 'Öğretmen Girişi', 'Giriş', 'tckart', '#5a63b0', '#eceefb', 'Öğretmenler için'],   // her zaman grubun en üstünde (22.12.2026); üye öğretmen girişi; Eray Hoca'nın paneli (/ogretmen/) menüye konmaz
     ['/teacher/', 'Ders Materyalleri', 'Materyal', 'tcdosya', '#1c3563', '#e6ebf4', 'Öğretmenler için', 1],   // 21.12.2026 öğretmen materyalleri vitrini
     ['/teacher/konu-anlatimi/', 'Konu Anlatımı', 'Konular', 'tckonu', '#b8574c', '#fbe9e6', 'Öğretmenler için', 1],   // 22.12.2026 235 konu: tahtada aç + PDF
+    ['/teacher/calisma-kagitlari/', 'Çalışma Kâğıtları', 'Kâğıtlar', 'tckagit', '#2f7d57', '#e1f3e9', 'Öğretmenler için', 1],   // 22.12.2026 352 kâğıt, üyeliksiz PDF
     ['/teacher/planlar/', 'Planlar', 'Planlar', 'tcplan', '#a8722f', '#f8efdc', 'Öğretmenler için', 1],   // 22.12.2026 yıllık + günlük planlar
     ['/teacher/dinleme/', 'Dinleme Sınavı', 'Dinleme', 'tcdinle', '#1f7f86', '#ddf1f2', 'Öğretmenler için', 1],   // 22.12.2026 kâğıt + ses kayıtları + cevap anahtarı
     ['/teacher/yazili/', 'Açık Uçlu Yazılı Hazırlayıcı', 'Yazılı', 'tcyazili', '#5a63b0', '#eceefb', 'Öğretmenler için', 1],

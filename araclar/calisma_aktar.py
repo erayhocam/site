@@ -17,6 +17,9 @@ import shutil
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from odaksiz import odaksiz
+
 KAYNAK = r"D:\Projelerim\İnteraktif Ders Kitapları"
 HEDEF = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "calisma", "veri")
 JS_OKU = os.path.join(os.path.dirname(os.path.abspath(__file__)), "js_oku.js")
@@ -160,7 +163,8 @@ def main():
                 if not W or not W.get("html"):
                     continue
                 kid = f"{tur}{n}"
-                html = temizle(W["html"], kod, resimler)
+                html = W["html"] if tur == "gr" else odaksiz(W["html"])[0]   # kâğıtta bilgi kutusu yok, yalnız alıştırma
+                html = temizle(html, kod, resimler)
                 css = W.get("css", "")
                 assert not YASAK.search(html + css), f"{kod} {kid}: yasak ifade kaldı: {YASAK.search(html + css).group(0)}"
                 alt = W.get("title", "") if tur == "gr" else ""

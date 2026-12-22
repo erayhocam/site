@@ -109,7 +109,7 @@ def bolumler(h, bilinmeyen):
 
 
 def odak_adi(h, bilinmeyen):
-    m = re.search(r'<div class="wfocus">(.*?)</div>', h, re.S)
+    m = re.search(r'<div(?: hidden)? class="wfocus">(.*?)</div>', h, re.S)
     if not m:
         return "", ""
     metin = re.sub(r"^Focus:\s*", "", duz(m.group(1)))
@@ -199,6 +199,7 @@ def main():
             k["cesit"] = cesit
             k["n"] = n
             k["bolum"] = adlar
+            k.pop("ozet", None)
             if ozet:
                 k["ozet"] = 1
             if re.search(r'class="wfocus">\s*Focus:\s*New style', h):

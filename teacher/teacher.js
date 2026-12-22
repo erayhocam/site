@@ -63,10 +63,10 @@
       if (b && /^https:\/\/odev\.erayhocam\.com\/teacher\/d\/[a-z0-9-]+\.(pdf|docx|zip)$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/teacher\/d\/[a-z0-9-]+\.(pdf|docx|zip)$/.test(url)) location.href = url;
     });
     // Yerelde dosya adresleri deneme sunucusuna
-    if (yerel) [].forEach.call(document.querySelectorAll('a.tc-indir'), function (a) { a.href = a.href.replace('https://odev.erayhocam.com', DOSYA); });
+    if (yerel) [].forEach.call(document.querySelectorAll('a.tc-indir:not(.tc-acik)'), function (a) { a.href = a.href.replace('https://odev.erayhocam.com', DOSYA); });
     // Üye değilse: önce üyelik (sonra kaldığı dosyaya döner)
     document.addEventListener('click', function (ev) {
-      var a = ev.target.closest && ev.target.closest('a.tc-indir');
+      var a = ev.target.closest && ev.target.closest('a.tc-indir:not(.tc-acik)');
       if (!a || ben) return;
       ev.preventDefault();
       location.href = '/teacher/hesap/?islem=kayit&geri=' + encodeURIComponent(a.href);

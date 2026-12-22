@@ -12,7 +12,7 @@ PDF'ler Git deposunda DEĞİL (toplam ~200 MB; .gitignore): sunucuda Coolify "an
 Her PDF'te başlıkta "erayhocam.com" rozeti ve her sayfanın altında alt bilgi (erayhocam.com · sayfa no) var.
 PDF'de yalnız kâğıdın kendisi (1. sayfa) var; cevap anahtarı (2. sayfa) konmaz. Boşluklar boş, kelime kutuları görünür.
 Ekrana özgü yönerge ("Drag the correct word…") kâğıda uygun yazılır. Kâğıtlar zaten A4 (210×297 mm) tasarlandı.
-Çeviri yerel Chrome ile yapılır (başsız, --print-to-pdf); site kökü geçici bir yerel sunucudan verilir (resimler, logo, yazı tipleri).
+Çeviri yerel Chrome ile yapılır (başsız; araclar/kagit_bas.mjs, node ile); site kökü geçici bir yerel sunucudan verilir (resimler, logo, yazı tipleri).
 """
 import hashlib, http.server, json, os, shutil, socketserver, subprocess, sys, threading
 from concurrent.futures import ThreadPoolExecutor
@@ -123,8 +123,11 @@ def sayfa(W, ad):
             '<body><div class="ws">' + html + "</div></body></html>")
 
 
+SIKIS = ("ws", "wb")   # bu türler arkalı önlü tek yaprağa (2 sayfa) sığdırılmaya çalışılır (22.12.2026); dil bilgisi kâğıtları eski düzende
+
+
 def ozet(W):
-    return hashlib.sha1((SURUM + json.dumps(W, sort_keys=True, ensure_ascii=False)).encode("utf-8")).hexdigest()[:16]
+    return hashlib.sha1((SURUM + ("-iki-sayfa-2" if W.get("tur") in SIKIS else "") + json.dumps(W, sort_keys=True, ensure_ascii=False)).encode("utf-8")).hexdigest()[:16]
 
 
 def kucult(yol):
@@ -174,6 +177,12 @@ class Sessiz(http.server.SimpleHTTPRequestHandler):
 
     def log_message(self, *a):
         pass
+
+    def handle(self):
+        try:
+            super().handle()
+        except ConnectionError:   # Chrome kapanırken açık bağlantıyı keser, sorun değil
+            pass
 
 
 SSH = ["ssh", "-i", r"D:\DevCache\ssh\erayhocam_ed25519", "-o", r"UserKnownHostsFile=D:\DevCache\ssh\known_hosts", "-o", "BatchMode=yes", "root@185.250.240.22"]
@@ -239,16 +248,27 @@ def main():
     threading.Thread(target=sunucu.serve_forever, daemon=True).start()
     hatalar = []
 
-    def uret(is_):
-        ad, W, o, hedef = is_
+    basilacak = []
+    for ad, W, o, hedef in isler:
         gecici = ad.replace("/", "_") + ".html"
         open(os.path.join(GECICI, gecici), "w", encoding="utf-8").write(sayfa(W, ad))
         os.makedirs(os.path.dirname(hedef), exist_ok=True)
-        p = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-first-run", "--no-pdf-header-footer", "--hide-scrollbars",
-                            f"--user-data-dir={PROFIL}-{threading.get_ident()}", "--virtual-time-budget=4000",
-                            f"--print-to-pdf={hedef}", f"http://127.0.0.1:{port}/_pdf_gecici/{gecici}"],
-                           capture_output=True, timeout=120)
-        if p.returncode or not os.path.exists(hedef) or os.path.getsize(hedef) < 2000:
+        if os.path.exists(hedef):
+            os.remove(hedef)
+        basilacak.append({"url": f"http://127.0.0.1:{port}/_pdf_gecici/{gecici}", "hedef": hedef, "sikis": W.get("tur") in SIKIS})
+    is_dosya = os.path.join(GECICI, "isler.json")
+    json.dump(basilacak, open(is_dosya, "w", encoding="utf-8"))
+    p = subprocess.run(["node", os.path.join(os.path.dirname(os.path.abspath(__file__)), "kagit_bas.mjs"), is_dosya, CHROME, PROFIL + "-cdp"],
+                       capture_output=True, text=True, encoding="utf-8")
+    sonuc = [json.loads(x) for x in p.stdout.splitlines() if x.startswith("{")]
+    if p.returncode or len(sonuc) != len(isler):
+        print("baskı motoru:", p.returncode, p.stderr[:400], len(sonuc), "/", len(isler))
+    from collections import Counter
+    print("sayfa sayısı:", dict(Counter(x.get("n") for x in sonuc)), "· küçültme:", dict(Counter(x.get("z") for x in sonuc)), "· hata:", [x for x in sonuc if "hata" in x][:5])
+
+    def uret(is_):
+        ad, W, o, hedef = is_
+        if not os.path.exists(hedef) or os.path.getsize(hedef) < 2000:
             hatalar.append(ad)
             return
         kucult(hedef)

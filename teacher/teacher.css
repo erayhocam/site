@@ -59,7 +59,7 @@
 .tc-yazili .tc-oniz { border-radius: 12px; aspect-ratio: 3 / 3.4; border: 1px solid #e3e7ef; }
 .tc-indir { padding: 7px 14px; font-size: .92em; border-radius: 10px; }
 .tc-indir.tc-buyuk { padding: 10px 18px; font-size: 1em; }
-body:not(.tc-uye) .tc-indir::after { content: '🔒'; font-size: .85em; }
+body:not(.tc-uye) .tc-indir:not(.tc-acik)::after { content: '🔒'; font-size: .85em; }
 .tc-not { color: #6b7a90; font-size: .92em; margin: 22px 0 6px; }
 .tc-buyut { border: 0; border-radius: 14px; padding: 0; max-width: min(96vw, 920px); max-height: 94vh; overflow: auto; }
 .tc-buyut::backdrop { background: rgba(20, 24, 33, .7); }
