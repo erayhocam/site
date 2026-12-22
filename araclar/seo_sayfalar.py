@@ -44,10 +44,10 @@ DIZIN_VERI = os.path.join(KOK, "araclar", "dil_bilgisi_dizini.json")   # 📚 Di
 SARKI_VERI = os.path.join(KOK, "araclar", "sarkilar.json")   # araclar/sarki_aktar.py üretir (İnteraktif Ders Kitapları/Songs'tan)
 SARKI_SURUM = "1"   # /sarkilar/sarki.css ve sarki.js değişince artır
 SITE = "https://erayhocam.com"
-# 🖼 Paylaşım görseli (09.12.2026): WhatsApp/sosyal medyada bağlantı önizlemesi. Kaynak araclar/paylasim_gorseli.png,
-# JPG'ye çeviren araclar/paylasim_gorseli.ps1. Görsel değişince ?v= artır (WhatsApp eski önizlemeyi önbellekte tutar);
+# 🖼 Paylaşım görseli (09.12.2026): WhatsApp/sosyal medyada bağlantı önizlemesi. 22.12.2026'da 3B simgelerle yenilendi: genel + bölüm + tema,
+# hepsini araclar/paylasim/uret.py üretir (ortak/paylasim.jpg, ortak/paylasim/<bölüm ya da tema kodu>.jpg). Görsel değişince ?v= artır (WhatsApp eski önizlemeyi önbellekte tutar);
 # aynı satırlar elle yazılan sayfalarda da var: index.html, calisma/, sinav-hazirlik index.html (+ deneme sayfaları), veli-portal index.html.
-PAYLASIM_GORSELI = "/ortak/paylasim.jpg?v=1"
+PAYLASIM_GORSELI = "/ortak/paylasim.jpg?v=2"
 PAYLASIM_OLCU = ('<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                  '<meta property="og:image:alt" content="Eray Hocam · 5–8. sınıf İngilizce">\n')
 SURUM = "29"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
@@ -97,7 +97,15 @@ def kisalt(s, n=155):
     return s if len(s) <= n else s[: n - 1].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
 
 
-TEMA_RESIM = {}   # 🖼 adres öneki → (temanın paylaşım görseli, alt metni); main() doldurur (Y14, araclar/paylasim_gorsel.py)
+def _bolum_resim():
+    """🖼 bölümün kendi paylaşım görseli (adres öneki → görsel); en uzun önek kazanır, temanınki bölümünkinden önce gelir"""
+    B = [("/ingilizce/", "konular", "İngilizce konu anlatımları"), ("/kelimeler/", "kelimeler", "İngilizce kelime listeleri"), ("/videolar/", "videolar", "İngilizce video dersler"), ("/sarkilar/", "sarkilar", "İngilizce dil bilgisi şarkıları"),
+         ("/yazili/", "yazili", "İngilizce yazılıda neler çıkar?"), ("/rehber/veli/", "veli-rehberi", "Veliler için rehber"), ("/sozluk/", "sozluk", "İngilizce okul sözlüğü"),
+         ("/tatil/", "tatil", "Yarıyıl tatili İngilizce planı"), ("/hikaye-kitaplari/", "hikaye", "6. sınıf İngilizce hikâye kitapları")]
+    return {o: (f"/ortak/paylasim/{d}.jpg?v=2", f"Eray Hocam · {a}") for o, d, a in B}
+
+
+TEMA_RESIM = _bolum_resim()   # 🖼 adres öneki → (temanın paylaşım görseli, alt metni); main() doldurur (Y14, araclar/paylasim_gorsel.py)
 PAYLAS_ONEK = ("/ingilizce/", "/kelimeler/", "/hikaye-kitaplari/", "/yazili/", "/videolar/", "/rehber/")   # 💬 "Sınıfına gönder" düğmesi olan sayfalar
 
 
@@ -615,7 +623,7 @@ def videolari_yaz(seriler, konular, adresler, arama, video_ek):
                                   "Videolar altyazı kapalı başlar; oynatıcıdaki altyazı (CC) düğmesiyle açabilirsin."),
                                  ("Videoları YouTube'da da izleyebilir miyim?",
                                   'Evet, hepsi <a href="https://www.youtube.com/@ErayHocam" target="_blank" rel="noopener">Eray Hocam YouTube kanalında</a> da var.')]),
-                            resim=video_resim(seriler[0]["videolar"][0]) if seriler else None))
+                            resim=None))   # /ortak/paylasim/videolar.jpg (_bolum_resim)
     adresler.append(("/videolar/", "0.8"))
     return say
 
@@ -2110,7 +2118,7 @@ def main():
         g = f"/ortak/paylasim/{t['kod']}.jpg"
         if os.path.exists(os.path.join(KOK, g.lstrip("/"))):
             alt = f"{t['sinif']}. Sınıf İngilizce · Tema {t['no']}: {baslik_harf(t['title'])}"
-            TEMA_RESIM[tyol[t["kod"]]] = TEMA_RESIM[kelime_yol(t)] = (g + "?v=1", alt)
+            TEMA_RESIM[tyol[t["kod"]]] = TEMA_RESIM[kelime_yol(t)] = (g + "?v=2", alt)
     dizin, dbilgi, duyelik = dizin_hazirla(temalar, tyol)   # 📚 Dil Bilgisi Dizini
     sozluk = sozluk_hazirla()   # 📖 Sözlük: kelime listeleri sözlük sayfalarına bağlanacak
     adresler = []
