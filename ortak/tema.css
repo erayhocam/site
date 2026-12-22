@@ -163,6 +163,9 @@
 .eh-ust-ig + .eh-g-dugme { margin-left: 0; }
 html.eh-girisli .eh-ust-ig { display: none; }
 @media (max-width: 1099px) { .eh-ust-ig { width: 38px; padding: 0; justify-content: center; } .eh-ig-ad { display: none; } }
+/* bilgisayarda logo yan menüde, çubuğun solu boş kalıyordu: Instagram sola, ötekiler sağda (denge) */
+@media (min-width: 1100px) { .eh-ust .eh-ust-ig { order: -1; margin-left: 0; margin-right: auto; } }
+@media (max-width: 420px) { .eh-ust:has(.eh-ust-ig) { gap: 5px; } }   /* Giriş düğmesi çubuktan taşmasın */
 @media (max-width: 350px) { .eh-ust-ig { display: none; } }   /* çok dar telefon: menünün altında var */
 @media print { .eh-ust-ig { display: none !important; } }
 .eh-yan-alt { margin-top: auto; padding: 14px 10px 0; font-size: 11.5px; color: #97a0ad; }
