@@ -85,7 +85,7 @@ BOLUM = {
  'ogretmen': ('o-materyal', 'Öğretmenler İçin Materyaller', '5–8. sınıf İngilizce · ücretsiz', '#5a63b0', [('o-yillik', 'Planlar'), ('o-dinleme', 'Dinleme<br>sınavı'), ('o-yazili', 'Yazılı<br>hazırlayıcı'), ('o-konusma', 'Konuşma<br>kartları')]),
  'planlar': ('o-yillik', 'Yıllık ve Günlük Planlar', '2026-2027 · Word dosyası · ücretsiz', '#1f7f86', SINIF4),
  'dinleme': ('o-dinleme', 'Dinleme Sınavları', 'Ses kayıtlı, cevap anahtarlı', '#7a4fb5', SINIF4),
- 'yazili-hazirlayici': ('o-yazili', 'Açık Uçlu Yazılı Hazırlayıcı', 'A ve B grubu, cevap anahtarıyla', '#3d8aa6', SINIF4),
+ 'yazili-hazirlayici': ('o-yazili', 'Açık Uçlu Yazılı Hazırlayıcı', 'PDF ve Word, cevap anahtarıyla', '#3d8aa6', SINIF4),
  'tahta': ('o-tahta', 'Tahta Modu', 'Akıllı tahtada takım yarışması', '#1b9aaa', SINIF4),
  'sozluk': ('sozluk', 'Okul Sözlüğü', 'Anlamı, okunuşu, kitaptaki sayfası', '#3d8aa6', SINIF4),
  'tatil': ('o-yillik', 'Yarıyıl Tatili Planı', '2 hafta, hafta içi günde 20 dakika', '#2b7bd6', SINIF4),
