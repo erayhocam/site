@@ -1902,6 +1902,11 @@ def yazili_listesi():
     return {a: l for a, l in Y.items() if len(l) >= 2 and len({x["senaryo"] for x in l}) == len(l)}
 
 
+# 📅 açıklanan sınav tarihleri (22.12.2026, MEB OYSS: 5-7; 8. sınıf listede yok). Poster: Erayhocam/instagram/araclar/sinav_tarih.py --site
+YAZILI_TARIH = {(s, 1, 2): "1. dönem 2. ortak yazılı takviminde İngilizce 11 Ocak 2027 Pazartesi günü. Bütün derslerin tarihleri “Yazılıda neler çıkar?” ana sayfasındaki posterde." for s in (5, 6, 7)}
+YAZILI_TARIH_BOLUM = '<section class="ig-bolum" id="sinav-tarihleri"><h2>📅 1. Dönem 2. Yazılı sınav tarihleri</h2><figure class="yz-gorsel" style="margin:12px auto 16px;max-width:430px;text-align:center"><a href="/ortak/duyuru/sinav-tarihleri-1-2.jpg?v=1" target="_blank" rel="noopener"><img src="/ortak/duyuru/sinav-tarihleri-1-2.jpg?v=1" style="display:block;width:100%;height:auto;border-radius:18px;box-shadow:var(--eh-golge)" width="1440" height="1800" loading="lazy" decoding="async" alt="Ortak yazılı sınav tarihleri, Ocak 2027: 4 Ocak Pazartesi Matematik; 5 Ocak Salı Türkçe (Yalnız 7. sınıflar · ülke geneli ortak sınav); 6 Ocak Çarşamba Din Kültürü ve Ahlak Bilgisi; 7 Ocak Perşembe Fen Bilimleri; 8 Ocak Cuma Türkçe (7. sınıflar hariç); 11 Ocak Pazartesi İngilizce; 12 Ocak Salı Sosyal Bilgiler"></a><figcaption style="margin-top:8px;font-size:13.5px;color:var(--eh-soluk)">🖼 Büyütmek ya da kaydetmek için görsele dokun.</figcaption></figure><ul><li><b>Saat:</b> 2. ders; günde iki sınav varsa 2. ve 4. ders. Gerekirse okul farklı bir ders saati belirleyebilir.</li><li><b>Süre:</b> her sınav 40 dakika.</li><li><b>Mazeret sınavları:</b> 11-19 Ocak 2027; gününü okul müdürlüğü planlar.</li></ul></section>'   # /yazili/ sayfasında; yeni dönemde değiştir, tarih yoksa boş bırak
+
+
 def yazili_yol(s, d, y):
     return f"{YAZILI_YOL}{s}-sinif-{d}-donem-{y}-yazili/"
 
@@ -2036,7 +2041,7 @@ def yazili_govde(s, d, y, sinavlar, temalar, yollar, KTR):
         [("Okulumda hangi senaryo çıkacak?", "Senaryoyu okulun İngilizce zümresi seçer; İngilizce öğretmenin sınavdan önce söyler. Bilmiyorsan ⭐ işaretli kazanımlarla başla: onlar bütün senaryolarda var."),
          ("Hazırlık sınavındaki sorular yazılıda çıkar mı?", "Hayır. Hazırlık sınavları aynı kazanımlardan hazırlanmış örneklerdir; soru tipini ve çalışman gereken konuyu görmen için."),
          ("Yazma sorularında puan nasıl verilir?", "Her hazırlık sınavında “Cevap anahtarı” bölümünde puanlamanın nasıl yapıldığı ve çözüm yolu yazıyor. Kendi cevabını onunla karşılaştır."),
-         ("Yazılı ne zaman?", "Tarihi okulun belirler; sınıfına yapılan duyuruya bak.")],
+         ("Yazılı ne zaman?", YAZILI_TARIH.get((s, d, y), "Tarihi okulun belirler; sınıfına yapılan duyuruya bak."))],
         kimlik="yazili-hakkinda"))
     return "\n".join(p), tema_nolar
 
@@ -2066,7 +2071,7 @@ def yazililari_yaz(temalar, yollar, adresler, arama):
     govde = ('<div class="ig-bas eh-cam yz-bas"><h1>İngilizce Yazılıda Neler Çıkar?</h1>'
              '<p>5, 6, 7 ve 8. sınıf İngilizce ortak yazılılarının konu-soru dağılımı: hangi senaryoda hangi kazanımdan kaç soru var, '
              'kazanımlar ne anlama geliyor, nasıl çalışmalısın. Sınıfını seç.</p></div>'
-             f'<div class="cl-izgara ig-iki">{"".join(kartlar)}</div>')
+             f'<div class="cl-izgara ig-iki">{"".join(kartlar)}</div>' + YAZILI_TARIH_BOLUM)
     yaz(YAZILI_YOL, sayfa(YAZILI_YOL, "İngilizce Yazılıda Neler Çıkar? 5–8. Sınıf Konu-Soru Dağılımı — Eray Hocam",
                           "5, 6, 7 ve 8. sınıf İngilizce ortak yazılı konu-soru dağılımı: senaryolar, kazanımların Türkçe açıklamaları, örnek sorular ve çalışma bağlantıları.",
                           [("Ana sayfa", "/"), ("Yazılıda neler çıkar?", YAZILI_YOL)], govde, govde_sinif="yz-sayfa"))

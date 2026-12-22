@@ -112,6 +112,7 @@
             display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center;
             background: linear-gradient(120deg, rgba(211,154,85,.34) 0%, rgba(255,255,255,.78) 70%), var(--eh-cam);
             border: 1px solid rgba(178,120,52,.35); box-shadow: var(--eh-golge); }
+  .duyuru[hidden] { display: none; }
   .duyuru::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--eh-bronz-koyu); }
   .duyuru .d-ikon { grid-row: span 2; width: 60px; height: 60px; border-radius: 18px; background: #fff; display: grid; place-items: center;
                     font-size: 30px; box-shadow: 0 4px 12px rgba(211,154,85,.35); }
@@ -133,6 +134,31 @@
     .duyuru .d-siniflar { display: grid; grid-template-columns: 1fr 1fr; }
   }
   .eh-girisli .giris .duyuru p { display: block; }   /* girişliyken .giris p gizleniyor; duyuru metni kalsın */
+  /* ---- 📅 ortak yazılı sınav tarihleri duyurusu (22.12.2026); kısayol 12 Ocak'ta, duyuru mazeret sınavları bitince 20 Ocak 2027'de kendiliğinden gizlenir ---- */
+  .duyuru.d-tarih { grid-template-columns: minmax(0, 1fr) 168px; gap: 10px 20px; width: 100%; box-sizing: border-box; scroll-margin-top: 90px; }
+  .d-tarih .d-ust, .d-tarih .d-liste { grid-column: 1; }
+  .d-tarih .d-poster { grid-column: 2; grid-row: 1 / span 3; text-align: center; text-decoration: none; font-weight: 800; font-size: 13.5px; color: var(--eh-lacivert); }
+  .d-tarih .d-poster img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: var(--eh-golge); margin-bottom: 7px; }
+  .d-tarih .d-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+  .d-tarih .d-liste li { display: grid; grid-template-columns: 138px minmax(0, 1fr); gap: 12px; align-items: center; padding: 6px 12px; border-radius: 12px; background: rgba(255,255,255,.85);
+                         font-size: 15px; line-height: 1.3; font-weight: 800; color: var(--eh-lacivert); }
+  .d-tarih .d-liste time { color: #8a5a1f; white-space: nowrap; }
+  .d-tarih .d-liste time small { font-size: 12.5px; font-weight: 700; }
+  .d-tarih .d-liste li small { font-size: 12.5px; font-weight: 700; color: #a8431a; }
+  .d-tarih .d-liste time small { color: inherit; }
+  .d-tarih .d-bilgi { grid-column: 1; list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 4px; font-size: 14.5px; line-height: 1.45; color: var(--eh-yazi); }
+  /* dar ekranda duyuru giriş kartlarının altında kalıyor: başlığın altında tek satır kısayol */
+  .d-kisayol { display: none; }
+  @media (max-width: 1099px) { .d-kisayol:not([hidden]) { display: table; margin: 14px auto 16px; padding: 9px 15px; border-radius: 999px; font-size: 13.5px; font-weight: 800; line-height: 1.3; text-decoration: none;
+                               color: #fff; background: #b44a1a; } .eh-girisli .d-kisayol { display: none !important; } }
+  @media (max-width: 580px) {
+    .duyuru.d-tarih { grid-template-columns: minmax(0, 1fr); }
+    .d-tarih .d-poster { grid-column: 1; grid-row: auto; padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.85); border: 1px solid rgba(28,53,99,.14); font-size: 15px; }
+    .d-tarih .d-poster img { display: none; }
+    .d-tarih .d-liste li { grid-template-columns: 122px minmax(0, 1fr); gap: 8px; padding: 6px 10px; font-size: 14.5px; }
+    .d-tarih .d-liste span small { display: block; }
+  }
+  @media (max-width: 360px) { .d-tarih .d-liste li { grid-template-columns: 74px minmax(0, 1fr); } .d-tarih .d-liste time small { display: block; } }
   /* öne çıkan kart (Sınava Hazırlık, 2. yazılı dönemi): bronz çerçeve */
   .kart.one-cikan { border: 2px solid var(--eh-bronz-koyu); box-shadow: 0 10px 28px rgba(211,154,85,.35); }
   .kart.one-cikan::before { height: 6px; }
@@ -291,6 +317,7 @@
 <main class="sayfa">
   <section class="giris">
     <h1>İngilizce dersine dair her şey, <br><span class="vurgu">tek bir yerde.</span></h1>
+    <a class="d-kisayol" id="d-kisayol" href="#duyuru-tarih">📅 İngilizce yazılısı 11 Ocak · Tüm tarihler ↓</a>
     <!-- 🔢 bölüm simgeleri (08.12.2026, D tasarımı): Google'dan gelen bütün bölümleri ilk ekranda görsün; girişliyken gizli. Bölüm eklenince burayı ve aşağıdaki kartları birlikte güncelle -->
     <nav class="simgeler" aria-label="Bölümler">
       <a class="simge mercan" href="/ingilizce/"><span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span>Konular</a>
@@ -342,11 +369,27 @@
     <div class="k-misafir" id="k-misafir"><span id="k-misafir-yazi">👋 Misafir olarak geziyorsun.</span><button type="button" class="ad-degis" id="k-misafir-ad">✏️ Adım</button><button type="button" data-rol="ogrenci"><img src="/ortak/simge/giris-ogrenci.webp?v=2" alt="" width="26" height="26">Öğrenci girişi yap</button></div>
     <!-- 📅 Günün kelimesi (/ortak/gunun-kelimesi.js; veri /sozluk/gunluk-<sınıf>.json). 19.12.2026 kullanıcı: en üstte, öğrenciler aşağı inmez -->
     <aside class="gk eh-cam" id="gunun-kelimesi" aria-label="Günün kelimesi" hidden></aside>
+    <!-- 📅 ortak yazılı sınav tarihleri (22.12.2026, MEB OYSS); poster: Erayhocam/instagram/araclar/sinav_tarih.py -->
+    <aside class="duyuru d-tarih" id="duyuru-tarih" aria-label="Duyuru: 1. Dönem 2. Yazılı sınav tarihleri">
+      <div class="d-ust"><span class="d-yeni">DUYURU</span><h2>📅 1. Dönem 2. Yazılı sınav tarihleri</h2></div>
+      <ul class="d-liste">
+        <li><time datetime="2027-01-04">4 Ocak <small>Pazartesi</small></time><span>Matematik</span></li>
+        <li><time datetime="2027-01-05">5 Ocak <small>Salı</small></time><span>Türkçe <small>(yalnız 7. sınıflar, ülke geneli ortak sınav)</small></span></li>
+        <li><time datetime="2027-01-06">6 Ocak <small>Çarşamba</small></time><span>Din Kültürü ve Ahlak Bilgisi</span></li>
+        <li><time datetime="2027-01-07">7 Ocak <small>Perşembe</small></time><span>Fen Bilimleri</span></li>
+        <li><time datetime="2027-01-08">8 Ocak <small>Cuma</small></time><span>Türkçe <small>(7. sınıflar hariç)</small></span></li>
+        <li><time datetime="2027-01-11">11 Ocak <small>Pazartesi</small></time><span>İngilizce</span></li>
+        <li><time datetime="2027-01-12">12 Ocak <small>Salı</small></time><span>Sosyal Bilgiler</span></li>
+      </ul>
+      <ul class="d-bilgi"><li><b>Saat:</b> 2. ders; günde iki sınav varsa 2. ve 4. ders. Gerekirse okul farklı bir ders saati belirleyebilir.</li><li><b>Süre:</b> her sınav 40 dakika.</li><li><b>Mazeret sınavları:</b> 11-19 Ocak 2027; gününü okul müdürlüğü planlar.</li></ul>
+      <a class="d-poster" href="/ortak/duyuru/sinav-tarihleri-1-2.jpg?v=1" target="_blank" rel="noopener"><img src="/ortak/duyuru/sinav-tarihleri-1-2-k.webp?v=1" alt="" width="480" height="600">Posteri aç, kaydet</a>
+    </aside>
+    <script>document.getElementById('d-kisayol').hidden = new Date() >= new Date(2027, 0, 12); document.getElementById('duyuru-tarih').hidden = new Date() >= new Date(2027, 0, 20);</script>
     <!-- 📢 öne çıkan duyuru (06.12.2026): 2. yazılı senaryo sınavları; girişli öğrencide/velide kendi sınıfı vurgulanır (aşağıdaki betik) -->
     <aside class="duyuru" id="duyuru-y2" aria-label="Yeni: 1. Dönem 2. Yazılı hazırlık soruları">
       <span class="d-ikon" aria-hidden="true">📝</span>
       <div class="d-ust"><span class="d-yeni">YENİ</span><h2>1. Dönem 2. Yazılı hazırlık soruları yayında</h2></div>
-      <p>5–8. sınıf İngilizce: MEB senaryolarının her biri için ayrı sınav, görselli sorular ve cevap anahtarı. Sınav tarihi açıklanmadı; şimdiden hepsine çalış, okulunun senaryosu belli olunca yalnız onu çöz.<br><a class="d-video" href="/videolar/yazili-hazirlik/">🎬 Yeni: videolu çözümler. Önce çöz, sonra izle →</a></p>
+      <p>5–8. sınıf İngilizce: MEB senaryolarının her biri için ayrı sınav, görselli sorular ve cevap anahtarı. İngilizce yazılısı <b>11 Ocak Pazartesi</b>; şimdiden hepsine çalış, okulunun senaryosu belli olunca yalnız onu çöz.<br><a class="d-video" href="/videolar/yazili-hazirlik/">🎬 Yeni: videolu çözümler. Önce çöz, sonra izle →</a></p>
       <nav class="d-siniflar" aria-label="Sınıfını seç">
         <a href="/sinav/#/5/ingilizce" data-sinif="5">5. Sınıf<small>5 senaryo</small></a>
         <a href="/sinav/#/6/ingilizce" data-sinif="6">6. Sınıf<small>5 senaryo</small></a>
