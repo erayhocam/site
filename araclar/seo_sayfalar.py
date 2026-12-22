@@ -1906,6 +1906,17 @@ def yazili_yol(s, d, y):
     return f"{YAZILI_YOL}{s}-sinif-{d}-donem-{y}-yazili/"
 
 
+def senaryo_karti(s, d, y, n):
+    """🖼 Senaryonun tek görsellik kartı (22.12.2026; Erayhocam/instagram/araclar/senaryo_kart.py çıktısı). Dosya yoksa boş."""
+    g = f"/ortak/senaryo/{s}-{d}-{y}/{n}.jpg"
+    if not os.path.isfile(os.path.join(KOK, g.lstrip("/"))):
+        return ""
+    return (f'<figure class="yz-gorsel" style="margin:12px auto 16px;max-width:430px;text-align:center"><a href="{g}?v=1" target="_blank" rel="noopener">'
+            f'<img src="{g}?v=1" style="display:block;width:100%;height:auto;border-radius:18px;box-shadow:var(--eh-golge)" width="1080" height="1350" loading="lazy" decoding="async" '
+            f'alt="{s}. sınıf İngilizce {d}. dönem {y}. yazılı Senaryo {n}: çıkacak kazanımlar ve soru sayıları"></a>'
+            '<figcaption style="margin-top:8px;font-size:13.5px;color:var(--eh-soluk)">🖼 Senaryonun özeti tek görselde. Büyütmek ya da kaydetmek için görsele dokun.</figcaption></figure>')
+
+
 def yazili_govde(s, d, y, sinavlar, temalar, yollar, KTR):
     T = {t["no"]: t for t in temalar if t["sinif"] == s}
     kitap = set(kitap_temalari())
@@ -1995,6 +2006,7 @@ def yazili_govde(s, d, y, sinavlar, temalar, yollar, KTR):
                 + '</section>')
         p.append(f'<section class="ig-bolum yz-senaryo" id="senaryo-{n}"><h2>✏️ Senaryo {n}</h2>'
                  f'<p><b>{sum(z["adet"] for z in x["kazanimlar"])} soru</b> · {len(x["kazanimlar"])} kazanım · Temalar: {e(temalar_)}</p>'
+                 + senaryo_karti(s, d, y, n)
                  + "".join(kartlar)
                  + f'<div class="cl-dugmeler">{dugme("/sinav/" + x["kod"] + "/", f"✏️ Senaryo {n} hazırlık sınavını çöz", "")}'
                  + dugme("#", "↑ Başa dön", "ikincil kucuk") + '</div></section>')
