@@ -156,3 +156,13 @@ a.tc-dugme { box-sizing: border-box; }
 .tc-konu .tc-yazi { flex: 1; min-width: 0; } .tc-konu .tc-yazi h3 { margin: 0; font-size: 1.05rem; line-height: 1.25; color: var(--eh-lacivert); }
 .tc-konu .tc-bak { white-space: nowrap; }
 .tc-konu-git { padding: 7px 16px; font-size: .95em; border-radius: 10px; }
+/* Tema kartında konu anlatımları: açılan konu listesi (22.12.2026) */
+.tc-konulu { flex-wrap: wrap; }
+.tc-konular { flex: 0 0 100%; }
+.tc-konular summary { cursor: pointer; width: fit-content; font-weight: 700; font-size: .95em; color: var(--r); padding: 6px 2px; }
+.tc-konular summary:focus-visible { outline: 3px solid var(--eh-petrol); outline-offset: 2px; border-radius: 6px; }
+.tc-konular ol { list-style: none; margin: 6px 0 2px; padding: 2px 12px; border-radius: 14px; background: var(--b1); border: 1px solid var(--k); }
+.tc-konular li { padding: 8px 0; gap: 10px; }
+.tc-konular h5 { margin: 0; font-size: 1em; line-height: 1.25; color: var(--eh-lacivert); }
+.tc-konular .tc-bak { white-space: nowrap; }
+.tc-sinif:has(.tc-konular[open]) .tc-tema { align-self: start; }
