@@ -1432,7 +1432,14 @@
       '<div class="cl-dugmeler" style="margin-top:12px">' + (r.bekleyen ? (veliGor() ? '<span class="cl-not" style="margin:0">Bugün tekrar sırası gelen ' + r.bekleyen + ' kelime var.</span>' : '<a class="cl-dugme petrol" href="#/tekrar">🔔 Bugünün tekrarı (' + r.bekleyen + ' kelime)</a>')
         : '<span class="cl-not" style="margin:0">Bugün sırası gelen kelime yok.' + (r.yakin ? ' Sıradaki tekrar: ' + gunYaz(r.yakin) + '.' : '') + '</span>') + '</div>';
   }
-  function tekrarGoster() {
+  // 📌 ana sayfadaki Bugün kartı için: bugün bu cihazda kaç kelime tekrar edildi (index.html bgOku ile aynı biçim)
+  function bugunIz(n) {
+    if (!oturum || oturum.tur !== 'ogrenci' || oturum.gozlem) return;
+    var kim = (oturum.ad || '') + '|' + (oturum.sinif || ''), b = oku('eh-bugun', null);
+    if (!b || b.gun !== gunStr(0) || b.kim !== kim) b = { gun: gunStr(0), kim: kim };
+    b.tekrar = (b.tekrar || 0) + n; yaz('eh-bugun', b);
+  }
+  function tekrarGoster(kisa) {   // kisa: ana sayfadaki Bugün kartından, 10 kelime
     tkStil();
     var ust = yol([['Sınıflar', '#/s'], ['Kelime tekrarı']]) + '<div class="cl-baslik"><h1>🧠 Kelime tekrarı</h1><p>Yanlış yaptığın kelimeler, unutmadan hemen önce yeniden sorulur. Bildikçe daha seyrek gelir ve sorular zorlaşır: önce tanırsın, sonra dinleyip anlarsın, en sonunda kendin yazarsın.</p></div>';
     return tekrarListesi().then(function (r) {
@@ -1447,7 +1454,7 @@
       return Promise.all(temalarL.map(function (k) { return getir(k + '/kelime.json').catch(function () { return []; }); })).then(function (V) {
         var havuz = {}, hepsi = [];
         temalarL.forEach(function (k, i) { havuz[k] = []; (V[i] || []).forEach(function (c) { c.words.forEach(function (w) { havuz[k].push(w); hepsi.push(w); }); }); });
-        var sorular = karistir(r.sira).slice(0, 20).map(function (x) {   // anlamı boşsa temadan bul
+        var sorular = (kisa ? karistir(r.sira.slice(0, 10)) : karistir(r.sira).slice(0, 20)).map(function (x) {   // anlamı boşsa temadan bul
           if (!x.anlam) { var w = (havuz[x.tema] || []).filter(function (y) { return y[0] === x.kelime; })[0]; x.anlam = w ? w[1] : ''; }
           return x;
         }).filter(function (x) { return x.anlam; });
@@ -1530,14 +1537,15 @@
           tekrarSonuc(sonuclar).then(function (s) {
             if (s === null) { oturumKapat(true); location.hash = '#/'; return; }
             var kalan = r.bekleyen - sorular.length;
+            bugunIz(sonuclar.length);
             document.getElementById('tk-d').innerHTML = (s.ilerledi ? '⬆️ <b>' + s.ilerledi + '</b> kelime bir sonraki kutuya geçti, daha seyrek sorulacak.<br>' : '') +
               (s.ogrenildi ? '🎓 <b>' + s.ogrenildi + '</b> kelimeyi artık öğrendin!<br>' : '') +
               (s.yakin ? '≈ <b>' + s.yakin + '</b> kelimeyi neredeyse doğru yazdın; kutusunda kaldı, yarın yeniden sorulacak.<br>' : '') +
               (s.geri ? '🔁 <b>' + s.geri + '</b> kelime yarın yeniden sorulacak.' : '') ;
             $app.querySelector('.cl-oyun').insertAdjacentHTML('beforeend', '<div class="cl-dugmeler" style="justify-content:center">' +
               (kalan > 0 ? '<button class="cl-dugme petrol" id="tk-devam">Devam et (' + kalan + ' kelime daha)</button>' : '') +
-              '<a class="cl-dugme ikincil" href="#/ilerleme">📈 İlerlemem</a><a class="cl-dugme ikincil" href="#/s">Alıştırmalara dön</a></div>' + DB_YER);
-            var dv = document.getElementById('tk-devam'); if (dv) dv.onclick = function () { tekrarGoster(); };
+              (kisa ? '<a class="cl-dugme" href="/">📌 Bugün listesine dön</a>' : '<a class="cl-dugme ikincil" href="#/ilerleme">📈 İlerlemem</a>') + '<a class="cl-dugme ikincil" href="#/s">Alıştırmalara dön</a></div>' + DB_YER);
+            var dv = document.getElementById('tk-devam'); if (dv) dv.onclick = function () { tekrarGoster(kisa); };
             if (kalan <= 0) dbPanel();
           }).catch(function () { document.getElementById('tk-d').textContent = 'Kaydedilemedi (bağlantı). Biraz sonra yeniden dene.'; });
         }
@@ -2351,7 +2359,7 @@
     else if (!h.length || h[0] === 's' && !h[1]) is = siniflarGoster();
     else if (h[0] === 's') is = temalarGoster(parseInt(h[1], 10));
     else if (h[0] === 'ilerleme') is = ilerlemeGoster(parseInt(h[1], 10) || 0);
-    else if (h[0] === 'tekrar') is = h[1] === 'dilbilgisi' ? dbGoster() : tekrarGoster();
+    else if (h[0] === 'tekrar') is = h[1] === 'dilbilgisi' ? dbGoster() : tekrarGoster(h[1] === 'kisa');
     else if (h[0] === 'karisik') is = karisikGoster(parseInt(h[1], 10) || benimSinif() || 0, h[2]);
     else if (h[0] === 't' && h[2] === 'ks' && h[3]) is = kagitGoster(h[1], h[3]);
     else if (h[0] === 't' && h[2] === 'bb') is = bbGoster(h[1], h[3]);

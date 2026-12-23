@@ -257,6 +257,26 @@
     .giris-form .alanlar { grid-template-columns: 1fr; }
   }
 
+  /* 📌 Bugün kartı (23.12.2026): girişli öğrencinin o günkü en çok üç işi */
+  .bg-kart { margin: 14px 0 4px; padding: 18px 20px 10px; border-left: 5px solid var(--eh-bronz); }
+  .bg-ust { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+  .bg-ust h2 { margin: 0; font-size: 21px; color: var(--eh-lacivert); }
+  .bg-sayi { font-size: 14px; font-weight: 750; color: var(--eh-soluk); }
+  .bg-kart ul { list-style: none; margin: 0; padding: 0; }
+  .bg-kart li + li { border-top: 1px solid var(--eh-cizgi); }
+  .bg-is { display: flex; align-items: center; gap: 13px; padding: 12px 2px; text-decoration: none; color: inherit; }
+  .bg-is .bg-im { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #9db0c4; display: grid; place-items: center; font-size: 16px; font-weight: 800; line-height: 1; color: #fff; }
+  .bg-is.tamam .bg-im { background: #2f7d57; border-color: #2f7d57; }
+  .bg-is .bg-yazi { flex: 1; min-width: 0; }
+  .bg-is b { display: block; font-size: 16.5px; color: var(--eh-lacivert); line-height: 1.3; }
+  .bg-is small { display: block; font-size: 14px; color: var(--eh-soluk); line-height: 1.4; margin-top: 2px; }
+  .bg-is .bg-git { flex: none; font-size: 14px; font-weight: 750; color: var(--eh-petrol-koyu); white-space: nowrap; }
+  .bg-gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bg-kart[aria-busy] { min-height: 244px; }   /* veri gelince sayfa kaymasın */
+  @media (max-width: 580px) { .bg-kart { padding: 16px 16px 8px; } .bg-kart[aria-busy] { min-height: 301px; } }
+  .bg-is:hover b { text-decoration: underline; }
+  .bg-is:focus-visible { outline: 3px solid rgba(61, 138, 166, .55); outline-offset: 2px; border-radius: 10px; }
+
   /* 13.12.2026 yan menü (Öneri 1): bilgisayarda bölüm simgeleri yan menüde; giriş kutusu sağ sütunda (yalnız giriş yapılmamış, misafir değilken).
      .eh-yanli beklenmez: ana sayfa menu.js'i hep yükler, düzen ilk boyamada kurulsun (kayma olmasın) */
   @media screen and (min-width: 1100px) {
@@ -316,6 +336,7 @@
 </div>
 
 <main class="sayfa">
+  <div id="bugun-yer"></div>   <!-- 📌 Bugün kartı: girişli öğrencide sayfanın en üstünde -->
   <section class="giris">
     <h1>İngilizce dersine dair her şey, <br><span class="vurgu">tek bir yerde.</span></h1>
     <a class="d-kisayol" id="d-kisayol" href="#duyuru-tarih">📅 İngilizce yazılısı 11 Ocak · Tüm tarihler ↓</a>
@@ -557,6 +578,7 @@
       Array.prototype.forEach.call(document.querySelectorAll('#duyuru-y2 [data-sinif]'), function (a) {   // 📢 duyuruda kendi sınıfı vurgulu
         a.classList.toggle('secili', !!o && String(O.sinifNo()) === a.getAttribute('data-sinif'));
       });
+      $('bugun-yer').innerHTML = '';
       if (!o) { el.innerHTML = ''; return; }
       var n = O.sinifNo(), veli = O.gorunumu() === 'veli', ad = esc(o.ad || ''), ilgi = esc(O.ilgi(o.ad || 'Öğrenci'));
       var sinifYazi = n ? n + '. sınıf' : '', konuAdres = n ? '/ingilizce/' + n + '-sinif/' : '/ingilizce/', kelimeAdres = n ? '/kelimeler/' + n + '-sinif/' : '/kelimeler/', calismaAdres = n ? '/calisma/#/s/' + n : '/calisma/';
@@ -593,12 +615,63 @@
       if (dis) L = (veli ? [takip] : []).concat(L.filter(function (k) { return k !== odev && k !== sonuc && k !== takip; }));   // 🌍 dışarıdan öğrenci: ödev ve okul sınavı yok
       el.innerHTML = '<h2 class="grup-baslik">' + baslik + '</h2><div class="kartlar">' + L.map(kart).join('') + '</div>'
         + (veli ? '<p class="vr-not" style="margin:14px 4px 0;font-weight:700"><a href="/rehber/veli/">📖 Veli rehberi: çocuğunuza evde nasıl destek olursunuz? →</a></p>' : '');
-      if (lgsVar) lgsDurum(o, veli);
-      calismaDurum(o, veli);
+      var lgsSoz = lgsVar ? O.rpc('lgs_durum', { p_token: o.token }) : Promise.resolve(null), gunSoz = O.rpc('ogrenci_gunler', { p_token: o.token });
+      if (lgsVar) lgsDurum(lgsSoz, veli);
+      calismaDurum(gunSoz, veli);
+      $('bugun-yer').innerHTML = (veli ? '' : '<section class="bg-kart eh-cam" id="bugun" aria-label="Bugün yapacakların" aria-busy="true"><div class="bg-ust"><h2>📌 Bugün</h2></div></section>');
+      if (!veli) bugunCiz(o, n, dis, calismaAdres, lgsSoz, gunSoz);
+    }
+    // ---------- 📌 Bugün kartı: sırası gelen kelimeler · yazılıya hazırlık · LGS seti (yalnız öğrenci görünümü) ----------
+    var YAZILI = { gun: '2027-01-11', ad: '11 Ocak', kod: 'y2s', adet: 5 };   // yeni yazılıda bu satırı güncelle; günü geçince iş kendiliğinden kalkar
+    var bgSira = 0;
+    function bgGun() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+    // bu cihazdaki günlük iz {gun, kim, tekrar: bugün yapılan kelime, sinav: bugün önerilen sınav}; calisma.js de yazar (bugunIz)
+    function bgOku(o) { try { var b = JSON.parse(localStorage.getItem('eh-bugun') || 'null'); if (b && b.gun === bgGun() && b.kim === (o.ad || '') + '|' + (o.sinif || '')) return b; } catch (e) {} return { gun: bgGun(), kim: (o.ad || '') + '|' + (o.sinif || '') }; }
+    function bgSinav(o, n, dis) {
+      var kalan = Math.round((new Date(YAZILI.gun + 'T12:00:00') - new Date(bgGun() + 'T12:00:00')) / 864e5);
+      if (!n || kalan < 0) return null;
+      var durum = function (kod) { try { return JSON.parse(localStorage.getItem('hz-cevap-' + kod) || 'null') || {}; } catch (e) { return {}; } };
+      var iz = bgOku(o), kod = '', i, k;
+      if (iz.sinav && iz.sinav.indexOf(n + '-') === 0) kod = iz.sinav;   // gün içinde öneri değişmez: biten sınav ✓ olarak kalır
+      for (i = 1; !kod && i <= YAZILI.adet; i++) { k = n + '-' + YAZILI.kod + i; if (!durum(k).sonuc) kod = k; }
+      if (!kod) return { tamam: true, ad: 'Hazırlık sınavlarının hepsi bitti', not: 'Yanlış yaptıklarına yeniden bakabilirsin.', yazi: 'Bak', adres: '/sinav/' };
+      iz.sinav = kod; try { localStorage.setItem('eh-bugun', JSON.stringify(iz)); } catch (e) {}
+      var d = durum(kod), v = d.v || {}, basladi = Object.keys(v).some(function (a) { return v[a]; }), sen = kod.split(YAZILI.kod)[1];
+      var ne = dis ? '' : kalan === 0 ? 'Yazılı bugün. Başarılar!' : kalan === 1 ? 'Yazılı yarın.' : 'Yazılıya ' + kalan + ' gün var (' + YAZILI.ad + ').';
+      return { tamam: !!d.sonuc, ad: 'Hazırlık sınavı: Senaryo&nbsp;' + sen, yazi: d.sonuc ? 'Bak' : basladi ? 'Devam et' : 'Çöz', adres: '/sinav/' + kod + '/',
+        not: d.sonuc ? 'Bugünkü sınavını bitirdin.' : ((basladi ? 'Yarım kaldı, devam et. ' : '') + ne) || 'Yazılı formatında sorular.' };
+    }
+    function bgKelime(o, T, G, calismaAdres) {
+      var yapilan = bgOku(o).tekrar || 0, b = T && T.bekleyen || 0;
+      if (yapilan) return { tamam: true, ad: 'Kelime tekrarı', not: 'Bugün ' + yapilan + ' kelime tekrar ettin.' + (b ? ' İstersen biraz daha yapabilirsin.' : ''), yazi: b ? 'Biraz daha' : 'Bak', adres: '/calisma/#/tekrar' + (b ? '/kisa' : '') };
+      if (b) return { ad: b > 10 ? '10 kelimelik kısa tekrar' : b + ' kelimeyi tekrar et', not: 'Daha önce yanlış yaptığın kelimeler. 2–3 dakika sürer.', yazi: 'Başla', adres: '/calisma/#/tekrar/kisa' };
+      var n = 0; (G && G.gunler || []).forEach(function (g) { if (g.gun === G.bugun) n = g.n; });
+      return n ? { tamam: true, ad: 'Kelime alıştırması', not: 'Bugün ' + n + ' etkinlik yaptın.', yazi: 'Bak', adres: '/calisma/#/ilerleme' }
+        : { ad: 'Bir kelime alıştırması yap', not: 'Temanı seç, kelimelerini çalış.', yazi: 'Başla', adres: calismaAdres };
+    }
+    function bgLgs(d) {
+      if (!d || !d.uygun || !d.katilim || d.katilim.durum !== 'aktif' || !d.bu_hafta) return null;
+      var h = d.bu_hafta;
+      if (h.durum === 'hazir') return { ad: 'LGS: bu haftanın soruları', not: d.soru_sayisi + ' soru seni bekliyor. Bu hafta istediğin gün çözebilirsin.', yazi: 'Çöz', adres: '/lgs/' };
+      if (h.durum === 'basladi') return { ad: 'LGS: sınavın devam ediyor', not: 'Süren dolmadan bitir.', yazi: 'Devam et', adres: '/lgs/' };
+      return { tamam: true, ad: 'LGS: bu haftanın soruları', not: 'Bu hafta ' + h.dogru + ' / ' + d.soru_sayisi + ' doğru yaptın.', yazi: 'Bak', adres: '/lgs/' };
+    }
+    function bugunCiz(o, n, dis, calismaAdres, lgsSoz, gunSoz) {
+      var sira = ++bgSira, bos = function () { return null; };
+      Promise.all([O.rpc('tekrar_listesi', { p_token: o.token }).catch(bos), gunSoz.catch(bos), lgsSoz.catch(bos)]).then(function (r) {
+        var el = $('bugun'); if (!el || sira !== bgSira) return;
+        if (!r[0] && !r[1]) { el.remove(); return; }   // bağlantı yok: yanlış bilgi gösterme
+        var L = [bgKelime(o, r[0], r[1], calismaAdres), bgSinav(o, n, dis), bgLgs(r[2])].filter(Boolean), biten = L.filter(function (x) { return x.tamam; }).length;
+        el.innerHTML = '<div class="bg-ust"><h2>' + (biten === L.length ? '🎉 Bugünlük hepsi tamam!' : '📌 Bugün') + '</h2><span class="bg-sayi">' + biten + ' / ' + L.length + ' tamam</span></div><ul>' +
+          L.map(function (x) {
+            return '<li><a class="bg-is' + (x.tamam ? ' tamam' : '') + '" href="' + x.adres + '"><span class="bg-im" aria-hidden="true">' + (x.tamam ? '✓' : '') + '</span><span class="bg-yazi"><b>' + x.ad + (x.tamam ? '<span class="bg-gizli"> (tamamlandı)</span>' : '') + '</b><small>' + x.not + '</small></span><span class="bg-git">' + x.yazi + ' <span aria-hidden="true">→</span></span></a></li>';
+          }).join('') + '</ul>';
+        el.removeAttribute('aria-busy');
+      });
     }
     // Çalışma kartında: bu hafta kaç gün çalıştı, en son ne zaman (Çalışmalar'daki "İlerlemem" ile aynı veri: ogrenci_gunler)
-    function calismaDurum(o, veli) {
-      O.rpc('ogrenci_gunler', { p_token: o.token }).then(function (G) {
+    function calismaDurum(gunSoz, veli) {
+      gunSoz.then(function (G) {
         var el = $('calisma-durum'); if (!el || !G || !G.gunler) return;
         var bugun = new Date(G.bugun + 'T12:00:00Z'), haftaGun = (bugun.getUTCDay() + 6) % 7;   // pazartesi = 0
         var pzt = new Date(bugun.getTime() - haftaGun * 864e5).toISOString().slice(0, 10), gun = 0, adet = 0, son = '';
@@ -613,8 +686,8 @@
       }).catch(function () {});
     }
     // LGS kartında bu haftanın durumu (ayrıca oturum hâlâ geçerli mi: geçersizse çıkış yapılır, seçenekler döner)
-    function lgsDurum(o, veli) {
-      O.rpc('lgs_durum', { p_token: o.token }).then(function (d) {
+    function lgsDurum(lgsSoz, veli) {
+      lgsSoz.then(function (d) {
         var el = $('lgs-durum'); if (!el) return;
         if (d === null) { O.cikis(false); return; }
         var t = '';
@@ -628,6 +701,7 @@
       }).catch(function () {});
     }
     document.addEventListener('eh-oturum', ciz);
+    window.addEventListener('pageshow', function (e) { if (e.persisted) ciz(); });   // Geri tuşuyla dönünce Bugün kartı güncel olsun
     ciz();
   })();
 </script>
