@@ -29,7 +29,9 @@ begin
                  from public.calisma_kayit k where k.zaman >= v_bas and k.zaman < v_bit group by 1),
          l as (select ltrim(g.ogrenci_no, '0') as no, count(*) filter (where g.basladi >= v_bas) as basladi,
                       count(*) filter (where g.bitti >= v_bas and g.bitti < v_bit) as bitti,
-                      max(g.dogru) filter (where g.bitti >= v_bas and g.bitti < v_bit) as dogru,
+                      -- birden çok set bittiyse sonuncusu; doğru ve soru sayısı AYNI setten
+                      (array_agg(g.dogru order by g.bitti desc) filter (where g.bitti >= v_bas and g.bitti < v_bit))[1] as dogru,
+                      (array_agg(g.dogru + g.yanlis + g.bos order by g.bitti desc) filter (where g.bitti >= v_bas and g.bitti < v_bit))[1] as soru,
                       max(greatest(g.basladi, g.bitti)) as son,
                       -- süresi dolmamış açık set = şu an sınavda (bitti yok, basladi + sure_dk henüz gelmedi)
                       (max(greatest(0, extract(epoch from g.basladi + make_interval(mins => coalesce(a.sure_dk, 30)) - now())))
@@ -57,7 +59,7 @@ begin
                                              from e e2 where e2.no = kim.no and e2.olay <> 'gorunum'
                                             group by e2.yol order by max(e2.zaman) desc limit 12) b) as bolumler,
                  coalesce(c.n, 0) as alistirma, c.dogru as al_dogru, c.toplam as al_toplam, c.sn as al_sn, c.neler as al_neler,
-                 coalesce(l.basladi, 0) as lgs_basladi, coalesce(l.bitti, 0) as lgs_bitti, l.dogru as lgs_dogru,
+                 coalesce(l.basladi, 0) as lgs_basladi, coalesce(l.bitti, 0) as lgs_bitti, l.dogru as lgs_dogru, l.soru as lgs_soru,
                  coalesce(l.kalan_sn, 0) as lgs_kalan_sn,
                  coalesce(v.n, 0) as video, coalesce(v.sn, 0) as video_sn
             from kim left join s on s.no = kim.no left join c on c.no = kim.no left join l on l.no = kim.no left join v on v.no = kim.no

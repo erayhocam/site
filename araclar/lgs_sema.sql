@@ -1,5 +1,5 @@
 -- =====================================================================
--- 🧭 LGS Yolculuğu — haftalık 20 soruluk kişiye özel beceri temelli set (erayhocam.com/lgs/)
+-- 🧭 LGS Yolculuğu — haftalık kişiye özel (soru sayısı sınıf başına ayarlanır: lgs_ayar.soru_sayisi) beceri temelli set (erayhocam.com/lgs/)
 -- Veli veritabanında çalışır; yeniden çalıştırılabilir. Yalnız "lgs_" tablolarına yazar.
 --   docker exec -i <veli-db> psql -U postgres -d veli -v ON_ERROR_STOP=1 < lgs_sema.sql
 -- DİKKAT: calisma_sema.sql yeniden çalıştırılırsa bütün anon yetkileri sıfırlanır; ardından bu dosya da çalıştırılmalı.
@@ -82,8 +82,17 @@ create table if not exists public.lgs_set (
   yanlis         int,
   bos            int,
   yeniden_bitti  timestamptz,
+  sure_dk        int,                            -- başladığı andaki süre ayarı (ayar sonra değişse de "süre doldu" doğru kalsın)
   unique (ogrenci_no, hafta)
 );
+alter table public.lgs_set add column if not exists sure_dk int;
+-- 23.12.2026: sütundan önceki setlerin hepsi o günkü ayarla (35 dk) çözüldü
+update public.lgs_set s set sure_dk = a.sure_dk from public.lgs_ayar a where a.sinif = s.sinif and s.basladi is not null and s.sure_dk is null;
+-- Bir setin GERÇEK soru sayısı. Ayar haftadan haftaya değişebilir: "x / y doğru" yazarken y hep buradan (ya da doğru+yanlış+boş) gelir, ayardan değil.
+create or replace function public._lgs_set_soru(p_set bigint) returns int
+language sql stable security definer set search_path = public as $$
+  select count(*)::int from public.lgs_cevap where set_id = p_set;
+$$;
 
 create table if not exists public.lgs_cevap (
   set_id        bigint not null references public.lgs_set (id) on delete cascade,
@@ -292,8 +301,9 @@ begin
                        where d.kazanim = any (v_acik) and d.son1 and d.son2
                        order by (d.son_hafta > v_hafta - 7 * a.yoklama_hafta), d.son_hafta, md5(d.kazanim || v_tohum));
 
-    v_y := case when coalesce(array_length(v_yeni, 1), 0) > 0 then a.yeni else 0 end;
-    v_z := a.zayif; v_g := a.gormedi; v_t := greatest(0, a.soru_sayisi - v_z - v_g - v_y);
+    -- zayif/gormedi/yeni payları 20 soruluk sete göredir; soru sayısı değişince aynı oranda küçülür/büyür
+    v_y := case when coalesce(array_length(v_yeni, 1), 0) > 0 then greatest(1, round(a.yeni * a.soru_sayisi / 20.0))::int else 0 end;
+    v_z := round(a.zayif * a.soru_sayisi / 20.0)::int; v_g := round(a.gormedi * a.soru_sayisi / 20.0)::int; v_t := greatest(0, a.soru_sayisi - v_z - v_g - v_y);
     v_kalan := a.soru_sayisi;
     v_alinan := public._lgs_doldur(v_set, p_no, v_hafta, v_zayif, least(v_z, v_kalan), 'zayif', v_tohum);
     v_kalan := v_kalan - v_alinan; v_g := v_g + (v_z - v_alinan);          -- zayıfta eksik kalan görmediklerine geçer
@@ -364,7 +374,8 @@ begin
   return json_build_object(
     'ad', o.ad, 'sube', o.sube, 'sinif', o.sinif, 'deneme', o.no = '9999', 'uygun', v_uygun,
     'katilim', case when k.ogrenci_no is null then null else json_build_object('durum', k.durum, 'katildi', k.katildi) end,
-    'sure_dk', a.sure_dk, 'soru_sayisi', a.soru_sayisi, 'hafta', coalesce(s.hafta, v_hafta), 'simdi', public._lgs_simdi(o.no),
+    'sure_dk', a.sure_dk, 'soru_sayisi', coalesce(nullif(public._lgs_set_soru(s.id), 0), a.soru_sayisi),   -- bu haftanın seti varsa onun gerçek sayısı
+    'hafta', coalesce(s.hafta, v_hafta), 'simdi', public._lgs_simdi(o.no),
     'temalar', (select coalesce(json_agg(json_build_object('tema', tema, 'ad', ad, 'acik', acik) order by tema), '[]'::json) from public.lgs_tema where sinif = o.sinif),
     'harita', case when o.sinif is null then '[]'::json else public._lgs_harita(o.no, o.sinif) end,
     'seri', public._lgs_seri(o.no),
@@ -415,7 +426,7 @@ begin
   select * into s from public.lgs_set where id = public._lgs_aktif_set(o.no) for update;
   if s.id is null then return json_build_object('hata', 'set_yok'); end if;
   if s.basladi is null then
-    update public.lgs_set set basladi = public._lgs_simdi(o.no) where id = s.id returning * into s;
+    update public.lgs_set set basladi = public._lgs_simdi(o.no), sure_dk = a.sure_dk where id = s.id returning * into s;
   end if;
   perform public._lgs_kapat(s.id);
   select * into s from public.lgs_set where id = s.id;
@@ -559,12 +570,12 @@ begin
                     from public.lgs_set z where z.ogrenci_no = k.ogrenci_no and z.hafta = public._lgs_haftasi(public._lgs_simdi(k.ogrenci_no))) as bu_hafta,
                  -- şüphe işaretleri için set başına iz: hızlı cevaplar (<8 sn), çok hızlı doğrular (<5 sn ya da okuma sorusunda <8 sn),
                  -- sekmeden çıkış, şık değiştirme, "yeniden çöz" (yapti / atladi / null = gerek yok ya da yapmadı)
-                 (select json_agg(json_build_object('hafta', z.hafta, 'dogru', z.dogru, 'bos', z.bos, 'sure_sn', z.sure_sn,
+                 (select json_agg(json_build_object('hafta', z.hafta, 'dogru', z.dogru, 'soru', i.soru, 'bos', z.bos, 'sure_sn', z.sure_sn, 'sure_dk', z.sure_dk,
                          'isaretli', i.isaretli, 'hizli', i.hizli, 'hizli_dogru', i.hizli_dogru, 'cikis', i.cikis, 'disari_sn', i.disari_sn, 'degisim', i.degisim,
                          'yeniden', case when z.yeniden_bitti is null or coalesce(z.yanlis, 0) + coalesce(z.bos, 0) = 0 then null
                                          when i.ikinci > 0 then 'yapti' else 'atladi' end) order by z.hafta desc)
                     from (select * from public.lgs_set z where z.ogrenci_no = k.ogrenci_no and z.bitti is not null order by z.hafta desc limit 6) z,
-                         lateral (select count(*) filter (where c.isaret is not null) as isaretli,
+                         lateral (select count(*) as soru, count(*) filter (where c.isaret is not null) as isaretli,
                                          count(*) filter (where c.isaret is not null and c.sure_sn < 8) as hizli,
                                          count(*) filter (where c.dogru and (c.sure_sn < 5 or (c.sure_sn < 8 and c.kazanim ~ '\.R[0-9]$'))) as hizli_dogru,
                                          coalesce(sum(c.cikis), 0) as cikis, coalesce(sum(c.disari_sn), 0) as disari_sn, coalesce(sum(c.degisim), 0) as degisim,
@@ -624,12 +635,15 @@ begin
   return found;
 end $$;
 
-create or replace function public.lgs_ogretmen_ayar(p_token text, p_sinif int, p_katilima_acik boolean, p_sure_dk int default null) returns boolean
+drop function if exists public.lgs_ogretmen_ayar(text, int, boolean, int);   -- eski imza kalırsa PostgREST çağrıyı ayıramaz
+-- Soru sayısı yalnız bundan sonra hazırlanan setlere uygulanır; hazırlanmış setler değişmez
+create or replace function public.lgs_ogretmen_ayar(p_token text, p_sinif int, p_katilima_acik boolean, p_sure_dk int default null, p_soru_sayisi int default null) returns boolean
 language plpgsql volatile security definer set search_path = public as $$
 begin
   if not public._ogretmen(p_token) then return false; end if;
   update public.lgs_ayar set katilima_acik = coalesce(p_katilima_acik, katilima_acik),
-         sure_dk = case when p_sure_dk between 10 and 90 then p_sure_dk else sure_dk end
+         sure_dk = case when p_sure_dk between 10 and 90 then p_sure_dk else sure_dk end,
+         soru_sayisi = case when p_soru_sayisi between 5 and 40 then p_soru_sayisi else soru_sayisi end
    where sinif = p_sinif;
   return found;
 end $$;
@@ -707,7 +721,7 @@ begin
   v_acik := exists (select 1 from public.lgs_tema where sinif = k.sinif and acik) and coalesce(a.katilima_acik, false);
   return json_build_object(
     'durum', k.durum, 'sinif', k.sinif, 'ogrendi', v_ogrendi, 'toplam', v_toplam, 'seri', public._lgs_seri(v_no),
-    'soru_sayisi', a.soru_sayisi, 'hafta', v_hafta, 'acik', v_acik,
+    'soru_sayisi', coalesce(nullif(public._lgs_set_soru(s.id), 0), a.soru_sayisi), 'hafta', v_hafta, 'acik', v_acik,
     'bu_hafta', case when s.id is null then null else json_build_object(
         'durum', case when s.bitti is not null then 'bitti' when s.basladi is not null then 'basladi' else 'hazir' end,
         'dogru', s.dogru, 'yanlis', s.yanlis, 'bos', s.bos) end,
@@ -721,15 +735,15 @@ grant execute on function public.lgs_veli_ozet(text, text) to anon;
 revoke all on table public.lgs_soru, public.lgs_tema, public.lgs_ayar, public.lgs_katilimci, public.lgs_set, public.lgs_cevap, public.lgs_saat, public.lgs_deneme from public, anon;
 revoke all on function public._lgs_simdi(text), public._lgs_haftasi(timestamptz), public._lgs_ogrenci(text), public._lgs_kazanim(text),
   public._lgs_durum_adi(boolean, boolean), public._lgs_kapat(bigint, boolean), public._lgs_doldur(bigint, text, date, text[], int, text, text),
-  public._lgs_set_hazirla(text, int), public._lgs_seri(text), public._lgs_harita(text, int), public._lgs_aktif_set(text) from public, anon;
+  public._lgs_set_hazirla(text, int), public._lgs_seri(text), public._lgs_harita(text, int), public._lgs_aktif_set(text), public._lgs_set_soru(bigint) from public, anon;
 revoke all on function public.lgs_durum(text), public.lgs_katil(text), public.lgs_birak(text), public.lgs_basla(text),
   public.lgs_isaretle(text, int, text, jsonb), public.lgs_bitir(text, jsonb), public.lgs_sonuc(text, bigint), public.lgs_yeniden(text, bigint, jsonb),
   public.lgs_ogretmen_ozet(text, int), public.lgs_ogretmen_ogrenci(text, text), public.lgs_ogretmen_soru(text, bigint, int), public.lgs_ogretmen_tema(text, int, int, boolean),
-  public.lgs_ogretmen_ayar(text, int, boolean, int), public.lgs_ogretmen_katilimci(text, text, text), public.lgs_deneme_saat(text, int, boolean), public.lgs_deneme_sinif(text, int) from public;
+  public.lgs_ogretmen_ayar(text, int, boolean, int, int), public.lgs_ogretmen_katilimci(text, text, text), public.lgs_deneme_saat(text, int, boolean), public.lgs_deneme_sinif(text, int) from public;
 grant execute on function public.lgs_durum(text), public.lgs_katil(text), public.lgs_birak(text), public.lgs_basla(text),
   public.lgs_isaretle(text, int, text, jsonb), public.lgs_bitir(text, jsonb), public.lgs_sonuc(text, bigint), public.lgs_yeniden(text, bigint, jsonb),
   public.lgs_ogretmen_ozet(text, int), public.lgs_ogretmen_ogrenci(text, text), public.lgs_ogretmen_soru(text, bigint, int), public.lgs_ogretmen_tema(text, int, int, boolean),
-  public.lgs_ogretmen_ayar(text, int, boolean, int), public.lgs_ogretmen_katilimci(text, text, text), public.lgs_deneme_saat(text, int, boolean), public.lgs_deneme_sinif(text, int) to anon;
+  public.lgs_ogretmen_ayar(text, int, boolean, int, int), public.lgs_ogretmen_katilimci(text, text, text), public.lgs_deneme_saat(text, int, boolean), public.lgs_deneme_sinif(text, int) to anon;
 grant all on table public.lgs_soru, public.lgs_tema, public.lgs_ayar, public.lgs_katilimci, public.lgs_set, public.lgs_cevap, public.lgs_saat, public.lgs_deneme to service_role;
 grant usage, select on sequence public.lgs_set_id_seq to service_role;
 

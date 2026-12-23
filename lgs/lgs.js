@@ -1,4 +1,4 @@
-/* erayhocam.com/lgs — LGS Yolculuğu: haftalık 20 soruluk kişiye özel beceri temelli set.
+/* erayhocam.com/lgs — LGS Yolculuğu: haftalık kişiye özel beceri temelli set.
    Bütün kurallar sunucuda (araclar/lgs_sema.sql). Cevap anahtarı ve çözüm set bitmeden tarayıcıya gelmez; süreyi sunucu tutar.
    Oturum: Alıştırmalar ile ortak öğrenci girişi (localStorage eh-cl-oturum). Öğretmen oturumu (sessionStorage eh-og-token)
    ile "deneme öğrencisi" olarak girilir; o zaman saat ileri sarılabilir. */
@@ -72,7 +72,7 @@
 
   function girisGoster(mesaj) {
     menuCiz();
-    ciz('<div class="cl-baslik"><h1>🧭 LGS Yolculuğu</h1><p>Her hafta sana özel 20 beceri temelli soru. Bilmediğin kazanımlar tekrar gelir, öğrendiklerin ara ara yoklanır; hedef LGS\'de İngilizcede 10 doğru.</p></div>' +
+    ciz('<div class="cl-baslik"><h1>🧭 LGS Yolculuğu</h1><p>Her hafta sana özel beceri temelli sorular. Bilmediğin kazanımlar tekrar gelir, öğrendiklerin ara ara yoklanır; hedef LGS\'de İngilizcede 10 doğru.</p></div>' +
       // Öğretmen kutusu yok (05.12.2026): deneme öğrencisi öğretmen sayfasındaki LGS bölümünden açılır.
       '<div class="cl-giris" style="grid-template-columns:1fr;max-width:520px">' +
       '<form class="cl-panel eh-cam" id="f" novalidate><h2>Öğrenci girişi</h2>' +
@@ -136,7 +136,7 @@
   }
 
   function anaCiz(d) {
-    var ust = '<div class="cl-baslik"><h1>🧭 LGS Yolculuğu</h1><p>Merhaba ' + esc(d.ad || '') + '!' + (d.uygun ? ' Her hafta sana özel ' + d.soru_sayisi + ' soru; bilmediğin kazanımlar tekrar gelir, öğrendiklerin ara ara yoklanır.' : '') + '</p></div>' + denemeSeridi();
+    var ust = '<div class="cl-baslik"><h1>🧭 LGS Yolculuğu</h1><p>Merhaba ' + esc(d.ad || '') + '!' + (d.uygun ? ' Her hafta sana özel sorular; bilmediğin kazanımlar tekrar gelir, öğrendiklerin ara ara yoklanır.' : '') + '</p></div>' + denemeSeridi();
     if (!d.uygun) {
       ciz(ust + '<div class="cl-panel eh-cam lg-kart"><h2>Yakında</h2><p>' + ((d.temalar || []).length || d.sinif == null ? 'LGS Yolculuğu henüz başlamadı. Öğretmenin açtığında buradan katılabileceksin.'
         : 'LGS Yolculuğu senin sınıfın için henüz açılmadı.') + '</p></div>');
@@ -190,7 +190,7 @@
     var dag = Object.keys(s.dagilim || {}).sort(function (a, b) { return s.dagilim[b] - s.dagilim[a]; })
       .map(function (n) { return '<span>' + s.dagilim[n] + ' ' + (NEDEN[n] || n) + '</span>'; }).join('');
     if (s.durum === 'hazir')
-      return bas + '<h2>Bu haftanın ' + d.soru_sayisi + ' sorusu hazır</h2>' + (s.ilk ? '<p>İlk haftan: açık temaların bütün kazanımlarından sorular. Sonuçlarına göre gelecek hafta sana özel sorular gelecek.</p>' : '<p>Soruların, geçen haftalardaki sonuçlarına göre seçildi:</p>') +
+      return bas + '<h2>Bu haftanın ' + d.soru_sayisi + ' sorusu hazır</h2>' + (s.ilk ? '<p>İlk haftan: açık temalardan dengeli sorular. Sonuçlarına göre gelecek hafta sana özel sorular gelecek.</p>' : '<p>Soruların, geçen haftalardaki sonuçlarına göre seçildi:</p>') +
         '<div class="lg-dagilim">' + dag + '</div><div class="cl-dugmeler"><button class="cl-dugme" id="basla">Başla (' + d.sure_dk + ' dakika) →</button></div></div>';
     if (s.durum === 'basladi')
       return bas + '<h2>Sınavın devam ediyor</h2><p>Kalan süre: <b>' + dakika(s.kalan_sn) + '</b>. Süre işlemeye devam ediyor.</p><div class="cl-dugmeler"><button class="cl-dugme" id="devam">Devam et →</button></div></div>';

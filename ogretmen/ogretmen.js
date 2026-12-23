@@ -261,7 +261,7 @@
     $app.querySelectorAll('tr.tik[data-i]').forEach(function (tr) { tr.onclick = function () { var x = $app.querySelector('tr.og-ac[data-i="' + tr.dataset.i + '"]'); if (x) x.hidden = !x.hidden; }; });
   }
 
-  // ---------- 🧭 LGS Yolculuğu (haftalık 20 soru; kurallar sunucuda: araclar/lgs_sema.sql, lgs_ogretmen_*) ----------
+  // ---------- 🧭 LGS Yolculuğu (haftalık set; soru sayısı sınıf başına ayarlanır; kurallar sunucuda: araclar/lgs_sema.sql, lgs_ogretmen_*) ----------
   var LGS_SINIFLAR = [5, 6, 7, 8];   // soruları yüklenmiş sınıflar (araclar/lgs_yukle.py)
   var LGS = null, LGS_SINIF = (function () { try { return +sessionStorage.getItem('eh-og-lgs-sinif') || 6; } catch (e) { return 6; } })(), lgsSira = 'zor';
   var lgsKatSira = 'son';
@@ -301,17 +301,19 @@
       return '<button data-lsube="' + esc(s) + '" title="' + esc(s) + ' sınıf listesi: ' + (kat[s] || 0) + ' katılımcı / ' + sayi[s] + ' öğrenci">' + esc(s) + ' <span class="sol">' + (kat[s] || 0) + '/' + sayi[s] + '</span></button>';
     }).join('') + '</div>';
   }
-  // Şüphe işaretleri (yalnız öğretmen görür). s: bir haftanın izi (lgs_ogretmen_ozet 'son'), onceki: önceki haftaların doğru sayıları
-  var LGS_ESIK = { hizliSn: 8, hizliOran: 0.3, sallamaDogru: 6, sicrama: 8, cikis: 5 };
+  // Şüphe işaretleri (yalnız öğretmen görür). s: bir haftanın izi (lgs_ogretmen_ozet 'son'), onceki: önceki haftaların doğru ORANLARI (setlerin soru sayısı farklı olabilir)
+  var LGS_ESIK = { hizliSn: 8, hizliOran: 0.3, sallamaOran: 0.3, sicramaOran: 0.399, cikis: 5 };
+  function lgsToplam(s) { return s.soru || (s.dogru || 0) + (s.yanlis || 0) + (s.bos || 0); }   // setin GERÇEK soru sayısı; ayardan alma
+  function lgsOran(s) { var t = lgsToplam(s); return t ? s.dogru / t : 0; }
   function lgsIsaretler(s, onceki) {
-    var L = [], n = s.isaretli || 0, oran = n ? (s.hizli || 0) / n : 0;
+    var L = [], T = lgsToplam(s), n = s.isaretli || 0, oran = n ? (s.hizli || 0) / n : 0;
     var hizli = n >= 5 && oran >= LGS_ESIK.hizliOran;
-    var salla = hizli && s.dogru <= LGS_ESIK.sallamaDogru;   // sallamada şansla tutan hızlı doğrular ❓ sayılmaz
+    var salla = hizli && lgsOran(s) <= LGS_ESIK.sallamaOran;   // sallamada şansla tutan hızlı doğrular ❓ sayılmaz
     if (salla) L.push(['🎲', 'Sallama: ' + s.hizli + '/' + n + ' cevap ' + LGS_ESIK.hizliSn + ' sn\'den kısa ve doğrular şans düzeyinde']);
     else if (hizli) L.push(['⚡', 'Çok hızlı: ' + s.hizli + '/' + n + ' cevap ' + LGS_ESIK.hizliSn + ' sn\'den kısa']);
     var ort = onceki.length ? onceki.reduce(function (a, b) { return a + b; }, 0) / onceki.length : null;
     if (salla) {} else if ((s.hizli_dogru || 0) >= 2) L.push(['❓', 'Beklenmedik: ' + s.hizli_dogru + ' soru okunamayacak kadar kısa sürede (5 sn altı, okuma sorusunda 8 sn altı) doğru']);
-    else if (ort != null && s.dogru - ort >= LGS_ESIK.sicrama && (s.hizli || 0) >= 3) L.push(['❓', 'Beklenmedik sıçrama: önceki haftalarda ortalama ' + Math.round(ort) + ' doğru, bu hafta ' + s.dogru + ', üstelik ' + s.hizli + ' hızlı cevap']);
+    else if (ort != null && lgsOran(s) - ort >= LGS_ESIK.sicramaOran && (s.hizli || 0) >= 3) L.push(['❓', 'Beklenmedik sıçrama: önceki haftalarda ortalama %' + Math.round(100 * ort) + ' doğru, bu hafta %' + Math.round(100 * lgsOran(s)) + ' (' + s.dogru + '/' + T + '), üstelik ' + s.hizli + ' hızlı cevap']);
     if ((s.cikis || 0) >= LGS_ESIK.cikis) L.push(['👁', 'Sınavda ' + s.cikis + ' kez sekmeden/uygulamadan çıktı, dışarıda ' + lgsSure(s.disari_sn) + (s.degisim ? ' · ' + s.degisim + ' kez şık değiştirdi' : '')]);
     if (s.yeniden === 'atladi') L.push(['🔁', '"Yanlışlarını yeniden çöz"ü açtı ama hiçbir soruya cevap vermeden geçti']);
     return L;
@@ -319,7 +321,7 @@
   function lgsIz(s) {   // öğrenci ayrıntısındaki setten, katılımcı tablosundaki 'son' biçiminde iz
     var Q = (s.sorular || []).filter(function (q) { return q.isaret; }), y = s.yanlis + s.bos;
     var t = function (f) { return Q.filter(f).length; }, top = function (a) { return (s.sorular || []).reduce(function (p, q) { return p + (q[a] || 0); }, 0); };
-    return { dogru: s.dogru, isaretli: Q.length, hizli: t(function (q) { return q.sure_sn < 8; }),
+    return { dogru: s.dogru, soru: (s.sorular || []).length, isaretli: Q.length, hizli: t(function (q) { return q.sure_sn < 8; }),
       hizli_dogru: t(function (q) { return q.dogru && (q.sure_sn < 5 || (q.sure_sn < 8 && /\.R[0-9]$/.test(q.kazanim))); }),
       cikis: top('cikis'), disari_sn: top('disari_sn'), degisim: top('degisim'),
       yeniden: !s.yeniden_bitti || !y ? null : (s.sorular || []).some(function (q) { return q.ikinci; }) ? 'yapti' : 'atladi' };
@@ -346,11 +348,15 @@
       anahtar('lgs-katilim', a.katilima_acik, a.katilima_acik ? '<b>Katılım açık</b>' : '<b>Katılım kapalı</b>') +
       '<label style="display:flex;align-items:center;gap:8px;font-size:14px">Sınav süresi <select id="lgs-sure" class="og-secim">' +
       [15, 20, 25, 30, 35, 40, 45, 50, 60].concat([a.sure_dk]).filter(function (v, i, d) { return v && d.indexOf(v) === i; }).sort(function (x, y) { return x - y; })
-        .map(function (v) { return '<option value="' + v + '"' + (v === a.sure_dk ? ' selected' : '') + '>' + v + ' dakika</option>'; }).join('') + '</select></label></div>' +
+        .map(function (v) { return '<option value="' + v + '"' + (v === a.sure_dk ? ' selected' : '') + '>' + v + ' dakika</option>'; }).join('') + '</select></label>' +
+      '<label style="display:flex;align-items:center;gap:8px;font-size:14px">Haftalık soru sayısı <select id="lgs-soru" class="og-secim">' +
+      [5, 10, 15, 20, 25, 30, 35, 40].concat([a.soru_sayisi]).filter(function (v, i, d) { return v && d.indexOf(v) === i; }).sort(function (x, y) { return x - y; })
+        .map(function (v) { return '<option value="' + v + '"' + (v === a.soru_sayisi ? ' selected' : '') + '>' + v + ' soru</option>'; }).join('') + '</select></label></div>' +
       '<p class="sol" style="font-size:13px;margin:10px 0 0">' + (a.katilima_acik
         ? 'Öğrenciler erayhocam.com/lgs sayfasında Alıştırmalar giriş bilgileriyle (okul no + PIN) girip "Yolculuğa katıl" diyebilir.'
         : 'Kapalıyken öğrenciler katılamaz ve set almaz; deneme öğrencisi yine de çalışır.') +
-      ' Her hafta ' + (a.soru_sayisi || 20) + ' soru; pazartesi 00.00 açılır, pazar 23.59 kapanır.</p>';
+      ' Her hafta ' + (a.soru_sayisi || 20) + ' soru; pazartesi 00.00 açılır, pazar 23.59 kapanır. Soru başına ' + lgsSure((a.sure_dk || 30) * 60 / (a.soru_sayisi || 20)) + ' düşüyor. ' +
+      'Soru sayısını değiştirirsen yeni hazırlanan setlere uygulanır; bu haftanın setini almış öğrencininki değişmez. Sonuçlar her setin kendi soru sayısıyla gösterilir.</p>';
 
     // temalar
     var temaHtml = '<table class="og-tablo"><thead><tr><th>Tema</th><th>Soru</th><th class="og-gizle-dar">Açıldı</th><th>Durum</th></tr></thead><tbody>' + TM.map(function (t) {
@@ -381,10 +387,10 @@
         : '<span class="cl-rozet">kendisi bıraktı</span>';
       var gecmis = [];
       var son = (k.son || []).slice().reverse().map(function (s) {
-        var doldu = s.sure_sn != null && s.sure_sn >= (a.sure_dk || 30) * 60;
-        var isa = lgsIsaretler(s, gecmis); gecmis.push(s.dogru);
+        var doldu = s.sure_sn != null && s.sure_sn >= (s.sure_dk || a.sure_dk || 30) * 60;
+        var isa = lgsIsaretler(s, gecmis); gecmis.push(lgsOran(s));
         if (isa.length) supheSay++;
-        return '<span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap"><span title="' + esc(lgsHafta(s.hafta)) + (s.bos ? ' · ' + s.bos + ' boş' : '') + (s.sure_sn != null ? ' · ' + lgsSure(s.sure_sn) + (doldu ? ' (süre doldu)' : '') : '') + '" style="display:inline-flex;align-items:center;gap:6px"><b>' + s.dogru + '</b>' +
+        return '<span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap"><span title="' + esc(lgsHafta(s.hafta)) + (s.bos ? ' · ' + s.bos + ' boş' : '') + (s.sure_sn != null ? ' · ' + lgsSure(s.sure_sn) + (doldu ? ' (süre doldu)' : '') : '') + '" style="display:inline-flex;align-items:center;gap:6px"><span><b>' + s.dogru + '</b><span class="sol">/' + lgsToplam(s) + '</span></span>' +
           (s.sure_sn != null ? '<span style="font-size:11.5px;line-height:1;padding:3px 7px;border-radius:999px;' + (doldu ? 'background:#fef3c7;color:#92400e' : 'background:#e8edf5;color:#475569') + '">' + (doldu ? '⏱ ' : '') + lgsDk(s.sure_sn) + '</span>' : '') + '</span>' + lgsIsaretHtml(isa) + '</span>'; }).join('');
       return '<tr class="tik" data-lgs="' + esc(k.no) + '"' + (k.durum === 'aktif' ? '' : ' style="opacity:.6"') + '><td>' + kisi(k.no, k.ad, '<b>' + esc(k.ad || '—') + '</b> <span class="sol">' + esc(k.no) + '</span>' + (k.no === '9999' ? ' <span class="cl-rozet">🧪 deneme</span>' : benim(k) ? ' <span class="cl-rozet">' + OGR_AD + '</span>' : msDugme(k.no, k.ad, k.sube))) + '</td>' +
         '<td>' + esc(sinifYaz(k.sube)) + '</td><td style="white-space:nowrap">' + hareket + '</td><td><b>' + k.ogrendi + '</b><span class="sol">/' + KZ.length + '</span></td><td>' + (k.seri ? '🔥 ' + k.seri : '<span class="sol">—</span>') + '</td>' +
@@ -419,9 +425,9 @@
       lgsKutu('🎯 Kazanımlar', '"Öğrenen": iki farklı haftada üst üste doğru yapan katılımcı sayısı. "Doğru": bitmiş setlerdeki bütün cevapların doğru yüzdesi.', kzHtml) +
       // ⚙️ katılım/süre ve tema aç-kapa en altta, kapalı bölmede (açık/kapalı hâli sekmede hatırlanır: tema değişince sayfa yeniden çizilir)
       '<details id="lgs-ayarlar" class="og-kutu eh-cam og-bolme"' + (lgsAyarAcik() ? ' open' : '') + '><summary>⚙️ Ayarlar ve temalar <span class="sol">· katılım ' + (a.katilima_acik ? 'açık' : 'kapalı') +
-        ' · ' + acikTema.length + '/' + TM.length + ' tema açık · ' + (a.sure_dk || '') + ' dk</span></summary>' +
+        ' · ' + acikTema.length + '/' + TM.length + ' tema açık · ' + (a.soru_sayisi || '') + ' soru · ' + (a.sure_dk || '') + ' dk</span></summary>' +
         '<h3 style="margin:14px 0 0;color:var(--eh-lacivert)">Ayarlar</h3>' + ayarHtml +
-        '<h3 style="margin:22px 0 0;color:var(--eh-lacivert)">📚 Temalar</h3><p class="sol" style="margin:4px 0 10px;font-size:13px">Sınıfta işlediğin temayı aç. Açtığın temadan sonraki setlere 4 "yeni tema" sorusu gelir; kapalı temalardan soru gelmez. Bu haftanın setini almış öğrencininki değişmez.</p>' + temaHtml + '</details>';
+        '<h3 style="margin:22px 0 0;color:var(--eh-lacivert)">📚 Temalar</h3><p class="sol" style="margin:4px 0 10px;font-size:13px">Sınıfta işlediğin temayı aç. Açtığın temadan sonraki setlere "yeni tema" soruları gelir (20 soruluk sette 4); kapalı temalardan soru gelmez. Bu haftanın setini almış öğrencininki değişmez.</p>' + temaHtml + '</details>';
     document.getElementById('lgs-ayarlar').ontoggle = function () { try { sessionStorage.setItem('eh-og-lgs-ayar', this.open ? '1' : ''); } catch (x) {} };
     document.getElementById('lgs-ayar-git').onclick = function () { var d = document.getElementById('lgs-ayarlar'); d.open = true; d.scrollIntoView({ block: 'start' }); };
 
@@ -445,6 +451,9 @@
     };
     document.getElementById('lgs-sure').onchange = function () {
       rpc('lgs_ogretmen_ayar', { p_token: token, p_sinif: LGS_SINIF, p_katilima_acik: null, p_sure_dk: +this.value }).then(function (ok) { if (!ok) throw 0; lgs(true); }).catch(lgsHata);
+    };
+    document.getElementById('lgs-soru').onchange = function () {
+      rpc('lgs_ogretmen_ayar', { p_token: token, p_sinif: LGS_SINIF, p_katilima_acik: null, p_soru_sayisi: +this.value }).then(function (ok) { if (!ok) throw 0; lgs(true); }).catch(function () { lgsHata(); lgs(); });
     };
     TM.forEach(function (t) {
       document.getElementById('lgs-tema-' + t.tema).onchange = function () {
@@ -529,7 +538,7 @@
         }).join('');
         return '<div class="og-kutu eh-cam" style="padding:14px 18px"><div class="og-set-bas" data-set="' + i + '" style="cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline">' +
           '<h3 style="margin:0;color:var(--eh-lacivert)">' + haftaNo[s.id] + '. hafta · ' + lgsHafta(s.hafta) + (s.ilk ? ' <span class="cl-rozet">ilk hafta</span>' : '') + '</h3>' + bas + (function () {
-            var L = s.bitti ? lgsIsaretler(lgsIz(s), (d.setler || []).filter(function (x) { return x.bitti && x.hafta < s.hafta; }).map(function (x) { return x.dogru; })) : [];
+            var L = s.bitti ? lgsIsaretler(lgsIz(s), (d.setler || []).filter(function (x) { return x.bitti && x.hafta < s.hafta; }).map(lgsOran)) : [];
             return L.length ? '<span style="font-size:13px">' + L.map(function (x) { return x[0] + ' ' + esc(x[1]); }).join(' · ') + '</span>' : ''; })() + '<span class="sol" style="margin-left:auto;font-size:13px">' + (i ? 'aç ▾' : 'kapat ▴') + '</span></div>' +
           '<div class="og-set" data-set="' + i + '"' + (i ? ' hidden' : '') + ' style="overflow-x:auto"><table class="og-tablo" style="margin-top:8px"><thead><tr><th>#</th><th>Kazanım · soru</th><th>Neden geldi</th><th>Cevabı</th><th>Sonuç</th><th>Süre</th><th>İkinci deneme</th></tr></thead><tbody>' + sorular + '</tbody></table></div></div>';
       }).join('');
@@ -725,8 +734,8 @@
     var etkHtml = EL.length ? EL.map(function (x) {
       return '<div class="sa-satir" title="' + esc(x.d + '/' + x.t + ' doğru') + '"><span class="ad">' + esc(ETK[x.k] || x.k) + '</span><span class="sa-cubuk"><i class="tam" style="width:' + x.p + '%"></i></span><b>%' + x.p + '</b><span class="sol">' + x.n + ' kez · ' + x.d + '/' + x.t + ' doğru</span></div>';
     }).join('') : '<p class="sol">Henüz sonuçlu alıştırma yok.</p>';
-    var lgsHtml = biten.length ? '<h4 class="og-alt">🧭 LGS setleri (20 soruda doğru)</h4><div class="sa-lgs">' + biten.slice(-8).map(function (l) {
-      return '<div title="' + esc(lgsHafta(l.hafta) + ': ' + l.dogru + ' doğru, ' + l.yanlis + ' yanlış, ' + l.bos + ' boş · ' + saSure(l.sure_sn)) + '"><b>' + l.dogru + '</b><i style="height:' + Math.max(3, 4 * l.dogru) + 'px"></i><span class="sol">' + esc(lgsHafta(l.hafta)) + '</span></div>';
+    var lgsHtml = biten.length ? '<h4 class="og-alt">🧭 LGS setleri (doğru / soru sayısı)</h4><div class="sa-lgs">' + biten.slice(-8).map(function (l) {
+      return '<div title="' + esc(lgsHafta(l.hafta) + ': ' + l.dogru + ' doğru, ' + l.yanlis + ' yanlış, ' + l.bos + ' boş · ' + saSure(l.sure_sn)) + '"><b>' + l.dogru + '<span class="sol">/' + lgsToplam(l) + '</span></b><i style="height:' + Math.max(3, Math.round(80 * lgsOran(l))) + 'px"></i><span class="sol">' + esc(lgsHafta(l.hafta)) + '</span></div>';
     }).join('') + '</div>' : '';
 
     // --- tema tema tablo: hücre = dokunduğu / toplam
@@ -1096,7 +1105,7 @@
         else { d.k = 'hic'; d.ad = 'Siteye hiç girmedi'; d.renk = 'kirmizi'; d.sira = 3; d.ne = '<span class="sol">Okul no + PIN ile hiç giriş yok</span>'; }
       } else {
         d.zaman = s ? (s.bitti || s.basladi) : L.katildi;
-        d.ne = s ? '<b>' + (s.bitti ? 'Bitirdi' : 'Başladı, bitirmedi') + '</b> · ' + esc(lgsHafta(s.hafta)) + (s.bitti && s.dogru != null ? ' · <b>' + s.dogru + '/' + (s.soru || 20) + ' doğru</b>' + (s.bos ? ' <span class="sol">(' + s.bos + ' boş)</span>' : '') : '')
+        d.ne = s ? '<b>' + (s.bitti ? 'Bitirdi' : 'Başladı, bitirmedi') + '</b> · ' + esc(lgsHafta(s.hafta)) + (s.bitti && s.dogru != null ? ' · <b>' + s.dogru + '/' + lgsToplam(s) + ' doğru</b>' + (s.bos ? ' <span class="sol">(' + s.bos + ' boş)</span>' : '') : '')
           : '<b>Katıldı</b> · <span class="sol">hiç set açmadı</span>';
         if (L.durum !== 'aktif') { d.k = 'durdu'; d.ad = L.durum === 'birakti' ? 'Bıraktı' : 'Durduruldu'; d.renk = 'gri'; d.sira = 1; }
         else if (!s) { d.k = 'baslamadi'; d.ad = 'Katıldı, hiç başlamadı'; d.renk = 'sari'; d.sira = 1; }
@@ -1449,7 +1458,7 @@
         L.map(function (k) {
           var ne = [];
           if (k.alistirma) ne.push(cip('✏️ <b>' + k.alistirma + '</b> alıştırma' + (k.al_toplam ? ' · ' + k.al_dogru + '/' + k.al_toplam : ''), (k.al_neler || []).join(', ')));
-          if (k.lgs_bitti) ne.push(cip('🧭 LGS seti bitti' + (k.lgs_dogru != null ? ' · <b>' + k.lgs_dogru + '</b> doğru' : '')));
+          if (k.lgs_bitti) ne.push(cip('🧭 LGS seti bitti' + (k.lgs_dogru != null ? ' · <b>' + k.lgs_dogru + (k.lgs_soru ? '/' + k.lgs_soru : '') + '</b> doğru' : '')));
           else if (k.lgs_kalan_sn > 0) ne.push(cip('🧭 LGS sınavı sürüyor · <b>' + Math.ceil(k.lgs_kalan_sn / 60) + ' dk</b> kaldı', 'Sayfa yüklendiği andaki kalan süre'));
           else if (k.lgs_basladi) ne.push(cip('🧭 LGS setine başladı, bitirmedi'));
           if (k.video) ne.push(cip('🎬 ' + k.video + ' video' + (k.video_sn ? ' · ' + sureYaz(k.video_sn) : '')));
@@ -1578,7 +1587,7 @@
         kart('/veli', 'veli', 'turuncu', 'Veli girişleri', 'Hangi veli ne zaman girdi, sitede nerelere baktı; hiç girmeyen veliler.', bekle) +
         kart('/analiz', 'analiz', 'petrol', 'Sınav analizi', 'Deneme sınavları, kazanım takip sınavları ve yazılı kazanımları; dikkat edilmesi gereken öğrenciler.',
           '<span class="sol">şube şube net ortalamaları ve en çok yanlış yapılan konular</span>') +
-        kart('/lgs', 'lgs', 'bronz', 'LGS Yolculuğu', 'Haftalık kişiye özel 20 soru: katılımcılar, kazanım haritası, tema ve katılım ayarları.', bekle) +
+        kart('/lgs', 'lgs', 'bronz', 'LGS Yolculuğu', 'Haftalık kişiye özel sorular: katılımcılar, kazanım haritası, tema, soru sayısı ve katılım ayarları.', bekle) +
         kart('/tatil', 'tatil', 'sari', 'Yarıyıl tatili', '25 Ocak – 5 Şubat planı (erayhocam.com/tatil/): kim katıldı, kaç gününü bitirdi, tatilde sitede çalıştı mı.', bekle) +
         kart('/mesaj', 'mesaj', 'mor', 'Mesajlar', 'Öğrencilerle sohbet ve toplu mesaj. Size yazanlar, cevaplar, kim gördü, hepsi bir arada.', bekle) +
       '</div>' +
@@ -1797,7 +1806,7 @@
     { tur: 'hatirlatma', ad: '⏰ Hatırlatma', uyan: ['once', 'lgs_cozmedi'], m: [
       '{ad}, bu hafta seni sitede göremedim. Günde 10 dakika bile çok şey değiştirir. Hadi bir tema seç ve başla! 📚',
       'Seni özledim {ad}! Kelime kartlarıyla kısa bir tekrar yapmaya ne dersin? 🙂',
-      '{ad}, bu haftanın LGS setini henüz çözmedin. 20 soru seni bekliyor, sen yaparsın! 🧭'] },
+      '{ad}, bu haftanın LGS setini henüz çözmedin. Soruların seni bekliyor, sen yaparsın! 🧭'] },
     { tur: 'ilk_adim', ad: '🚀 İlk adım', uyan: ['girdi'], m: [
       'Hoş geldin {ad}! Siteye girdiğini gördüm. Şimdi Alıştırmalar\'dan kendi temanı seçip ilk çalışmanı yapabilirsin. 🚀',
       '{ad}, ilk adımı attın! Sıradaki adım: bir kelime çalışması ya da çalışma kâğıdı. Sonuçlarını ben de görüyorum. 😊'] },
