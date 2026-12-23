@@ -92,6 +92,12 @@
   .og-cipler { display: flex; flex-wrap: wrap; gap: 4px; }
   .og-cip { display: inline-block; padding: 2px 8px; border-radius: 99px; background: #eef1f5; color: #475569; font-size: 12px; font-weight: 650; }
   .og-cip b { color: var(--eh-lacivert); }
+  /* 🟢 Online Öğrenciler */
+  .on-isik { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #16a34a; margin-right: 7px; vertical-align: 0; animation: on-nabiz 1.8s ease-out infinite; }
+  .on-isik.bosta { background: #d97706; animation: none; } .on-isik.cikti { background: #94a3b8; animation: none; }
+  @keyframes on-nabiz { 0% { box-shadow: 0 0 0 0 rgba(22,163,74,.45); } 100% { box-shadow: 0 0 0 9px rgba(22,163,74,0); } }
+  @media (prefers-reduced-motion: reduce) { .on-isik { animation: none; } }
+  .on-grup { margin: 22px 4px 0; font-size: 17px; color: var(--eh-lacivert); }
   .og-iz { display: flex; align-items: baseline; gap: 10px; padding: 6px 0; border-top: 1px solid var(--eh-cizgi); font-size: 14px; }
   .og-iz .saat { flex: none; width: 3.2em; font-variant-numeric: tabular-nums; } .og-iz .og-g { flex: none; }
   .og-iz .ne { flex: 1; min-width: 0; } .og-iz .yol { display: block; font-size: 11.5px; color: var(--eh-soluk); overflow-wrap: anywhere; }
@@ -360,6 +366,6 @@
 <div class="og-sekme-sar"><nav id="bolumler" class="og-sekmeler eh-cam" aria-label="Öğretmen bölümleri" hidden></nav></div>
 <main id="uygulama" class="cl-sayfa"><p class="cl-yukleniyor">Yükleniyor…</p></main>
 <script src="/ortak/rozet.js?v=2"></script>
-<script src="/ogretmen/ogretmen.js?v=63"></script>
+<script src="/ogretmen/ogretmen.js?v=64"></script>
 </body>
 </html>

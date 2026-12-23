@@ -1,4 +1,15 @@
 /* /ingilizce/, /kelimeler/ ve /videolar/ sayfaları: 🔊 sesli okuma, 🖨 yazdır, "Hızlı kontrol" soruları (sonuç kaydedilmez) ve video bölümleri. */
+// Ortak giriş (/ortak/oturum.js: ad düğmesi, görünüm şeridi, sayfa ve süre kaydı, online sinyali) yalnız giriş yapmışta yüklenir.
+// SİLME: 04.12 ve 17.12.2026'da yanlışlıkla kalktı (bu dosyanın eski kopyası üstüne yazıldı); 23.12.2026'da geri geldi.
+// Asıl dosya araclar/seo_ek/ingilizce.js; ikisi aynı kalmalı.
+(function () {
+  try {
+    var o = JSON.parse(localStorage.getItem('eh-cl-oturum') || 'null');
+    if (o && o.tur === 'ogrenci' && o.token && !window.EHOturum && !document.querySelector('script[src*="/ortak/oturum.js"]')) {
+      var sc = document.createElement('script'); sc.src = '/ortak/oturum.js?v=10'; document.head.appendChild(sc);
+    }
+  } catch (e) {}
+})();
 (function () {
   'use strict';
   var ses = null;
