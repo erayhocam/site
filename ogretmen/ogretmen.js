@@ -1239,6 +1239,7 @@
     alistirma: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
     veli: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
     analiz: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+    hazirlik: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8.5 14.5l2.5 2.5 4.5-4.5"/>',
     lgs: '<circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z"/>',
     son: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
     sitede: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
@@ -1249,7 +1250,7 @@
     tatil: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
   };
   function svg(ad) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SVG[ad] + '</svg>'; }
-  var BOLUMLER = [['/online', 'online', 'Online Öğrenciler'], ['/sitede', 'sitede', 'Bugün sitede'], ['/alistirma', 'alistirma', 'Alıştırmalar'], ['/veli', 'veli', 'Veli girişleri'], ['/analiz', 'analiz', 'Sınav analizi'], ['/lgs', 'lgs', 'LGS Yolculuğu'], ['/tatil', 'tatil', 'Yarıyıl tatili'], ['/mesaj', 'mesaj', 'Mesajlar'], ['/gozlem', 'gozlem', 'Gözünden gör']];
+  var BOLUMLER = [['/online', 'online', 'Online Öğrenciler'], ['/sitede', 'sitede', 'Bugün sitede'], ['/alistirma', 'alistirma', 'Alıştırmalar'], ['/veli', 'veli', 'Veli girişleri'], ['/analiz', 'analiz', 'Sınav analizi'], ['/hazirlik', 'hazirlik', 'Hazırlık sınavları'], ['/lgs', 'lgs', 'LGS Yolculuğu'], ['/tatil', 'tatil', 'Yarıyıl tatili'], ['/mesaj', 'mesaj', 'Mesajlar'], ['/gozlem', 'gozlem', 'Gözünden gör']];
   var AYRINTILAR = [['/son', 'son', 'Son etkinlikler'], ['/ziyaret', 'ziyaret', 'Ziyaretler']];
   function bolumAc(r) {   // bölüme her girişte taze veri (ayrıntı ekranından Geri ile dönüşte önbellekteki kullanılır)
     if (r === '/lgs') LGS = null;
@@ -1257,6 +1258,7 @@
     if (r === '/online') ON_VERI = null;
     if (r === '/sitede') SD_VERI = null;
     if (r === '/tatil') TT_VERI = null;
+    if (r === '/hazirlik') HZ_VERI = null;
     if (r === '/mesaj') { ST = null; MS_SABLON = null; MS_GIDEN = null; }
     git(r);
   }
@@ -1569,6 +1571,138 @@
     $app.querySelectorAll('tr[data-ttno]').forEach(function (t) { t.onclick = function (e) { if (e.target.closest('a,button')) return; git('/veli/' + t.dataset.ttno); }; });
   }
 
+  // ---------- 📝 Hazırlık sınavları (sunucuda araclar/hazirlik_sema.sql → ogretmen_hazirlik; soru özeti: /sinav/panel.json) ----------
+  // Öğrencinin /sinav/<kod>/ sayfasında ekranda çözdüğü sınavlar. Tabloda İLK çözüşü; yeniden çözdüyse yanında son puanı.
+  var HZ = { sinif: 'hepsi', grup: '', durum: 'hepsi' }, HZ_VERI = null;
+  function hzYukle() {
+    return Promise.all([rpc('ogretmen_hazirlik', { p_token: token }), fetch('/sinav/panel.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })]).then(function (a) {
+      if (!a[0]) return null;
+      var S = {}; a[1].forEach(function (s) { s.grup = s.ders + '|' + s.donem; S[s.kod] = s; });
+      return { ogr: a[0].filter(function (k) { return !haric(k) && k.sinif; }), sinav: a[1], S: S };
+    });
+  }
+  function hzBiten(k, kod) { return k.l.filter(function (x) { return x.kod === kod && x.bitti; }); }
+  function hzAd(s) { return 'Senaryo ' + s.senaryo + (s.yazili === 2 ? '' : ' · Deneme ' + s.deneme); }
+  function hzKisaAd(s) { return s.yazili === 2 ? 'S' + s.senaryo : 'S' + s.senaryo + '/' + s.deneme; }
+  function hzPuan(p) { return '<b style="color:' + (p >= 70 ? '#166534' : p >= 50 ? '#92400e' : '#be123c') + '">' + p + '</b>'; }
+  function hzHazir(sonra) {
+    if (HZ_VERI) return sonra();
+    $app.innerHTML = '<p class="cl-yukleniyor">Yükleniyor…</p>';
+    var r0 = rota();
+    hzYukle().then(function (d) { if (d === null) return oturumBitti(); HZ_VERI = d; if (rota() === r0) sonra(); })
+      .catch(function () { if (rota() === r0) $app.innerHTML = '<p class="cl-yukleniyor">Yüklenemedi. Sayfayı yenile.</p>'; });
+  }
+  // En çok yanlış yapılan sorular: her öğrencinin ilk çözüşü. Cevabına önceden baktığı ve henüz değerlendirmediği sorular sayılmaz.
+  function hzZor(L, sinavlar) {
+    var T = {};
+    sinavlar.forEach(function (s) {
+      L.forEach(function (k) {
+        var x = hzBiten(k, s.kod)[0]; if (!x) return;
+        x.cevap.split('|').forEach(function (c, i) {
+          if (!s.s[i] || (x.bakilan || []).indexOf(i + 1) >= 0) return;
+          c.split('').forEach(function (h, j) {
+            if (!s.s[i].a[j] || 'dyb'.indexOf(h) < 0) return;
+            var a = s.kod + '-' + i + '-' + j, t = T[a] || (T[a] = { s: s, i: i, j: j, n: 0, y: 0, b: 0 });
+            t.n++; if (h === 'y') t.y++; if (h === 'b') t.b++;
+          });
+        });
+      });
+    });
+    return Object.keys(T).map(function (a) { return T[a]; }).filter(function (t) { return t.n >= 3 && t.y + t.b > 0; })
+      .sort(function (a, b) { return (b.y + b.b) / b.n - (a.y + a.b) / a.n || b.n - a.n; }).slice(0, 10);
+  }
+  function hazirlik(degis) {
+    if (degis) Object.keys(degis).forEach(function (k) { HZ[k] = degis[k]; });
+    hzHazir(function () {
+      var V = HZ_VERI, duz = function (k) { return parseInt(k.sinif, 10); };
+      var subeler = Array.from(new Set(V.ogr.map(function (k) { return k.sinif; }))).sort(function (a, b) { return a.localeCompare(b, 'tr', { numeric: true }); });
+      var duzeyler = Array.from(new Set(V.ogr.map(function (k) { return String(duz(k)); }))).sort();
+      var S0 = V.ogr.filter(function (k) { return HZ.sinif === 'hepsi' || k.sinif === HZ.sinif || String(duz(k)) === HZ.sinif; });
+      // yazılı seçimi: yalnız en yeni yazılı ya da kaydı olan yazılılar
+      var enYeni = V.sinav.filter(function (s) { return s.ders === 'ingilizce'; }).sort(function (a, b) { return b.yazili - a.yazili; })[0].grup;
+      var cozulen = {}; S0.forEach(function (k) { k.l.forEach(function (x) { if (V.S[x.kod]) cozulen[V.S[x.kod].grup] = 1; }); });
+      var gruplar = Array.from(new Set([enYeni].concat(Object.keys(cozulen))));
+      if (gruplar.indexOf(HZ.grup) < 0) HZ.grup = enYeni;
+      var grupAd = function (g) { var p = g.split('|'); return (p[0] === 'ingilizce' ? '' : 'Seçmeli · ') + p[1].replace(' Ortak Yazılı', ' Yazılı'); };
+      // öğrencinin kendi düzeyinin sınavları (başka düzeyden çözdükleri kişi ekranında görünür)
+      var sinavlari = function (n) { return V.sinav.filter(function (s) { return s.grup === HZ.grup && s.sinif === n; }); };
+      var bilgi = S0.map(function (k) {
+        var h = sinavlari(duz(k)).map(function (s) {
+          var D = k.l.filter(function (x) { return x.kod === s.kod; }), B = D.filter(function (x) { return x.bitti; });
+          return { s: s, ilk: B[0], son: B.length > 1 ? B[B.length - 1] : null, kez: B.length, yarim: !B.length && D.length > 0 };
+        }), B = h.filter(function (x) { return x.ilk; });
+        var son = h.reduce(function (m, x) { return k.l.reduce(function (y, z) { return z.kod === x.s.kod && z.guncel > y ? z.guncel : y; }, m); }, '');
+        return { k: k, h: h, biten: B.length, yarim: h.some(function (x) { return x.yarim; }), ort: B.length ? Math.round(B.reduce(function (t, x) { return t + x.ilk.puan; }, 0) / B.length) : null, son: son };
+      });
+      var bit = bilgi.filter(function (x) { return x.biten; }), yok = bilgi.filter(function (x) { return !x.biten && !x.yarim; }), yarim = bilgi.filter(function (x) { return !x.biten && x.yarim; });
+      var L = HZ.durum === 'bitti' ? bit : HZ.durum === 'yok' ? yok : HZ.durum === 'yarim' ? yarim : bilgi;
+      L = L.slice().sort(function (a, b) { return b.biten - a.biten || (b.yarim ? 1 : 0) - (a.yarim ? 1 : 0) || String(a.k.sinif).localeCompare(String(b.k.sinif), 'tr', { numeric: true }) || String(a.k.ad || '').localeCompare(String(b.k.ad || ''), 'tr'); });
+      var ozet = function (d, n, ad) { return '<div class="eh-cam" data-hzd="' + d + '" style="cursor:pointer' + (HZ.durum === d ? ';outline:2px solid var(--eh-lacivert)' : '') + '"><b>' + n + '</b><span>' + ad + '</span></div>'; };
+      var enCok = L.reduce(function (m, x) { return Math.max(m, x.h.length); }, 0);
+      var hucre = function (x) {
+        if (!x) return '<td></td>';
+        if (!x.ilk) return '<td>' + (x.yarim ? '<span class="og-d sari">yarım</span>' : '<span class="sol">—</span>') + '</td>';
+        var bak = (x.ilk.bakilan || []).length;
+        return '<td style="white-space:nowrap" title="' + esc(hzAd(x.s) + ': ' + x.ilk.d + ' doğru, ' + x.ilk.y + ' yanlış, ' + x.ilk.b + ' boş' + (x.ilk.k ? ', ' + x.ilk.k + ' yazma cevabı değerlendirilmedi' : '') + (bak ? '; ' + bak + ' sorunun cevabına önceden baktı' : '')) + '">' +
+          hzPuan(x.ilk.puan) + (x.son ? ' <span class="sol">→ ' + x.son.puan + '</span>' : '') + (bak ? ' <span aria-label="cevaba önceden baktı">👁</span>' : '') + '</td>';
+      };
+      var ayniDuzey = Array.from(new Set(L.map(function (x) { return duz(x.k); }))), baslar = [], i;
+      for (i = 0; i < enCok; i++) baslar.push('<th>' + (ayniDuzey.length === 1 && sinavlari(ayniDuzey[0])[i] ? hzKisaAd(sinavlari(ayniDuzey[0])[i]) : 'S' + (i + 1)) + '</th>');
+      var zor = hzZor(S0, V.sinav.filter(function (s) { return s.grup === HZ.grup; }));
+      $app.innerHTML =
+        '<div class="cl-baslik"><h1>📝 Hazırlık sınavları</h1><p>Öğrencilerin <a href="/sinav/" target="_blank">erayhocam.com/sinav/</a> sayfasında ekranda çözdüğü hazırlık sınavları. Puan hazırlık göstergesidir, not değildir: yazma sorularını öğrenci kendisi değerlendirir.</p></div>' +
+        '<div class="og-filtre">' + ['hepsi'].concat(duzeyler, subeler).map(function (s) { return '<button data-hzc="' + esc(s) + '" class="' + (HZ.sinif === s ? 'on' : '') + '">' + (s === 'hepsi' ? 'Bütün sınıflar' : /^\d$/.test(s) ? s + '. sınıflar' : esc(sinifYaz(s))) + '</button>'; }).join('') + '<button id="hz-yenile">↻ Yenile</button></div>' +
+        (gruplar.length > 1 ? '<div class="og-filtre">' + gruplar.map(function (g) { return '<button data-hzg="' + esc(g) + '" class="' + (HZ.grup === g ? 'on' : '') + '">' + esc(grupAd(g)) + '</button>'; }).join('') + '</div>' : '<p class="cl-not" style="margin:8px 4px 0"><b>' + esc(grupAd(HZ.grup)) + '</b> hazırlık sınavları</p>') +
+        '<div class="og-ozet">' + ozet('hepsi', bilgi.length, 'öğrenci') + ozet('bitti', bit.length, 'en az bir sınav bitirdi') + ozet('yarim', yarim.length, 'yarım bıraktı') + ozet('yok', yok.length, 'hiç çözmedi') + '</div>' +
+        '<h2 class="og-grup">En çok zorlanılan sorular</h2>' +
+        (zor.length ? '<div class="og-kutu eh-cam"><table class="og-tablo"><thead><tr><th>Yapamayan</th><th>Soru</th><th>Doğru / örnek cevap</th><th>Sınav</th></tr></thead><tbody>' + zor.map(function (t) {
+          var q = t.s.s[t.i], a = q.a[t.j];
+          return '<tr><td style="white-space:nowrap"><b>%' + Math.round(100 * (t.y + t.b) / t.n) + '</b><br><span class="sol" style="font-size:12.5px">' + t.n + ' öğrenciden ' + (t.y + t.b) + (t.b ? ' (' + t.b + ' boş)' : '') + '</span></td>' +
+            '<td lang="en" style="min-width:230px"><span class="sol" style="font-size:12.5px">' + esc(q.y || '') + '</span><br>' + (a[0] ? esc(a[0]) : '<span lang="tr">' + (t.j + 1) + '. boşluk</span>') + '</td><td lang="en" style="min-width:150px">' + esc(a[1] || '') + '</td>' +
+            '<td style="white-space:nowrap"><a style="color:var(--eh-lacivert);font-weight:700" href="/sinav/' + esc(t.s.kod) + '/#s' + (t.i + 1) + '" target="_blank" rel="noopener">' + t.s.sinif + '. sınıf · ' + esc(hzKisaAd(t.s)) + ' · ' + (t.i + 1) + '. soru</a><br><span class="sol" style="font-size:12.5px">' + esc(q.k || '') + '</span></td></tr>';
+        }).join('') + '</tbody></table></div><p class="cl-not" style="margin:8px 4px 0">En az 3 öğrencinin çözdüğü sorular; her öğrencinin ilk çözüşü sayılır.</p>'
+          : '<div class="cl-panel eh-cam">Henüz yeterli sonuç yok. Bir soruyu en az 3 öğrenci çözünce burada görünür.</div>') +
+        '<h2 class="og-grup">Öğrenciler</h2>' +
+        '<div class="og-kutu eh-cam">' + (L.length ? '<table class="og-tablo"><thead><tr><th>Öğrenci</th><th>Sınıf</th>' + baslar.join('') + '<th>Ortalama</th><th>Son çalışma</th></tr></thead><tbody>' + L.map(function (x) {
+          var k = x.k, h = []; for (var j = 0; j < enCok; j++) h.push(hucre(x.h[j]));
+          return '<tr class="tik" data-hzno="' + esc(k.no) + '"><td>' + kisi(k.no, k.ad, '<b>' + esc(k.ad || '—') + '</b> <span class="sol">' + esc(k.no) + '</span>' + msDugme(k.no, k.ad, k.sinif)) + '</td><td>' + esc(sinifYaz(k.sinif)) + '</td>' + h.join('') +
+            '<td>' + (x.ort == null ? '<span class="sol">—</span>' : hzPuan(x.ort)) + '</td><td style="white-space:nowrap">' + (x.son ? tarih(x.son) : '<span class="sol">—</span>') + '</td></tr>';
+        }).join('') + '</tbody></table>' : '<p class="sol" style="padding:10px 12px">Bu seçimde öğrenci yok.</p>') + '</div>' +
+        '<p class="cl-not" style="margin:8px 4px 0">Kutudaki sayı <b>ilk çözüşteki</b> puandır; öğrenci doğrusunu gördükten sonra düzeltirse değişmez. <b>→</b> sınavı baştan çözünce aldığı son puan. <b>👁</b> bir sorunun cevabına çözmeden önce baktı. Öğrenciye dokununca soru soru görünür. ' +
+          'Giriş yapmadan çözenler, sınavı kâğıtta çözenler ve 23 Aralık 2026’dan önce çözülenler burada yoktur.</p>';
+      document.getElementById('hz-yenile').onclick = function () { HZ_VERI = null; hazirlik(); };
+      $app.querySelectorAll('button[data-hzc]').forEach(function (b) { b.onclick = function () { hazirlik({ sinif: b.dataset.hzc }); }; });
+      $app.querySelectorAll('button[data-hzg]').forEach(function (b) { b.onclick = function () { hazirlik({ grup: b.dataset.hzg }); }; });
+      $app.querySelectorAll('[data-hzd]').forEach(function (b) { b.onclick = function () { hazirlik({ durum: HZ.durum === b.dataset.hzd ? 'hepsi' : b.dataset.hzd }); }; });
+      $app.querySelectorAll('tr[data-hzno]').forEach(function (t) { t.onclick = function (e) { if (e.target.closest('a,button')) return; git('/hazirlik/' + t.dataset.hzno); }; });
+      fotoDoldur();
+    });
+  }
+  function hazirlikKisi(no) {   // bir öğrencinin çözdüğü sınavlar, soru soru
+    hzHazir(function () {
+      var k = HZ_VERI.ogr.filter(function (x) { return x.no === no; })[0];
+      if (!k) { $app.innerHTML = '<div class="cl-panel eh-cam">Öğrenci bulunamadı.</div>'; return; }
+      var IM = { d: ['✓', '#dcf3e5', '#166534', 'doğru'], y: ['✗', '#ffe4e6', '#be123c', 'yanlış'], b: ['–', '#eef1f5', '#475569', 'boş'], k: ['?', '#fef3c7', '#92400e', 'yazma cevabı, öğrenci henüz değerlendirmedi'], '.': ['·', '#fff', '#94a3b8', 'kontrol etmedi'] };
+      $app.innerHTML = '<nav class="cl-yol"><a href="#" id="geri">‹ Hazırlık sınavları</a></nav>' +
+        '<div class="cl-baslik"><h1>' + foto(no, k.ad, true) + '<span>' + esc(k.ad) + '</span></h1><p>' + esc(sinifYaz(k.sinif)) + ' · No ' + esc(no) + ' · <a href="' + adres('/ogrenci/' + no) + '" id="hz-kisi">Öğrencinin bütün çalışmaları</a></p></div>' +
+        (k.l.length ? k.l.slice().reverse().map(function (x) {
+          var s = HZ_VERI.S[x.kod], sira = k.l.filter(function (y) { return y.kod === x.kod; }).indexOf(x) + 1; if (!s) return '';
+          return '<div class="og-kutu eh-cam" style="padding:14px 16px"><h3 style="margin:0 0 4px;color:var(--eh-lacivert)">' + s.sinif + '. Sınıf · ' + esc(s.donem.replace(' Ortak Yazılı', ' Yazılı')) + ' · ' + esc(hzAd(s)) + (sira > 1 ? ' <span class="og-d mavi">' + sira + '. çözüş</span>' : '') + (x.bitti ? '' : ' <span class="og-d sari">yarım</span>') + (x.gorunum === 'veli' ? ' ' + gBadge('veli') : '') + '</h3>' +
+            '<p style="margin:0 0 10px">' + (x.bitti ? hzPuan(x.puan) + ' puan · ' : '') + x.d + ' doğru, ' + x.y + ' yanlış, ' + x.b + ' boş' + (x.k ? ', ' + x.k + ' değerlendirilmedi' : '') + ' <span class="sol">· ' + tarih(x.bitti || x.guncel) + '</span></p>' +
+            '<table class="og-tablo"><tbody>' + x.cevap.split('|').map(function (c, i) {
+              var q = s.s[i]; if (!q) return '';
+              var kacan = c.split('').map(function (h, j) { return (h === 'y' || h === 'b') && q.a[j] ? '<li lang="en">' + (q.a[j][0] ? esc(q.a[j][0]) : '<span lang="tr">' + (j + 1) + '. boşluk</span>') + ' <span class="sol">→ ' + esc(q.a[j][1]) + '</span></li>' : ''; }).join('');
+              return '<tr><td style="white-space:nowrap;vertical-align:top"><b>' + (i + 1) + '. soru</b><br><span class="sol" style="font-size:12.5px">' + esc(q.k || '') + '</span>' + ((x.bakilan || []).indexOf(i + 1) >= 0 ? '<br><span class="sol" style="font-size:12.5px">👁 cevaba önceden baktı</span>' : '') + '</td>' +
+                '<td style="vertical-align:top;white-space:nowrap">' + c.split('').map(function (h) { var m = IM[h] || IM['.']; return '<span title="' + m[3] + '" aria-label="' + m[3] + '" style="display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:5px;margin:0 3px 3px 0;font-weight:800;background:' + m[1] + ';color:' + m[2] + '">' + m[0] + '</span>'; }).join('') + '</td>' +
+                '<td style="width:100%">' + (kacan ? '<span class="sol" style="font-size:12.5px">Yapamadıkları → doğrusu</span><ul style="margin:2px 0 0;padding-left:18px">' + kacan + '</ul>' : '') + '</td></tr>';
+            }).join('') + '</tbody></table></div>';
+        }).join('') : '<div class="cl-panel eh-cam" style="margin-top:16px">Bu öğrenci henüz ekranda hazırlık sınavı çözmedi.</div>');
+      document.getElementById('geri').onclick = function (e) { e.preventDefault(); geri('/hazirlik'); };
+      document.getElementById('hz-kisi').onclick = function (e) { e.preventDefault(); git('/ogrenci/' + no); };
+      fotoDoldur();
+    });
+  }
+
   function panel() {
     var kendi = OGRENCI.filter(function (o) { return !disari(o); }), calisan = kendi.filter(function (o) { return o.hafta > 0; }).length, son = kendi.map(function (o) { return o.son; }).filter(Boolean).sort().pop();
     var bugun = new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -1587,6 +1721,7 @@
         kart('/veli', 'veli', 'turuncu', 'Veli girişleri', 'Hangi veli ne zaman girdi, sitede nerelere baktı; hiç girmeyen veliler.', bekle) +
         kart('/analiz', 'analiz', 'petrol', 'Sınav analizi', 'Deneme sınavları, kazanım takip sınavları ve yazılı kazanımları; dikkat edilmesi gereken öğrenciler.',
           '<span class="sol">şube şube net ortalamaları ve en çok yanlış yapılan konular</span>') +
+        kart('/hazirlik', 'hazirlik', 'mavi', 'Hazırlık sınavları', 'Yazılıya hazırlık sınavlarını kim çözdü, kaç puan aldı; sınıfın en çok zorlandığı sorular.', bekle) +
         kart('/lgs', 'lgs', 'bronz', 'LGS Yolculuğu', 'Haftalık kişiye özel sorular: katılımcılar, kazanım haritası, tema, soru sayısı ve katılım ayarları.', bekle) +
         kart('/tatil', 'tatil', 'sari', 'Yarıyıl tatili', '25 Ocak – 5 Şubat planı (erayhocam.com/tatil/): kim katıldı, kaç gününü bitirdi, tatilde sitede çalıştı mı.', bekle) +
         kart('/mesaj', 'mesaj', 'mor', 'Mesajlar', 'Öğrencilerle sohbet ve toplu mesaj. Size yazanlar, cevaplar, kim gördü, hepsi bir arada.', bekle) +
@@ -1614,6 +1749,13 @@
       var k = (d.kisiler || []).filter(function (x) { return !haric(x); });
       yaz('st-veli', sayi(k.filter(function (x) { return new Date(x.son).toDateString() === new Date().toDateString(); }).length, 'veli bugün girdi') + sayi(k.length, 'veli son 7 günde') + (k[0] ? '<span class="sol">son: ' + esc(k[0].ad || k[0].no) + ', ' + tarih(k[0].son) + '</span>' : ''));
     }).catch(function () { yaz('st-veli', ''); });
+    rpc('ogretmen_hazirlik', { p_token: token }).then(function (d) {
+      if (!d) return yaz('st-hazirlik', '');
+      var L = d.filter(function (k) { return !haric(k); }), B = [];
+      L.forEach(function (k) { k.l.forEach(function (x) { if (x.bitti) B.push({ ad: k.ad, no: k.no, x: x }); }); });
+      B.sort(function (a, b) { return a.x.bitti < b.x.bitti ? 1 : -1; });
+      yaz('st-hazirlik', B.length ? sayi(new Set(B.map(function (b) { return b.no; })).size, 'öğrenci çözdü') + sayi(B.length, 'sınav bitti') + '<span class="sol">son: ' + esc(B[0].ad || B[0].no) + ', ' + tarih(B[0].x.bitti) + '</span>' : '<span class="sol">henüz çözen yok</span>');
+    }).catch(function () { yaz('st-hazirlik', ''); });
     ttYukle().then(function (d) {
       if (!d) return yaz('st-tatil', '');
       var L = d.ogr.filter(function (k) { return !haric(k); }), kat = L.filter(function (k) { return k.isler > 0; }), bit = L.filter(function (k) { return k.tam >= 10; });
@@ -2284,6 +2426,8 @@
     else if (r === '/online') online();
     else if (r === '/sitede') sitede();
     else if (r === '/tatil') tatil();
+    else if (r === '/hazirlik') hazirlik();
+    else if ((m = /^\/hazirlik\/(\w+)$/.exec(r))) hazirlikKisi(m[1]);
     else if (r === '/son') sonEtkinlikler();
     else if (r === '/ziyaret') ziyaretler(30);
     else if (r === '/analiz') analiz();

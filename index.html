@@ -627,12 +627,14 @@
     function bgGun() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
     // bu cihazdaki günlük iz {gun, kim, tekrar: bugün yapılan kelime, sinav: bugün önerilen sınav}; calisma.js de yazar (bugunIz)
     function bgOku(o) { try { var b = JSON.parse(localStorage.getItem('eh-bugun') || 'null'); if (b && b.gun === bgGun() && b.kim === (o.ad || '') + '|' + (o.sinif || '')) return b; } catch (e) {} return { gun: bgGun(), kim: (o.ad || '') + '|' + (o.sinif || '') }; }
-    function bgSinav(o, n, dis) {
+    function bgSinav(o, n, dis, sunucu) {   // sunucu: hazirlik_benim (başka cihazda bitirdikleri)
       var kalan = Math.round((new Date(YAZILI.gun + 'T12:00:00') - new Date(bgGun() + 'T12:00:00')) / 864e5);
       if (!n || kalan < 0) return null;
-      var durum = function (kod) { try { return JSON.parse(localStorage.getItem('hz-cevap-' + kod) || 'null') || {}; } catch (e) { return {}; } };
+      var biten = {}, bugunBiten = ''; (sunucu || []).forEach(function (x) { biten[x.kod] = 1; if (x.bugun && x.kod.indexOf(n + '-' + YAZILI.kod) === 0) bugunBiten = x.kod; });
+      var durum = function (kod) { try { var y = JSON.parse(localStorage.getItem('hz-cevap-' + kod) || 'null') || {}; if (biten[kod]) y.sonuc = 1; return y; } catch (e) { return biten[kod] ? { sonuc: 1 } : {}; } };
       var iz = bgOku(o), kod = '', i, k;
       if (iz.sinav && iz.sinav.indexOf(n + '-') === 0) kod = iz.sinav;   // gün içinde öneri değişmez: biten sınav ✓ olarak kalır
+      if (bugunBiten && !(kod && durum(kod).sonuc)) kod = bugunBiten;   // bugün başka cihazda bitirdi
       for (i = 1; !kod && i <= YAZILI.adet; i++) { k = n + '-' + YAZILI.kod + i; if (!durum(k).sonuc) kod = k; }
       if (!kod) return { tamam: true, ad: 'Hazırlık sınavlarının hepsi bitti', not: 'Yanlış yaptıklarına yeniden bakabilirsin.', yazi: 'Bak', adres: '/sinav/' };
       iz.sinav = kod; try { localStorage.setItem('eh-bugun', JSON.stringify(iz)); } catch (e) {}
@@ -658,10 +660,10 @@
     }
     function bugunCiz(o, n, dis, calismaAdres, lgsSoz, gunSoz) {
       var sira = ++bgSira, bos = function () { return null; };
-      Promise.all([O.rpc('tekrar_listesi', { p_token: o.token }).catch(bos), gunSoz.catch(bos), lgsSoz.catch(bos)]).then(function (r) {
+      Promise.all([O.rpc('tekrar_listesi', { p_token: o.token }).catch(bos), gunSoz.catch(bos), lgsSoz.catch(bos), O.rpc('hazirlik_benim', { p_token: o.token }).catch(bos)]).then(function (r) {
         var el = $('bugun'); if (!el || sira !== bgSira) return;
         if (!r[0] && !r[1]) { el.remove(); return; }   // bağlantı yok: yanlış bilgi gösterme
-        var L = [bgKelime(o, r[0], r[1], calismaAdres), bgSinav(o, n, dis), bgLgs(r[2])].filter(Boolean), biten = L.filter(function (x) { return x.tamam; }).length;
+        var L = [bgKelime(o, r[0], r[1], calismaAdres), bgSinav(o, n, dis, r[3]), bgLgs(r[2])].filter(Boolean), biten = L.filter(function (x) { return x.tamam; }).length;
         el.innerHTML = '<div class="bg-ust"><h2>' + (biten === L.length ? '🎉 Bugünlük hepsi tamam!' : '📌 Bugün') + '</h2><span class="bg-sayi">' + biten + ' / ' + L.length + ' tamam</span></div><ul>' +
           L.map(function (x) {
             return '<li><a class="bg-is' + (x.tamam ? ' tamam' : '') + '" href="' + x.adres + '"><span class="bg-im" aria-hidden="true">' + (x.tamam ? '✓' : '') + '</span><span class="bg-yazi"><b>' + x.ad + (x.tamam ? '<span class="bg-gizli"> (tamamlandı)</span>' : '') + '</b><small>' + x.not + '</small></span><span class="bg-git">' + x.yazi + ' <span aria-hidden="true">→</span></span></a></li>';

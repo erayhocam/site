@@ -44,7 +44,7 @@ do $$
 declare t text;
 begin
   foreach t in array array['calisma_kayit', 'kelime_tekrar', 'dilbilgisi_tekrar', 'oturum_iz', 'veli_girisleri', 'veli_denemeleri',
-                           'lgs_katilimci', 'lgs_set', 'lgs_cevap', 'ziyaret', 'misafir_kayit', 'video_izleme', 'cevrimici'] loop
+                           'lgs_katilimci', 'lgs_set', 'lgs_cevap', 'ziyaret', 'misafir_kayit', 'video_izleme', 'cevrimici', 'hazirlik_sonuc'] loop
     if to_regclass('public.' || t) is not null then
       execute format('drop trigger if exists gozlem_engel on public.%I', t);
       execute format('create trigger gozlem_engel before insert or update or delete on public.%I for each row execute function public._gozlem_engel()', t);
