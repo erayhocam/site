@@ -1,0 +1,62 @@
+/* MEB hazırlık soruları (araclar/meb_hazirlik.py) */
+.mb-git { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.mb-git a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #fff; border: 1px solid var(--eh-cizgi); color: var(--eh-lacivert); font-weight: 800; text-decoration: none; }
+.mb-git a:hover { background: var(--eh-bronz-acik); }
+.mb-soru { padding: 18px 20px; margin-top: 16px; scroll-margin-top: 90px; background: rgba(255,255,255,.86); }
+.mb-soru header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.mb-no { display: grid; place-items: center; min-width: 36px; height: 36px; border-radius: 12px; background: var(--eh-lacivert); color: #fff; font-size: 18px; }
+.mb-etiket { font-size: 12.5px; font-weight: 700; color: var(--eh-soluk); text-decoration: none; }
+.mb-etiket:hover { text-decoration: underline; }
+.mb-soru h2 { margin: 10px 0 10px; font-size: 19px; line-height: 1.35; color: var(--eh-lacivert); }
+.mb-govde, .mb-cevap > div { font-size: 16.5px; line-height: 1.65; }
+.mb-soru p { margin: 0 0 8px; }
+.mb-soru ol, .mb-soru ul { margin: 10px 0; padding-left: 26px; }
+.mb-soru li { margin: 0 0 9px; }
+.mb-soru li::marker { font-weight: 800; color: var(--eh-petrol-koyu); }
+.mb-metin { margin: 0 0 12px; padding: 12px 16px 6px; border-radius: 14px; background: #f3f7fa; border-left: 4px solid var(--eh-petrol); }
+.mb-kutu { padding: 8px 14px; border: 2px solid var(--eh-lacivert); border-radius: 12px; font-weight: 800; text-align: center; }
+.mb-bos { display: inline-block; width: 150px; max-width: 60%; height: 1em; border-bottom: 2px dotted #8694a8; vertical-align: baseline; }
+.mb-bos.kisa { width: 84px; }
+.mb-satir { display: block; height: 30px; border-bottom: 2px dotted #b4bfcc; }
+.mb-soru img { height: auto; border-radius: 12px; }
+.mb-tam { display: block; width: 100%; max-width: 640px; margin: 0 auto 12px; }
+.mb-orta { display: block; width: 100%; max-width: 400px; margin: 0 auto 12px; }
+.mb-orta.kucuk { max-width: 260px; }
+.mb-resimler { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin: 0 0 12px; }
+.mb-resimler figure { margin: 0; text-align: center; }
+.mb-resimler img { display: block; width: 100%; max-width: 260px; margin: 0 auto 6px; }
+.mb-resimler figcaption { font-size: 15.5px; line-height: 1.5; }
+.mb-resimler.bes { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.mb-resimler.bes .mb-bos { width: 80%; max-width: 80%; }
+.mb-diyalog > div { display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--eh-cizgi); }
+.mb-diyalog > div:last-child { border: 0; }
+.mb-diyalog img { width: 84px; }
+.mb-diyalog.tek > div { grid-template-columns: 120px 1fr; }
+.mb-diyalog.tek img { width: 120px; }
+.mb-diyalog p { margin: 2px 0; }
+.mb-tablo { overflow-x: auto; margin: 0 0 12px; }
+.mb-tablo table { width: 100%; border-collapse: collapse; background: #fff; font-size: 15.5px; line-height: 1.4; }
+.mb-tablo th, .mb-tablo td { border: 1px solid #c6d0dc; padding: 8px 10px; text-align: left; height: 22px; }
+.mb-tablo th { background: #eaf1f6; color: var(--eh-lacivert); }
+.mb-tablo tbody th:nth-last-child(2) { width: 34%; }
+.mb-program th, .mb-program td { text-align: center; padding: 7px 3px; }
+.mb-program tbody th { width: auto; }
+.mb-program thead th { font-size: 13px; }
+.mb-program b { color: #1b7a4b; font-size: 18px; }
+.mb-im { font-size: 22px; }
+.mb-grafik { display: block; width: 100%; max-width: 560px; margin: 0 auto 12px; background: #fff; border: 1px solid var(--eh-cizgi); border-radius: 12px; }
+.mb-cevap { margin-top: 14px; border: 2px solid #2f8f6b; border-radius: 14px; background: #f1faf5; overflow: hidden; }
+.mb-cevap summary { padding: 12px 16px; font-weight: 800; color: #1c6b4d; cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; }
+.mb-cevap summary::-webkit-details-marker { display: none; }
+.mb-kapa, .mb-cevap[open] .mb-ac { display: none; }
+.mb-cevap[open] .mb-kapa { display: inline; }
+.mb-cevap summary::before { content: "👁"; }
+.mb-cevap summary::after { content: "▾"; margin-left: auto; font-size: 20px; line-height: 1; transition: transform .15s; }
+.mb-cevap[open] summary::after { transform: rotate(180deg); }
+.mb-cevap[open] summary { border-bottom: 1px solid #bfe3d1; }
+.mb-cevap summary:focus-visible { outline: 3px solid var(--eh-bronz); outline-offset: -3px; }
+.mb-cevap > div { padding: 12px 16px 8px; }
+.mb-ornek { font-size: 14px; color: var(--eh-soluk); }
+.mb-kart .cl-dugmeler { margin-top: 12px; }
+@media (max-width: 560px) { .mb-cevap .mb-tablo table { font-size: 13.5px; } .mb-cevap .mb-tablo th, .mb-cevap .mb-tablo td { padding: 6px 4px; } .mb-cevap > div { padding: 12px 12px 8px; } }
+@media (max-width: 560px) { .mb-soru { padding: 16px 14px; } .mb-resimler { grid-template-columns: 1fr 1fr; gap: 12px 10px; } .mb-resimler.bes { grid-template-columns: repeat(3, 1fr); } .mb-tablo table { font-size: 14.5px; } .mb-tablo th, .mb-tablo td { padding: 7px 6px; } .mb-program th, .mb-program td { padding: 6px 1px; } .mb-diyalog.tek > div { grid-template-columns: 84px 1fr; } .mb-diyalog.tek img { width: 84px; } }

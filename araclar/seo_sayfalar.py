@@ -2041,9 +2041,12 @@ def yazililari_yaz(temalar, yollar, adresler, arama):
     KTR = kazanim_tr()
     T = {(t["sinif"], t["no"]): t for t in temalar}
     kartlar = []
+    import meb_hazirlik   # 📘 MEB "Yazılıya Hazırlanıyorum" soruları (23.12.2026)
     for (s, d, y), sinavlar in sorted(Y.items(), key=lambda a: (-a[0][1], -a[0][2], a[0][0])):
         yol = yazili_yol(s, d, y)
         govde, nolar = yazili_govde(s, d, y, sinavlar, temalar, yollar, KTR)
+        if (d, y) == meb_hazirlik.DONEM:
+            govde = govde.replace('<section class="ig-bolum yz-senaryo" id="senaryo-1">', meb_hazirlik.tanit(s) + '<section class="ig-bolum yz-senaryo" id="senaryo-1">', 1)
         temalar_ad = ", ".join(baslik_harf(T[(s, n)]["title"]) for n in nolar if (s, n) in T)
         baslik = f"{s}. Sınıf İngilizce {d}. Dönem {y}. Yazılıda Neler Çıkar? Konular ve Senaryolar"
         yaz(yol, sayfa(yol, baslik + " — Eray Hocam",
@@ -2057,11 +2060,12 @@ def yazililari_yaz(temalar, yollar, adresler, arama):
     govde = ('<div class="ig-bas eh-cam yz-bas"><h1>İngilizce Yazılıda Neler Çıkar?</h1>'
              '<p>5, 6, 7 ve 8. sınıf İngilizce ortak yazılılarının konu-soru dağılımı: hangi senaryoda hangi kazanımdan kaç soru var, '
              'kazanımlar ne anlama geliyor, nasıl çalışmalısın. Sınıfını seç.</p></div>'
-             f'<div class="cl-izgara ig-iki">{"".join(kartlar)}</div>' + YAZILI_TARIH_BOLUM)
+             + meb_hazirlik.tanit() + f'<div class="cl-izgara ig-iki">{"".join(kartlar)}</div>' + YAZILI_TARIH_BOLUM)
     yaz(YAZILI_YOL, sayfa(YAZILI_YOL, "İngilizce Yazılıda Neler Çıkar? 5–8. Sınıf Konu-Soru Dağılımı — Eray Hocam",
                           "5, 6, 7 ve 8. sınıf İngilizce ortak yazılı konu-soru dağılımı: senaryolar, kazanımların Türkçe açıklamaları, örnek sorular ve çalışma bağlantıları.",
                           [("Ana sayfa", "/"), ("Yazılıda neler çıkar?", YAZILI_YOL)], govde, govde_sinif="yz-sayfa"))
     adresler.insert(3, (YAZILI_YOL, "0.8"))
+    meb_hazirlik.yaz(sys.modules[__name__], Y, adresler, arama)
     return len(Y)
 
 
