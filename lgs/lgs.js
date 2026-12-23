@@ -195,7 +195,8 @@
     if (s.durum === 'basladi')
       return bas + '<h2>Sınavın devam ediyor</h2><p>Kalan süre: <b>' + dakika(s.kalan_sn) + '</b>. Süre işlemeye devam ediyor.</p><div class="cl-dugmeler"><button class="cl-dugme" id="devam">Devam et →</button></div></div>';
     return bas + '<h2>Bu haftayı tamamladın ✓</h2><div class="lg-puan">' + s.dogru + ' / ' + d.soru_sayisi + '<small>doğru · ' + s.yanlis + ' yanlış · ' + s.bos + ' boş · ' + sureMetni(s.sure_sn) + '</small></div>' +
-      '<div class="cl-dugmeler"><a class="cl-dugme" href="#/sonuc/' + s.id + '">' + (s.yeniden ? 'Yanlışlarını yeniden çöz →' : 'Cevapları ve açıklamaları gör →') + '</a></div>' +
+      '<div class="cl-dugmeler"><a class="cl-dugme" href="#/sonuc/' + s.id + '">' + (s.yeniden ? 'Yanlışlarını yeniden çöz →' : 'Cevapları ve açıklamaları gör →') + '</a>' +
+      (window.LGEksik && !s.yeniden && s.yanlis + s.bos > 0 ? '<a class="cl-dugme ikincil" href="#/eksik/' + s.id + '">🎯 Eksiğini çalış</a>' : '') + '</div>' +
       '<p class="cl-not">Gelecek hafta pazartesi yeni soruların hazır olacak.</p></div>';
   }
   function haritaHtml(d) {
@@ -345,13 +346,15 @@
   function bitti() { clearInterval(saatZ); clearInterval(gonderZ); var id = S && S.id; S = null; location.hash = '#/sonuc/' + id; }
 
   // ---------- sonuç ----------
-  function sonuc(id) {
+  function sonuc(id, eksik) {
     menuCiz();
     ciz('<p class="cl-yukleniyor">Sonuçların yükleniyor…</p>');
     rpc('lgs_sonuc', { p_token: oturum().token, p_set: +id }).then(function (r) {
       if (!r) { girisGoster('Oturumun sona ermiş; yeniden giriş yap.'); return; }
       if (r.hata) { location.hash = '#/'; return; }
+      if (eksik && eksik.tur && !r.yeniden) return LGEksik.calis(r, eksik.tur, eksik.tema);
       sonucCiz(r);
+      var k = eksik && !r.yeniden && document.getElementById('lg-eksik'); if (k) k.scrollIntoView({ block: 'center' });
     }).catch(hataGoster);
   }
   function sonucCiz(r) {
@@ -371,8 +374,10 @@
           '<div class="lg-cozum"><b>Doğru cevap: ' + esc(q.cevap) + '</b>' + (q.isaret && !q.dogru_mu ? ' · senin cevabın: ' + esc(q.isaret) : '') + '<br>' + esc(q.cozum) + '</div></div>';
       }).join('');
     };
+    if (window.LGEksik) ust = ust.replace('<div class="lg-filtre">', '<div id="lg-eksik"></div><div class="lg-filtre">');
     var yenile = function () {
       ciz(ust + liste());
+      if (window.LGEksik) LGEksik.kutu(document.getElementById('lg-eksik'), r);
       [].forEach.call($app.querySelectorAll('.lg-sonuc-soru'), function (k) {
         var q = r.sorular.filter(function (x) { return x.sira === +k.dataset.sira; })[0], sk = siklar(k.querySelector('.lgs-soru'));
         sk.forEach(function (el, j) { var h = 'ABCD'[j]; if (h === q.cevap) el.classList.add('dogru-sik'); else if (h === q.isaret) el.classList.add('yanlis-sik'); });
@@ -427,9 +432,12 @@
     if (!oturum()) return girisGoster();
     var m = h.match(/^#\/sonuc\/(\d+)$/);
     if (m) return sonuc(m[1]);
+    m = window.LGEksik && h.match(/^#\/eksik\/(\d+)(?:\/(dil|kel)\/([5-8]-\d{1,2}))?$/);   // 🎯 Eksiğini çalış (eksik.js)
+    if (m) return sonuc(m[1], m[2] ? { tur: m[2], tema: m[3] } : 'kutu');
     if (h === '#/sinav') return sinav();
     return ana();
   }
+  if (window.LGEksik) LGEksik.kur({ ciz: ciz, rpc: rpc, oturum: oturum, esc: esc, siklar: siklar });
   window.addEventListener('hashchange', yonlendir);
   window.addEventListener('pagehide', function () { if (S && !S.bitiyor) gonder(null); });
   yonlendir();
