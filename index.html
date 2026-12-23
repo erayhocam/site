@@ -651,6 +651,15 @@
       return { tamam: !!d.sonuc, ad: 'Hazırlık sınavı: Senaryo&nbsp;' + sen, yazi: d.sonuc ? 'Bak' : basladi ? 'Devam et' : 'Çöz', adres: '/sinav/' + kod + '/',
         not: d.sonuc ? 'Bugünkü sınavını bitirdin.' : ((basladi ? 'Yarım kaldı, devam et. ' : '') + ne) || 'Yazılı formatında sorular.' };
     }
+    // 🗓️ gün gün plan (/yazili/plan/, araclar/yazili_plani.py): plan sürerken sınav satırının yerine o günün işi gelir
+    function bgPlan(n, P, v) {
+      var L = P && v && P.siniflar[n], g = L && L.filter(function (x) { return x.tarih === bgGun(); })[0]; if (!g) return null;
+      var kalan = Math.round((new Date(P.sinav + 'T12:00:00') - new Date(bgGun() + 'T12:00:00')) / 864e5);
+      var bitti = !!(g.oge && v.is[g.oge]) || v.isaret.some(function (x) { return x.sinif === n && x.gun === g.gun; });
+      var tur = { kelime: 'Kelime. ', dil: 'Dil bilgisi. ' }[g.tur] || '';
+      return { tur: g.tur, tamam: bitti, ad: 'Yazılı planı: ' + g.ad, yazi: bitti ? 'Bak' : 'Başla', adres: '/yazili/plan/' + n + '-sinif/',
+        not: bitti ? 'Bugünkü işini bitirdin.' : tur + 'Yaklaşık ' + g.dk + ' dakika. ' + (kalan === 1 ? 'Yazılı yarın.' : 'Yazılıya ' + kalan + ' gün var (' + YAZILI.ad + ').') };
+    }
     function bgKelime(o, T, G, calismaAdres) {
       var yapilan = bgOku(o).tekrar || 0, b = T && T.bekleyen || 0;
       if (yapilan) return { tamam: true, ad: 'Kelime tekrarı', not: 'Bugün ' + yapilan + ' kelime tekrar ettin.' + (b ? ' İstersen biraz daha yapabilirsin.' : ''), yazi: b ? 'Biraz daha' : 'Bak', adres: '/calisma/#/tekrar' + (b ? '/kisa' : '') };
@@ -668,10 +677,14 @@
     }
     function bugunCiz(o, n, dis, calismaAdres, lgsSoz, gunSoz) {
       var sira = ++bgSira, bos = function () { return null; };
-      Promise.all([O.rpc('tekrar_listesi', { p_token: o.token }).catch(bos), gunSoz.catch(bos), lgsSoz.catch(bos), O.rpc('hazirlik_benim', { p_token: o.token }).catch(bos)]).then(function (r) {
+      Promise.all([O.rpc('tekrar_listesi', { p_token: o.token }).catch(bos), gunSoz.catch(bos), lgsSoz.catch(bos), O.rpc('hazirlik_benim', { p_token: o.token }).catch(bos),
+        dis || !n || bgGun() >= YAZILI.gun ? null : fetch('/yazili/plan/plan.json', { cache: 'no-cache' }).then(function (y) { return y.ok ? y.json() : null; }).then(function (P) {
+          return P && O.rpc('yazili_plan_benim', { p_token: o.token, p_plan: P.plan, p_bas: P.kayit_bas }).then(function (v) { return bgPlan(n, P, v); });
+        }).catch(bos)]).then(function (r) {
         var el = $('bugun'); if (!el || sira !== bgSira) return;
         if (!r[0] && !r[1]) { el.remove(); return; }   // bağlantı yok: yanlış bilgi gösterme
-        var L = [bgKelime(o, r[0], r[1], calismaAdres), bgSinav(o, n, dis, r[3]), bgLgs(r[2])].filter(Boolean), biten = L.filter(function (x) { return x.tamam; }).length;
+        var tekrarVar = bgOku(o).tekrar || r[0] && r[0].bekleyen;   // planın bugünkü işi kelimeyse ayrıca "bir kelime alıştırması yap" denmez
+        var L = [r[4] && r[4].tur === 'kelime' && !tekrarVar ? null : bgKelime(o, r[0], r[1], calismaAdres), r[4] || bgSinav(o, n, dis, r[3]), bgLgs(r[2])].filter(Boolean), biten = L.filter(function (x) { return x.tamam; }).length;
         el.innerHTML = '<div class="bg-ust"><h2>' + (biten === L.length ? '🎉 Bugünlük hepsi tamam!' : '📌 Bugün') + '</h2><span class="bg-sayi">' + biten + ' / ' + L.length + ' tamam</span></div><ul>' +
           L.map(function (x) {
             return '<li><a class="bg-is' + (x.tamam ? ' tamam' : '') + '" href="' + x.adres + '"><span class="bg-im" aria-hidden="true">' + (x.tamam ? '✓' : '') + '</span><span class="bg-yazi"><b>' + x.ad + (x.tamam ? '<span class="bg-gizli"> (tamamlandı)</span>' : '') + '</b><small>' + x.not + '</small></span><span class="bg-git">' + x.yazi + ' <span aria-hidden="true">→</span></span></a></li>';

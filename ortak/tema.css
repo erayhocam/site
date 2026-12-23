@@ -96,6 +96,12 @@
   .eh-menu a { padding: 7px 10px; font-size: 13px; }
   .eh-menu a.eh-gizle-dar { display: none; }
 }
+/* Üst çubuk sığmıyorsa menu.js adım adım daraltır: 1 adda yalnız simge, 2 markada yalnız logo, 3 iki satır */
+.eh-ust .eh-menu a { white-space: nowrap; }
+.eh-ust.eh-sik1 .eh-kim-dugme > span:not([aria-hidden]), .eh-ust.eh-sik2 .eh-marka-ad { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.eh-ust.eh-sik1 { gap: 8px; }
+.eh-ust.eh-sik1 .eh-kim-dugme { padding-right: 10px; }
+.eh-ust.eh-sik3 { flex-wrap: wrap; }
 @media (prefers-reduced-motion: reduce) { .eh-zemin * { transition: none !important; } }
 
 /* ==========================================================================

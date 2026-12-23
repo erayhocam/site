@@ -467,3 +467,35 @@ a.sz-bag { color: inherit; text-decoration: underline dotted rgba(28,53,99,.35);
   .gr-ders > .ka { margin: 0; }
   body:has(.gr-ders > .ka) { background: #fff !important; } .ig-sayfa:has(.gr-ders > .ka) { padding: 0; max-width: none; margin: 0; }
 }
+
+.yz-tanit .yz-tanit-git { box-sizing: border-box; max-width: 100%; }   /* telefonda karttan taşmasın */
+/* 🗓️ Yazılıya gün gün plan (araclar/yazili_plani.py; .tt-ilerleme, .tt-tik, .tt-bag tatil planıyla ortak) */
+.yp-bugun { margin: 14px 0; padding: 18px; border-left: 6px solid var(--eh-bronz, #b9772f); }
+.yp-bugun[hidden] { display: none; }
+.yp-bugun .gr-kucuk { color: #8a5215; }
+.yp-bugun h2 { margin: 4px 0 6px; font-size: 21px; color: var(--eh-lacivert); }
+.yp-bugun p { margin: 0 0 12px; color: var(--eh-soluk); }
+.yp-bugun .cl-dugmeler { margin: 0; }
+.yp-bugun.tamam { border-left-color: #3fa34d; }
+.yp-plan { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+.yp-gun { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,.78); border: 1px solid var(--eh-cizgi, #dfe5ec); scroll-margin-top: 90px; }
+.yp-gun.bugun { border-color: var(--eh-bronz, #b9772f); box-shadow: 0 0 0 2px rgba(185,119,47,.3); }
+.yp-gun.tamam { background: #eef8f0; border-color: #bfe0c5; }
+.yp-ic { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.yp-ust { font-size: 13.5px; color: var(--eh-soluk); }
+.yp-ust b { color: var(--eh-lacivert); }
+.yp-ust i { font-style: normal; margin-left: 8px; white-space: nowrap; }
+.yp-gun .tt-bag a { color: var(--eh-petrol-koyu, #2a6378); text-decoration: none; padding: 2px 0; }
+.yp-gun .tt-bag a:hover, .yp-gun .tt-bag a:focus-visible { text-decoration: underline; }
+.yp-mesaj { min-height: 1.4em; margin: 8px 4px; color: #a33b2f; font-weight: 650; }
+.yp-tanit { display: flex; align-items: center; gap: 14px; padding: 14px 18px; margin: 16px 0; text-decoration: none; color: var(--eh-lacivert); }
+.yp-tanit > span:first-child { font-size: 28px; }
+.yp-tanit b { display: block; font-size: 17px; }
+.yp-tanit small { display: block; font-size: 14px; color: var(--eh-soluk); }
+.yp-tanit i { margin-left: auto; font-style: normal; font-size: 20px; }
+.yp-tanit:hover, .yp-tanit:focus-visible { background: #fff; outline: none; box-shadow: 0 0 0 2px var(--eh-petrol, #3d8aa6); }
+@media print {
+  .yp-bugun, .yp-mesaj { display: none !important; }
+  .yp-plan { gap: 3px; margin-top: 6px; }
+  .yp-gun { padding: 3px 8px; border-radius: 6px; break-inside: avoid; box-shadow: none !important; background: none !important; }
+}

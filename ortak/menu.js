@@ -344,8 +344,15 @@
     a.innerHTML = '<span class="eh-ig-ik">' + IG_SVG + '</span><span class="eh-ig-ad">@erayhocam</span>';
     aa.parentNode.insertBefore(a, aa);
   }
+  // Yan menülü sayfalarda da çubuk sığmazsa daraltılır (23.12.2026): giriş yapmış öğrencinin ad düğmesi telefonda taşıyor,
+  // sayfa genişliyor ve alt şeridin son simgeleri de ekrandan çıkıyordu.
+  function ustSigdir() {
+    var u = document.querySelector('header.eh-ust');
+    if (!u || document.body.classList.contains('sinav-ici')) return;
+    izle(u, u);
+  }
   function basla() {
-    try { menuKur(); } finally { try { gorunumKur(); gSigdir(); igKur(); } catch (e) {} }
+    try { menuKur(); } finally { try { gorunumKur(); gSigdir(); igKur(); } catch (e) {} try { ustSigdir(); } catch (e) {} }
   }
   function menuKur() {
     if (!document.body.classList.contains('sinav-ici')) { yanKur(); return; }

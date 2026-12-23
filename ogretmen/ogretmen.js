@@ -1259,10 +1259,11 @@
     ziyaret: '<path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/>',
     gozlem: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
     mesaj: '<path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/>',
+    plan: '<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8.5 15l2.5 2.5 4.5-4.5"/>',
     tatil: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
   };
   function svg(ad) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SVG[ad] + '</svg>'; }
-  var BOLUMLER = [['/online', 'online', 'Online Öğrenciler'], ['/sitede', 'sitede', 'Bugün sitede'], ['/alistirma', 'alistirma', 'Alıştırmalar'], ['/veli', 'veli', 'Veli girişleri'], ['/analiz', 'analiz', 'Sınav analizi'], ['/hazirlik', 'hazirlik', 'Hazırlık sınavları'], ['/lgs', 'lgs', 'LGS Yolculuğu'], ['/tatil', 'tatil', 'Yarıyıl tatili'], ['/mesaj', 'mesaj', 'Mesajlar'], ['/gozlem', 'gozlem', 'Gözünden gör']];
+  var BOLUMLER = [['/online', 'online', 'Online Öğrenciler'], ['/sitede', 'sitede', 'Bugün sitede'], ['/alistirma', 'alistirma', 'Alıştırmalar'], ['/veli', 'veli', 'Veli girişleri'], ['/analiz', 'analiz', 'Sınav analizi'], ['/hazirlik', 'hazirlik', 'Hazırlık sınavları'], ['/plan', 'plan', 'Yazılı planı'], ['/lgs', 'lgs', 'LGS Yolculuğu'], ['/tatil', 'tatil', 'Yarıyıl tatili'], ['/mesaj', 'mesaj', 'Mesajlar'], ['/gozlem', 'gozlem', 'Gözünden gör']];
   var AYRINTILAR = [['/son', 'son', 'Son etkinlikler'], ['/ziyaret', 'ziyaret', 'Ziyaretler']];
   function bolumAc(r) {   // bölüme her girişte taze veri (ayrıntı ekranından Geri ile dönüşte önbellekteki kullanılır)
     if (r === '/lgs') LGS = null;
@@ -1270,6 +1271,7 @@
     if (r === '/online') ON_VERI = null;
     if (r === '/sitede') SD_VERI = null;
     if (r === '/tatil') TT_VERI = null;
+    if (r === '/plan') YP_VERI = null;
     if (r === '/hazirlik') HZ_VERI = null;
     if (r === '/mesaj') { ST = null; MS_SABLON = null; MS_GIDEN = null; }
     git(r);
@@ -1497,6 +1499,74 @@
     $app.querySelectorAll('[data-sdd]').forEach(function (b) { b.onclick = function () { sitede({ durum: SD.durum === b.dataset.sdd ? 'hepsi' : b.dataset.sdd }); }; });
     $app.querySelectorAll('th[data-sds]').forEach(function (h) { h.onclick = function () { sitede({ sira: h.dataset.sds }); }; });
     $app.querySelectorAll('tr[data-sdno]').forEach(function (t) { t.onclick = function (e) { if (e.target.closest('a,button')) return; git('/veli/' + t.dataset.sdno); }; });
+  }
+
+  // ---------- 🗓️ Yazılı planı (sunucuda araclar/yazili_plan_sema.sql → ogretmen_yazili_plan; plan: /yazili/plan/plan.json, araclar/yazili_plani.py) ----------
+  // Gün 2 = site gördü (kelime alıştırması ya da hazırlık sınavı bitti), 1 = öğrenci kendisi işaretledi, 0 = yok.
+  var YP = { sinif: 'hepsi', durum: 'hepsi' }, YP_VERI = null;
+  function ypYukle() {
+    return fetch('/yazili/plan/plan.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (P) {
+      return rpc('ogretmen_yazili_plan', { p_token: token, p_plan: P.plan, p_bas: P.kayit_bas }).then(function (L) {
+        if (!L) return null;
+        L.forEach(function (k) {
+          var dz = parseInt(k.sinif, 10), M = {}; k.plan = P.siniflar[String(dz)] || []; k.son = '';
+          k.v.isaret.forEach(function (x) { if (x.sinif === dz) M[x.gun] = x; });
+          k.gunler = k.plan.map(function (g) {
+            var z = g.oge && k.v.is[g.oge], d = z ? 2 : M[g.gun] ? 1 : 0; z = z || (M[g.gun] && M[g.gun].zaman) || '';
+            if (z && (!k.son || new Date(z) > new Date(k.son))) k.son = z;
+            return d;
+          });
+          k.tam = k.gunler.filter(Boolean).length; k.gordu = k.gunler.filter(function (g) { return g === 2; }).length;
+          k.veli_isaret = k.v.isaret.some(function (x) { return x.gorunum === 'veli'; });
+        });
+        return { P: P, ogr: L };
+      });
+    });
+  }
+  function yaziliPlan(degis) {
+    if (degis) Object.keys(degis).forEach(function (k) { YP[k] = degis[k]; });
+    if (!YP_VERI) {
+      $app.innerHTML = '<p class="cl-yukleniyor">Yükleniyor…</p>';
+      return ypYukle().then(function (d) { if (d === null) return oturumBitti(); YP_VERI = d; yaziliPlan(); })
+        .catch(function () { $app.innerHTML = '<p class="cl-yukleniyor">Yüklenemedi. Sayfayı yenile.</p>'; });
+    }
+    var hepsi = YP_VERI.ogr.filter(function (k) { return !haric(k) && k.plan.length; }), dzy = function (k) { return String(parseInt(k.sinif, 10)); };
+    var subeler = Array.from(new Set(hepsi.map(function (k) { return k.sinif; }))).sort(function (a, b) { return a.localeCompare(b, 'tr', { numeric: true }); });
+    var duzeyler = Array.from(new Set(hepsi.map(dzy))).sort();
+    var S = hepsi.filter(function (k) { return YP.sinif === 'hepsi' || k.sinif === YP.sinif || dzy(k) === YP.sinif; });
+    var bugun = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10), gunler = YP_VERI.P.siniflar[(/^\d/.exec(YP.sinif) || ['6'])[0]];
+    var bi = -1; gunler.forEach(function (g, i) { if (g.tarih === bugun) bi = i; });
+    var izleyen = S.filter(function (k) { return k.tam; }), bugunku = bi < 0 ? [] : S.filter(function (k) { return k.gunler[bi]; });
+    var L = S.filter(function (k) { return YP.durum === 'hepsi' || (YP.durum === 'izliyor' ? k.tam : YP.durum === 'yok' ? !k.tam : bi >= 0 && k.gunler[bi]); });
+    L.sort(function (a, b) { return b.tam - a.tam || b.gordu - a.gordu || String(a.sinif).localeCompare(String(b.sinif), 'tr', { numeric: true }) || String(a.ad || '').localeCompare(String(b.ad || ''), 'tr'); });
+    var ozet = function (d, n, ad) { return '<div class="eh-cam' + (YP.durum === d ? ' on' : '') + '" data-ypd="' + d + '" style="cursor:pointer' + (YP.durum === d ? ';outline:2px solid var(--eh-lacivert)' : '') + '"><b>' + n + '</b><span>' + ad + '</span></div>'; };
+    var kisa = function (t) { return new Date(t + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }); };
+    var RENK = ['#e3e8ef', '#a9d8b2', '#2f8f42'], DURUM = ['yok', 'kendi işaretledi', 'sitede bitirdi'];
+    var kutular = function (k) { return k.gunler.map(function (g, i) { var x = k.plan[i];
+      return '<span title="' + esc(kisa(x.tarih) + ' · ' + x.ad + ': ' + DURUM[g]) + '" style="display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:2px;background:' + RENK[g] + (i === bi ? ';outline:2px solid #b9772f;outline-offset:1px' : '') + '"></span>'; }).join(''); };
+    var subeTablo = YP.sinif.length > 1 && YP.sinif !== 'hepsi' ? '' : '<h2 class="og-grup">Şubeler</h2><div class="og-kutu eh-cam"><table class="og-tablo"><thead><tr><th>Şube</th><th>Öğrenci</th><th>İzleyen</th><th>Ort. gün (izleyenler)</th>' + (bi >= 0 ? '<th>Bugünküyü bitiren</th>' : '') + '</tr></thead><tbody>' +
+      subeler.filter(function (sb) { return YP.sinif === 'hepsi' || String(parseInt(sb, 10)) === YP.sinif; }).map(function (sb) {
+        var G = hepsi.filter(function (k) { return k.sinif === sb; }), K = G.filter(function (k) { return k.tam; });
+        return '<tr class="tik" data-ypsube="' + esc(sb) + '"><td><b>' + esc(sb) + '</b></td><td>' + G.length + '</td><td>' + K.length + '</td><td>' +
+          (K.length ? (K.reduce(function (s, k) { return s + k.tam; }, 0) / K.length).toFixed(1).replace('.', ',') : '—') + '</td>' + (bi >= 0 ? '<td>' + G.filter(function (k) { return k.gunler[bi]; }).length + '</td>' : '') + '</tr>';
+      }).join('') + '</tbody></table></div>';
+    $app.innerHTML =
+      '<div class="cl-baslik"><h1>🗓️ Yazılı planı</h1><p>11 Ocak yazılısına gün gün plan (<a href="/yazili/plan/?hepsi" target="_blank">erayhocam.com/yazili/plan/</a>): 24 Aralık – 10 Ocak, her güne tek iş.' + (bi >= 0 ? ' <b>Bugün ' + (bi + 1) + '. gün.</b>' : bugun < gunler[0].tarih ? ' <b>Plan 24 Aralık’ta başlıyor.</b>' : '') + '</p></div>' +
+      '<div class="og-filtre">' + ['hepsi'].concat(duzeyler, subeler).map(function (s) { return '<button data-ypc="' + esc(s) + '" class="' + (YP.sinif === s ? 'on' : '') + '">' + (s === 'hepsi' ? 'Bütün sınıflar' : /^\d$/.test(s) ? s + '. sınıflar' : esc(s)) + '</button>'; }).join('') + '<button id="yp-yenile">↻ Yenile</button></div>' +
+      '<div class="og-ozet">' + ozet('hepsi', S.length, 'öğrenci') + ozet('izliyor', izleyen.length, 'planı izliyor') + ozet('yok', S.length - izleyen.length, 'henüz başlamadı') + (bi >= 0 ? ozet('bugun', bugunku.length, 'bugünküyü bitirdi') : '') + '</div>' + subeTablo +
+      '<h2 class="og-grup">Öğrenciler</h2><p class="cl-not" style="margin:0 4px 8px">Her kutu bir gün: <span style="color:#2f8f42">■</span> sitede bitirdi (kelime alıştırması, hazırlık sınavı), <span style="color:#8cc79a">■</span> kendisi işaretledi (dil bilgisi, kâğıtta çözülen sınav), <span style="color:#b8c2cf">■</span> yok. ' +
+        'Üstüne gelince o günün işi yazar. En az bir günü biten öğrenci "izliyor" sayılır; plan sayfasını açmadan aynı kelime grubunu çalışan da buna girer. Giriş yapmadan çalışanlar görünmez.</p>' +
+      '<div class="og-kutu eh-cam">' + (L.length ? '<table class="og-tablo"><thead><tr><th>Öğrenci</th><th>Sınıf</th><th>' + gunler.length + ' gün</th><th>Biten</th><th>Sitede</th><th>Son</th></tr></thead><tbody>' +
+        L.map(function (k) {
+          return '<tr class="tik" data-ypno="' + esc(k.no) + '"><td>' + kisi(k.no, k.ad, '<b>' + esc(k.ad || '—') + '</b> <span class="sol">' + esc(k.no) + '</span>' + msDugme(k.no, k.ad, k.sinif) + (k.veli_isaret ? ' ' + gBadge('veli') : '')) + '</td><td>' + esc(k.sinif) + '</td>' +
+            '<td style="white-space:nowrap">' + kutular(k) + '</td><td>' + (k.tam ? '<b>' + k.tam + '</b> / ' + k.plan.length : '<span class="sol">—</span>') + '</td><td>' + (k.gordu || '<span class="sol">—</span>') + '</td>' +
+            '<td style="white-space:nowrap">' + (k.son ? tarih(k.son) : '<span class="sol">—</span>') + '</td></tr>';
+        }).join('') + '</tbody></table>' : '<p class="sol" style="padding:10px 12px">Bu seçimde öğrenci yok.</p>') + '</div>';
+    document.getElementById('yp-yenile').onclick = function () { YP_VERI = null; yaziliPlan(); };
+    $app.querySelectorAll('[data-ypc]').forEach(function (b) { b.onclick = function () { yaziliPlan({ sinif: b.dataset.ypc }); }; });
+    $app.querySelectorAll('[data-ypd]').forEach(function (b) { b.onclick = function () { yaziliPlan({ durum: YP.durum === b.dataset.ypd ? 'hepsi' : b.dataset.ypd }); }; });
+    $app.querySelectorAll('tr[data-ypsube]').forEach(function (t) { t.onclick = function () { yaziliPlan({ sinif: t.dataset.ypsube }); }; });
+    $app.querySelectorAll('tr[data-ypno]').forEach(function (t) { t.onclick = function (e) { if (e.target.closest('a,button')) return; git('/veli/' + t.dataset.ypno); }; });
   }
 
   // ---------- 🏖️ Yarıyıl tatili (sunucuda araclar/tatil_sema.sql → ogretmen_tatil; plan: /tatil/plan.json, seo_sayfalar.py tatili_yaz) ----------
@@ -1734,6 +1804,7 @@
         kart('/analiz', 'analiz', 'petrol', 'Sınav analizi', 'Deneme sınavları, kazanım takip sınavları ve yazılı kazanımları; dikkat edilmesi gereken öğrenciler.',
           '<span class="sol">şube şube net ortalamaları ve en çok yanlış yapılan konular</span>') +
         kart('/hazirlik', 'hazirlik', 'mavi', 'Hazırlık sınavları', 'Yazılıya hazırlık sınavlarını kim çözdü, kaç puan aldı; sınıfın en çok zorlandığı sorular.', bekle) +
+        kart('/plan', 'plan', 'yesil', 'Yazılı planı', '11 Ocak yazılısına gün gün plan (erayhocam.com/yazili/plan/): kim izliyor, hangi günleri bitirdi.', bekle) +
         kart('/lgs', 'lgs', 'bronz', 'LGS Yolculuğu', 'Haftalık kişiye özel sorular: katılımcılar, kazanım haritası, tema, soru sayısı ve katılım ayarları.', bekle) +
         kart('/tatil', 'tatil', 'sari', 'Yarıyıl tatili', '25 Ocak – 5 Şubat planı (erayhocam.com/tatil/): kim katıldı, kaç gününü bitirdi, tatilde sitede çalıştı mı.', bekle) +
         kart('/mesaj', 'mesaj', 'mor', 'Mesajlar', 'Öğrencilerle sohbet ve toplu mesaj. Size yazanlar, cevaplar, kim gördü, hepsi bir arada.', bekle) +
@@ -1768,6 +1839,11 @@
       B.sort(function (a, b) { return a.x.bitti < b.x.bitti ? 1 : -1; });
       yaz('st-hazirlik', B.length ? sayi(new Set(B.map(function (b) { return b.no; })).size, 'öğrenci çözdü') + sayi(B.length, 'sınav bitti') + '<span class="sol">son: ' + esc(B[0].ad || B[0].no) + ', ' + tarih(B[0].x.bitti) + '</span>' : '<span class="sol">henüz çözen yok</span>');
     }).catch(function () { yaz('st-hazirlik', ''); });
+    ypYukle().then(function (d) {
+      if (!d) return yaz('st-plan', '');
+      var L = d.ogr.filter(function (k) { return !haric(k) && k.plan.length; }), kat = L.filter(function (k) { return k.tam; });
+      yaz('st-plan', kat.length ? sayi(kat.length, 'öğrenci izliyor') + sayi(L.length - kat.length, 'başlamadı') : '<span class="sol">henüz başlayan yok</span>');
+    }).catch(function () { yaz('st-plan', ''); });
     ttYukle().then(function (d) {
       if (!d) return yaz('st-tatil', '');
       var L = d.ogr.filter(function (k) { return !haric(k); }), kat = L.filter(function (k) { return k.isler > 0; }), bit = L.filter(function (k) { return k.tam >= 10; });
@@ -2438,6 +2514,7 @@
     else if (r === '/online') online();
     else if (r === '/sitede') sitede();
     else if (r === '/tatil') tatil();
+    else if (r === '/plan') yaziliPlan();
     else if (r === '/hazirlik') hazirlik();
     else if ((m = /^\/hazirlik\/(\w+)$/.exec(r))) hazirlikKisi(m[1]);
     else if (r === '/son') sonEtkinlikler();

@@ -305,3 +305,91 @@
     g.addEventListener('input', guncelle);
   });
 })();
+
+/* 🗓️ Yazılıya gün gün plan (/yazili/plan/<n>-sinif/, araclar/yazili_plani.py). Girişliyse işaretler sunucuda (yazili_plan_isaretle / yazili_plan_benim):
+   kelime ve sınav günleri iş bitince kendiliğinden tamam. Misafirde yalnız bu cihazda (eh-yazili-plan). */
+(function () {
+  var plan = document.querySelector('.yp-plan'), hub = document.querySelector('.yp-siniflar');
+  if (!plan && !hub) return;
+  function oturum() { try { var o = JSON.parse(localStorage.getItem('eh-cl-oturum') || 'null'); return o && o.tur === 'ogrenci' && o.token ? o : null; } catch (e) { return null; } }
+  var o = oturum();
+  if (hub) {   // girişli öğrenci doğrudan kendi sınıfının planına
+    var n0 = o && parseInt(o.sinif, 10);
+    if (n0 >= 5 && n0 <= 8 && !/[?&]hepsi/.test(location.search)) location.replace('/yazili/plan/' + n0 + '-sinif/');
+    return;
+  }
+  var sinif = plan.getAttribute('data-sinif'), PLAN = plan.getAttribute('data-plan'), K = 'eh-yazili-plan', B = plan.parentNode;
+  var gunler = [].slice.call(plan.querySelectorAll('.yp-gun')), bugunKart = B.querySelector('.yp-bugun'), mesaj = B.querySelector('.yp-mesaj');
+  var ben = {}, oto = {}, hazir = !o;   // ben: kendi işareti · oto: site gördü
+  function bugun() { return new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10); }   // Türkiye saati
+  function rpc(fn, govde) {
+    return fetch('/veli/rest/v1/rpc/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(govde) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function yerel(yaz) {
+    var D; try { D = JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) { D = {}; }
+    if (yaz) { D[PLAN + '/' + sinif] = ben; try { localStorage.setItem(K, JSON.stringify(D)); } catch (e) {} }
+    return D[PLAN + '/' + sinif] || {};
+  }
+  function sinavYerel(kod) { try { return !!(JSON.parse(localStorage.getItem('hz-cevap-' + kod) || '{}') || {}).sonuc; } catch (e) { return false; } }
+  function no(g) { return +g.getAttribute('data-gun'); }
+  function tamam(g) { return !!(oto[no(g)] || ben[no(g)]); }
+  function ciz() {
+    var t = bugun(), say = 0, su = null;
+    gunler.forEach(function (g) {
+      var on = tamam(g), d = g.querySelector('.tt-tik'), tarih = g.getAttribute('data-tarih'); if (on) say++;
+      g.classList.toggle('tamam', on); d.setAttribute('aria-pressed', on ? 'true' : 'false');
+      d.title = oto[no(g)] ? 'Bitirdiğin için kendiliğinden işaretlendi' : on ? 'İşareti kaldır' : 'Yaptım';
+      g.classList.toggle('bugun', tarih === t); if (tarih === t) su = g;
+    });
+    B.querySelector('.tt-cubuk span').style.width = (100 * say / gunler.length) + '%';
+    B.querySelector('.tt-sayi').textContent = say + ' / ' + gunler.length + ' gün';
+    B.querySelector('.tt-kayit').textContent = !o ? 'İşaretlerin yalnız bu cihazda saklanır. Öğrenci girişi yaparsan Eray Hoca da görür.'
+      : o.gozlem ? '👁 Gözlem kipi: işaretler kaydedilmez.' : o.gorunum === 'veli' ? '✓ Çocuğunuzun bitirdiği günler. Eray Hoca da görür.' : '✓ Giriş yaptın: bitirdiğin günleri Eray Hoca da görür.';
+    if (!hazir) return;
+    var erken = t < gunler[0].getAttribute('data-tarih'), sinavGunu = plan.getAttribute('data-sinav'), h = '';
+    if (erken) su = gunler[0];
+    if (su) {
+      var bitti = tamam(su), bag = [].slice.call(su.querySelectorAll('.tt-bag a')), kalan = Math.round((new Date(sinavGunu) - new Date(t)) / 864e5);
+      h = '<span class="gr-kucuk">' + (erken ? 'Plan yarın başlıyor; istersen ilk işi şimdiden yap' : 'Bugünün işi · ' + (kalan === 1 ? 'yazılı yarın' : 'yazılıya ' + kalan + ' gün var')) + '</span>' +
+        '<h2>' + (bitti ? '✓ ' : '') + bag.map(function (a) { return a.innerHTML; }).join(' + ') + '</h2><p>' +
+        (bitti ? 'Bugünkü işini bitirdin. Vaktin varsa listeden başka bir gün seçebilirsin.' : su.querySelector('.tt-alt').innerHTML) + '</p>' +
+        (bitti ? '' : '<div class="cl-dugmeler">' + bag.map(function (a) { return '<a class="cl-dugme" href="' + a.getAttribute('href') + '">' + (bag.length > 1 ? a.innerHTML : 'Başla') + ' →</a>'; }).join('') +
+          (su.getAttribute('data-oge') && o ? '' : '<button type="button" class="cl-dugme ikincil" data-yaptim="' + no(su) + '">✓ Yaptım</button>') + '</div>');
+      bugunKart.classList.toggle('tamam', bitti);
+    } else h = t === sinavGunu ? '<h2>Yazılı bugün. Başarılar!</h2><p>Soruları acele etmeden oku, bütün sorulara cevap yaz.</p>' : '<h2>Bu yazılı geçti.</h2><p>Plan tekrar etmek için burada duruyor.</p>';
+    bugunKart.innerHTML = h; bugunKart.hidden = false;
+  }
+  function degis(n) {
+    if (oto[n]) { mesaj.textContent = ''; return; }
+    var on = !ben[n]; mesaj.textContent = '';
+    if (on) ben[n] = 1; else delete ben[n];
+    if (o && !o.gozlem) {
+      rpc('yazili_plan_isaretle', { p_token: o.token, p_plan: PLAN, p_sinif: +sinif, p_gun: n, p_yapildi: on, p_gorunum: o.gorunum === 'veli' ? 'veli' : 'ogrenci' })
+        .then(function (r) { if (r !== true) throw 0; })
+        .catch(function () { if (on) delete ben[n]; else ben[n] = 1; mesaj.textContent = 'İşaret kaydedilemedi. İnternetini kontrol edip yeniden dokun.'; ciz(); });
+    } else if (!o) yerel(true);
+    ciz();
+  }
+  B.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.tt-tik,[data-yaptim]'); if (!b) return;
+    degis(b.hasAttribute('data-yaptim') ? +b.getAttribute('data-yaptim') : no(b.closest('.yp-gun')));
+  });
+  function yukle() {
+    if (!o) {
+      ben = yerel(); gunler.forEach(function (g) { if (g.getAttribute('data-tur') === 'sinav' && sinavYerel(g.getAttribute('data-oge'))) oto[no(g)] = 1; });
+      return ciz();
+    }
+    rpc('yazili_plan_benim', { p_token: o.token, p_plan: PLAN, p_bas: plan.getAttribute('data-bas') }).then(function (v) {
+      if (!v) { o = null; hazir = true; return yukle(); }   // oturum süresi dolmuş: misafir gibi
+      ben = {}; oto = {}; hazir = true;
+      v.isaret.forEach(function (x) { if (String(x.sinif) === sinif) ben[x.gun] = 1; });
+      gunler.forEach(function (g) { var k = g.getAttribute('data-oge'); if (k && v.is[k]) oto[no(g)] = 1; });
+      ciz();
+    }).catch(function () { hazir = true; mesaj.textContent = 'İşaretlerin yüklenemedi. Sayfayı yenile.'; ciz(); });
+  }
+  var yz = B.querySelector('.tt-yazdir'); if (yz) yz.onclick = function () { window.print(); };
+  ciz(); yukle();
+  document.addEventListener('eh-oturum', function () { var y = oturum(); if ((y && y.token) !== (o && o.token)) { o = y; ben = {}; oto = {}; hazir = !o; yukle(); } });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) yukle(); });   // Geri tuşuyla dönünce biten iş görünsün
+})();
