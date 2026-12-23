@@ -29,6 +29,9 @@ else:
                               capture_output=True, text=True, encoding="utf-8", check=True).stdout.split()
     degisen = {SITE + "/" + (f[:-len("index.html")] if f.endswith("index.html") else f) for f in dosyalar}
     adresler = [u for u in harita if u in degisen]
+    # sözlük kelimeleri haritada yok (site_haritasi.py), Bing/Yandex'e yine bildirilir
+    adresler += sorted(u for u in degisen if u.startswith(SITE + "/sozluk/") and u.endswith("/") and u not in harita
+                       and os.path.isfile(os.path.join(KOK, u[len(SITE) + 1:], "index.html")))
 print(f"{len(adresler)} adres", *adresler[:5], "…" if len(adresler) > 5 else "", sep="\n  ")
 if not adresler or "--dene" in sys.argv:
     sys.exit(0)

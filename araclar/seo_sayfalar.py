@@ -29,6 +29,7 @@ sitemap.xml de buradan yeniden yazılır (SABIT listesi + üretilen sayfalar).
 import collections, datetime, html, json, os, re, shutil, sys, urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import site_haritasi
 from qr_kod import qr_blok   # 📱 basılı kâğıtlara QR (Y13, 20.12.2026)
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -53,7 +54,6 @@ PAYLASIM_OLCU = ('<meta property="og:image:width" content="1200">\n<meta propert
 SURUM = "30"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
 ARAMA_SURUM = "6"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
-BUGUN = datetime.date.today().isoformat()
 
 SABIT = [("/", "1.0"), ("/kelimeler/", "0.9"), ("/calisma/", "0.9"), ("/sinav/", "0.8"), ("/veli/", "0.7"), ("/tahta/", "0.6"), ("/teacher/", "0.7"), ("/takip/", "0.6"), ("/teacher/yazili/", "0.7"), ("/teacher/konu-anlatimi/", "0.7"), ("/teacher/calisma-kagitlari/", "0.7"), ("/teacher/planlar/", "0.7"), ("/teacher/dinleme/", "0.7"), ("/kvkk/", "0.3")]  # /sinav/odev/ giriş sayfası (noindex): haritada olmamalı
 SINAV_KOK = r"D:\Projelerim\sinav-hazirlik"   # deneme sayfaları buradan okunur (site haritası için)
@@ -2410,9 +2410,7 @@ def main():
     with open(os.path.join(CIKTI, "arama.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(arama, f, ensure_ascii=False, separators=(",", ":"))
     # site haritası
-    satirlar = [f"  <url><loc>{SITE}{y}</loc><lastmod>{BUGUN}</lastmod><priority>{p}</priority>{video_ek.get(y, '')}</url>" for y, p in SABIT + adresler]
-    with open(os.path.join(KOK, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
-        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n' + "\n".join(satirlar) + "\n</urlset>\n")
+    site_haritasi.yaz(SABIT + adresler, video_ek)   # gerçek tarihler, sözlük kelimeleri hariç (23.12.2026)
     print(f"sözlük {len(sozluk)} madde ({say['sozluk']} sayfa), düzensiz fiil {say['fiil']}, dil bilgisi dizini {say['dizin']} başlık, tema {say['tema']}, konu {say['konu']},kelime listesi {say['kelime']}, video {say['video']}, şarkı {say['sarki']}, sınıf {len(siniflar)}; site haritasında {len(SABIT) + len(adresler)} adres")
 
 
