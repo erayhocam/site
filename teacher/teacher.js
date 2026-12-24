@@ -38,6 +38,7 @@
 
   var ben = null;
   var benSoz = istek('/ben').then(function (j) { ben = j.ok ? j : null; return ben; });
+  benSoz.then(function (b) { if (!b) return; var c = document.createElement('script'); c.src = '/teacher/canli.js?v=1'; document.head.appendChild(c); });   // 🟢 Online Öğretmenler
   window.TC = { istek: istek, ben: function () { return benSoz; }, esc: esc, cihaz: cihaz, DOSYA: DOSYA };
 
   /* ---------- vitrin ---------- */

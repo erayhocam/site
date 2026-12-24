@@ -93,7 +93,7 @@
   function ogretmenDenetle() {
     var yerel = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     return fetch((yerel ? 'http://localhost:3000' : 'https://odev.erayhocam.com') + '/api/teacher/ben', { credentials: 'include' }).then(function (r) {
-      if (r.ok) return r.json().then(function (j) { oturum = { tur: 'misafir', ogretmen: true, onay: !!j.onay, ad: j.ad || '' }; return true; });
+      if (r.ok) return r.json().then(function (j) { oturum = { tur: 'misafir', ogretmen: true, onay: !!j.onay, ad: j.ad || '' }; var c = document.createElement('script'); c.src = '/teacher/canli.js?v=1'; document.head.appendChild(c); return true; });   // canli.js: 🟢 Online Öğretmenler
       if (r.status !== 401) throw new Error('sunucu');
       location.replace('/teacher/hesap/?islem=giris&geri=' + encodeURIComponent('/teacher/calisma-kagitlari/'));
       return false;

@@ -29,7 +29,7 @@
   }
 
   // ---------- Üyelik ve oturum süresi ----------
-  var tahtaOturumu = false, bitis = 0, acildi = false;
+  var tahtaOturumu = false, bitis = 0, acildi = false, canliYuklu = false;
   function sureKur(kalan) { bitis = Date.now() + kalan; uyariBak(); }
   function uyariBak() {
     if (!tahtaOturumu) return;
@@ -58,6 +58,7 @@
       tahtaOturumu = !!j.tahta; acildi = true; $('araclar').hidden = false;
       if (tahtaOturumu) sureKur(j.kalan || 0);
       if (acildi) temalariAl();
+      if (!canliYuklu) { canliYuklu = true; var c = document.createElement('script'); c.src = '/teacher/canli.js?v=1'; document.head.appendChild(c); }   // 🟢 Online Öğretmenler
     }, function (s) { kapiGoster(s === 401 ? '' : 'hata'); });
   }
   $('dYine').addEventListener('click', denetle);
