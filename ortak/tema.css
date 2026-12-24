@@ -153,7 +153,6 @@
 .eh-yo-ad { flex: 1; overflow: hidden; text-overflow: ellipsis; }
 .eh-yo[aria-current="page"] { background: #fff; box-shadow: 0 3px 12px rgba(20, 38, 74, .08); color: var(--eh-lacivert); font-weight: 750; }
 .eh-yo[aria-current="page"]::before { content: ""; position: absolute; left: -12px; top: 7px; bottom: 7px; width: 4px; border-radius: 0 4px 4px 0; background: var(--r); }
-.eh-yo-yeni { font-size: 9px; font-weight: 800; background: #cc402a; color: #fff; border-radius: 6px; padding: 2px 5px; letter-spacing: .05em; flex: none; }
 /* Instagram (22.12.2026): menünün altı + üst çubuk (menu.js) */
 .eh-ig-ik { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; flex: none; color: #fff;
   background: linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888); }

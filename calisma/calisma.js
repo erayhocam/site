@@ -329,7 +329,6 @@
     karma: ['Karma Tekrar', '🔁', '#9a7342', 'karma']
   };
   var AILE = [['kelime', 'Kelime'], ['dilbilgisi', 'Dil bilgisi'], ['okuma', 'Okuma'], ['yazma', 'Yazma'], ['oyun', 'Oyunlu'], ['karma', 'Tekrar']];
-  var YENI_SON = new Date(2027, 1, 1);   // "Yeni" rozeti bu tarihe kadar görünür (Worksheet 5–8, 07.12.2026)
   var ksSuzgec = 'hepsi';                // seçili süzgeç sayfalar arasında korunur (kâğıttan geri dönünce)
   function cesit(k) { return CESIT[k.cesit] || (k.tur === 'gr' ? CESIT.dilbilgisi : CESIT.karma); }
   function kapakYolu(kod, k) { return k.kapak ? VERI + kod + '/kapak/' + k.id + '.jpg?v=' + VERI_SURUM : ''; }
@@ -388,9 +387,9 @@
   function kagitListesi(t, ust) {
     var kod = t.kod, l = t.kagitlar;
     var bolumler = [
-      ['Konuyu öğren', 'Kelimeler, dil bilgisi ve okuma', l.filter(function (k) { return k.tur === 'ws' && !k.yeni; }), ''],
-      ['Oyna ve uygula', 'Bulmaca, çizgi roman, şifre çözme, gerçek hayattan metinler', l.filter(function (k) { return k.yeni; }), new Date() < YENI_SON ? '<span class="ck-yeni">Yeni</span>' : ''],
-      ['Çalışma kitabı', 'Ders kitabının çalışma kitabından kâğıtlar', l.filter(function (k) { return k.tur === 'wb'; }), '']
+      ['Konuyu öğren', 'Kelimeler, dil bilgisi ve okuma', l.filter(function (k) { return k.tur === 'ws' && !k.yeni; })],
+      ['Oyna ve uygula', 'Bulmaca, çizgi roman, şifre çözme, gerçek hayattan metinler', l.filter(function (k) { return k.yeni; })],
+      ['Çalışma kitabı', 'Ders kitabının çalışma kitabından kâğıtlar', l.filter(function (k) { return k.tur === 'wb'; })]
     ];
     var gr = l.filter(function (k) { return k.tur === 'gr'; });
     var say = {}; l.forEach(function (k) { var a = cesit(k)[3]; say[a] = (say[a] || 0) + 1; });
@@ -405,7 +404,7 @@
       }).join('') + '</div>' +
       bolumler.map(function (b) {
         if (!b[2].length) return '';
-        return '<section class="ck-bolum"><h2 class="cl-grup">' + b[0] + b[3] + '</h2><p class="ck-bolum-alt">' + b[1] + '</p>' +
+        return '<section class="ck-bolum"><h2 class="cl-grup">' + b[0] + '</h2><p class="ck-bolum-alt">' + b[1] + '</p>' +
           '<div class="cl-izgara ck-izgara">' + b[2].map(function (k) { return kagitKarti(kod, k); }).join('') + '</div></section>';
       }).join('') +
       (gr.length ? '<section class="ck-bolum"><details class="ck-liste eh-cam"' + (grAcik ? ' open' : '') + '><summary><span class="ck-liste-ikon" aria-hidden="true">🧩</span>' +
@@ -2013,7 +2012,7 @@
           return '<a class="cl-kart eh-cam" style="--renk:var(--eh-petrol)" href="#/t/' + kod + '/dinleme/' + d.id + '"><div class="ust"><span class="ikon">' + (DK_SIMGE[d.tur] || '🎧') + '</span>' + rozet(enIyi(kod, 'dinleme', d.id)) + '</div>' +
             '<h2>' + (i + 1) + '. ' + esc(d.ad) + '</h2><p>' + esc(DK_ETK[d.id] || '') + '</p></a>';
         }).join('') +
-        (cz ? '<a class="cl-kart eh-cam" style="--renk:var(--eh-bronz)" href="#/t/' + kod + '/dinleme/cizgi"><div class="ust"><span class="ikon">📖</span><span class="cl-rozet">Yeni</span></div>' +
+        (cz ? '<a class="cl-kart eh-cam" style="--renk:var(--eh-bronz)" href="#/t/' + kod + '/dinleme/cizgi"><div class="ust"><span class="ikon">📖</span></div>' +
           '<h2>Çizgi roman: ' + esc(D[0].ad) + '</h2><p>1. dinlemenin konuşmasını resimli oku, balonları dinle</p></a>' : '') + '</div>');
     });
   }

@@ -100,6 +100,8 @@ def main():
                  ("Bireysel Kura (Günün Dedektifi)", "Tek Oyuncu"), ("Kura ile Tahtaya Çağır", "Oyuna Başla"),
                  ("Kura ile Sırayla Şut Çek", "Şut Çekmeye Başla")):
         h = degistir(h, a, b)
+    # YENİ / NEW etiketleri sitede yok (kullanıcı, 25.12.2026)
+    h = re.sub(r'\s*<span class="tm-new">NEW</span>', "", h).replace(">YENİ: WORD ORDER<", ">WORD ORDER<")
     h = eray(h).replace("<title>Games · Eray Hocam</title>", "<title>Oyunlar · Eray Hocam</title>")
     assert not YASAK.search(h), YASAK.search(h).group(0)
     yaz(os.path.join(HEDEF, "oyun.html"), h)

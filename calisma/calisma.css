@@ -297,7 +297,6 @@ a.ck-devam:hover, a.ck-devam:focus-visible { transform: translateY(-2px); box-sh
 /* bölüm başlıkları */
 .ck-bolum .cl-grup { font-size: 20px; letter-spacing: -.01em; text-transform: none; margin-top: 30px; }
 .ck-bolum-alt { margin: 2px 4px 0; color: var(--eh-soluk); font-size: 14.5px; }
-.ck-yeni { font-size: 11.5px; font-weight: 800; letter-spacing: .04em; padding: 3px 9px; border-radius: 999px; background: #e0567a; color: #fff; margin-left: -4px; }
 .ck-izgara { margin-top: 12px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
 /* kart */
 .cl-kart.ck { padding: 0; gap: 0; background: linear-gradient(180deg, var(--renk-zemin, transparent) 0%, rgba(255,255,255,.35) 60%), var(--eh-cam); }

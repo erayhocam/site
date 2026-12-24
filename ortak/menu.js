@@ -142,26 +142,26 @@
   var IK1 = { tcdosya: 'ogretmen-materyal', tctahta: 'ogretmen-tahta', tckart: 'ogretmen-giris', tcyazili: 'ogretmen-yazili', tcplan: 'ogretmen-planlar', tcdinle: 'ogretmen-dinleme', tckonu: 'ogretmen-konu', tckagit: 'ogretmen-kagit' };
   function ik(n) { if (IK1[n]) return '<span class="eh-ik3" aria-hidden="true" style="background:url(/ortak/ikon/' + IK1[n] + '.webp?v=1) center/contain no-repeat"></span>'; var i = IK3.indexOf(n); return i < 0 ? svg(n) : '<span class="eh-ik3" aria-hidden="true" style="background-position:' + (i * 12.5) + '% 0"></span>'; }
   function svg(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + IK[n] + '</svg>'; }
-  // [adres, ad, kısa ad (alt şerit), simge, renk, açık renk, grup, YENİ]
+  // [adres, ad, kısa ad (alt şerit), simge, renk, açık renk, grup]   (YENİ etiketleri 25.12.2026'da kaldırıldı; yeniden ekleme)
   var YAN = [
     ['/', 'Ana sayfa', 'Ana sayfa', 'ev', '#1c3563', '#e6ebf4', ''],
     ['/ingilizce/', 'Konu Anlatımları', 'Konular', 'kitap', '#b8574c', '#fbe9e6', 'Öğren'],
     ['/kelimeler/', 'Kelime Listeleri', 'Kelimeler', 'liste', '#1f7f86', '#ddf1f2', 'Öğren'],
-    ['/videolar/', 'Video Dersler', 'Videolar', 'video', '#2b6f88', '#e3f1f5', 'Öğren', 1],
-    ['/sarkilar/', 'Şarkılarla Öğren', 'Şarkılar', 'nota', '#8a4fb0', '#f1e8f8', 'Öğren', 1],   // 18.12.2026; 3B simge yok, SVG nota
+    ['/videolar/', 'Video Dersler', 'Videolar', 'video', '#2b6f88', '#e3f1f5', 'Öğren'],
+    ['/sarkilar/', 'Şarkılarla Öğren', 'Şarkılar', 'nota', '#8a4fb0', '#f1e8f8', 'Öğren'],   // 18.12.2026; 3B simge yok, SVG nota
     ['/calisma/', 'Alıştırma ve Oyunlar', 'Alıştırma', 'kalem', '#2f7d57', '#e1f3e9', 'Çalış'],
-    ['/sinav/', 'Sınava Hazırlık', 'Sınav', 'sinav', '#a8722f', '#fbf0e2', 'Çalış', 1],
+    ['/sinav/', 'Sınava Hazırlık', 'Sınav', 'sinav', '#a8722f', '#fbf0e2', 'Çalış'],
     ['/lgs/', 'LGS Yolculuğu', 'LGS', 'pusula', '#a8722f', '#f8efdc', 'Çalış'],
     ['/sinav/odev/', 'Ödev Gönder', 'Ödev', 'kamera', '#5a63b0', '#eceefb', 'Gönder ve takip et'],
     ['/veli/', 'Veli Portalı', 'Veli', 'grafik', '#2b6f88', '#e3f1f5', 'Gönder ve takip et'],
     ['/teacher/hesap/?islem=giris', 'Öğretmen Girişi', 'Giriş', 'tckart', '#5a63b0', '#eceefb', 'Öğretmenler için'],   // her zaman grubun en üstünde (22.12.2026); üye öğretmen girişi; Eray Hoca'nın paneli (/ogretmen/) menüye konmaz
-    ['/teacher/', 'Ders Materyalleri', 'Materyal', 'tcdosya', '#1c3563', '#e6ebf4', 'Öğretmenler için', 1],   // 21.12.2026 öğretmen materyalleri vitrini
-    ['/teacher/konu-anlatimi/', 'Konu Anlatımı', 'Konular', 'tckonu', '#b8574c', '#fbe9e6', 'Öğretmenler için', 1],   // 22.12.2026 235 konu: tahtada aç + PDF
-    ['/teacher/calisma-kagitlari/', 'Çalışma Kâğıtları', 'Kâğıtlar', 'tckagit', '#2f7d57', '#e1f3e9', 'Öğretmenler için', 1],   // 22.12.2026 352 kâğıt, üyelikle
-    ['/teacher/planlar/', 'Planlar', 'Planlar', 'tcplan', '#a8722f', '#f8efdc', 'Öğretmenler için', 1],   // 22.12.2026 yıllık + günlük planlar
-    ['/teacher/dinleme/', 'Dinleme Sınavı', 'Dinleme', 'tcdinle', '#1f7f86', '#ddf1f2', 'Öğretmenler için', 1],   // 22.12.2026 kâğıt + ses kayıtları + cevap anahtarı
-    ['/teacher/yazili/', 'Açık Uçlu Yazılı Hazırlayıcı', 'Yazılı', 'tcyazili', '#5a63b0', '#eceefb', 'Öğretmenler için', 1],
-    ['/tahta/', 'Tahta Modu', 'Tahta', 'tctahta', '#14264a', '#e6ebf4', 'Öğretmenler için', 1]   // 22.12.2026 akıllı tahta için öğretmen ekranı
+    ['/teacher/', 'Ders Materyalleri', 'Materyal', 'tcdosya', '#1c3563', '#e6ebf4', 'Öğretmenler için'],   // 21.12.2026 öğretmen materyalleri vitrini
+    ['/teacher/konu-anlatimi/', 'Konu Anlatımı', 'Konular', 'tckonu', '#b8574c', '#fbe9e6', 'Öğretmenler için'],   // 22.12.2026 235 konu: tahtada aç + PDF
+    ['/teacher/calisma-kagitlari/', 'Çalışma Kâğıtları', 'Kâğıtlar', 'tckagit', '#2f7d57', '#e1f3e9', 'Öğretmenler için'],   // 22.12.2026 352 kâğıt, üyelikle
+    ['/teacher/planlar/', 'Planlar', 'Planlar', 'tcplan', '#a8722f', '#f8efdc', 'Öğretmenler için'],   // 22.12.2026 yıllık + günlük planlar
+    ['/teacher/dinleme/', 'Dinleme Sınavı', 'Dinleme', 'tcdinle', '#1f7f86', '#ddf1f2', 'Öğretmenler için'],   // 22.12.2026 kâğıt + ses kayıtları + cevap anahtarı
+    ['/teacher/yazili/', 'Açık Uçlu Yazılı Hazırlayıcı', 'Yazılı', 'tcyazili', '#5a63b0', '#eceefb', 'Öğretmenler için'],
+    ['/tahta/', 'Tahta Modu', 'Tahta', 'tctahta', '#14264a', '#e6ebf4', 'Öğretmenler için']   // 22.12.2026 akıllı tahta için öğretmen ekranı
   ];
   // Instagram (22.12.2026): menünün altında her yerde; üst çubukta yalnız giriş yapılmamışken (öğrencinin çalışması bölünmesin). Sınav kâğıtlarında yok.
   var IG = 'https://www.instagram.com/erayhocam/';
@@ -177,7 +177,7 @@
       if (b[6] && b[6] !== grup) m += '<div class="eh-yan-grup">' + b[6] + '</div>';
       grup = b[6];
       m += '<a class="eh-yo" href="' + b[0] + '"' + renk(b) + (burada(b[0]) ? ' aria-current="page"' : '') + '><span class="eh-yo-ik">' + ik(b[3]) +
-        '</span><span class="eh-yo-ad"' + (b[1].length > 22 ? ' style="white-space:normal;line-height:1.2"' : '') + '>' + b[1] + '</span>' + (b[7] ? '<span class="eh-yo-yeni">YENİ</span>' : '') + '</a>';
+        '</span><span class="eh-yo-ad"' + (b[1].length > 22 ? ' style="white-space:normal;line-height:1.2"' : '') + '>' + b[1] + '</span>' + '</a>';
     });
     var yan = document.createElement('aside');
     yan.className = 'eh-yan'; yan.id = 'eh-yan'; yan.setAttribute('aria-label', 'Site menüsü');
