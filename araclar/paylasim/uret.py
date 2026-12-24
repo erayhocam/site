@@ -89,6 +89,7 @@ BOLUM = {
  'tahta': ('o-tahta', 'Tahta Modu', 'Akıllı tahtada takım yarışması', '#1b9aaa', SINIF4),
  'sozluk': ('sozluk', 'Okul Sözlüğü', 'Anlamı, okunuşu, kitaptaki sayfası', '#3d8aa6', SINIF4),
  'tatil': ('o-yillik', 'Yarıyıl Tatili Planı', '2 hafta, hafta içi günde 20 dakika', '#2b7bd6', SINIF4),
+ 'sifirdan': ('kitap', 'Sıfırdan İngilizce', 'Yetişkinler için ücretsiz videolu başlangıç', '#2f7d57', [('video', '64 kısa<br>video'), ('liste', 'Kolaydan<br>zora'), ('kalem', 'Kelime<br>oyunları'), ('ev', 'Evden,<br>üyeliksiz')]),
  'hikaye': ('t-ders-turkce', 'Hikâye Kitapları', '6. sınıf · özetler, kelimeler, sorular', '#3d8aa6', None),
 }
 TEMA_S = {'5-1':'t-school','6-1':'t-school','5-2':'t-classroom','6-2':'t-classroom','5-3':'t-personal','6-3':'t-personal','5-4':'aile','6-4':'aile','5-5':'sehir','6-5':'sehir',

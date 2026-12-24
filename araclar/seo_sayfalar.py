@@ -2379,6 +2379,9 @@ def main():
         "ve sınav dönemlerinde nereye bakılacağı.",
         [("Ana sayfa", "/"), ("Veli Rehberi", VELI_REHBER_YOL)], veli_rehber_govde()))
     adresler.append((VELI_REHBER_YOL, "0.6"))
+    # 🌱 Sıfırdan İngilizce (yetişkinler, 25.12.2026)
+    import sifirdan
+    adresler.append((sifirdan.yaz(S), "0.8"))
     say["dizin"] = sum(len(b["kavramlar"]) for b in dizin)
 
     # ℹ️ /calisma/index.html (elle yazılır): hakkında + SSS bölümü işaretlerin arasına
