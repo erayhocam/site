@@ -7,7 +7,7 @@
   var API = '/veli/rest/v1/rpc/';
   var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6ImVyYXlob2NhbSIsImlhdCI6MTc5NjA2NjU2MH0.zo8FpRf7swAfQ19V5SXvr9QWpNpVpmifSR4d9TmI5tM';   // herkese açık anahtar (yalnız izin verilen fonksiyonlar)
   var VERI = '/calisma/veri/';
-  var VERI_SURUM = '7';  // calisma/veri altındaki dosyalar (temalar.json, kâğıtlar…) değişince artır; yoksa tarayıcı eskisini gösterir
+  var VERI_SURUM = '8';  // calisma/veri altındaki dosyalar (temalar.json, kâğıtlar…) değişince artır; yoksa tarayıcı eskisini gösterir
   var SORU_SAYISI = 10;
   var $app = document.getElementById('uygulama');
   var $menu = document.getElementById('menu');
