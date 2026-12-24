@@ -155,7 +155,7 @@ def main():
                    ("wb", "worksheet_wb", "THEME_WORKSHEET_WB", "Çalışma Kitabı Kâğıdı"),
                    ("gr", "gramer_ws", "THEME_GRAMMAR_WS", "Dil Bilgisi Kâğıdı")]
         for tur, dosya, glob, ad in gruplar:
-            for n in range(1, 11):
+            for n in range(1, 31):   # 6-1’de 12 dil bilgisi kâğıdı var; 10’da kesilince 11 ve 12 siteye gelmemişti (24.12.2026)
                 f = os.path.join(tdir, f"{dosya}.js" if n == 1 else f"{dosya}{n}.js")
                 if not os.path.exists(f):
                     continue
