@@ -1265,11 +1265,17 @@
     gozlem: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
     mesaj: '<path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/>',
     plan: '<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8.5 15l2.5 2.5 4.5-4.5"/>',
+    ev: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
+    onay: '<path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M16 11l2.5 2.5L23 9"/>',
     tatil: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
   };
   function svg(ad) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SVG[ad] + '</svg>'; }
-  var BOLUMLER = [['/online', 'online', 'Online Öğrenciler'], ['/online-ogretmen', 'onlineogr', 'Online Öğretmenler'], ['/sitede', 'sitede', 'Bugün sitede'], ['/alistirma', 'alistirma', 'Alıştırmalar'], ['/veli', 'veli', 'Veli girişleri'], ['/analiz', 'analiz', 'Sınav analizi'], ['/hazirlik', 'hazirlik', 'Hazırlık sınavları'], ['/plan', 'plan', 'Yazılı planı'], ['/lgs', 'lgs', 'LGS Yolculuğu'], ['/tatil', 'tatil', 'Yarıyıl tatili'], ['/mesaj', 'mesaj', 'Mesajlar'], ['/gozlem', 'gozlem', 'Gözünden gör']];
-  var AYRINTILAR = [['/son', 'son', 'Son etkinlikler'], ['/ziyaret', 'ziyaret', 'Ziyaretler']];
+  var MENU = [   // sol menü: başlık, sayfalar [adres, simge, ad]
+    ['Şu an', [['/online', 'online', 'Online Öğrenciler'], ['/online-ogretmen', 'onlineogr', 'Online Öğretmenler'], ['/sitede', 'sitede', 'Bugün sitede']]],
+    ['Öğrenci takibi', [['/alistirma', 'alistirma', 'Alıştırmalar'], ['/lgs', 'lgs', 'LGS Yolculuğu'], ['/plan', 'plan', 'Yazılı planı'], ['/hazirlik', 'hazirlik', 'Hazırlık sınavları'], ['/analiz', 'analiz', 'Sınav analizi'], ['/tatil', 'tatil', 'Yarıyıl tatili']]],
+    ['Veli ve iletişim', [['/mesaj', 'mesaj', 'Mesajlar'], ['/veli', 'veli', 'Veli girişleri'], ['/onay', 'onay', 'Onaylar']]],
+    ['Diğer', [['/gozlem', 'gozlem', 'Gözünden gör'], ['/son', 'son', 'Son etkinlikler'], ['/ziyaret', 'ziyaret', 'Ziyaretler']]]
+  ];
   function bolumAc(r) {   // bölüme her girişte taze veri (ayrıntı ekranından Geri ile dönüşte önbellekteki kullanılır)
     if (r === '/lgs') LGS = null;
     if (r === '/veli') GT_VERI = null;
@@ -1280,13 +1286,8 @@
     if (r === '/plan') YP_VERI = null;
     if (r === '/hazirlik') HZ_VERI = null;
     if (r === '/mesaj') { ST = null; MS_SABLON = null; MS_GIDEN = null; }
+    if (r === '/onay' && !oyBekleyen('ogretmen').length && oyBekleyen('veli').length) r = '/onay/veli';   // yalnız veli bekliyorsa doğrudan o sekme
     git(r);
-  }
-  // sığmıyorsa sıkıştır; yine sığmazsa geniş ekranda (tam boy) iki satıra indir, telefonda (≤560px) yana kaydırılır
-  function sekmeSigdir($s) {
-    $s.classList.remove('dar', 'sar');
-    if ($s.scrollWidth > $s.clientWidth + 1) $s.classList.add('dar');
-    if ($s.scrollWidth > $s.clientWidth + 1 && window.innerWidth > 560) { $s.classList.remove('dar'); $s.classList.add('sar'); }   // iki satırda tam boy: alt satıra tek düğme kalmaz
   }
   // ---------- 🔎 öğrenci arama (her ekranın üstünde; 22.12.2026) ----------
   // Adın/soyadın başı, okul no ya da şube ("ali 6a"); Türkçe harf şart değil (cagla = Çağla). Seçilince öğrencinin sayfası açılır.
@@ -1344,20 +1345,52 @@
     $l.onmousemove = function (e) { var o = e.target.closest('.og-ara-oge'); if (o && !o.classList.contains('on')) sec(ogeler().indexOf(o)); };
   }
 
-  function sekmeCiz(r) {
+  function sekmeCiz(r) {   // sol menü; bir kez kurulur, sonra yalnız açık bölüm işaretlenir (kaydırma yeri ve odak korunur)
     var $s = document.getElementById('bolumler'); if (!$s) return;
-    araGoster(r != null);
-    if (r == null) { $s.hidden = true; $s.innerHTML = ''; return; }
+    araGoster(r != null); cekmece(false);
+    document.body.classList.toggle('og-menulu', r != null);
+    $s.hidden = r == null;
+    if (r == null) { $s.innerHTML = ''; return; }
+    if (!$s.firstChild) {
+      var dugme = function (b) { return '<button type="button" data-bolum="' + b[0] + '">' + svg(b[1]) + '<span>' + b[2] + '</span>' + (b[0] === '/onay' ? '<i class="og-onay-say" id="oy-say" hidden></i>' : '') + '</button>'; };
+      $s.innerHTML = dugme(['/', 'ev', 'Panel']) + MENU.map(function (g) { return '<h2>' + g[0] + '</h2>' + g[1].map(dugme).join(''); }).join('');
+      $s.querySelectorAll('[data-bolum]').forEach(function (b) { b.onclick = function () { cekmece(false); bolumAc(b.dataset.bolum); }; });
+      oySay();
+    }
     var etkin = r === '/' ? '/' : /^\/ogrenci\//.test(r) ? '/alistirma' : '/' + r.split('/')[1];
-    var dugme = function (b, kucuk) {
-      return '<button type="button" data-bolum="' + b[0] + '" class="' + (kucuk ? 'kucuk ' : '') + (etkin === b[0] ? 'on' : '') + '"' + (etkin === b[0] ? ' aria-current="page"' : '') + (kucuk ? ' title="' + b[2] + '" aria-label="' + b[2] + '"' : '') + '>' + svg(b[1]) + '<span>' + b[2] + '</span></button>';
+    $s.querySelectorAll('[data-bolum]').forEach(function (b) {
+      var on = b.dataset.bolum === etkin; b.classList.toggle('on', on);
+      if (on) { b.setAttribute('aria-current', 'page'); menuGoster($s, b); } else b.removeAttribute('aria-current');
+    });
+  }
+  function menuGoster($s, b) {   // kısa ekranda açık bölüm menünün görünmeyen kısmında kalmasın (sayfa kaymaz)
+    if (b.offsetTop < $s.scrollTop || b.offsetTop + b.offsetHeight > $s.scrollTop + $s.clientHeight) $s.scrollTop = b.offsetTop - $s.clientHeight / 2;
+  }
+  function cekmece(ac, odak) {   // dar ekranda ☰ menüsü
+    var $s = document.getElementById('bolumler'), $d = document.getElementById('og-menu-ac'), acikti = $s.classList.contains('acik');
+    if (ac === acikti) return;
+    $s.classList.toggle('acik', ac); document.getElementById('og-perde').hidden = !ac;
+    document.documentElement.classList.toggle('og-cekmece-acik', ac);
+    $d.setAttribute('aria-expanded', ac ? 'true' : 'false');
+    if (ac) { var on = $s.querySelector('.on') || $s.querySelector('button'); if (on) { menuGoster($s, on); on.focus({ preventScroll: true }); } }
+    else if (odak) $d.focus();
+  }
+  function cekmeceKur() {
+    var $s = document.getElementById('bolumler'), $a = document.getElementById('og-ara'), genis = window.matchMedia('(min-width: 761px)'), yan = window.matchMedia('(min-width: 1200px)');
+    document.getElementById('og-menu-ac').onclick = function () { cekmece(true); };
+    document.getElementById('og-perde').onclick = function () { cekmece(false, true); };
+    $s.addEventListener('keydown', function (e) {
+      if (!$s.classList.contains('acik')) return;
+      if (e.key === 'Escape') { e.preventDefault(); cekmece(false, true); }
+      if (e.key !== 'Tab') return;   // odak açık menüde döner
+      var l = $s.querySelectorAll('button'), ilk = l[0], son = l[l.length - 1];
+      if (e.shiftKey && document.activeElement === ilk) { e.preventDefault(); son.focus(); } else if (!e.shiftKey && document.activeElement === son) { e.preventDefault(); ilk.focus(); }
+    });
+    var araYeri = function () {   // arama kutusu: geniş ekranda üst çubuğun içinde, telefonda altında
+      if (genis.matches) document.querySelector('.eh-ust').insertBefore($a, $menu); else document.querySelector('.eh-ust-sar').after($a);
     };
-    $s.innerHTML = '<button type="button" data-bolum="/" class="ev' + (etkin === '/' ? ' on' : '') + '"' + (etkin === '/' ? ' aria-current="page"' : '') + ' title="Öğretmen paneli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>Panel</span></button>' +
-      BOLUMLER.map(function (b) { return dugme(b); }).join('') + '<span class="ayrac" aria-hidden="true"></span>' + AYRINTILAR.map(function (b) { return dugme(b, true); }).join('');
-    $s.hidden = false;
-    sekmeSigdir($s);
-    var on = $s.querySelector('.on'); if (on && $s.scrollWidth > $s.clientWidth) $s.scrollLeft = Math.max(0, on.offsetLeft - 40);   // dar ekranda açık bölüm görünsün
-    $s.querySelectorAll('[data-bolum]').forEach(function (b) { b.onclick = function () { bolumAc(b.dataset.bolum); }; });
+    araYeri(); genis.addEventListener('change', araYeri);
+    yan.addEventListener('change', function () { cekmece(false); });
   }
 
   // ---------- 🟢 Online Öğrenciler (sunucuda araclar/online_sema.sql → ogretmen_online; sinyal ortak/oturum.js canliGonder) ----------
@@ -1426,8 +1459,9 @@
 
   // ---------- 🟢 Online Öğretmenler (24.12.2026): /teacher/ üyeleri. Üyelik odev.erayhocam.com'da (odev-kutu src/teacher.mjs ogr_canli; sinyal teacher/canli.js) ----------
   // Panelin oturum anahtarı X-Ogretmen başlığıyla gider; sunucu veli veritabanında denetler (araclar/online_ogretmen_sema.sql).
-  var OO_VERI = null, OO_ZAMAN = null, OO_YONETIM = 'https://odev.erayhocam.com/teacher/yonetim';
-  var OO_API = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://' + location.hostname + ':3000' : 'https://odev.erayhocam.com') + '/api/teacher/online';
+  var OO_VERI = null, OO_ZAMAN = null;
+  var UYE_SUNUCU = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://' + location.hostname + ':3000' : 'https://odev.erayhocam.com';
+  var OO_API = UYE_SUNUCU + '/api/teacher/online';
   var OO_AD = [[/^\/teacher\/yazili\/#arac/, '📝 Yazılı hazırlayıcı (sınav hazırlıyor)'], [/^\/teacher\/yazili/, 'Yazılı hazırlayıcı · tanıtım'], [/^\/teacher\/planlar/, 'Planlar'], [/^\/teacher\/dinleme/, 'Dinleme sınavları'],
     [/^\/teacher\/konu-anlatimi/, 'Konu anlatımı PDF\'leri'], [/^\/teacher\/calisma-kagitlari/, 'Çalışma kâğıtları'], [/^\/teacher\/hesap/, 'Hesap sayfası'], [/^\/teacher/, 'Ders materyalleri']];
   function ooSayfa(yol) {
@@ -1484,14 +1518,167 @@
     var tablo = function (l, yer) { return '<div class="og-kutu eh-cam"><table class="og-tablo"><thead><tr><th>Öğretmen</th><th>Okul</th><th>Durum</th><th>' + yer + '</th><th>Kaldığı süre</th><th>Cihaz</th></tr></thead><tbody>' + l.map(satir).join('') + '</tbody></table></div>'; };
     $app.innerHTML =
       '<div class="cl-baslik"><h1>🟢 Online Öğretmenler</h1><p>Teacher bölümüne üye girişi yapmış ve sayfası şu an ekranında açık olan öğretmenler.</p></div>' +
-      '<div class="og-filtre"><button id="on-yenile">↻ Yenile</button><button id="oo-uyeler">Üye listesi ve onay ↗</button></div>' +
+      '<div class="og-filtre"><button id="on-yenile">↻ Yenile</button><button id="oo-uyeler">Üye listesi ve onay</button></div>' +
       '<div class="og-ozet">' + kutu(acik.length, 'öğretmen şu an sitede') + kutu(tahta, 'Tahta Modu\'nda') + kutu(bosta, 'sayfası açık ama hareketsiz') + kutu(giden.length, 'bugün gelip ayrıldı') + '</div>' +
       '<p class="cl-not" id="on-zaman" style="margin:8px 4px 0">Son yenileme ' + OO_ZAMAN.toLocaleTimeString('tr-TR') + ' · 15 saniyede bir kendiliğinden yenilenir.</p>' +
       (acik.length ? tablo(acik, 'Şu an baktığı yer') : '<div class="cl-panel eh-cam" style="margin-top:16px">Şu anda sitede giriş yapmış öğretmen yok.</div>') +
       (giden.length ? '<h2 class="on-grup">Bugün gelip ayrılanlar</h2>' + tablo(giden, 'Son baktığı yer') : '') +
       '<p class="cl-not" style="margin:10px 4px 0">Teacher sayfaları, Tahta Modu, ekranda açılan çalışma kâğıtları ve yazılı hazırlayıcı izlenir. Üye olmadan gezen öğretmenler ve bu paneli açtığınız kendi cihazınız görünmez.</p>';
     document.getElementById('on-yenile').onclick = ooYenile;
-    document.getElementById('oo-uyeler').onclick = function () { window.open(OO_YONETIM, '_blank', 'noopener'); };
+    document.getElementById('oo-uyeler').onclick = function () { bolumAc('/onay/ogretmen'); };
+  }
+
+  // ---------- ✅ Onaylar (25.12.2026): öğretmen üyelikleri + dışarıdan velilerin takip başvuruları ----------
+  // Kayıtlar odev.erayhocam.com'da (odev-kutu src/teacher.mjs ve src/takip.mjs, /yon/ uçları); Online Öğretmenler gibi panelin oturum anahtarı X-Ogretmen başlığıyla gider.
+  // Eski sayfalar (/teacher/yonetim, /takip/yonetim; ayrı anahtarla) yedek olarak duruyor.
+  var OY = { ogretmen: null, veli: null }, OY_ARA = '';
+  var OY_YOL = { ogretmen: '/api/teacher/yon', veli: '/api/takip/yon' };
+  var OY_KAYNAK = { instagram: 'Instagram', google: 'Google', dogrudan: 'Doğrudan', diger: 'Başka site', eray: 'Siz eklediniz' };
+  var OY_ILLER = 'Adana,Adıyaman,Afyonkarahisar,Ağrı,Aksaray,Amasya,Ankara,Antalya,Ardahan,Artvin,Aydın,Balıkesir,Bartın,Batman,Bayburt,Bilecik,Bingöl,Bitlis,Bolu,Burdur,Bursa,Çanakkale,Çankırı,Çorum,Denizli,Diyarbakır,Düzce,Edirne,Elazığ,Erzincan,Erzurum,Eskişehir,Gaziantep,Giresun,Gümüşhane,Hakkari,Hatay,Iğdır,Isparta,İstanbul,İzmir,Kahramanmaraş,Karabük,Karaman,Kars,Kastamonu,Kayseri,Kilis,Kırıkkale,Kırklareli,Kırşehir,Kocaeli,Konya,Kütahya,Malatya,Manisa,Mardin,Mersin,Muğla,Muş,Nevşehir,Niğde,Ordu,Osmaniye,Rize,Sakarya,Samsun,Siirt,Sinop,Sivas,Şanlıurfa,Şırnak,Tekirdağ,Tokat,Trabzon,Tunceli,Uşak,Van,Yalova,Yozgat,Zonguldak,Yurt dışı'.split(',');
+  function oyIstek(tur, yol, govde) {   // null = panel oturumu bitmiş
+    return fetch(UYE_SUNUCU + OY_YOL[tur] + yol, { method: govde ? 'POST' : 'GET', headers: govde ? { 'X-Ogretmen': token, 'Content-Type': 'application/json' } : { 'X-Ogretmen': token }, body: govde ? JSON.stringify(govde) : undefined })
+      .then(function (r) { return r.status === 401 ? null : r.json(); });
+  }
+  function oyAl(tur) {
+    return oyIstek(tur, tur === 'veli' ? '/liste' : '/uyeler').then(function (j) {
+      if (j === null) return null;
+      if (!(tur === 'veli' ? j.liste : j.uyeler)) throw new Error(j.msg || 'liste');
+      OY[tur] = j; oySay(); return j;
+    });
+  }
+  function oyBekleyen(tur) {
+    var l = OY[tur] ? (tur === 'veli' ? OY.veli.liste : OY.ogretmen.uyeler) : [];
+    return l.filter(function (x) { return x.dogrulandi_at && !x.onay_at; });
+  }
+  function oySay() {   // menüdeki, ☰ düğmesindeki ve ekrandaki kırmızı sayılar
+    var o = oyBekleyen('ogretmen').length, v = oyBekleyen('veli').length;
+    [['oy-say', o + v], ['oy-say-menu', o + v], ['oy-say-ogretmen', o], ['oy-say-veli', v]].forEach(function (x) {
+      var e = document.getElementById(x[0]); if (!e) return;
+      e.hidden = !x[1]; e.textContent = x[1] || ''; e.title = x[1] ? x[1] + ' başvuru onay bekliyor' : '';
+    });
+  }
+  function oyYukle() {   // paneldeki kart
+    var al = function (tur) { return oyAl(tur).catch(function () { return undefined; }); };
+    Promise.all([al('ogretmen'), al('veli')]).then(function (d) {
+      var el = document.getElementById('st-onay'); if (!el) return;
+      if (!d[0] && !d[1]) { el.innerHTML = '<span class="sol">şu an alınamadı</span>'; return; }
+      var o = oyBekleyen('ogretmen').length, v = oyBekleyen('veli').length, eksik = !d[0] ? 'öğretmen üyelikleri' : !d[1] ? 'takip başvuruları' : '';
+      el.innerHTML = (o ? '<span class="og-d kirmizi" style="font-size:13px">👩‍🏫 ' + o + ' öğretmen bekliyor</span>' : '') + (v ? '<span class="og-d kirmizi" style="font-size:13px">👨‍👩‍👧 ' + v + ' veli bekliyor</span>' : '') +
+        (!o && !v && !eksik ? '<span>Bekleyen yok 👍</span>' : '') + (eksik ? '<span class="sol">' + eksik + ' şu an alınamadı</span>' : '') +
+        (d[0] ? '<span><b>' + d[0].uyeler.filter(function (u) { return u.onay_at; }).length + '</b> onaylı öğretmen</span>' : '') + (d[1] ? '<span><b>' + d[1].liste.filter(function (x) { return x.onay_at; }).length + '</b> dışarıdan çocuk</span>' : '');
+    });
+  }
+  function oyRotada(tur) { var r = rota(); return r === '/onay/' + tur || (r === '/onay' && tur === 'ogretmen'); }
+  function onaylar(tur) {
+    if (OY[tur]) oyCiz(tur); else $app.innerHTML = '<p class="cl-yukleniyor">Yükleniyor…</p>';
+    oyAl(tur === 'veli' ? 'ogretmen' : 'veli').catch(function () {});   // öteki sekmenin sayısı
+    return oyTazele(tur);
+  }
+  function oyTazele(tur, m, hata) {
+    return oyAl(tur).then(function (j) {
+      if (j === null) return oturumBitti();
+      if (oyRotada(tur)) { oyCiz(tur); if (m) oyMesaj(m, hata); }
+    }).catch(function () {
+      if (!oyRotada(tur)) return;
+      if (OY[tur]) { oyCiz(tur); oyMesaj((m ? m + ' ' : '') + 'Liste yenilenemedi; gördüğünüz liste eski olabilir.', true); }
+      else { $app.innerHTML = '<p class="cl-yukleniyor">Yüklenemedi. <button type="button" class="og-kucuk" id="oy-yeniden">Yeniden dene</button></p>'; document.getElementById('oy-yeniden').onclick = function () { onaylar(tur); }; }
+    });
+  }
+  function oyMesaj(m, hata) { var e = document.getElementById('oy-mesaj'); if (!e) return; e.textContent = m; e.className = 'og-onay-mesaj' + (hata ? ' hata' : ''); e.hidden = !m; }
+  function oyIsaret(u) {   // öğretmen gerçekten öğretmen mi: dikkat edilecek işaretler
+    return (u.cihaz === 'ogrenci' ? '<span class="og-d kirmizi" title="Kayıt olduğu ya da giriş yaptığı cihazda sitenin öğrenci girişi kullanılmış">⚠️ Bu cihazda öğrenci girişi yapılmış</span>' : '') +
+      (u.cihaz === 'veli' ? '<span class="og-d sari" title="Öğretmen aynı zamanda velimiz olabilir">Bu cihazda veli girişi yapılmış</span>' : '') +
+      (u.ayni_ad ? '<span class="og-d kirmizi">⚠️ Öğrenci listenizde aynı ad var: ' + esc(u.ayni_ad) + '</span>' : '') +
+      (/@([a-z0-9-]+\.)*meb\.(gov|k12)\.tr$/i.test(u.eposta) ? '<span class="og-d yesil">✓ MEB e-postası</span>' : '') +
+      (u.okul && !u.okul_kod ? '<span class="og-d sari" title="Okul MEB listesinden seçilmedi">Okul elle yazıldı</span>' : '');
+  }
+  function oyYer(u) { return [u.ilce, u.il].filter(Boolean).join(' / '); }
+  function oyUyeler() {   // üye tablosunun satırları (arama her tuşta yalnız burayı çizer)
+    var q = trKucuk(OY_ARA).trim(), L = OY.ogretmen.uyeler.filter(function (u) { return !q || trKucuk([u.ad, u.eposta, u.il, u.ilce, u.okul].filter(Boolean).join(' ')).indexOf(q) >= 0; });
+    return L.map(function (u) {
+      var durum = u.dogrulandi_at ? (u.onay_at ? ['yesil', 'Onaylı'] : ['turuncu', 'Onay bekliyor']) : ['gri', u.ekleyen ? 'Şifre belirlemedi' : 'E-postasını doğrulamadı'];
+      return '<tr data-id="' + u.id + '" data-ad="' + esc(u.ad) + '"><td><b>' + esc(u.ad) + '</b>' + (u.cihaz === 'ogrenci' || u.ayni_ad ? ' <span title="' + (u.cihaz === 'ogrenci' ? 'Bu cihazda öğrenci girişi yapılmış. ' : '') + (u.ayni_ad ? 'Öğrenci listenizde aynı ad var: ' + esc(u.ayni_ad) : '') + '">⚠️</span>' : '') + '<br><span class="sol" style="font-size:12.5px">' + esc(u.eposta) + '</span></td>' +
+        '<td>' + (esc(u.okul) || '<span class="sol">—</span>') + (oyYer(u) ? '<br><span class="sol" style="font-size:12.5px">' + esc(oyYer(u)) + '</span>' : '') + '</td>' +
+        '<td><span class="og-d ' + durum[0] + '">' + durum[1] + '</span></td><td style="white-space:nowrap">' + tarih(u.kayit_at) + '<br><span class="sol" style="font-size:12.5px">' + esc(OY_KAYNAK[u.kaynak] || u.kaynak || '') + '</span></td>' +
+        '<td style="white-space:nowrap">' + (u.son_giris ? tarih(u.son_giris) : '<span class="sol">—</span>') + '</td><td>' + u.indirme + '</td><td>' + (u.duyuru ? 'Evet' : '<span class="sol">—</span>') + '</td>' +
+        '<td><div class="og-onay-is" style="flex-wrap:nowrap">' + (u.onay_at ? '<button type="button" data-oy="kaldir">Onayı geri al</button>' : '') + '<button type="button" class="sil" data-oy="uye-sil">Sil</button></div></td></tr>';
+    }).join('') || '<tr><td colspan="8" class="sol">' + (q ? 'Bu aramaya uyan üye yok.' : 'Henüz üye yok.') + '</td></tr>';
+  }
+  function oyOgretmen() {
+    var U = OY.ogretmen.uyeler, B = oyBekleyen('ogretmen'), acik = U.filter(function (u) { return u.dogrulandi_at; }), hafta = Date.now() - 7 * 864e5;
+    var kutu = function (n, ad) { return '<div class="eh-cam"><b>' + n + '</b><span>' + ad + '</span></div>'; };
+    return '<section class="og-kutu eh-cam og-onay-kutu"><h2>⏳ Onay bekleyenler</h2><p class="sol">Bu öğretmenler planları ve materyalleri zaten indirebilir. Cevap anahtarları, dinleme sınavları ve yazılı hazırlayıcı siz onaylayınca açılır; öğretmene e-posta gider.</p>' +
+        (B.map(function (u) {
+          return '<div class="og-onay ' + (u.cihaz === 'ogrenci' || u.ayni_ad ? 'dikkat' : 'bekler') + '" data-id="' + u.id + '" data-ad="' + esc(u.ad) + '"><div class="bilgi"><b>' + esc(u.ad) + '</b><p>' + esc(u.okul || 'Okul yazılmamış') + (oyYer(u) ? ' · ' + esc(oyYer(u)) : '') + '</p><p>' + esc(u.eposta) + ' · ' + tarih(u.kayit_at) + '</p>' + oyIsaret(u) + '</div>' +
+            '<div class="og-onay-is"><button type="button" class="evet" data-oy="uye-onay">✓ Onayla</button><button type="button" class="sil" data-oy="uye-sil">Sil</button></div></div>';
+        }).join('') || '<p class="sol" style="margin-top:12px">Bekleyen yok 👍</p>') + '</section>' +
+      '<div class="og-ozet">' + kutu(B.length, 'onayınızı bekleyen') + kutu(acik.length, 'açık üyelik') + kutu(U.length - acik.length, 'e-postasını doğrulamayan') + kutu(U.filter(function (u) { return u.kayit_at > hafta; }).length, 'son 7 günde kayıt') +
+        kutu(U.reduce(function (a, u) { return a + u.indirme; }, 0), 'toplam indirme') + kutu(acik.filter(function (u) { return u.duyuru; }).length, 'duyuru izni veren') + '</div>' +
+      '<section class="og-kutu eh-cam og-onay-kutu"><h2>👩‍🏫 Üyeler</h2><input type="search" class="og-onay-ara" id="oy-ara" placeholder="Ad, e-posta, il ya da okul ara…" aria-label="Üye ara" value="' + esc(OY_ARA) + '">' +
+        '<div style="overflow-x:auto;margin-top:8px"><table class="og-tablo"><thead><tr><th>Öğretmen</th><th>Okul</th><th>Durum</th><th>Kayıt</th><th>Son giriş</th><th>İndirme</th><th>Duyuru izni</th><th></th></tr></thead><tbody id="oy-uyeler">' + oyUyeler() + '</tbody></table></div></section>' +
+      '<details class="og-kutu eh-cam og-onay-kutu"><summary>➕ Öğretmen üye ekle</summary><form class="og-onay-form" id="oy-ekle"><label>Ad soyad<input id="oy-ad" maxlength="80" required autocomplete="off"></label><label>E-posta<input id="oy-eposta" type="email" maxlength="200" required autocomplete="off"></label>' +
+        '<label>İl (isteğe bağlı)<select id="oy-il"><option value="">—</option>' + OY_ILLER.map(function (i) { return '<option>' + i + '</option>'; }).join('') + '</select></label><button>Ekle ve e-posta gönder</button></form>' +
+        '<p class="sol" style="margin-top:10px">Öğretmene "şifrenizi belirleyin" e-postası gider (7 gün geçerli). Şifreyi siz görmezsiniz. Sizin eklediğiniz üye onaylı sayılır.</p></details>' +
+      '<details class="og-kutu eh-cam og-onay-kutu"><summary>📄 Dosya başına indirme</summary><div style="overflow-x:auto;margin-top:8px"><table class="og-tablo"><thead><tr><th>Dosya</th><th>İndirme</th><th>Kişi</th></tr></thead><tbody>' +
+        ((OY.ogretmen.dosyalar || []).map(function (d) { return '<tr><td>' + esc(d.dosya) + '</td><td>' + d.n + '</td><td>' + d.kisi + '</td></tr>'; }).join('') || '<tr><td colspan="3" class="sol">Henüz indirme yok.</td></tr>') + '</tbody></table></div></details>';
+  }
+  function oyVeli() {
+    var V = OY.veli, B = oyBekleyen('veli'), K = V.liste.filter(function (x) { return x.onay_at; }), D = V.liste.filter(function (x) { return !x.dogrulandi_at; });
+    var satir = function (x, tur) {
+      var listede = tur === 'tamam' && OGRENCI.some(function (o) { return noSade(o.no) === String(x.no); });
+      var bilgi = tur === 'tamam' ? 'No <b style="font-size:14px">' + esc(x.no) + '</b> · ' + (x.son ? 'son kullanım ' + tarih(x.son) + ' · son 30 günde ' + (x.calisma30 || 0) + ' etkinlik' : V.durumHata ? 'son kullanım şu an alınamadı' : 'henüz giriş yapmadı') + (x.uyari_at ? ' · ⚠️ 6 aydır kullanılmıyor, veliye haber verildi' : '') : 'Başvuru: ' + tarih(x.kayit_at);
+      var is = tur === 'bekler' ? '<button type="button" class="evet" data-oy="onayla">✓ Onayla</button><button type="button" class="sil" data-oy="geri">Geri çevir</button>'
+        : tur === 'tamam' ? (listede ? '<button type="button" data-oy="gor">Çalışmalarını gör</button>' : '') + '<select data-oy="sinif" aria-label="' + esc(x.cocuk) + ' sınıfı">' + [5, 6, 7, 8].map(function (n) { return '<option value="' + n + '"' + (n === x.sinif ? ' selected' : '') + '>' + n + '. sınıf</option>'; }).join('') + '</select><button type="button" data-oy="bilgi">Yeni PIN gönder</button><button type="button" class="sil" data-oy="sil">Sil</button>'
+        : '<button type="button" class="sil" data-oy="geri">Sil</button>';
+      return '<div class="og-onay ' + tur + '" data-id="' + x.id + '" data-no="' + esc(x.no || '') + '" data-ad="' + esc(x.cocuk) + '" data-sinif="' + x.sinif + '"><div class="bilgi"><b>' + esc(x.cocuk) + '</b> · ' + x.sinif + '. sınıf<p>Velisi: ' + esc(x.veli) + ' · ' + esc(x.eposta) + '</p><p>' + bilgi + '</p></div><div class="og-onay-is">' + is + '</div></div>';
+    };
+    return '<section class="og-kutu eh-cam og-onay-kutu"><h2>⏳ Onay bekleyenler</h2><p class="sol">Onaylayınca numara ve PIN velisine e-postayla gider.</p>' + (B.map(function (x) { return satir(x, 'bekler'); }).join('') || '<p class="sol" style="margin-top:12px">Bekleyen yok 👍</p>') + '</section>' +
+      '<section class="og-kutu eh-cam og-onay-kutu"><h2>🌍 Kayıtlı çocuklar</h2><p class="sol">Çalışmaları panelde "🌍 Dışarıdan" grubunda görünür; sınıf listelerinize ve sayımlarınıza girmez.</p>' + (K.map(function (x) { return satir(x, 'tamam'); }).join('') || '<p class="sol" style="margin-top:12px">Henüz kayıt yok.</p>') + '</section>' +
+      (D.length ? '<section class="og-kutu eh-cam og-onay-kutu"><h2>✉️ E-postasını doğrulamayanlar</h2><p class="sol">3 gün içinde doğrulanmazsa kendiliğinden silinir.</p>' + D.map(function (x) { return satir(x, 'dogrulamadi'); }).join('') + '</section>' : '') +
+      '<details class="og-kutu eh-cam og-onay-kutu"><summary>Yer sayısı: ' + V.dolu + ' / ' + V.sinir + ' dolu</summary><form class="og-onay-form" id="oy-sinir"><label class="dar">En çok<input id="oy-sinir-n" type="number" min="0" max="1000" required value="' + V.sinir + '"></label><button>Kaydet</button></form>' +
+        '<p class="sol" style="margin-top:10px">Dolunca başvuru formunda "Şu an yer yok" yazar. Başvuruyu kapatmak için 0 yazın.</p></details>';
+  }
+  function oyCiz(tur) {
+    $app.innerHTML = '<div class="cl-baslik"><h1>✅ Onaylar</h1><p>' + (tur === 'veli' ? 'Sınıflarınızda olmayan çocukların velileri (erayhocam.com/takip/).' : 'Teacher bölümüne üye olan öğretmenler (erayhocam.com/teacher/).') + '</p></div>' +
+      '<div class="og-filtre og-alt-sekme">' + [['ogretmen', '👩‍🏫 Öğretmen üyeler'], ['veli', '👨‍👩‍👧 Veli takip']].map(function (s) { return '<button type="button" data-oysek="' + s[0] + '" class="' + (tur === s[0] ? 'on' : '') + '">' + s[1] + ' <i class="og-onay-say" id="oy-say-' + s[0] + '" hidden></i></button>'; }).join('') + '<button type="button" id="oy-yenile">↻ Yenile</button></div>' +
+      '<div id="oy-mesaj" class="og-onay-mesaj" role="status" hidden></div><div id="oy-ic">' + (tur === 'veli' ? oyVeli() : oyOgretmen()) + '</div>';
+    oySay();
+    $app.querySelectorAll('[data-oysek]').forEach(function (b) { b.onclick = function () { if (!oyRotada(b.dataset.oysek)) git('/onay/' + b.dataset.oysek); }; });
+    document.getElementById('oy-yenile').onclick = function () { this.disabled = true; oyTazele(tur); };
+    var ic = document.getElementById('oy-ic'), ara = document.getElementById('oy-ara');
+    ic.onclick = function (e) { var b = e.target.closest('button[data-oy]'); if (b) oyYap(tur, b, b.dataset.oy); };
+    ic.onchange = function (e) { if (e.target.matches('select[data-oy]')) oyYap(tur, e.target, 'sinif'); };
+    if (ara) ara.oninput = function () { OY_ARA = ara.value; document.getElementById('oy-uyeler').innerHTML = oyUyeler(); };
+    var gonder = function (form, yol, govde, tamam) {
+      var f = document.getElementById(form); if (!f) return;
+      f.onsubmit = function (e) { e.preventDefault(); var b = f.querySelector('button'); b.disabled = true; oyIs(tur, yol, govde(), tamam).then(function (oldu) { if (!oldu) b.disabled = false; }); };
+    };
+    gonder('oy-ekle', '/uye-ekle', function () { return { ad: document.getElementById('oy-ad').value, eposta: document.getElementById('oy-eposta').value, il: document.getElementById('oy-il').value }; }, function () { return 'Öğretmen eklendi, e-posta gönderildi.'; });
+    gonder('oy-sinir', '/sinir', function () { return { sinir: document.getElementById('oy-sinir-n').value }; }, function () { return 'Yer sayısı kaydedildi.'; });
+  }
+  function oyIs(tur, yol, govde, tamam) {   // işlemi yapar, listeyi tazeler; olmadıysa false
+    return oyIstek(tur, yol, govde).then(function (j) {
+      if (j === null) { oturumBitti(); return true; }
+      if (!j.ok) { oyMesaj(j.msg || 'İşlem yapılamadı.', true); return false; }
+      return oyTazele(tur, tamam(j), j.posta === false).then(function () { return true; });
+    }).catch(function () { oyMesaj('Bağlantı kurulamadı. İşlem yapılmış olabilir; ↻ Yenile\'ye basıp listeye bakın.', true); return false; });
+  }
+  function oyYap(tur, el, is) {
+    var k = el.closest('[data-id]'), id = +k.dataset.id, ad = k.dataset.ad, sinif = is === 'sinif' ? +el.value : 0;
+    if (is === 'gor') return git('/ogrenci/' + k.dataset.no);
+    var soru = {
+      'uye-sil': ad + ' adlı üyeyi ve indirme kayıtlarını silmek istiyor musunuz? Bu geri alınamaz.',
+      kaldir: ad + ' için cevap anahtarları, dinleme sınavları ve yazılı hazırlayıcı kapansın mı?',
+      geri: ad + ' için başvuru silinsin mi?', sil: ad + ' ve bütün çalışma kayıtları kalıcı olarak silinsin mi? Bu geri alınamaz.',
+      bilgi: ad + ' için yeni PIN üretilip velisine gönderilsin mi? Eski PIN geçersiz olur.', sinif: ad + ' ' + sinif + '. sınıf olsun mu?'
+    }[is];
+    if (soru && !confirm(soru)) { if (is === 'sinif') el.value = k.dataset.sinif; return; }
+    var postasiz = ' Ama e-posta gönderilemedi.' + (tur === 'veli' && (is === 'onayla' || is === 'bilgi') ? ' Birazdan "Yeni PIN gönder" ile yeniden deneyin.' : '');
+    var m = { 'uye-onay': ad + ' onaylandı; öğretmene e-posta gitti.', kaldir: ad + ' için onay geri alındı.', 'uye-sil': ad + ' silindi.', onayla: ad + ' onaylandı; giriş bilgileri velisine gönderildi.', geri: 'Başvuru silindi.', sil: ad + ' için bütün kayıtlar silindi.', bilgi: 'Yeni PIN velisine gönderildi.', sinif: ad + ' artık ' + sinif + '. sınıf.' }[is];
+    var mEksik = { 'uye-onay': ad + ' onaylandı.', onayla: ad + ' onaylandı.', bilgi: 'Yeni PIN üretildi.' }[is] || m;
+    var govde = is === 'uye-onay' || is === 'kaldir' ? { id: id, onay: is === 'uye-onay' } : is === 'sinif' ? { id: id, sinif: sinif } : { id: id };
+    var kapat = function (d) { k.querySelectorAll('button, select').forEach(function (b) { b.disabled = d; }); }; kapat(true);
+    oyIs(tur, '/' + (is === 'kaldir' ? 'uye-onay' : is), govde, function (j) { return j.posta === false ? mEksik + postasiz : m; }).then(function (oldu) { if (!oldu) { kapat(false); if (is === 'sinif') el.value = k.dataset.sinif; } });
   }
 
   // ---------- 🟢 Bugün sitede (sunucuda araclar/sitede_sema.sql → ogretmen_sitede) ----------
@@ -1885,20 +2072,20 @@
         kart('/lgs', 'lgs', 'bronz', 'LGS Yolculuğu', 'Haftalık kişiye özel sorular: katılımcılar, kazanım haritası, tema, soru sayısı ve katılım ayarları.', bekle) +
         kart('/tatil', 'tatil', 'sari', 'Yarıyıl tatili', '25 Ocak – 5 Şubat planı (erayhocam.com/tatil/): kim katıldı, kaç gününü bitirdi, tatilde sitede çalıştı mı.', bekle) +
         kart('/mesaj', 'mesaj', 'mor', 'Mesajlar', 'Öğrencilerle sohbet ve toplu mesaj. Size yazanlar, cevaplar, kim gördü, hepsi bir arada.', bekle) +
+        kart('/onay', 'onay', 'turuncu', 'Onaylar', 'Öğretmen üyelikleri ve dışarıdan velilerin takip başvuruları: onayla, PIN gönder, sil.', bekle) +
       '</div>' +
       '<h2 class="og-grup">👁 Veli ve öğrenci gözünden</h2><div class="og-kartlar kucuk">' +
         '<a class="og-kart kucuk eh-cam turuncu" href="#/gozlem/veli" data-bolum="/gozlem/veli"><span class="ikon">' + svg('veli') + '</span><span class="metin"><h3>Veli gözünden</h3><p>Bir öğrenci seç; site o öğrencinin velisi giriş yapmış gibi açılır. Hiçbir şey kaydedilmez.</p></span></a>' +
         '<a class="og-kart kucuk eh-cam mavi" href="#/gozlem/ogrenci" data-bolum="/gozlem/ogrenci"><span class="ikon">' + svg('gozlem') + '</span><span class="metin"><h3>Öğrenci gözünden</h3><p>Bir öğrenci seç; site o öğrenci giriş yapmış gibi açılır. Hiçbir şey kaydedilmez.</p></span></a>' +
       '</div>' +
       '<h2 class="og-grup">Ayrıntılar</h2><div class="og-kartlar kucuk">' +
-        '<a class="og-kart kucuk eh-cam turuncu" href="https://odev.erayhocam.com/takip/yonetim" target="_blank" rel="noopener"><span class="ikon">' + svg('veli') + '</span><span class="metin"><h3>Takip başvuruları</h3><p>Dışarıdan veliler: başvuruyu onayla, giriş bilgisini yeniden gönder, kaydı sil.</p></span></a>' +
         '<a class="og-kart kucuk eh-cam mor" href="#/son" data-bolum="/son"><span class="ikon">' + svg('son') + '</span><span class="metin"><h3>Son etkinlikler</h3><p>Bütün öğrencilerin en yeni 300 alıştırması, zaman sırasıyla.</p></span></a>' +
         '<a class="og-kart kucuk eh-cam mavi" href="#/ziyaret" data-bolum="/ziyaret"><span class="ikon">' + svg('ziyaret') + '</span><span class="metin"><h3>Ziyaretler</h3><p>Sitenin kişisiz ziyaret sayacı: günler, sayfalar, nereden gelindiği.</p></span></a>' +
       '</div>';
     $app.querySelectorAll('[data-bolum]').forEach(function (b) { b.onclick = function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); bolumAc(b.dataset.bolum); }; });
     // kartlardaki canlı sayılar (arka planda; bu arada başka ekrana geçildiyse yazılmaz)
     var yaz = function (id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; };
-    onKart(); ooKart(); clearInterval(ON_SAAT); ON_SAAT = setInterval(function () { if (rota() !== '/' || !token) return clearInterval(ON_SAAT); if (!document.hidden) { onKart(); ooKart(); } }, 30e3);
+    oyYukle(); onKart(); ooKart(); clearInterval(ON_SAAT); ON_SAAT = setInterval(function () { if (rota() !== '/' || !token) return clearInterval(ON_SAAT); if (!document.hidden) { onKart(); ooKart(); } }, 30e3);
     rpc('ogretmen_sitede', { p_token: token, p_gun: 1, p_geri: 0 }).then(function (d) {
       if (!d) return yaz('st-sitede', '');
       var k = (d.kisiler || []).filter(function (x) { return !haric(x); }), c = k.filter(function (x) { return sdDurum(x) === 'calisti'; }).length;
@@ -2590,6 +2777,7 @@
     else if (r === '/veli') girisTakip();
     else if (r === '/online') online();
     else if (r === '/online-ogretmen') onlineOgretmen();
+    else if ((m = /^\/onay(?:\/(ogretmen|veli))?$/.exec(r))) onaylar(m[1] || 'ogretmen');
     else if (r === '/sitede') sitede();
     else if (r === '/tatil') tatil();
     else if (r === '/plan') yaziliPlan();
@@ -2605,8 +2793,7 @@
     if (geriDondu && KAYDIR[r] != null) { var y = KAYDIR[r]; setTimeout(function () { window.scrollTo(0, y); }, 0); }
   }
   window.addEventListener('popstate', function () { yonlendir(true); });
-  window.addEventListener('resize', function () { var $s = document.getElementById('bolumler'); if ($s && !$s.hidden) sekmeSigdir($s); });
 
-  araKur(); menuCiz();
+  cekmeceKur(); araKur(); menuCiz();
   if (token) ana(); else girisGoster();
 })();
