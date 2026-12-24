@@ -20,9 +20,13 @@
   var OGR_HESAP = /^900[0-9]$/, OGR_AD = '👨‍🏫 Öğretmen hesabım';
   function benim(x) { return OGR_HESAP.test(String(x && typeof x === 'object' ? x.no : x).replace(/^0+(?=\d)/, '')); }
   // 🌍 Dışarıdan öğrenciler (22.12.2026; başvuru: /takip/, araclar/dis_ogrenci_sema.sql): numara 80001-89999, şube "6Z".
+  // Elle eklenenlerin numarası başka olabilir (24.12.2026, dis_ogrenci_ekle_no); onları şubesi ("6Z") ayırır.
   // Sınıf listelerine, sayımlara, toplu mesaja girmez; "🌍 Dışarıdan" süzgecinde ayrı görünür.
   var DIS_AD = '🌍 Dışarıdan';
-  function disari(x) { return /^8[0-9]{4}$/.test(String(x && typeof x === 'object' ? x.no : x)); }
+  function disari(x) {
+    var o = x && typeof x === 'object' ? x : null, n = noSade(o ? o.no : x);
+    return /^8[0-9]{4}$/.test(n) || !!(o && disSube(o.sinif || o.sube)) || OGRENCI.some(function (k) { return disSube(k.sinif) && noSade(k.no) === n; });
+  }
   function disSube(sb) { return /^[5-8]Z$/.test(String(sb || '')); }
   function haric(x) { return benim(x) || disari(x); }   // sınıf sayımlarına girmeyenler
   function sinifYaz(sb) { return disSube(sb) ? '🌍 Dışarıdan · ' + sb.charAt(0) + '. sınıf' : sb || ''; }

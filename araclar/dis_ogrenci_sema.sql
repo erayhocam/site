@@ -4,13 +4,15 @@
 --  * Başvuru, e-posta doğrulama ve onay ödev kutusu sunucusunda (odev-kutu/src/takip.mjs); velinin e-postası burada TUTULMAZ.
 --  * Buradaki işlevleri YALNIZ odev_kutu rolü çağırır (sitenin REST ucundan çağrılamaz).
 --  * E-Ray'deki "bütün sonuçları buluttan kaldır" Kazanımlar'ı boşaltır; dis_ogrenci_durum sınıfı dis_ogrenci'den geri koyar.
+--  * Eray'ın elle eklediği öğrenci okul numarasıyla da girebilir (dis_ogrenci_ekle_no, 24.12.2026): ayrım numaradan değil şubeden ("6Z") / dis_ogrenci'den.
 -- Yeniden çalıştırılabilir. calisma_sema.sql'den (_sinif, ogrenci_oturum) sonra çalıştırılır.
 create sequence if not exists public.dis_ogrenci_no_sira start 80001 maxvalue 89999;
 create table if not exists public.dis_ogrenci (
-  ogrenci_no text primary key check (ogrenci_no ~ '^8[0-9]{4}$'),
+  ogrenci_no text primary key check (ogrenci_no ~ '^[1-9][0-9]{0,4}$'),
   sinif      int not null check (sinif between 5 and 8),
   eklendi    timestamptz not null default now()
 );
+alter table public.dis_ogrenci drop constraint if exists dis_ogrenci_ogrenci_no_check, add constraint dis_ogrenci_ogrenci_no_check check (ogrenci_no ~ '^[1-9][0-9]{0,4}$');
 alter table public.dis_ogrenci enable row level security;
 revoke all on public.dis_ogrenci from public, anon, service_role;
 revoke all on sequence public.dis_ogrenci_no_sira from public, anon, service_role;
@@ -29,6 +31,25 @@ begin
   insert into public.dis_ogrenci (ogrenci_no, sinif) values (v_no, p_sinif);
   return query select v_no, v_pin;
 end $$;
+
+-- Numara dışarıdan bir öğrencinin mi? (80001+ ya da elle numara verilerek eklenen)
+create or replace function public._disari(p_no text) returns boolean language sql stable security definer set search_path = public as $$
+  select coalesce(p_no ~ '^8[0-9]{4}$' or exists (select 1 from public.dis_ogrenci where ogrenci_no = ltrim(p_no, '0')), false);
+$$;
+
+-- Eray elle ekler, numarayı kendisi seçer (24.12.2026). Yalnız veritabanı yöneticisi çağırır; numara kullanımdaysa eklemez.
+create or replace function public.dis_ogrenci_ekle_no(p_ad text, p_sinif int, p_no text) returns table(no text, pin text)
+language plpgsql volatile security definer set search_path = public as $$
+declare v_pin text := public._yeni_pin(); v_ad text := left(trim(coalesce(p_ad, '')), 60);
+begin
+  if v_ad = '' or p_sinif is null or p_sinif not between 5 and 8 then raise exception 'ad ya da sınıf eksik'; end if;
+  if p_no is null or p_no !~ '^[1-9][0-9]{0,4}$' or p_no ~ '^(900[0-9]|9999|8[0-9]{4})$' then raise exception 'numara uygun değil: %', p_no; end if;
+  if exists (select 1 from public."Sonuçlar" where ltrim("Öğrenci No", '0') = p_no) then raise exception 'numara kullanımda: %', p_no; end if;
+  insert into public."Sonuçlar" ("Öğrenci No", "Ad Soyad", "Veli Pin", "Kazanımlar") values (p_no, v_ad, v_pin, jsonb_build_object('sinif', p_sinif || '/Z'));
+  insert into public.dis_ogrenci (ogrenci_no, sinif) values (p_no, p_sinif);
+  return query select p_no, v_pin;
+end $$;
+revoke all on function public._disari(text), public.dis_ogrenci_ekle_no(text, int, text) from public, anon, service_role;
 
 -- Yeni PIN: eski PIN ve açık oturumlar geçersiz olur
 create or replace function public.dis_ogrenci_pin_yenile(p_no text) returns text
@@ -73,7 +94,7 @@ create or replace function public.dis_ogrenci_sil(p_no text) returns boolean
 language plpgsql volatile security definer set search_path = public as $$
 declare t text;
 begin
-  if p_no !~ '^8[0-9]{4}$' or not exists (select 1 from public.dis_ogrenci where ogrenci_no = p_no) then return false; end if;
+  if not exists (select 1 from public.dis_ogrenci where ogrenci_no = p_no) then return false; end if;
   delete from public."Sonuçlar" where "Öğrenci No" = p_no;
   for t in select c.table_name from information_schema.columns c join information_schema.tables x on x.table_schema = c.table_schema and x.table_name = c.table_name
             where c.table_schema = 'public' and x.table_type = 'BASE TABLE' and c.column_name = 'ogrenci_no' loop
