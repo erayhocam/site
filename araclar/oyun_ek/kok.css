@@ -22,3 +22,64 @@ body { overscroll-behavior: contain; }
 #kok-yuk i { display: block; width: 180px; height: 6px; border-radius: 99px; background: rgba(255,255,255,.2); overflow: hidden; }
 #kok-yuk i::after { content: ""; display: block; height: 100%; width: var(--y, 10%); background: #4ade80; transition: width .3s ease; }
 @keyframes kok-zipla { to { transform: translateY(-12px); } }
+
+/* Patron Savaşı: kısa ekranlarda (dizüstü) kaydırmadan sığsın; genişse canavar solda, soru sağda */
+@media (max-height: 820px) {
+  #screen-boss-fight { padding-top: 64px; padding-bottom: 10px; min-height: 0; }
+  #screen-boss-fight .boss-arena-container { gap: 10px; }
+  .boss-top-hud { padding: 8px 14px; gap: 8px; border-radius: 14px; }
+  .boss-student-badge > div:first-child, #boss-student-initial, #boss-student-img { width: 44px !important; height: 44px !important; }
+  #boss-student-initial { line-height: 44px !important; font-size: 1.3em !important; }
+  #boss-student-name { font-size: 1.05em !important; }
+  .boss-stat-pill { padding: 6px 10px; font-size: .95em; }
+  .boss-top-hud .btn-danger { padding: 8px 12px !important; }
+  .boss-stage { padding: 12px 14px; border-radius: 18px; }
+  .boss-info-header { margin-bottom: 8px; gap: 10px; }
+  .boss-name { font-size: 1.25em; }
+  .boss-hp-bar-wrapper { margin-bottom: 6px; }
+  .boss-hp-bar-bg { height: 24px; }
+  .boss-monster-wrapper { min-height: 110px; }
+  .boss-avatar-element { font-size: 5em; }
+  .boss-question-area { padding: 12px; border-radius: 16px; }
+  .boss-word-card { padding: 10px 14px; margin-bottom: 10px; }
+  .boss-target-word { font-size: 1.8em; margin: 2px 0 4px; }
+  .boss-word-card .speak-btn { padding: 4px 12px; font-size: .9em; margin: 0; }
+  .boss-options-grid { gap: 10px; }
+  .boss-opt-btn { padding: 10px 14px; font-size: 1.1em; margin: 0; }
+  .boss-opt-letter { width: 30px; height: 30px; }
+}
+@media (max-height: 1000px) and (min-width: 860px) {
+  #screen-boss-fight .boss-arena-container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: stretch; }
+  .boss-top-hud { grid-column: 1 / -1; }
+  .boss-stage, .boss-question-area { display: flex; flex-direction: column; justify-content: center; }
+}
+@media (max-height: 640px) {
+  #screen-boss-fight { padding-top: 58px; }
+  .boss-monster-wrapper { min-height: 80px; }
+  .boss-avatar-element { font-size: 4em; }
+  .boss-word-card > span { font-size: .75em !important; }
+  .boss-target-word { font-size: 1.6em; }
+  .boss-opt-btn { padding: 8px 12px; font-size: 1em; }
+}
+
+/* 3. sınıf Penaltı: tema kartları (oyunun başında) */
+.kok-bolum { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; width: 100%; max-width: 860px; margin: 0 auto; }
+.kok-bolum button { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0; padding: 20px 12px; border: 3px solid #4CAF50; border-radius: 18px; background: #fff; color: #1c3563; cursor: pointer; font: inherit; box-shadow: 0 6px 18px rgba(76, 175, 80, .2); }
+.kok-bolum button:hover, .kok-bolum button:focus-visible { background: #E8F5E9; }
+.kok-bolum span { font-size: 2.6em; line-height: 1.1; } .kok-bolum b { font-size: 1.3em; color: #2E7D32; } .kok-bolum i { font-style: normal; font-weight: 700; } .kok-bolum small { color: #666; font-size: .9em; }
+@media (max-width: 480px) { .kok-bolum { grid-template-columns: 1fr 1fr; gap: 10px; } }
+/* 3. sınıf Penaltı telefonda: üst şerit sade (yalnız atış / gol), şıklar 2×2 ve büyük */
+@media (max-width: 700px) {
+  .kok-bolumlu .penalty-container.pv { --pvw: calc(100vw - 20px); margin-top: 0; }
+  .kok-bolumlu .penalty-container.pv .penalty-hud { width: auto; max-width: none; justify-content: center; padding: 6px 10px; }
+  .kok-bolumlu .penalty-hud > div:not(#penalty-solo-stats) { display: none !important; }
+  .kok-bolumlu #penalty-solo-stats .train-stat-pill:last-child { display: none; }
+  .kok-bolumlu .pv-soru { padding: 12px 10px 14px; gap: 10px; }
+  .kok-bolumlu .pv-cumle .penalty-sentence-text { font-size: 28px; }
+  .kok-bolumlu .penalty-container.pv .penalty-goal { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kok-bolumlu .penalty-container.pv .penalty-target { min-height: 58px; padding: 6px 8px 6px 38px; border-radius: 12px; }
+  .kok-bolumlu .penalty-container.pv .penalty-target::before { left: 7px; width: 26px; height: 26px; font-size: 15px; }
+  .kok-bolumlu .penalty-container.pv .target-option-text, .kok-bolumlu .penalty-container.pv .target-option-text[data-boy] { font-size: 17px; line-height: 1.15; }
+  .kok-bolumlu .pv-soru #penalty-teacher-panel { font-size: 17px; flex-direction: column; gap: 10px; padding: 10px !important; }
+  .kok-bolumlu .pv-soru #penalty-teacher-panel button { padding: 11px 10px !important; font-size: 15px !important; }
+}

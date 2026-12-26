@@ -273,6 +273,7 @@
             '<h2>' + esc(t.title) + '</h2><p>' + esc(t.titleTr) + '</p>' +
             '<p style="font-size:13px">' + t.kategoriler.length + ' kelime grubu · ' + t.kagitlar.length + ' çalışma kâğıdı · 6 oyun</p></a>';
         }).join('') + '</div>');
+      ekKart();
     });
   }
 
@@ -1357,7 +1358,7 @@
       var ad = oturum && oturum.tur === 'ogrenci' && oturum.ad ? oturum.ad : oturum && oturum.ogretmen ? 'Sınıf' : (misafirAdi() || 'Misafir');
       if (oturum && oturum.tur === 'misafir' && !oturum.ogretmen && window.EHOturum && EHOturum.misafirKaydet) EHOturum.misafirKaydet(kod, 'oyun', g, 0, 0, 0, 0);   // öğretmen: hangi oyunu açtı
       ciz(yol([['Sınıflar', '#/s'], [t.sinif + '. Sınıf', '#/s/' + t.sinif], ['Tema ' + t.no, '#/t/' + kod + '/oyun'], [o[2]]]) +
-        '<div class="cl-oyun-sar eh-cam"><iframe class="cl-oyun-cerceve" title="' + esc(o[2]) + '" src="/calisma/oyun/oyun.html?v=7&t=' + encodeURIComponent(kod) +
+        '<div class="cl-oyun-sar eh-cam"><iframe class="cl-oyun-cerceve" title="' + esc(o[2]) + '" src="/calisma/oyun/oyun.html?v=8&t=' + encodeURIComponent(kod) +
         '&g=' + g + '&ad=' + encodeURIComponent(ad) + '" allow="autoplay; fullscreen" allowfullscreen></iframe></div>');
     });
   }
@@ -1773,6 +1774,29 @@
     '.kr-uyari{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#fff6e0;color:#7a5410;font-weight:600;font-size:14px}' +
     '.kr-gecmis{display:flex;flex-wrap:wrap;gap:8px}.kr-gecmis span{padding:6px 10px;border-radius:10px;background:rgba(28,53,99,.06);font-size:13px;font-weight:700}</style>';
   function krStil() { if (!document.getElementById('kr-css')) document.head.insertAdjacentHTML('beforeend', KR_STIL); }
+  // 🎁 Hesaba özel ek içerik (26.12.2026; araclar/ek_icerik_sema.sql): izni olmayan hesapta ve misafirde kart da sayfa da yoktur
+  var ekSozu = null, ekKim = null;
+  function ekIcerik() {
+    if (!oturum || oturum.tur !== 'ogrenci') return Promise.resolve([]);
+    if (!ekSozu || ekKim !== oturum.token) { ekKim = oturum.token; ekSozu = rpc('ogrenci_ek_icerik', { p_token: oturum.token }).then(function (l) { return l || []; }).catch(function () { ekSozu = null; return []; }); }
+    return ekSozu;
+  }
+  function ekKart() {   // tema listesi çizildikten sonra başlığın altına eklenir
+    var hash = location.hash;
+    ekIcerik().then(function (l) {
+      var b = document.querySelector('.cl-baslik');
+      if (l.indexOf('penalti3') < 0 || !b || location.hash !== hash || document.getElementById('ek-penalti3')) return;
+      b.insertAdjacentHTML('afterend', '<a id="ek-penalti3" class="cl-kart eh-cam cl-renkli" style="' + renkStil('#2E7D32', 0.24) + ';margin:0 0 14px" href="#/penalti3"><div class="ust"><span class="ikon">⚽</span></div>' +
+        '<h2>3. Sınıf Penaltı</h2><p>3. sınıf kelimeleriyle penaltı at! Tema 1, 2 ve 3</p></a>');
+    });
+  }
+  function penalti3Goster() {
+    return ekIcerik().then(function (l) {
+      if (l.indexOf('penalti3') < 0) return bulunamadi();
+      ciz(yol([['Temalar', '#/'], ['3. Sınıf Penaltı']]) + '<div class="cl-oyun-sar eh-cam"><iframe class="cl-oyun-cerceve" title="3. Sınıf Penaltı" src="/calisma/oyun/oyun.html?v=8&t=3-1&g=penalty&ad=' +
+        encodeURIComponent(oturum.ad || 'Forvet') + '" allow="autoplay; fullscreen" allowfullscreen></iframe></div>');
+    });
+  }
   function krGiris(s) {
     if (veliGor()) return '';
     krStil();
@@ -2358,6 +2382,7 @@
     else if (!h.length || h[0] === 's' && !h[1]) is = siniflarGoster();
     else if (h[0] === 's') is = temalarGoster(parseInt(h[1], 10));
     else if (h[0] === 'ilerleme') is = ilerlemeGoster(parseInt(h[1], 10) || 0);
+    else if (h[0] === 'penalti3') is = penalti3Goster();
     else if (h[0] === 'tekrar') is = h[1] === 'dilbilgisi' ? dbGoster() : tekrarGoster(h[1] === 'kisa');
     else if (h[0] === 'karisik') is = karisikGoster(parseInt(h[1], 10) || benimSinif() || 0, h[2]);
     else if (h[0] === 't' && h[2] === 'ks' && h[3]) is = kagitGoster(h[1], h[3]);

@@ -17,7 +17,15 @@
   }
   window.saveData = function () {};
 
+  // Yalnız kelimeli, bölümlü veri (3. sınıf Penaltı, 26.12.2026): oyunun başında tema seçilir; cümle / dil bilgisi sorusu yoktur
+  var BOLUM = window.THEME_GAMES && THEME_GAMES.bolumler;
+
   function oyunlaraDon() {
+    if (BOLUM) {
+      if (document.querySelector('.screen.active') && document.querySelector('.screen.active').id !== 'screen-penalty-topic-selection') { _show('screen-penalty-topic-selection'); return; }
+      try { if (parent !== window) { parent.location.hash = '#/'; return; } } catch (e) {}
+      location.href = '/calisma/'; return;
+    }
     try { if (parent !== window) { parent.location.hash = '#/t/' + KOD + '/oyun'; return; } } catch (e) {}
     location.href = '/calisma/#/t/' + KOD + '/oyun';
   }
@@ -95,6 +103,48 @@
   };
   window.confirmExitPenaltyGame = function () { if (confirm('Oyundan çıkmak istiyor musun?')) oyunlaraDon(); };
 
+  // 3. sınıf Penaltı: tema kartları (dokununca oyun başlar) + seçilen temanın kelimeleri
+  function karistir(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  if (BOLUM) {
+    var _etiket = window.egTopicLabel, _soru = window.loadPenaltyQuestion;
+    window.egTopicLabel = function (id) { var b = BOLUM.filter(function (x) { return x.id === id; })[0]; return b ? 'Tema ' + b.no + ': ' + b.tr : id === 'karisik' ? 'Karışık' : _etiket(id); };
+    window.generatePenaltyQuestions = function () {
+      var L = THEME_GAMES.words.filter(function (w) { return penaltyCategory === 'karisik' || w[2] === penaltyCategory; });
+      return karistir(L).slice(0, 15).map(function (w) {
+        var yanlis = karistir(L.filter(function (x) { return x[1] !== w[1] && x[2] === w[2]; })).slice(0, 3).map(function (x) { return x[1]; });
+        var o = karistir([w[1]].concat(yanlis));
+        return { prompt: w[0], full: w[0], options: o, correctIndex: o.indexOf(w[1]), correctText: w[1], turkish: '' };
+      });
+    };
+    window.loadPenaltyQuestion = function (i) {
+      var r = _soru.apply(this, arguments), b = document.querySelector('.penalty-question-card > div');
+      if (b) b.innerText = '🎯 Kelimenin anlamı hangisi? Doğru köşeye şut çek:';
+      return r;
+    };
+    document.documentElement.classList.add('kok-bolumlu');
+    window.kokBolum = function (id) {
+      penaltyCategory = id; startPenaltyModeSelection('solo');
+      window.scrollTo(0, 0);
+      try { if (parent !== window && innerWidth <= 700) { frameElement.style.scrollMarginTop = '72px'; frameElement.scrollIntoView({ block: 'start' }); } } catch (e) {}   // telefonda oyun ekrana otursun
+    };
+    var _sonuc = window.handlePenaltyResult;   // cümle değil kelime: "write = yazmak"
+    window.handlePenaltyResult = function (dogru) {
+      var r = _sonuc.apply(this, arguments), q = penaltyCurrentQuestion, d = document.getElementById('penalty-feedback-desc'), t = document.getElementById('penalty-feedback-title');
+      if (t) t.innerText = dogru ? '⚽ Gol!' : '🧤 Olmadı!';
+      if (d) d.innerText = ' ' + q.prompt + ' = ' + q.correctText;
+      var k = document.querySelector('#penalty-teacher-panel .speak-btn'); if (k) k.innerText = '🔊 Kelimeyi Dinle';
+      return r;
+    };
+  }
+  function bolumEkrani() {
+    var s = document.getElementById('screen-penalty-topic-selection');
+    s.innerHTML = '<div style="font-size:3.2em">⚽</div><h1 style="color:#2E7D32;margin:0 0 6px">3. Sınıf Penaltı</h1>' +
+      '<p style="color:#555;font-size:1.15em;margin:0 auto 20px">Temanı seç, 5 şut çek!</p><div class="kok-bolum">' +
+      BOLUM.concat([{ id: 'karisik', ikon: '🎲', tr: 'Karışık', ad: 'Üç tema birlikte' }]).map(function (b) {
+        return '<button type="button" onclick="kokBolum(\'' + b.id + '\')"><span>' + b.ikon + '</span><b>' + (b.no ? 'Tema ' + b.no : 'Karışık') + '</b><i>' + (b.no ? b.tr : b.ad) + '</i>' + (b.no ? '<small lang="en">' + b.ad + '</small>' : '') + '</button>';
+      }).join('') + '</div>';
+  }
+
   // Hata Avcısı: 10 vakadan sonra bitir; yanlışları da say
   var VAKA_SAYISI = 10, vaka = 0, detYanlis = 0;
   var _secim = window.handleDetectiveOptionChoice;
@@ -121,6 +171,10 @@
     if (!kap) return;
     kap.innerHTML = '<button class="btn-primary" style="font-size:1.2em;padding:14px 28px;margin:0" onclick="location.reload()">🔄 Tekrar oyna</button>' +
       '<button class="btn-success" style="font-size:1.2em;padding:14px 28px;margin:0;background:#1c3563" onclick="goToHomeScreen()">🎮 Oyunlara dön</button>';
+    if (BOLUM) {   // aynı temayla yeniden ya da tema seçimine
+      kap.firstChild.setAttribute('onclick', 'kokBolum(penaltyCategory)');
+      kap.lastChild.textContent = '⚽ Tema seç';
+    }
   }
 
   function basla() {
@@ -151,6 +205,7 @@
     });
     document.title = 'Oyunlar · Eray Hocam';
     if (!window.THEME_GAMES) { document.body.innerHTML = '<p style="padding:40px;text-align:center">Bu temanın oyunları bulunamadı.</p>'; return; }
+    if (BOLUM) { selectedGameMode = 'penalty'; chooseGameMode('penalty'); bolumEkrani(); return; }
     if (OYUN === 'box') { selectedGameMode = 'box'; startBoxGame(); }
     else if (OYUN === 'boss') { selectedGameMode = 'boss'; startBossFight(); }
     else if (['train', 'piece', 'detective', 'penalty'].indexOf(OYUN) >= 0) { selectedGameMode = OYUN; chooseGameMode(OYUN); }
