@@ -1398,6 +1398,19 @@
   var ON = { sinif: 'hepsi' }, ON_VERI = null, ON_SAAT = null, ON_BOSTA = 180, ON_ZAMAN = null;
   var ON_CIHAZ = { telefon: '📱 telefon', tablet: '📱 tablet', bilgisayar: '💻 bilgisayar' };
   function onAl() { return rpc('ogretmen_online', { p_token: token }).then(function (d) { if (d) d = d.filter(function (k) { return !benim(k); }); return d; }); }
+  // ↻ Yenile'ye elle basınca düğme ne olduğunu gösterir (liste değişmese de). Liste her çizimde baştan kurulduğu için durum burada tutulur; iki online ekranı ortak kullanır.
+  var ON_EL = '', ON_EL_NO = 0, ON_EL_YAZI = { '': '↻ Yenile', bekle: '⏳ Yenileniyor…', tamam: '✓ Yenilendi', hata: '⚠ Yenilenemedi' };
+  function onDugme(getir) {
+    var b = document.getElementById('on-yenile'); if (!b) return;
+    b.textContent = ON_EL_YAZI[ON_EL]; b.disabled = ON_EL === 'bekle';
+    if (getir) b.onclick = function () { onElle(getir); };
+  }
+  function onElle(getir) {
+    var no = ++ON_EL_NO, bekle = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    var durum = function (d) { if (no === ON_EL_NO) { ON_EL = d; onDugme(); } };
+    durum('bekle');
+    Promise.all([Promise.race([getir(), bekle(15e3)]), bekle(500)]).then(function (s) { durum(s[0] ? 'tamam' : 'hata'); return bekle(2000); }).then(function () { durum(''); });
+  }
   function onKart() {   // paneldeki kart
     onAl().then(function (d) {
       var el = document.getElementById('st-online'); if (!el || !d) return;
@@ -1407,7 +1420,7 @@
     }).catch(function () { var el = document.getElementById('st-online'); if (el && !el.querySelector('b')) el.innerHTML = ''; });
   }
   function online() {
-    clearInterval(ON_SAAT);
+    clearInterval(ON_SAAT); ON_EL = ''; ON_EL_NO++;
     ON_SAAT = setInterval(function () { if (rota() !== '/online' || !token) return clearInterval(ON_SAAT); if (!document.hidden) onYenile(); }, 15e3);
     if (ON_VERI) onCiz(); else $app.innerHTML = '<p class="cl-yukleniyor">Yükleniyor…</p>';
     onYenile();
@@ -1416,7 +1429,7 @@
     return onAl().then(function (d) {
       if (rota() !== '/online') return;
       if (d === null) { clearInterval(ON_SAAT); return oturumBitti(); }
-      ON_VERI = d; ON_ZAMAN = new Date(); onCiz();
+      ON_VERI = d; ON_ZAMAN = new Date(); onCiz(); return true;
     }).catch(function () {
       if (rota() !== '/online') return;
       var z = document.getElementById('on-zaman');
@@ -1451,7 +1464,7 @@
       (acik.length ? tablo(acik, 'Şu an baktığı yer') : '<div class="cl-panel eh-cam" style="margin-top:16px">Şu anda ' + (ON.sinif === 'hepsi' ? 'sitede' : esc(szAd(ON.sinif)) + ' için sitede') + ' giriş yapmış kimse yok.</div>') +
       (giden.length ? '<h2 class="on-grup">Son 30 dakikada ayrılanlar</h2>' + tablo(giden, 'Son baktığı yer') : '') +
       '<p class="cl-not" style="margin:10px 4px 0">Giriş yapmadan gezenler (misafirler) burada görünmez. Başka sekmeye geçen ya da ekranı kapanan kişi "ayrıldı" sayılır, dönünce yeniden listeye girer.</p>';
-    document.getElementById('on-yenile').onclick = onYenile;
+    onDugme(onYenile);
     $app.querySelectorAll('button[data-onc]').forEach(function (b) { b.onclick = function () { ON.sinif = b.dataset.onc; onCiz(); }; });
     $app.querySelectorAll('tr[data-onno]').forEach(function (t) { t.onclick = function (e) { if (e.target.closest('a,button')) return; git('/veli/' + t.dataset.onno); }; });
     fotoDoldur();
@@ -1485,7 +1498,7 @@
     }).catch(function () { var el = document.getElementById('st-onlineogr'); if (el && !el.querySelector('b')) el.innerHTML = ''; });
   }
   function onlineOgretmen() {
-    clearInterval(ON_SAAT);
+    clearInterval(ON_SAAT); ON_EL = ''; ON_EL_NO++;
     ON_SAAT = setInterval(function () { if (rota() !== '/online-ogretmen' || !token) return clearInterval(ON_SAAT); if (!document.hidden) ooYenile(); }, 15e3);
     if (OO_VERI) ooCiz(); else $app.innerHTML = '<p class="cl-yukleniyor">Yükleniyor…</p>';
     ooYenile();
@@ -1494,7 +1507,7 @@
     return ooAl().then(function (d) {
       if (rota() !== '/online-ogretmen') return;
       if (d === null) { clearInterval(ON_SAAT); return oturumBitti(); }
-      OO_VERI = d; OO_ZAMAN = new Date(); ooCiz();
+      OO_VERI = d; OO_ZAMAN = new Date(); ooCiz(); return true;
     }).catch(function () {
       if (rota() !== '/online-ogretmen') return;
       var z = document.getElementById('on-zaman');
@@ -1524,7 +1537,7 @@
       (acik.length ? tablo(acik, 'Şu an baktığı yer') : '<div class="cl-panel eh-cam" style="margin-top:16px">Şu anda sitede giriş yapmış öğretmen yok.</div>') +
       (giden.length ? '<h2 class="on-grup">Bugün gelip ayrılanlar</h2>' + tablo(giden, 'Son baktığı yer') : '') +
       '<p class="cl-not" style="margin:10px 4px 0">Teacher sayfaları, Tahta Modu, ekranda açılan çalışma kâğıtları ve yazılı hazırlayıcı izlenir. Üye olmadan gezen öğretmenler ve bu paneli açtığınız kendi cihazınız görünmez.</p>';
-    document.getElementById('on-yenile').onclick = ooYenile;
+    onDugme(ooYenile);
     document.getElementById('oo-uyeler').onclick = function () { bolumAc('/onay/ogretmen'); };
   }
 
