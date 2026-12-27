@@ -2,7 +2,7 @@
    oyun.html?t=<sınıf>-<tema>&g=<oyun>&ad=<oyuncu adı>  → o temanın verisi (/calisma/veri/<t>/oyunlar.js → window.THEME_GAMES) yüklenir.
    Öğretmen profili ve öğrenci listesi yoktur; hiçbir sonuç sunucuya gönderilmez. */
 (function () {
-  document.write('<link rel="stylesheet" href="/calisma/fonts/fonts.css"><link rel="stylesheet" href="skins.css?v=1"><script src="skins.js?v=1"><\/script>');
+  document.write('<link rel="stylesheet" href="/calisma/fonts/fonts.css"><link rel="stylesheet" href="skins.css?v=2"><script src="skins.js?v=2"><\/script>');
   var q = new URLSearchParams(location.search);
   var kod = (q.get('t') || '').replace(/[^0-9-]/g, '');
   var p = kod.split('-').map(Number);
@@ -15,6 +15,8 @@
   P.getItem = function (k) { return gi.call(this, map(this, k)); };
   P.setItem = function (k, v) { return si.call(this, map(this, k), v); };
   P.removeItem = function (k) { return ri.call(this, map(this, k)); };
+
+  window.ErayDepo = { yaz: function () {} };   // kura turu sitede tutulmaz (son.js)
 
   // oyuncu rozeti: adın baş harfi, renkli daire
   var cache = {};
@@ -31,5 +33,5 @@
     return (cache[ad] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
   };
 
-  if (p[0] && p[1]) document.write('<script src="/calisma/veri/' + kod + '/oyunlar.js?v=1"><\/script>');
+  if (p[0] && p[1]) document.write('<script src="/calisma/veri/' + kod + '/oyunlar.js?v=2"><\/script><script src="/calisma/oyun-ses/' + kod + '.js?v=1"><\/script>');
 })();

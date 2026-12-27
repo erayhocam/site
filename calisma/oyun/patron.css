@@ -1,0 +1,29 @@
+/* Eray Hocam · Games — 👾 Patron Savaşı (2026-12-26 yenileme; davranış: patron.js; resimler: patron/) */
+#screen-boss-fight.active { height: 100vh; min-height: 0; padding: 10px 14px 14px; gap: 10px; overflow: hidden; background: #e9edf6 !important; font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif; }
+.pt-can { flex: none; font-size: 24px; letter-spacing: 1px; white-space: nowrap; } .pt-can s { text-decoration: none; filter: grayscale(1); opacity: .3; }
+
+.pt-arena { position: relative; flex: 1; min-height: 0; width: 100%; border-radius: 22px; overflow: hidden; background: linear-gradient(var(--z1), var(--z2)); }
+.pt-arena .pt-zemin { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+.pt-arena::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 0 rgba(200,16,46,0); transition: box-shadow .4s; pointer-events: none; }
+.pt-arena.kizgin::after { box-shadow: inset 0 0 90px 24px rgba(220,30,20,.6); }
+.pt-ad { position: absolute; z-index: 3; top: 12px; left: 50%; transform: translateX(-50%); width: min(760px, 44%); text-align: center; }
+.pt-ad b { display: inline-block; padding: 2px 18px; border-radius: 999px; background: rgba(15,17,35,.82); color: #fff; font-size: clamp(18px, 3vh, 30px); font-weight: 900; }
+.pt-cubuk { position: relative; height: clamp(22px, 3.8vh, 38px); margin-top: 6px; border-radius: 999px; background: rgba(15,17,35,.82); border: 4px solid #fff; overflow: hidden; }
+.pt-cubuk i { position: absolute; inset: 0 auto 0 0; background: #ffd60a; transition: width .9s .25s; } .pt-cubuk i + i { background: #e11d2e; transition: width .25s; }
+.pt-cubuk span { position: relative; display: grid; place-items: center; height: 100%; color: #fff; font-weight: 900; font-size: clamp(14px, 2.2vh, 22px); text-shadow: 0 1px 3px #000, 0 0 2px #000; }
+
+.pt-sag, .pt-sol { position: absolute; z-index: 2; bottom: 3%; display: flex; flex-direction: column; align-items: center; }
+.pt-sag { right: 2%; height: 84%; } .pt-sol { left: 2%; height: 72%; }
+.pt-fig { flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: center; }
+.pt-fig img { height: 100%; width: auto; filter: drop-shadow(0 14px 14px rgba(0,0,0,.35)); } .pt-fig i { font-style: normal; line-height: 1; }
+.pt-sag .pt-fig i { font-size: clamp(120px, 27vh, 300px); } .pt-sol .pt-fig i { font-size: clamp(80px, 18vh, 200px); }
+.pt-sag .pt-fig { animation: ptSolu 2.6s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes ptSolu { to { transform: scale(1.03, .975); } }
+.pt-arena.kizgin .pt-sag .pt-fig { animation-duration: .8s; }
+.pt-golge { width: 80%; height: 14px; margin-top: -8px; border-radius: 50%; background: rgba(0,0,0,.35); filter: blur(5px); z-index: -1; }
+.pt-top { position: fixed; z-index: 59; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: radial-gradient(circle, #fff 12%, var(--tr) 48%, transparent 72%); box-shadow: 0 0 34px 12px var(--tr); pointer-events: none; }
+.pt-top.buyuk { width: 120px; height: 120px; margin: -60px 0 0 -60px; }
+
+.pt-duyuru { position: absolute; z-index: 6; inset: 0; display: grid; place-items: center; pointer-events: none; animation: ptDuyuru 1.8s forwards; } .pt-duyuru b { padding: 14px 40px; border-radius: 20px; background: #c8102e; color: #fff; font-size: clamp(30px, 6vh, 60px); font-weight: 900; text-align: center; } .pt-duyuru small { display: block; font-size: .5em; }
+@keyframes ptDuyuru { 0% { opacity: 0; transform: scale(.6); } 12%, 82% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+html[data-fast="1"] .pt-sag .pt-fig { animation: none; } html[data-fast="1"] .pt-golge { filter: none; }

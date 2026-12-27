@@ -50,7 +50,7 @@
   // ---------- akış: sınıf → oyun → (konu) → kura ----------
   const _selectClass = window.selectClass;
   window.selectClass = function (k) {
-    _selectClass(k);
+    _selectClass(k); currentStudent = null; bekleyen = null;   // başka şubenin öğrencisi kalmasın
     const t = $('#game-select-class-title'); if (t) t.innerText = k === GUEST ? TITLE : `${etiket(k)} · ${TITLE}`;
   };
   const _choose = window.chooseGameMode;
@@ -70,15 +70,141 @@
   const yokAnahtar = (k) => 'eray:' + (window.ErayProfile ? ErayProfile.k('absent:' + k) : 'absent:' + k);
   const yoklar = (k) => { try { const a = JSON.parse(localStorage.getItem(yokAnahtar(k))); return new Set(a?.d === bugun() ? a.n.map(String) : []); } catch { return new Set(); } };
   const yokYaz = (k, set) => localStorage.setItem(yokAnahtar(k), JSON.stringify({ d: bugun(), n: [...set] }));
+
+  // ---------- kura torbası (2026-12-26): bütün oyunlar aynı turdan çeker ----------
+  // Eskiden "toplam kura sayısı en az olan" seçiliyordu: sayısı geride kalan 3 öğrenci aralarında dönüyor, sayısı önde olan hiç çıkmıyordu.
+  // Şimdi: adı ekrana gelen öğrenci, o gün sınıfta olan HERKES çıkana kadar yeniden çıkmaz; tur günler ve temalar arasında sürer. drawCount yalnızca istatistiktir.
+  // 'oyunTur:<şube>' = { c: bu turda çıkanlar (sırayla), n: aynı turda ikinci kez oynayanlar (sonraki turda çıkmış sayılır), s: önceki turun son çıkanları (yeni turun başında gelmez) }
+  const turK = (k) => 'eray:' + (window.ErayProfile ? ErayProfile.k('oyunTur:' + k) : 'oyunTur:' + k);
+  const turOku = () => { let t = null; try { t = JSON.parse(localStorage.getItem(turK(currentClass))); } catch {} const d = (x) => (Array.isArray(x) ? x.map(String) : []); return { c: d(t?.c), n: d(t?.n), s: d(t?.s) }; };
+  const turYaz = (t) => { const v = JSON.stringify(t); if (window.ErayDepo) return ErayDepo.yaz(turK(currentClass), v); try { localStorage.setItem(turK(currentClass), v); } catch {} };
+  const gelenler = () => { const Y = yoklar(currentClass); return students.filter(s => s.class === currentClass && !Y.has(String(s.no))); };
+  let bekleyen = null;    // kurada çıktı ama oyunu henüz başlamadı (öğrenci id)
+  let kabulde = false;    // acceptStudent çalışırken true: öğrenci zaten işaretlendi
+  // sınıfta olanlar, çıkma sırasıyla: çıkmayanlar (rastgele) → önceki turun sonunda çıkanlar → bu turda çıkanlar (en eski çıkan önce)
+  function sirala(haric = []) {
+    const P = gelenler(), H = new Set(haric.filter(Boolean).map(s => s.id));
+    let t = turOku();
+    for (let i = 0; i < 2 && P.length && P.every(s => t.c.includes(String(s.no))); i++) {   // herkes çıktı: yeni tur
+      t = { c: t.n, n: [], s: t.c.slice(-Math.max(1, Math.floor(P.length / 3))) }; turYaz(t);
+    }
+    const yer = (s) => { const i = t.c.indexOf(String(s.no)); return i >= 0 ? 2 + i : (t.s.includes(String(s.no)) ? 1 : 0); };
+    return shuffle(P.filter(s => !H.has(s.id))).sort((a, b) => yer(a) - yer(b));
+  }
+  function isaretle(liste) {
+    const t = turOku();
+    for (const s of liste) { const n = String(s.no); if (!t.c.includes(n)) t.c.push(n); else if (!t.n.includes(n)) t.n.push(n); }
+    turYaz(t); turYazisi();
+  }
+  // oyunun kendi seçme kodu yalnızca kuranın seçtiği öğrencileri görür
+  function kisitla(liste, fn) {
+    const hepsi = students, I = new Set(liste);
+    students = hepsi.filter(s => s.class !== currentClass || I.has(s));
+    try { return fn(); } finally { students = hepsi; }
+  }
+  const kimseYok = () => { if (gelenler().length || !students.some(s => s.class === currentClass)) return false; alert('Bugün herkes "gelmedi" olarak işaretli.'); return true; };
+  const bekliyorMu = () => !!(bekleyen && currentStudent && currentStudent.id === bekleyen && currentStudent.class === currentClass);
+
+  // Yenilenen oyunlar: öğrenci açılış perdesinde görünür ama ancak "Başla" ile oynamış sayılır. Perdeden vazgeçilirse sıradaki oyuna o gelir.
+  let perdede = false, sayilan = null;   // sayilan: 'Katılım (Kura) Sayısı' en son artırılan öğrenci (id); oynamadan bırakırsa sayı geri alınır
+  const geriAlinan = new Map();          // yoklamada 'gelmedi' denince sırası geri verilenler: 'geldi'ye çevrilirse eski hâline döner
+  const bekleyenKisi = () => (bekleyen && gelenler().find(s => s.id === bekleyen)) || null;
+  function beklet(haric) {   // haric: "Başka öğrenci" denince ekrandaki kişi
+    const b = haric ? null : bekleyenKisi(); if (b) { currentStudent = b; perdede = true; return; }
+    const [st] = sirala([haric]); if (!st) return;
+    currentStudent = st; isaretle([st]); bekleyen = st.id; perdede = true;
+  }
+  function basladi() { if (bekliyorMu()) { currentStudent.drawCount++; sayilan = currentStudent.id; saveData(); bekleyen = null; } perdede = false; }
+  function geriVer(st) {   // oynamadan bırakılan öğrencinin sırası yanmasın
+    const t = turOku(), n = String(st.no); if (t.n.includes(n)) t.n = t.n.filter(x => x !== n); else t.c = t.c.filter(x => x !== n);
+    turYaz(t); if (bekleyen === st.id) { bekleyen = null; perdede = false; }
+    if (sayilan === st.id) { st.drawCount = Math.max(0, (st.drawCount || 0) - 1); sayilan = null; saveData(); } turYazisi();
+  }
+  // yoklama: çıktı ama sınıfta yokmuş (kurada bekleyen ya da süren oyunda sırası gelip henüz cevap vermemiş öğrenci): sırası yanmasın
+  function gelmedi(st, bekledi) {
+    const o = bekledi ? null : window.OY?.oyundaki?.(st); if (!bekledi && !o) return;
+    geriAlinan.set(st.id, { bekledi, o, perdede, sayildi: sayilan === st.id }); geriVer(st); if (o) { o.oyunda?.delete(st.id); if (!o.kisi?.[st.id] && !(st.id in (o.vuran || {}))) o.katilan.delete(st.id); }
+  }
+  // yanlışlıkla 'gelmedi' denmiş: öğrenci hâlâ ekrandaysa sırası yeniden işlenir
+  function geldi(st) {
+    const g = geriAlinan.get(st.id); geriAlinan.delete(st.id); if (!g) return;
+    if (g.bekledi) { if (!bekleyen && currentStudent?.id === st.id) { isaretle([st]); bekleyen = st.id; perdede = g.perdede; } }
+    else if (!g.o.bitti && g.o.st?.id === st.id) { isaretle([st]); g.o.katilan.add(st.id); g.o.oyunda?.add(st.id); if (g.sayildi) { st.drawCount = (st.drawCount || 0) + 1; sayilan = st.id; saveData(); } }
+  }
+
   const _drawStudent = window.drawStudent;
   window.drawStudent = function () {
-    const Y = yoklar(currentClass);
-    if (!Y.size) return _drawStudent();
-    const hepsi = students;
-    students = students.filter(s => !(s.class === currentClass && Y.has(String(s.no))));
-    if (!students.some(s => s.class === currentClass)) { students = hepsi; alert('Bugün herkes "gelmedi" olarak işaretli.'); return; }
-    try { _drawStudent(); } finally { students = hepsi; }
+    if (kimseYok()) return;
+    const b = perdede ? bekleyenKisi() : null, [st] = b ? [b] : sirala(); perdede = false; if (!st) return _drawStudent();
+    kisitla([st], _drawStudent); if (!b) isaretle([st]); bekleyen = st.id;
   };
+  const _accept = window.acceptStudent;
+  window.acceptStudent = function () {
+    if (!bekliyorMu() && currentStudent) isaretle([currentStudent]);   // listeden seçilen gönüllü de bu turda oynamış sayılır
+    bekleyen = null; kabulde = true; sayilan = currentStudent?.id ?? null;   // sayıyı oyunun kendi kabul kodu artırır
+    try { return _accept.apply(this, arguments); } finally { kabulde = false; }
+  };
+  // kura ekranı açılmadan başlayan oyunlar (Tren): önceki oyunun öğrencisi kalmasın, sıradaki çıksın
+  function siradaki() {
+    if (bekliyorMu()) { currentStudent.drawCount++; saveData(); bekleyen = null; return; }
+    const [st] = sirala(); if (!st) return;
+    currentStudent = st; st.drawCount++; saveData(); isaretle([st]);
+  }
+
+  // takım oyunları: Halat, Eksik Parça, Hata Avcısı
+  function takim(uret, degis, oku, ciz) {
+    const _uret = window[uret], _degis = window[degis];   // takımların oynamış sayılması: OY.takimKur (ortak.js)
+    window[uret] = function () {
+      const once = new Set(oku().map(s => s.id)), L = sirala(), t = turOku();
+      const yer = (s) => (t.c.includes(String(s.no)) ? 2 : 0) + (once.has(s.id) ? 1 : 0);   // yeniden çekilince önce henüz görünmeyenler
+      kisitla(L.sort((a, b) => yer(a) - yer(b)).slice(0, 6), _uret); ciz();
+    };
+    window[degis] = function (renk, i) {
+      const eski = oku(), cikan = eski[(renk === 'red' ? 0 : oku(true)) + i];
+      if (!cikan) return;
+      const [yeni] = sirala(eski);
+      kisitla(yeni ? [...eski, yeni] : eski, () => _degis(renk, i));
+      if (yeni) isaretle([cikan]);   // değiştirilen öğrenci de çıkmış sayılır: birkaç kişi arasında dönmesin
+      ciz();
+    };
+  }
+  takim('generateTugTeamsAuto', 'replaceSingleTugStudent', (n) => (n ? tugRedTeam.length : [...tugRedTeam, ...tugBlueTeam]), () => renderTugStudentPicker());
+  takim('generatePieceTeamsAuto', 'replaceSinglePieceStudent', (n) => (n ? pieceRedTeam.length : [...pieceRedTeam, ...pieceBlueTeam]), () => renderPieceStudentPicker());
+  takim('generateDetectiveTeamsAuto', 'replaceSingleDetectiveStudent', (n) => (n ? detectiveRedTeam.length : [...detectiveRedTeam, ...detectiveBlueTeam]), () => renderDetectiveStudentPicker());
+
+  window.EGKura = { sirala, isaretle, gelenler, takim, siradaki, kimseYok, kabulMu: () => kabulde, beklet, basladi, geriVer, bekliyorMu };   // yenilenen oyunlar (kutu.js, patron.js) aynı turdan çeker
+
+  // Penaltı
+  const _penMod = window.startPenaltyModeSelection;
+  window.startPenaltyModeSelection = function (mode) { if (kimseYok()) return; if (mode === 'solo') { if (bekliyorMu()) siradaki(); else currentStudent = null; } return _penMod.apply(this, arguments); };
+  const _pen = window.startPenaltyGame;
+  window.startPenaltyGame = function () {
+    const derbi = penaltyMode === 'derby';
+    if (!derbi && currentStudent && currentStudent.class === currentClass) return _pen.apply(this, arguments);
+    const L = sirala().slice(0, derbi ? 2 : 1); if (!derbi) currentStudent = null;
+    const r = kisitla(L, () => _pen.apply(this, arguments)); isaretle(L); return r;
+  };
+  const _penYeni = window.drawPenaltyNewStudent;
+  window.drawPenaltyNewStudent = function () {
+    const [st] = sirala(penaltyMode === 'derby' ? [penaltyRedShooter, penaltyBlueShooter] : [currentStudent]); if (!st) return;
+    kisitla([st], _penYeni); isaretle([st]);
+  };
+
+  // kura ekranlarında turun durumu
+  function turYazisi() {
+    if (!currentClass) return;
+    const P = gelenler(), t = turOku(), n = P.filter(s => t.c.includes(String(s.no))).length;
+    for (const [id, yer] of [['eg-tur-1', '#screen-draw .btn-huge'], ['eg-tur-2', '#approval-game-badge']]) {
+      let d = $('#' + id);
+      if (!d) {
+        const y = $(yer); if (!y) continue;
+        d = document.createElement('div'); d.id = id; d.style.cssText = 'margin:14px 0;font-size:1.1em;font-weight:700;color:#455a64;'; y.after(d);
+      }
+      d.innerHTML = `🎲 Bu turda <b>${n} / ${P.length}</b> öğrenci çıktı${n >= P.length && P.length ? ' · sıradaki kurada yeni tur başlar' : ''}`
+        + (id === 'eg-tur-1' && n ? ' <button class="small-btn btn-primary" style="margin:0 0 0 10px;padding:6px 12px;font-size:.85em;" title="Herkes yeniden çıkabilir">↺ Yeni tur</button>' : '');
+      const b = d.querySelector('button'); if (b) b.onclick = () => { turYaz({ c: [], n: [], s: turOku().c.slice(-Math.floor(P.length / 3)) }); bekleyen = null; turYazisi(); };
+    }
+  }
   function yokListesi() {
     let ov = $('#eg-yok');
     if (!ov) {
@@ -87,19 +213,21 @@
       ov.onclick = (e) => { if (e.target === ov) ov.remove(); };
       document.body.appendChild(ov);
     }
-    const Y = yoklar(currentClass), cs = students.filter(s => s.class === currentClass);
+    const Y = yoklar(currentClass), cs = students.filter(s => s.class === currentClass), cikti = new Set(turOku().c);
     ov.innerHTML = `<div style="background:#fff;border-radius:20px;padding:22px;width:min(760px,94vw);max-height:88vh;overflow:auto;text-align:left;">
       <h2 style="margin:0 0 4px;">🚫 Bugün gelmeyenler · ${esc(etiket(currentClass))}</h2>
-      <p style="margin:0 0 14px;color:#666;">Gelmeyen öğrencilere dokunun: bugünkü kuralara girmezler (yarın kendiliğinden kalkar).</p>
+      <p style="margin:0 0 14px;color:#666;">Gelmeyen öğrencilere dokunun: bugünkü kuralara girmezler (yarın kendiliğinden kalkar). ✓ = bu turda kurada çıktı.</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;">
-        ${cs.map(s => { const y = Y.has(String(s.no)); return `<button data-no="${esc(s.no)}" style="margin:0;padding:10px;border-radius:12px;font-size:1em;text-align:left;cursor:pointer;border:2px solid ${y ? '#e57373' : '#ddd'};background:${y ? '#ffebee' : '#fff'};color:${y ? '#b71c1c' : '#333'};${y ? 'text-decoration:line-through;' : ''}"><b>${esc(s.no)}</b> ${esc(s.name)}${y ? ' 🚫' : ''}</button>`; }).join('')}
+        ${cs.map(s => { const y = Y.has(String(s.no)); return `<button data-no="${esc(s.no)}" style="margin:0;padding:10px;border-radius:12px;font-size:1em;text-align:left;cursor:pointer;border:2px solid ${y ? '#e57373' : '#ddd'};background:${y ? '#ffebee' : '#fff'};color:${y ? '#b71c1c' : '#333'};${y ? 'text-decoration:line-through;' : ''}"><b>${esc(s.no)}</b> ${esc(s.name)}${y ? ' 🚫' : cikti.has(String(s.no)) ? ' <span style="color:#2e7d32;">✓</span>' : ''}</button>`; }).join('')}
       </div>
       <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
         ${Y.size ? '<button class="btn-warning small-btn" style="margin:0;" data-hepsi="1">Herkes geldi</button>' : ''}
         <button class="btn-success small-btn" style="margin:0;" data-kapat="1">Tamam</button>
       </div></div>`;
-    ov.querySelectorAll('button[data-no]').forEach(b => b.onclick = () => { const no = b.dataset.no; Y.has(no) ? Y.delete(no) : Y.add(no); yokYaz(currentClass, Y); yokListesi(); });
-    ov.querySelector('[data-hepsi]')?.addEventListener('click', () => { yokYaz(currentClass, new Set()); yokListesi(); });
+    ov.querySelectorAll('button[data-no]').forEach(b => b.onclick = () => { const no = b.dataset.no, bekleyenOnce = bekleyen; Y.has(no) ? Y.delete(no) : Y.add(no); yokYaz(currentClass, Y);
+      const st = students.find(s => s.class === currentClass && String(s.no) === no); if (st) Y.has(no) ? gelmedi(st, bekleyenOnce === st.id) : geldi(st);
+      turYazisi(); yokListesi(); });
+    ov.querySelector('[data-hepsi]')?.addEventListener('click', () => { const L = cs.filter(s => Y.has(String(s.no))); yokYaz(currentClass, new Set()); L.forEach(geldi); turYazisi(); yokListesi(); });
     ov.querySelector('[data-kapat]').onclick = () => { ov.remove(); yokDugme(); };
   }
   function yokDugme() {
@@ -113,7 +241,9 @@
     b.innerText = n ? `🚫 Gelmeyenler (${n})` : '🚫 Bugün gelmeyenler';
   }
   const _prepare = window.prepareDrawScreen;
-  window.prepareDrawScreen = function () { _prepare(); yokDugme(); };
+  window.prepareDrawScreen = function () { _prepare(); yokDugme(); turYazisi(); };
+  const _show = window.showScreen;
+  window.showScreen = function (id) { _show.apply(this, arguments); if (id === 'screen-draw' && currentClass) { yokDugme(); turYazisi(); } };
   // oyun sırasında da yoklama: şube seçildiyse sol altta her ekranda duran küçük düğme (sonradan gelen / giden olabilir)
   const fab = document.createElement('button'); fab.id = 'eg-yok-fab';
   fab.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:9000;margin:0;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.62);backdrop-filter:blur(18px) saturate(1.4);color:#b42318;font-weight:800;font-size:15px;box-shadow:0 8px 22px rgba(30,30,70,.16);cursor:pointer;display:none;';   // Glass hap
@@ -126,34 +256,15 @@
 
   window.getGameModeTitle = function (mode) {
     return ({ box: '💥 Renkli Kutu Patlatma', boss: '👾 Sınıfça Patron Savaşı', train: '🚂 Sentence Train', tug: '🪢 Halat Çekme',
-      piece: '🧩 Eksik Parça', detective: '🕵️‍♂️ Hata Avcısı', penalty: '⚽ Penaltı Ligi' })[mode] || '🎴 Klasik Kelime Kartı';
+      piece: '🧩 Eksik Parça', detective: '🕵️‍♂️ Hata Avcısı', penalty: '⚽ Penaltı Ligi', hazine: '💰 Hazine Sandığı', fetih: '🏰 Fetih', balon: '🎈 Patlayan Balon', merdiven: '🪜 Büyük Merdiven', sifre: '🔐 Şifreli Kelime', kule: '🏗️ Kule Dik', grup: '🧠 Dört Grup', kacis: '🗝️ Kaçış Odası' })[mode] || '🎴 Klasik Kelime Kartı';
   };
   window.goToHomeScreen = (function (orig) {
     return function () { orig(); if (oda()) showScreen('screen-game-selection'); };
   })(window.goToHomeScreen);
 
-  // ---------- Cümle Treni ----------
+  // ---------- dilbilgisi konuları (Cümle Treni: tren.js) ----------
   window.getGrammarRuleExplanation = (q) => topic(q.type)?.rule || '';
   window.egTopicLabel = (id) => topic(id)?.label || 'Karma (Bütün Konular)';
-  const trenStil = () => document.querySelectorAll('.train-filter-btn').forEach(b => b.classList.toggle('active', b.dataset.t === trainGrammarFilter));
-  window.selectTrainGrammar = function (f) {
-    trainGrammarFilter = f; selectedGameMode = 'train'; updateGameModeBadges(); trenStil();
-    if (!currentStudent && currentClass) {
-      const cs = students.filter(s => s.class === currentClass);
-      if (cs.length) currentStudent = cs[Math.floor(Math.random() * cs.length)];
-    }
-    startTrainGame(true);
-  };
-  window.setTrainGrammarFilter = function (f) { trainGrammarFilter = f; trenStil(); startTrainGame(true); };
-  // noktalama vagon değil: trenin sonunda kendiliğinden durur (. ya da ?)
-  const _slots = window.renderTrainSlots;
-  window.renderTrainSlots = function () {
-    _slots();
-    const w = document.getElementById('train-slots-wrapper'), key = (trainCurrentQuestion?.words || []).join(' ');
-    const p = ((simplePresentSentences.find(s => s.words.join(' ') === key)?.full || '').match(/[.?!]$/) || [''])[0];
-    if (w && p) w.insertAdjacentHTML('beforeend', `<div class="train-coupler"></div><div style="display:flex;align-items:center;justify-content:center;min-width:46px;height:62px;border-radius:12px;background:#ECEFF1;border:3px solid #90A4AE;font-size:2.2em;font-weight:900;color:#37474F;" title="Noktalama kendiliğinden gelir">${p}</div>`);
-  };
-
   // ---------- Eksik Parça / Hata Avcısı / Penaltı: konu düğmeleri ----------
   function konuSec(prefix, renk, golge) {
     return function (cat) {
@@ -241,7 +352,7 @@
     const p = (mode, t) => { const el = kart(mode)?.querySelector('p'); if (el) el.innerText = t; };
     const n = count('all');
     p('quiz', `Temanın ${G.words.length} temel kelimesi: kartı göster, anlamını sor, doğru/yanlış puanla.`);
-    p('box', '4x4 İngilizce–Türkçe eşleştirme, renk patlamaları ve 4 dakikalık geri sayım — temanın kelimeleriyle!');
+    p('box', 'Kelimeyi anlamıyla eşleştir, aynı renkten 3 kutuyu yan yana getir ve patlat! Tek oyuncu ya da iki takım.');
     p('train', `Temanın ${n} cümlesini kelime kelime vagonlara diz: ${TOPICS.map(t => t.label).join(' · ')}`);
     p('piece', `Boşluğa doğru parçayı yerleştir! ${n} cümle · tek oyuncu ya da bölünmüş tahtada iki takım.`);
     p('detective', 'Cümledeki dilbilgisi hatasını büyüteçle yakala ve doğrusunu seç! Her 5 rozette rütbe atla.');
@@ -251,28 +362,6 @@
     const sp = kart('train')?.querySelector('span'); if (sp) sp.remove();
     const sp2 = kart('penalty')?.querySelector('span'); if (sp2) sp2.remove();
 
-    // Tren konu ekranı: konu kartları
-    const tg = document.querySelector('#screen-train-grammar-selection');
-    tg.querySelector('h1').innerText = 'Cümle Treni: Konunuzu Seçin';
-    tg.querySelector('p').innerText = `${TITLE} · ${n} cümle. Kelime vagonlarını lokomotifin arkasına doğru sırayla dizin.`;
-    const grid = tg.querySelector('.game-card').parentElement;
-    const ornek = (id) => (G.sentences.find(s => id === 'all' || s.t === id)?.w || []).map(w => `[${esc(w)}]`).join(' ➔ ');
-    grid.innerHTML = [...TOPICS, { id: 'all', label: 'Karma (Bütün Konular)', rule: '' }].map(t => `
-      <div class="game-card" onclick="selectTrainGrammar('${t.id}')" style="text-align:left;padding:22px;cursor:pointer;border:3px solid ${t.id === 'all' ? '#FF9800' : '#00ACC1'};">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;"><span style="font-size:2em;">${t.id === 'all' ? '🚂' : '🧩'}</span>
-          <div><h3 style="margin:0;color:#00838F;">${esc(t.label)}</h3><span style="color:#777;font-weight:bold;">${count(t.id)} cümle</span></div></div>
-        <div style="background:#E0F7FA;border-radius:10px;padding:10px;font-size:.95em;">🚂 <b>Örnek:</b> ${ornek(t.id)}</div>
-        <button class="${t.id === 'all' ? 'btn-warning' : 'btn-primary'}" style="margin:12px 0 0;width:100%;">Bu Konuyu Seç</button></div>`).join('');
-    const bar = document.querySelector('.train-filter-bar');
-    if (bar) {
-      bar.querySelectorAll('.train-filter-btn').forEach(b => b.remove());
-      for (const t of [...TOPICS, { id: 'all', label: '🚂 Karma' }]) {
-        const b = document.createElement('button');
-        b.className = 'train-filter-btn' + (t.id === 'all' ? ' active' : ''); b.dataset.t = t.id; b.innerText = t.label;
-        b.onclick = () => setTrainGrammarFilter(t.id); bar.appendChild(b);
-      }
-    }
-
     // Eksik Parça / Hata Avcısı / Penaltı konu düğmeleri
     for (const [prefix, scr, title, fn] of [
       ['piece', '#screen-piece-topic-selection', 'Eksik Parça', 'selectPieceCategory'],
@@ -280,9 +369,9 @@
       ['penalty', '#screen-penalty-topic-selection', 'Penaltı Ligi', 'selectPenaltyCategory']]) {
       const s = $(scr);
       s.querySelector('h1').innerText = title;
-      s.querySelector('p').innerText = `${TITLE} · ${n} cümle. Konuyu ve oyun modunu seçin:`;
+      s.querySelector('p').innerText = `${TITLE} · ${n} cümle. Konuyu seç, sonra başla:`;
       const h3 = s.querySelector(`[id^="${prefix}-cat-btn-"]`)?.parentElement?.previousElementSibling;
-      if (h3 && h3.tagName === 'H3') h3.innerText = '1. Konuyu Seçin';
+      if (h3 && h3.tagName === 'H3') h3.innerText = 'Konu';
       const box = s.querySelector(`[id^="${prefix}-cat-btn-"]`).parentElement;
       box.innerHTML = [{ id: 'all', label: '🌟 Karma' }, ...TOPICS].map(t =>
         `<button id="${prefix}-cat-btn-${t.id}" class="btn-primary small-btn" style="margin:4px;" onclick="${fn}('${t.id}')">${esc(t.label)} (${count(t.id)})</button>`).join('');

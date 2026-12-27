@@ -162,3 +162,57 @@ html[data-head="glass"] .ay .row input, html[data-head="glass"] .ay .row select,
 html[data-fast="1"][data-head="glass"] .roomcard, html[data-fast="1"][data-head="glass"] .yz .blk, html[data-fast="1"][data-head="glass"] .ok .card,
 html[data-fast="1"][data-head="glass"] .nt .ntcard, html[data-fast="1"][data-head="glass"] .ay .box { background: rgba(255, 255, 255, .9); }
 html[data-fast="1"][data-head="glass"] .yz .side, html[data-fast="1"][data-head="glass"] .ok .oktree { background: rgba(255, 255, 255, .7); }
+
+/* ================= Clay (Kil): yumuşak 3B pastel (2026-12-16, varsayılan ton) =================
+   Bulanıklık yok (yavaş tahtada da hızlı); paneller zeminle aynı renkte, kabartma gölgeyle öne çıkar; seçili = --gbase (çivit) */
+html[data-gtone="clay"] {
+  --g1: #dfe4fb; --g2: #f6dbe9; --g3: #d6ecf7; --gbase: #5b6be0;
+  --gtxt: #38405a; --gpan: #eef1fa; --gpan2: #e4e9f6; --gbrd: transparent; --gbtn: #6f7ff2; --gbtntx: #fff; --gshadow: rgba(140, 150, 190, .35);
+  --clay: #eef1fa; --claybg: #e9edf7;
+  --clayup: 8px 8px 16px #c5cbdc, -8px -8px 16px #ffffff;
+  --clayup2: 5px 5px 10px #c5cbdc, -5px -5px 10px #ffffff;
+  --claydown: inset 5px 5px 10px #c5cbdc, inset -5px -5px 10px #ffffff;
+  --claybtn: 6px 6px 14px #c5cbdc, inset -4px -4px 8px rgba(0, 0, 0, .14), inset 4px 4px 8px rgba(255, 255, 255, .35);
+  --cam: var(--clay); --cam2: var(--clay); --camkenar: transparent; --camgolge: var(--clayup); --camblur: none;
+}
+/* — tema ekranları — */
+html[data-head="glass"][data-gtone="clay"] body { background: var(--claybg); }
+html[data-gtone="clay"] .topbar { background: var(--clay); backdrop-filter: none; border-bottom: 0; box-shadow: 0 8px 18px #c5cbdc, 0 -2px 0 #fff inset; }
+html[data-gtone="clay"] .tabs { background: var(--claybg); border: 0; box-shadow: var(--claydown); }
+html[data-gtone="clay"] .tab { color: var(--gtxt); }
+html[data-gtone="clay"] .tab:hover { background: rgba(255, 255, 255, .6); }
+html[data-head="glass"][data-gtone="clay"] .tab.on { background: var(--gbtn); color: #fff; box-shadow: var(--claybtn); }
+html[data-gtone="clay"] .toolrail { background: var(--clay); backdrop-filter: none; border: 0; box-shadow: var(--clayup); }
+html[data-gtone="clay"] .toolrail .iconbtn:hover { background: var(--claybg); box-shadow: var(--claydown); }
+html[data-gtone="clay"] .bottombar { background: var(--clay); backdrop-filter: none; border-top: 0; box-shadow: 0 -8px 18px #c5cbdc; }
+html[data-gtone="clay"] .pracmenu, html[data-gtone="clay"] .acmenu { background: var(--clay); backdrop-filter: none; border: 0; box-shadow: var(--clayup), 0 20px 40px rgba(90, 100, 150, .2); }
+html[data-gtone="clay"] .acbtn:not(.lisgo), html[data-gtone="clay"] .iconbtn:not(.on) { background: var(--clay); border-color: transparent; backdrop-filter: none; box-shadow: var(--clayup2); }
+html[data-gtone="clay"] .acbtn:not(.lisgo):hover { background: #f6f8fd; }
+html[data-gtone="clay"] .toolrail .iconbtn:not(.on) { box-shadow: none; }
+/* — pencereler — */
+html[data-gtone="clay"] .roomov, html[data-gtone="clay"] .lookov, html[data-gtone="clay"] .grov { background: rgba(214, 220, 238, .72); backdrop-filter: none; }
+html[data-gtone="clay"] .roomcard, html[data-gtone="clay"] .lookcard, html[data-gtone="clay"] .grcard, html[data-gtone="clay"] .grtop { background: var(--clay); border: 0; backdrop-filter: none;
+  box-shadow: 14px 14px 30px rgba(150, 158, 190, .55), -10px -10px 24px rgba(255, 255, 255, .8); }
+html[data-gtone="clay"] .roomgrid button, html[data-gtone="clay"] .proflist button, html[data-gtone="clay"] .proflist a, html[data-gtone="clay"] .pinpad button,
+html[data-gtone="clay"] .dcls button, html[data-gtone="clay"] .mbtn:not(.on), html[data-gtone="clay"] .roomskip, html[data-gtone="clay"] .lookclose, html[data-gtone="clay"] .toneopt {
+  background: var(--clay); border-color: transparent; box-shadow: var(--clayup2); }
+html[data-gtone="clay"] .roomgrid button:hover, html[data-gtone="clay"] .proflist button:hover, html[data-gtone="clay"] .proflist a:hover, html[data-gtone="clay"] .pinpad button:hover,
+html[data-gtone="clay"] .dcls button:hover, html[data-gtone="clay"] .mbtn:not(.on):hover { background: #f6f8fd; border-color: transparent; box-shadow: var(--clayup2); }
+html[data-gtone="clay"] .roomgrid button.on, html[data-gtone="clay"] .xpick .xgrades button.on, html[data-gtone="clay"] .dcls button.on { box-shadow: var(--claybtn); }
+html[data-gtone="clay"] .toneopt.on { border-color: var(--gbase); }
+html[data-gtone="clay"] .xthemes button { background: var(--clay); border: 0; box-shadow: inset 0 5px 0 var(--tc), var(--clayup2); }
+html[data-gtone="clay"] .xthemes button:hover:not(:disabled) { background: #f6f8fd; box-shadow: inset 0 5px 0 var(--tc), var(--clayup); }
+html[data-gtone="clay"] .spexam .seg, html[data-gtone="clay"] .yz .seg, html[data-gtone="clay"] .ay .seg { background: var(--claybg); border: 0; box-shadow: var(--claydown); }
+/* — ayrı sayfalar (yazılı, okuma, notlar, ayarlar) — */
+html[data-gtone="clay"] .yz .side, html[data-gtone="clay"] .ok .oktree { background: var(--clay); border-right: 0; backdrop-filter: none; box-shadow: 6px 0 16px #c5cbdc; }
+html[data-gtone="clay"] .yz .blk, html[data-gtone="clay"] .ok .card, html[data-gtone="clay"] .nt .ntcard, html[data-gtone="clay"] .ay .box { border: 0; border-radius: 24px; }
+html[data-gtone="clay"] .yz .home, html[data-gtone="clay"] .ayhead .home, html[data-gtone="clay"] .yz .outs button, html[data-gtone="clay"] .yz .bkbar button,
+html[data-gtone="clay"] .yz .ycnt button, html[data-gtone="clay"] .ok .btn, html[data-gtone="clay"] .ok .okc, html[data-gtone="clay"] .ok .oktools button,
+html[data-gtone="clay"] .ok .okg button, html[data-gtone="clay"] .nt .ntc, html[data-gtone="clay"] .nt .ntbtn, html[data-gtone="clay"] .ay .btn, html[data-gtone="clay"] .ay .ccard {
+  border-color: transparent; box-shadow: var(--clayup2); }
+html[data-gtone="clay"] .yz .go, html[data-gtone="clay"] .ok .btn.pri { box-shadow: var(--claybtn); }
+/* ⚡ hız modunda da Clay aynı kalır (zaten bulanıklık yok) */
+html[data-fast="1"][data-gtone="clay"] .topbar, html[data-fast="1"][data-gtone="clay"] .toolrail, html[data-fast="1"][data-gtone="clay"] .bottombar,
+html[data-fast="1"][data-gtone="clay"] .roomcard, html[data-fast="1"][data-gtone="clay"] .yz .blk, html[data-fast="1"][data-gtone="clay"] .ok .card,
+html[data-fast="1"][data-gtone="clay"] .nt .ntcard, html[data-fast="1"][data-gtone="clay"] .ay .box, html[data-fast="1"][data-gtone="clay"] .yz .side,
+html[data-fast="1"][data-gtone="clay"] .ok .oktree { background: var(--clay); }

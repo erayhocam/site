@@ -2314,14 +2314,28 @@
 </style>
 <link rel="stylesheet" href="saha.css?v=20261028i">
 <link rel="stylesheet" href="penalti_video.css?v=20261112g">
-<link rel="stylesheet" href="kok.css?v=5">
+<link rel="stylesheet" href="ortak.css?v=20261227zf">
+<link rel="stylesheet" href="kutu.css?v=20261227zf">
+<link rel="stylesheet" href="patron.css?v=20261227zf">
+<link rel="stylesheet" href="tren.css?v=20261227zf">
+<link rel="stylesheet" href="deste.css?v=20261227zf">
+<link rel="stylesheet" href="parca.css?v=20261227zf">
+<link rel="stylesheet" href="hata.css?v=20261227zf">
+<link rel="stylesheet" href="hazine.css?v=20261227zf">
+<link rel="stylesheet" href="balon.css?v=20261227zf">
+<link rel="stylesheet" href="merdiven.css?v=20261227zf">
+<link rel="stylesheet" href="sifre.css?v=20261227zf">
+<link rel="stylesheet" href="kule.css?v=20261227zf">
+<link rel="stylesheet" href="grup.css?v=20261227zf">
+<link rel="stylesheet" href="kacis.css?v=20261227zf">
+<link rel="stylesheet" href="kok.css?v=7">
 </head>
 <body>
 
 
 <!-- Global Her Ekranda Erişilebilir Ana Ekran Butonu -->
-<button id="global-home-btn" class="global-home-btn" onclick="goToHomeScreen()" title="Ana Ekrana (Sınıf Seçimi) Dön">
-  <span>🏠</span> Ana Ekran
+<button id="global-home-btn" class="global-home-btn" onclick="OY.menuye()" title="Oyun menüsüne dön">
+  <span>🎮</span> Oyunlar
 </button>
 
 <!-- 1. Sınıf Seçim Ekranı -->
@@ -3441,7 +3455,7 @@
 
   <div style="display: flex; gap: 15px; justify-content: center; margin-top: 30px; flex-wrap: wrap;">
     <button class="btn-primary" style="font-size: 1.3em; padding: 16px 32px; margin: 0;" onclick="showScreen('screen-draw')">🎲 Yeni Kura Çek</button>
-    <button class="btn-warning" style="font-size: 1.3em; padding: 16px 32px; margin: 0; background-color: #9C27B0;" onclick="showScreen('screen-game-selection')">🎮 Oyun Değiştir</button>
+    <button class="btn-warning" style="font-size: 1.3em; padding: 16px 32px; margin: 0; background-color: #9C27B0;" onclick="showScreen('screen-game-selection')">🎮 Oyunlar</button>
     <button class="btn-success" style="font-size: 1.3em; padding: 16px 32px; margin: 0; background: #37474F;" onclick="goToHomeScreen()">🏠 Ana Ekrana Dön</button>
   </div>
 </div>
@@ -3968,7 +3982,7 @@
   </div>
 </div>
 
-<script src="on.js?v=1"></script>
+<script src="on.js?v=4"></script>
 <script>
   // ==========================================
   // VERİ TABANI (Öğrenciler ve Kelimeler)
@@ -4103,7 +4117,7 @@ const simplePresentSentences = [];   // Eray Hocam: cümleler temadan (son.js)
       return;
     }
     box.innerHTML = `
-      <div style="font-size: 1.3em; font-weight: 900; color: #E65100; margin-bottom: 10px;">📌 Bugün Zorlandığımız Kelimeler</div>
+      <div style="font-size: 1.3em; font-weight: 900; color: #E65100; margin-bottom: 10px;">📌 Zorlandığın Kelimeler</div>
       <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;">
         ${list.map((x, i) => `
           <button class="hard-word-chip" data-idx="${i}" title="Dinlemek için tıklayın">
@@ -5862,7 +5876,7 @@ const simplePresentSentences = [];   // Eray Hocam: cümleler temadan (son.js)
     for (const w of list) {
       if (out.length >= adet) break;
       const en = w.en.toLowerCase().trim(), parca = anlamParcalari(w.tr);
-      if (ingiliz.has(en) || [...parca].some(x => kullanilan.has(x))) continue;
+      if (ingiliz.has(en) || [...parca].some(x => kullanilan.has(x)) || out.some(x => window.OY?.ayri(x, w))) continue;
       out.push(w); ingiliz.add(en); parca.forEach(x => kullanilan.add(x));
     }
     return out;
@@ -11456,7 +11470,7 @@ function confirmExitDetectiveGame() {
 
   function finishPenaltyGame() {
     playSound('victory');
-    const msg = `🏆 TEBRİKLER!\n\n${currentStudent ? currentStudent.name + ' ' + currentStudent.surname : 'Öğrenci'} 5 penaltı atışında ${penaltyGoals} GOL attı!\n\nGoller başarı tablosuna işlendi.`;
+    const msg = `🏆 TEBRİKLER!\n\n${currentStudent ? currentStudent.name + ' ' + currentStudent.surname : 'Öğrenci'} 5 penaltı atışında ${penaltyGoals} GOL attı!`;
     alert(msg);
     showScreen('screen-penalty-topic-selection');
   }
@@ -11491,9 +11505,24 @@ function confirmExitDetectiveGame() {
   };
 
 </script>
-<script src="son.js?v=20261028i"></script>
-<script src="penalti_video.js?v=20261205a"></script>
-<script src="kok.js?v=6"></script>
+<script src="son.js?v=20261227zf"></script>
+<script src="ortak.js?v=20261227zf"></script>
+<script src="patron.js?v=20261227zf"></script>
+<script src="kutu.js?v=20261227zf"></script>
+<script src="tren.js?v=20261227zf"></script>
+<script src="deste.js?v=20261227zf"></script>
+<script src="gizli_resim.js?v=20261227zf"></script>
+<script src="parca.js?v=20261227zf"></script>
+<script src="hata.js?v=20261227zf"></script>
+<script src="hazine.js?v=20261227zf"></script>
+<script src="balon.js?v=20261227zf"></script>
+<script src="merdiven.js?v=20261227zf"></script>
+<script src="sifre.js?v=20261227zf"></script>
+<script src="kule.js?v=20261227zf"></script>
+<script src="grup.js?v=20261227zf"></script>
+<script src="kacis.js?v=20261227zf"></script>
+<script src="penalti_video.js?v=20261227a"></script>
+<script src="kok.js?v=8"></script>
 </body>
 </html>
 

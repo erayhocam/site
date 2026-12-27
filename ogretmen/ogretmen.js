@@ -832,7 +832,7 @@
   var KAYNAK_AD = { google: '🔎 Google', bing: '🔎 Bing', yandex: '🔎 Yandex', duckduckgo: '🔎 DuckDuckGo', whatsapp: '💬 WhatsApp', instagram: '📷 Instagram',
     facebook: '👥 Facebook', 'facebook-gecit': '👥 Facebook bağlantı geçidi (Instagram da olabilir)', youtube: '▶️ YouTube', x: '𝕏 X (Twitter)', telegram: '✈️ Telegram', eba: '🏫 EBA', dogrudan: '🔗 Doğrudan (adres yazıldı / bağlantıya tıklandı)',
     'eski-veli-portali': '↪️ Eski veli portalı adresi', 'eski-sinav-sitesi': '↪️ Eski sınav sitesi adresi', 'kagit-qr': '📄 Kâğıttaki QR kod' };
-  var OYUN_AD = { box: 'Kutu Patlatma', penalty: 'Penaltı Ligi', boss: 'Patron Savaşı', train: 'Cümle Treni', piece: 'Eksik Parça', detective: 'Hata Avcısı' };
+  var OYUN_AD = { quiz: 'Kelime Kartı', hazine: 'Hazine Sandığı', balon: 'Patlayan Balon', sifre: 'Şifreli Kelime', kule: 'Kule Dik', grup: 'Dört Grup', merdiven: 'Büyük Merdiven', kacis: 'Kaçış Odası', box: 'Kutu Patlatma', penalty: 'Penaltı Ligi', boss: 'Patron Savaşı', train: 'Cümle Treni', piece: 'Eksik Parça', detective: 'Hata Avcısı' };
   function sayfaAdi(yol) {
     var m = /\/oyun\/([a-z]+)$/.exec(yol); if (m) return '🎮 ' + (OYUN_AD[m[1]] || m[1]);
     for (var i = 0; i < SAYFA_AD.length; i++) if (SAYFA_AD[i][0].test(yol)) return SAYFA_AD[i][1];

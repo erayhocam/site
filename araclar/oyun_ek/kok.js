@@ -1,7 +1,7 @@
 /* erayhocam.com — Oyunlar, 2/2: son.js'ten SONRA çalışır. Sınıf oyununu tek oyunculu hâle getirir:
    - oyuncu = giriş yapan öğrencinin adı (yoksa "Misafir"); kura, sınıf listesi, takım/derbi bölümleri yok
-   - hiçbir şey kaydedilmez (saveData boş); sonuç ekranında "Tekrar oyna" / "Oyunlara dön"
-   - Hata Avcısı 10 vakadan sonra, Penaltı 5 atıştan sonra sonuç ekranına gider */
+   - sunucuya hiçbir şey gönderilmez; yalnız oyuncunun kendi rekorları (Kelime Kartı, Kutu Patlatma) bu cihazda kalır
+   - oyunların kendi metin / davranış farkları: araclar/oyun_metin.py; Penaltı ve 3. sınıf Penaltı'nın ekleri burada */
 (function () {
   'use strict';
   var q = new URLSearchParams(location.search);
@@ -11,11 +11,62 @@
   var SINIF = 'İngilizce';
   var S = { id: 'solo', class: SINIF, name: AD, surname: '', no: 1, gender: '', score: { plus: 0, minus: 0 }, drawCount: 0 };
 
+  var OYUNLAR = ['quiz', 'box', 'boss', 'hazine', 'balon', 'sifre', 'kule', 'grup', 'train', 'piece', 'detective', 'penalty', 'merdiven', 'kacis'];
+
   function kur() {
     students = [S]; currentClass = SINIF; currentStudent = S;
     currentBook = String(EG.grade); selectedThemeIds = ['tema'];
   }
-  window.saveData = function () {};
+  // rekorlar: { <oyuncu adı>: { desteRekor, boxHighScore } } (vocab_game_ öneki on.js'te eh-oyun: altına alınır)
+  var REKOR = 'vocab_game_rekor', rekorlar = {};
+  try { rekorlar = JSON.parse(localStorage.getItem(REKOR)) || {}; } catch (e) {}
+  if (rekorlar[AD]) { S.desteRekor = rekorlar[AD].desteRekor; S.boxHighScore = rekorlar[AD].boxHighScore; }
+  window.saveData = function () {
+    if (!S.desteRekor && !S.boxHighScore) return;
+    rekorlar[AD] = { desteRekor: S.desteRekor, boxHighScore: S.boxHighScore };
+    try { localStorage.setItem(REKOR, JSON.stringify(rekorlar)); } catch (e) {}
+  };
+
+  // 🔊 İngilizce kayıttan çalar (araclar/oyun_ses.py → window.OYUN_SES). Kayıt yoksa tarayıcının İNGİLİZCE sesi;
+  // o da yoksa susar: cihazın Türkçe sesi İngilizce kelimeyi Türkçe gibi okuyordu (27.12.2026)
+  var calan = null, sesSira = 0, SS = window.speechSynthesis;
+  function ingSes() {
+    var v = SS ? SS.getVoices() : [];
+    return v.filter(function (x) { return /^en[-_]US/i.test(x.lang); })[0] || v.filter(function (x) { return /^en/i.test(x.lang); })[0] || null;
+  }
+  function sesAnahtar(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function kayitlar(metin) {   // bütünü ya da " / " ve ", " ile ayrılan parçaları; biri eksikse null
+    var L = window.OYUN_SES || {}, m = String(metin).replace(/\(.*?\)/g, ''), b = L[sesAnahtar(m)]; if (b) return [b];
+    var P = m.split(/\s*\/\s*|,\s*/).filter(Boolean).map(function (x) { return L[sesAnahtar(x)]; });
+    return P.length && P.every(Boolean) ? P : null;
+  }
+  function sesSus() { sesSira++; if (calan) { calan.pause(); calan = null; } try { if (SS) SS.cancel(); } catch (e) {} }
+  window.speakEnglish = function (metin) {
+    if (!metin) return; sesSus();
+    var no = sesSira, K = kayitlar(metin), yedek = function () {
+      var v = ingSes(); if (!v || no !== sesSira) return;
+      var u = new SpeechSynthesisUtterance(String(metin).replace(/\s*\/\s*/g, ', ')); u.voice = v; u.lang = v.lang; u.rate = .9; SS.speak(u);
+    };
+    if (!K) return yedek();
+    (function cal(i) {
+      if (no !== sesSira || i >= K.length) return;
+      var a = calan = new Audio(K[i].charAt(0) === '/' ? '/sozluk-ses' + K[i] + '.mp3' : '/calisma/oyun-ses/' + K[i] + '.mp3');
+      a.onended = function () { setTimeout(function () { cal(i + 1); }, 150); };
+      a.onerror = function () { if (!i) yedek(); };
+      var p = a.play(); if (p && p.catch) p.catch(function () {});
+    })(0);
+  };
+  if (SS) {   // oyunların kendi okuttukları da ("Goal!") yalnız İngilizce sesle; oyun ekranı değişince kayıt da susar
+    ingSes();
+    var _speak = SS.speak, _cancel = SS.cancel;
+    SS.speak = function (u) { if (!u.voice) { var v = ingSes(); if (!v) return; u.voice = v; } _speak.call(SS, u); };
+    SS.cancel = function () { if (calan) { calan.pause(); calan = null; sesSira++; } _cancel.call(SS); };
+  }
+
+  // Kura yok: sıra hep aynı oyuncuda (oyunlar "sıradaki öğrenci" olarak hep onu alır)
+  var bos = function () {};
+  window.EGKura = { sirala: function () { return [S]; }, gelenler: function () { return [S]; }, kimseYok: function () { return false; }, kabulMu: function () { return true; }, bekliyorMu: function () { return false; },
+    isaretle: bos, takim: bos, siradaki: bos, beklet: bos, basladi: bos, geriVer: bos };
 
   // Yalnız kelimeli, bölümlü veri (3. sınıf Penaltı, 26.12.2026): oyunun başında tema seçilir; cümle / dil bilgisi sorusu yoktur
   var BOLUM = window.THEME_GAMES && THEME_GAMES.bolumler;
@@ -39,9 +90,7 @@
     return _show.apply(this, arguments);
   };
 
-  // Mod seçimleri doğrudan tek oyuncu
-  window.startPieceModeSelection = function () { kur(); pieceGameMode = 'solo'; startPieceSoloGame(); };
-  window.startDetectiveModeSelection = function () { kur(); detectiveGameMode = 'solo'; startDetectiveSoloGame(); vaka = 0; detYanlis = 0; };
+  // Penaltı: mod seçimi doğrudan tek oyuncu
   window.startPenaltyModeSelection = function () { kur(); penaltyMode = 'solo'; lastGameMode = 'penalty'; startPenaltyGame(); };
 
   // Ortak sonuç ekranı
@@ -145,26 +194,6 @@
       }).join('') + '</div>';
   }
 
-  // Hata Avcısı: 10 vakadan sonra bitir; yanlışları da say
-  var VAKA_SAYISI = 10, vaka = 0, detYanlis = 0;
-  var _secim = window.handleDetectiveOptionChoice;
-  if (_secim) window.handleDetectiveOptionChoice = function (opt, btn) {
-    var once = detectiveSoloBadges;
-    var r = _secim.apply(this, arguments);
-    if (detectiveSoloBadges === once) detYanlis++;
-    return r;
-  };
-  var _sonraki = window.nextDetectiveCase;
-  if (_sonraki) window.nextDetectiveCase = function () {
-    vaka++;
-    if (vaka >= VAKA_SAYISI) {
-      try { playSound('victory'); } catch (e) {}
-      return sonucGoster(AD + ' ' + VAKA_SAYISI + ' vakada <br><span class="score-plus">' + detectiveSoloBadges + ' rozet</span> kazandı' +
-        (detYanlis ? ', <span class="score-minus">' + detYanlis + ' yanlış</span> seçim yaptı.' : detectiveSoloBadges >= VAKA_SAYISI ? ' — hiç hata yapmadı! 🕵️' : '.'));
-    }
-    return _sonraki.apply(this, arguments);
-  };
-
   // Sonuç ekranının düğmeleri
   function dugmeler() {
     var kap = document.querySelector('#screen-result > div:last-of-type');
@@ -188,28 +217,23 @@
       else if (/Kura Ekranı|Ana Ekran/.test(t)) b.textContent = t.replace(/Kura Ekranı|Ana Ekrana? ?(Dön)?/, 'Oyunlar');
     });
     // tek oyuncu kartları: kura / tahta / başarı tablosu anlatımı yerine kısa açıklama
-    var ACIKLAMA = { piece: 'Cümledeki eksik parçayı bul ve yerine yerleştir. 10 soru.',
-                     detective: 'Cümledeki dil bilgisi hatasını bul, doğrusunu seç. 10 vaka.',
-                     penalty: 'Doğru cevabın yazdığı köşeye şut çek! 5 atış.' };
     Array.prototype.filter.call(document.querySelectorAll('.game-card[onclick*="ModeSelection"]'), function (c) {
       return /ModeSelection\(.solo.\)/.test(c.getAttribute('onclick') || '');
     }).forEach(function (c) {
-      var m = /start(\w+)ModeSelection/.exec(c.getAttribute('onclick') || ''), k = m ? m[1].toLowerCase() : '';
       // takım kartı gizlendiği için tek kart kalıyor: ortala
       var ust = c.parentElement;
       if (ust) { ust.style.display = 'flex'; ust.style.justifyContent = 'center'; ust.style.flexWrap = 'wrap'; }
       c.style.maxWidth = '520px'; c.style.width = '100%'; c.style.margin = '0 auto'; c.style.textAlign = 'center';
       c.innerHTML = '<div style="font-size:2.2em">🎯</div><h3 style="margin:6px 0">Tek Oyuncu</h3>' +
-        '<p style="margin:0 0 12px;color:#555">' + (ACIKLAMA[k] || 'Tek başına oyna.') + '</p>' +
+        '<p style="margin:0 0 12px;color:#555">' + 'Doğru cevabın yazdığı köşeye şut çek! 5 atış.' + '</p>' +
         '<button class="btn-success" style="width:100%;margin:0">▶ Başla</button>';
     });
     document.title = 'Oyunlar · Eray Hocam';
     if (!window.THEME_GAMES) { document.body.innerHTML = '<p style="padding:40px;text-align:center">Bu temanın oyunları bulunamadı.</p>'; return; }
     if (BOLUM) { selectedGameMode = 'penalty'; chooseGameMode('penalty'); bolumEkrani(); return; }
-    if (OYUN === 'box') { selectedGameMode = 'box'; startBoxGame(); }
-    else if (OYUN === 'boss') { selectedGameMode = 'boss'; startBossFight(); }
-    else if (['train', 'piece', 'detective', 'penalty'].indexOf(OYUN) >= 0) { selectedGameMode = OYUN; chooseGameMode(OYUN); }
-    else oyunlaraDon();
+    if (OYUNLAR.indexOf(OYUN) < 0) return oyunlaraDon();
+    if (OYUN !== 'penalty') document.documentElement.classList.add('dik-ister');
+    if (OYUN === 'box') { selectedGameMode = 'box'; startBoxGame(); } else chooseGameMode(OYUN);
   }
   var _yuk = window.onload;
   window.onload = function () { if (_yuk) _yuk.apply(this, arguments); basla(); };

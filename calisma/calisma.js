@@ -271,7 +271,7 @@
           return '<a class="cl-kart eh-cam cl-renkli" style="' + renkStil(t.color, 0.2) + '" href="#/t/' + t.kod + '">' +
             '<div class="ust"><small style="font-weight:800;color:' + esc(t.color) + '">TEMA ' + t.no + '</small>' + (bitti ? '<span class="cl-rozet">' + bitti + ' / ' + top + '</span>' : '') + '</div>' +
             '<h2>' + esc(t.title) + '</h2><p>' + esc(t.titleTr) + '</p>' +
-            '<p style="font-size:13px">' + t.kategoriler.length + ' kelime grubu · ' + t.kagitlar.length + ' çalışma kâğıdı · 6 oyun</p></a>';
+            '<p style="font-size:13px">' + t.kategoriler.length + ' kelime grubu · ' + t.kagitlar.length + ' çalışma kâğıdı · ' + OYUNLAR.length + ' oyun</p></a>';
         }).join('') + '</div>');
       ekKart();
     });
@@ -306,10 +306,12 @@
       } else if (sekme === 'oyun') {
         ciz(ust + '<p class="cl-not" style="margin:14px 4px 0">Temanın kelimeleri ve cümleleriyle oyna. Oyun sonuçları kaydedilmez; ' +
           (oturum && oturum.tur === 'ogrenci' ? 'oyunda adın görünür.' : 'giriş yaparsan oyunda adın görünür.') + '</p>' +
-          '<div class="cl-izgara iki">' + OYUNLAR.map(function (o) {
-            return '<a class="cl-kart eh-cam" style="--renk:' + o[4] + '" href="#/t/' + kod + '/oyun/' + o[0] + '"><div class="ust"><span class="ikon">' + o[1] + '</span></div>' +
-              '<h2>' + o[2] + '</h2><p>' + o[3] + '</p></a>';
-          }).join('') + '</div>');
+          [['k', 'Kelime oyunları'], ['c', 'Cümle ve karışık oyunlar']].map(function (b) {
+            return '<section class="ck-bolum"><h2 class="cl-grup">' + b[1] + '</h2><div class="cl-izgara oy-izgara">' + OYUNLAR.filter(function (o) { return o[1] === b[0]; }).map(function (o) {
+              return '<a class="cl-kart eh-cam ck oy" style="--renk:' + o[4] + '" href="#/t/' + kod + '/oyun/' + o[0] + '"><div class="oy-kapak"><img src="/calisma/oyun-kart/' + o[0] + '.webp" alt="" width="640" height="360" loading="lazy"></div>' +
+                '<div class="ck-govde"><h3>' + o[2] + '</h3><p>' + o[3] + '</p></div></a>';
+            }).join('') + '</div></section>';
+          }).join(''));
       } else {
         kagitListesi(t, ust);
       }
@@ -1343,13 +1345,22 @@
   }
 
   // ---------- oyunlar (İDK Games; tek oyunculu, sonuç kaydedilmez) ----------
+  // kapaklar: /calisma/oyun-kart/<kimlik>.webp · oyun dosyaları araclar/oyun_aktar.py ile İDK'den gelir (tek kişilik)
   var OYUNLAR = [
-    ['box', '💥', 'Renkli Kutu Patlatma', 'İngilizce ve Türkçe kelimeleri eşleştir; 4 dakikada bütün kutuları patlat!', '#9C27B0'],
-    ['penalty', '⚽', 'Penaltı Ligi', 'Soruyu bil, golü at! Doğru cevap gol, yanlış cevapta kaleci kurtarır. 5 atış. Videolu olduğu için açılması birkaç saniye sürebilir.', '#2E7D32'],
-    ['boss', '👾', 'Patron Savaşı', 'Kelimeleri bilerek canavara hasar ver; kombolarla patronu devir!', '#FF5722'],
-    ['train', '🚂', 'Cümle Treni', 'Vagonları doğru sıraya dizerek cümleyi kur.', '#00ACC1'],
-    ['piece', '🧩', 'Eksik Parça', 'Cümledeki eksik parçayı bul ve yerine yerleştir.', '#00897B'],
-    ['detective', '🕵️', 'Hata Avcısı', 'Cümledeki dil bilgisi hatasını yakala ve doğrusunu seç. 10 vaka.', '#F57F17'],
+    ['quiz', 'k', 'Kelime Kartı', 'Anlamını söyle, kartı çevir. 60 saniyede kaç kart bilirsin?', '#15803d'],
+    ['box', 'k', 'Kutu Patlatma', 'İngilizcesini Türkçesiyle eşleştir, yan yana aynı renkleri birlikte patlat.', '#7e22ce'],
+    ['boss', 'k', 'Patron Savaşı', 'Kelimeleri bil, canavarı yen. Art arda üç doğru süper vuruş!', '#991b1b'],
+    ['hazine', 'k', 'Hazine Sandığı', 'Kelimeyi bil, bir sandık seç. İçinden altın da çıkabilir, sürpriz de.', '#0369a1'],
+    ['balon', 'k', 'Patlayan Balon', 'Balon patlamadan soruyu bil. Üç balonun var.', '#be185d'],
+    ['sifre', 'k', 'Şifreli Kelime', 'Harfleri bul, İngilizce kelimeyi çöz, kasayı aç.', '#0e7490'],
+    ['kule', 'k', 'Kule Dik', 'Bil, katı tam ortaya bırak, kuleni yükselt.', '#c2410c'],
+    ['grup', 'k', 'Dört Grup', '16 kelimenin içinde saklı dört grubu bul.', '#6d28d9'],
+    ['penalty', 'c', 'Penaltı Ligi', 'Soruyu bil, golü at! 5 atış. Videolu olduğu için birkaç saniyede açılır.', '#14532d'],
+    ['train', 'c', 'Cümle Treni', 'Vagonları doğru sıraya diz, cümleyi kur.', '#0e7490'],
+    ['piece', 'c', 'Eksik Parça', 'Boşluğa doğru parçayı koy, gizli resmi aç.', '#0f766e'],
+    ['detective', 'c', 'Hata Avcısı', 'Cümledeki hatayı yakala, doğrusunu seç, rütbe atla.', '#334155'],
+    ['merdiven', 'c', 'Büyük Merdiven', 'Kelimeden cümleye tırman. Üç yardımın var.', '#4338ca'],
+    ['kacis', 'c', 'Kaçış Odası', 'Bulmacaları çöz, dört rakamı bul, kapıyı aç.', '#134e4a'],
   ];
   function oyunGoster(kod, g) {
     return tema(kod).then(function (t) {
@@ -1358,7 +1369,7 @@
       var ad = oturum && oturum.tur === 'ogrenci' && oturum.ad ? oturum.ad : oturum && oturum.ogretmen ? 'Sınıf' : (misafirAdi() || 'Misafir');
       if (oturum && oturum.tur === 'misafir' && !oturum.ogretmen && window.EHOturum && EHOturum.misafirKaydet) EHOturum.misafirKaydet(kod, 'oyun', g, 0, 0, 0, 0);   // öğretmen: hangi oyunu açtı
       ciz(yol([['Sınıflar', '#/s'], [t.sinif + '. Sınıf', '#/s/' + t.sinif], ['Tema ' + t.no, '#/t/' + kod + '/oyun'], [o[2]]]) +
-        '<div class="cl-oyun-sar eh-cam"><iframe class="cl-oyun-cerceve" title="' + esc(o[2]) + '" src="/calisma/oyun/oyun.html?v=8&t=' + encodeURIComponent(kod) +
+        '<div class="cl-oyun-sar eh-cam"><iframe class="cl-oyun-cerceve" title="' + esc(o[2]) + '" src="/calisma/oyun/oyun.html?v=9&t=' + encodeURIComponent(kod) +
         '&g=' + g + '&ad=' + encodeURIComponent(ad) + '" allow="autoplay; fullscreen" allowfullscreen></iframe></div>');
     });
   }
@@ -1793,7 +1804,7 @@
   function penalti3Goster() {
     return ekIcerik().then(function (l) {
       if (l.indexOf('penalti3') < 0) return bulunamadi();
-      ciz(yol([['Temalar', '#/'], ['3. Sınıf Penaltı']]) + '<div class="cl-oyun-sar eh-cam"><iframe class="cl-oyun-cerceve" title="3. Sınıf Penaltı" src="/calisma/oyun/oyun.html?v=8&t=3-1&g=penalty&ad=' +
+      ciz(yol([['Temalar', '#/'], ['3. Sınıf Penaltı']]) + '<div class="cl-oyun-sar eh-cam"><iframe class="cl-oyun-cerceve" title="3. Sınıf Penaltı" src="/calisma/oyun/oyun.html?v=9&t=3-1&g=penalty&ad=' +
         encodeURIComponent(oturum.ad || 'Forvet') + '" allow="autoplay; fullscreen" allowfullscreen></iframe></div>');
     });
   }

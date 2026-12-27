@@ -29,7 +29,6 @@
     v.addEventListener('loadedmetadata', () => { K[tur].push(v); if (sahne) sahne.appendChild(v); yokla(tur, n + 1); }, { once: true });
     v.src = `${KLASOR}${ad}.mp4?v=${SURUM}`;
   }
-  // Klipler (~27 MB) yalnız Penaltı seçilince yoklanır; öteki oyunlar video indirmez (05.12.2026).
   let yoklandi = false;
   const yoklaBasla = () => { if (yoklandi) return; yoklandi = true; for (const tur of Object.keys(ADAY)) yokla(tur, 0); };
   const hazir = () => K.gol.length > 0 && K.kurtaris.length > 0;

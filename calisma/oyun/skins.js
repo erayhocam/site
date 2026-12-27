@@ -10,9 +10,12 @@
   apply(get());
   // görünüm her yerde Glass (_ana_ekran/tasarim.js + skins.css html[data-head="glass"]); Brand card / Centered 2026-10-27'de çıkarıldı
   // Glass renk tonları: <html data-gtone="…"> (tasarim.css); bu bilgisayarda hatırlanır
-  const TONES = [['aurora', 'Aurora', 'Purple & green', 'linear-gradient(135deg,#7c3aed,#10b981)'], ['frost', 'Frost', 'Misted glass', 'linear-gradient(135deg,#7dd3fc,#c4b5fd 55%,#5eead4)'],
+  // 2026-12-16: Clay (Kil, yumuşak 3B pastel) eklendi ve varsayılan oldu; Glass tonları Look'ta seçilebilir kalır
+  const TONES = [['clay', 'Clay', 'Soft 3D pastel', 'linear-gradient(135deg,#eef1fa,#c9d0f5 60%,#7c8cff)'], ['aurora', 'Aurora', 'Purple & green', 'linear-gradient(135deg,#7c3aed,#10b981)'], ['frost', 'Frost', 'Misted glass', 'linear-gradient(135deg,#7dd3fc,#c4b5fd 55%,#5eead4)'],
     ['ocean', 'Ocean', 'Blue & teal', 'linear-gradient(135deg,#1d4ed8,#14b8a6)'], ['sunset', 'Sunset', 'Orange & pink', 'linear-gradient(135deg,#f97316,#db2777)']];
-  const toneGet = () => { try { const k = JSON.parse(localStorage.getItem('eray:glassTone')); return TONES.some(t => t[0] === k) ? k : 'aurora'; } catch { return 'aurora'; } };
+  const toneGet = () => { try { const k = JSON.parse(localStorage.getItem('eray:glassTone')); return TONES.some(t => t[0] === k) ? k : 'clay'; } catch { return 'clay'; } };
+  // bir kez: önceden Glass tonu seçilmiş tahtalar da Clay'e geçer (sonra Look'tan istenen seçilir)
+  try { if (!localStorage.getItem('eray:clayV1')) { localStorage.setItem('eray:clayV1', '1'); localStorage.removeItem('eray:glassTone'); } } catch {}
   document.documentElement.dataset.gtone = toneGet();
   document.documentElement.dataset.head = 'glass';
 
@@ -45,8 +48,8 @@
   function picker() {
     const cur = get();
     const ov = document.createElement('div'); ov.className = 'lookov';
-    ov.innerHTML = `<div class="lookcard"><h2>🎨 Look</h2><p>Glass colours for the whole app; this computer remembers your choice.</p>
-      <h3 class="lookh">Glass colours</h3><div class="tonegrid">${TONES.map(([k, name, tag, bg]) => `
+    ov.innerHTML = `<div class="lookcard"><h2>🎨 Look</h2><p>Colours for the whole app; this computer remembers your choice.</p>
+      <h3 class="lookh">Colours</h3><div class="tonegrid">${TONES.map(([k, name, tag, bg]) => `
         <button data-tone="${k}" class="toneopt${k === toneGet() ? ' on' : ''}"><span class="tp" style="background:${bg}"></span><b>${name}</b><small>${tag}</small></button>`).join('')}</div>
       <h3 class="lookh">⚡ Speed</h3><div class="tonegrid">${FAST.map(([k, name, tag]) => `
         <button data-fast="${k}" class="toneopt${k === fastGet() ? ' on' : ''}"><b>${name}</b><small>${k === 'auto' ? (fastOn() ? 'Now: fast (slow board)' : 'Now: full effects') : tag}</small></button>`).join('')}</div>

@@ -1,0 +1,63 @@
+/* Eray Hocam · Games — 💥 Kutu Patlatma (2026-12-26 yenileme; davranış: kutu.js)
+   Beş düz renk: soluk akıllı tahtada da ayırt edilir (en yakın iki rengin farkı eski setin ~2 katı, soluk tahtada ~3 katı).
+   Düz renk: kutunun üstünde parlama / saydamlık yok, yazı hep net. */
+#screen-box-game.active { height: 100vh; min-height: 0; padding: 10px 14px 14px; gap: 10px; overflow: hidden; background: #e9edf6 !important; font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif; }
+body.kb-oyun .global-home-btn, body.kb-oyun #eg-yok-fab { display: none !important; }   /* oyun ekranında köşe düğmeleri kutuların üstüne gelmesin */
+
+
+.kb-alan { flex: 1; min-height: 0; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.kb-tahta { min-width: 0; min-height: 0; background: #d5dcea; border-radius: 20px; padding: 7px; box-sizing: border-box; border: 4px solid transparent; }
+.kb-alan.sira-k .kb-tahta { border-color: #c8102e; } .kb-alan.sira-m .kb-tahta { border-color: #2f7df6; }
+.kb-en, .kb-tr { position: relative; width: 100%; height: 100%; }
+.kb-en { overflow: hidden; border-radius: 14px; }
+.kb-tr { display: grid; grid-template: repeat(4, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr)); }
+
+/* kutular */
+.kb-t { position: absolute; width: 25%; height: 25%; left: calc(25% * var(--c)); top: calc(25% * var(--r)); padding: 5px; box-sizing: border-box; transition: top .28s cubic-bezier(.4,.1,.5,1.25); z-index: 1; }
+.kb-s { padding: 5px; min-width: 0; min-height: 0; }
+.kb-k { position: relative; width: 100%; height: 100%; box-sizing: border-box; margin: 0; padding: 0; border: 0; border-radius: 16px; cursor: pointer; font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif; font-weight: 800; line-height: 1.12; box-shadow: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: transform .14s; }
+.kb-k .kb-y { position: absolute; inset: 5% 4% 8%; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+.r0 { --rk: #c8102e; --yz: #fff; } .r1 { --rk: #ffd60a; --yz: #2b2200; } .r2 { --rk: #2f7df6; --yz: #fff; } .r3 { --rk: #34c759; --yz: #06270f; } .r4 { --rk: #3b1670; --yz: #fff; }
+.kb-t .kb-k { background: var(--rk); color: var(--yz); box-shadow: inset 0 -6px 0 rgba(0,0,0,.18); }
+.kb-s .kb-k { background: #fff; color: #1f2340; box-shadow: inset 0 -5px 0 #dfe4ef; }
+.kb-s.bos::before { content: ''; display: block; height: 100%; box-sizing: border-box; border: 2px dashed #aab4c8; border-radius: 16px; }
+.kb-t.secili { z-index: 5; }
+.kb-t.secili .kb-k, .kb-s.secili .kb-k { transform: scale(1.05); box-shadow: 0 0 0 5px #fff, 0 0 0 11px #111, 0 12px 26px 8px rgba(0,0,0,.35); }
+
+/* yan yana iki aynı renk: aradaki köprü ve hafif parıltı ("üçüncüsü gelirse patlar") */
+.kb-kopru { position: absolute; z-index: 0; background: var(--rk); opacity: 0; animation: kbKopru .25s .12s forwards; }
+@keyframes kbKopru { to { opacity: 1; } }
+.kb-t.cift .kb-k::after { content: ''; position: absolute; inset: 0; border-radius: 16px; border: 4px solid #fff; animation: kbCift 1.5s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes kbCift { from { opacity: .25; } to { opacity: .9; } }
+
+/* doğru, yanlış, patlama, ipucu */
+.kb-pat .kb-k { animation: kbPat .32s ease-in forwards; pointer-events: none; }
+@keyframes kbPat { 35% { transform: scale(1.14); } 100% { transform: scale(0) rotate(-10deg); opacity: 0; } }
+.kb-s.vurgu .kb-k { background: var(--rk); color: var(--yz); box-shadow: none; }
+.kb-t.vurgu { z-index: 4; } .kb-t.vurgu .kb-k { box-shadow: 0 0 0 6px #fff; }
+.kb-yanlis .kb-k { animation: kbSalla .4s; outline: 6px solid #c8102e; outline-offset: -2px; }
+@keyframes kbSalla { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+.kb-s.ipucu .kb-k { animation: kbIpucu .5s ease-in-out infinite alternate; }
+@keyframes kbIpucu { to { background: #ffd60a; color: #2b2200; } }
+.kb-s.yeni .kb-k { animation: kbYeni .3s ease-out; }
+@keyframes kbYeni { from { transform: rotateY(90deg); } }
+.kb-parca { position: fixed; z-index: 60; width: 16px; height: 16px; border-radius: 4px; background: var(--rk); pointer-events: none; animation: kbParca .6s ease-out forwards; }
+@keyframes kbParca { to { transform: translate(var(--x), var(--y)) rotate(220deg) scale(.2); opacity: 0; } }
+.kb-puan { position: fixed; z-index: 61; transform: translate(-50%, -50%); padding: 6px 16px; border-radius: 999px; background: #111; color: #fff; font: 900 28px/1.1 'Nunito', sans-serif; white-space: nowrap; pointer-events: none; animation: kbPuan 1.1s ease-out forwards; }
+.kb-puan.eksi { background: #c8102e; }
+@keyframes kbPuan { 15% { transform: translate(-50%, -80%) scale(1.12); } 70% { opacity: 1; } 100% { transform: translate(-50%, -150%); opacity: 0; } }
+
+/* patlayan kelimeler anlamlarıyla */
+.kb-serit { position: fixed; inset: 0; z-index: 58; display: flex; align-items: center; justify-content: center; background: rgba(20,24,48,.45); cursor: pointer; }
+.kb-serit > div { max-width: 92vw; max-height: 90vh; overflow: hidden; padding: 20px 28px; border-radius: 24px; background: #fff; color: #1f2340; animation: kbSerit .18s ease-out; }
+@keyframes kbSerit { from { transform: scale(.85); opacity: 0; } }
+.kb-serit h3 { margin: 0 0 12px; font: 900 30px/1.1 'Nunito', sans-serif; }
+.kb-serit p { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; margin: 8px 0; font: 800 clamp(20px, 3.6vh, 34px)/1.15 'Nunito', sans-serif; }
+.kb-serit p span { padding: 8px 18px; border-radius: 12px; background: var(--rk); color: var(--yz); text-align: right; }
+.kb-serit p em { font-style: normal; text-align: left; }
+
+/* takım kurma, kura ekranındaki düğme, sonuç */
+#kb-takim-btn { margin: 4px 0 0; padding: 14px 26px; border: 0; border-radius: 999px; background: #1f2340; color: #fff; font: 800 1.15em 'Nunito', sans-serif; cursor: pointer; }
+
+html[data-fast="1"] .kb-parca { display: none; }
+html[data-fast="1"] .kb-t.cift .kb-k::after { animation: none; opacity: .8; }
