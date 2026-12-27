@@ -262,6 +262,35 @@
     });
   }
 
+  // ---------------- 3B simgeler (27.12.2026): /calisma/simge/<ad>.webp; kaynak ve kesim Erayhocam/calisma-simgeleri ----------------
+  // Kelime grubunun adı (kelime.json → cat) → simge. 'tema:Ad' yalnız o temada. Listede olmayan yeni grup eski emojisiyle görünür.
+  var SIMGE = {
+    'Nouns': 'isim', 'Verbs': 'fiil', 'Adjectives': 'sifat', 'Adverbs & Others': 'zarf', 'Phrases': 'obek',
+    'Task Words': 'yonerge', 'Useful Expressions': 'kalip', 'Frequency Adverbs': 'siklik', 'Frequency': 'siklik', 'Telling the Time': 'saat',
+    'Days of the Week': 'gunler', 'Routines & Time': 'rutin-zaman', 'Numbers': 'sayilar', 'Quantity': 'miktar', 'Quantity & Possession': 'miktar',
+    'Sequence Words': 'siralama', 'Object Pronouns': 'nesne-zamiri', 'Possessive Pronouns': 'iyelik-zamiri', 'Possessive Adjectives': 'iyelik-sifati', 'Reflexive Pronouns': 'donuslu',
+    'Comparisons': 'karsilastirma', 'Adjectives & Comparisons': 'karsilastirma', 'Past Simple Verbs': 'gecmis', 'Irregular Past Verbs': 'gecmis', 'Future Plans': 'gelecek-plan',
+    'Places at School': 'okul', 'School Life': 'okul', 'School Places & Events': 'okul', 'People at School': 'okul-insan', 'School Clubs': 'kulup',
+    'Activities': 'etkinlik', 'School Subjects': 'dersler', 'Classroom Objects': 'sinif-esya', 'Classroom Rules & Language': 'sinif-kural', 'Rules': 'kural',
+    'Obligation': 'zorunluluk', 'Blogs & E-mails': 'eposta', 'The Internet': 'internet', 'Countries': 'ulkeler', 'Countries & Nationalities': 'ulkeler',
+    'National & Religious Days': 'bayram', 'Celebrations': 'kutlama', 'Body Parts': 'vucut', 'Physical Features': 'fiziksel', 'Appearance and Personality': 'kisilik',
+    'Clothes': 'kiyafet', 'Accessories': 'aksesuar', 'Clothes & Accessories': 'aksesuar', 'Fashion & Style': 'moda', 'Daily Routines & Activities': 'gunluk-rutin',
+    'Family Members': 'aile', 'Friendship': 'arkadaslik', 'Opinions': 'gorus', 'Dreams': 'hayal', 'Responsibility': 'sorumluluk',
+    'Teen Life': 'genc', 'Hobbies & Activities': 'hobi', 'Sports': 'spor', 'Biographies': 'biyografi', 'Places & Events': 'festival',
+    'Festivals & Events': 'festival', 'Things': 'esyalar', 'Places in the City': 'sehir', 'Parts of the House': 'ev-bolum', 'Furniture & Objects': 'mobilya',
+    'Home & Furniture': 'mobilya', 'Types of Houses': 'ev-tur', 'Jobs': 'meslek', 'Working Places': 'is-yeri', 'Transportation': 'ulasim',
+    'Prepositions of Place': 'yer-edat', 'Public Buildings': 'kamu-bina', 'Chores': 'ev-isi', 'Television': 'televizyon', 'Types of Music': 'muzik',
+    'On the Phone': 'telefon', 'Science': 'bilim', 'Food': 'yiyecek', 'Desserts & Sweets': 'tatli', 'Drinks': 'icecek',
+    'At the Restaurant': 'restoran', 'Cooking Verbs': 'pisirme', 'In the Kitchen': 'mutfak', 'Kitchen Tools': 'mutfak-alet', 'Food & Cuisine': 'mutfak-kultur',
+    'Wild Animals': 'aslan', '7-4:Wild Animals': 'kaplan', 'Types of Animals': 'hayvan-tur', 'Habitats': 'yasam-alan', 'Body Parts & Abilities': 'hayvan-vucut',
+    'Planet Earth': 'dunya', 'Global Problems': 'kuresel-sorun', 'Environment': 'cevre', 'Seasons & Weather': 'mevsim', 'Weather': 'hava',
+    'Natural Forces': 'afet', 'Holidays & Places': 'tatil', 'Tourism': 'tatil', 'Holiday Activities': 'tatil-etkinlik', 'Things for Holidays': 'tatil-esya',
+    'Nature Activities': 'doga-etkinlik', 'Adventures': 'macera', 'Extreme Sports': 'ekstrem', 'Space & Planets': 'gezegen', 'Planets': 'gezegen',
+    'Future & Technology': 'gelecek-tekno'
+  };
+  function simge(ad) { return '<img class="cl-simge" src="/calisma/simge/' + ad + '.webp" alt="" width="160" height="160">'; }
+  function grupSimge(kod, cat, emoji) { var a = SIMGE[kod + ':' + cat] || SIMGE[cat]; return a ? simge(a) : esc(emoji || '📘'); }
+
   // Tema sayfasındaki bölüm kartları (27.12.2026; eski ince sekme şeridi bölüm gibi durmuyordu). Simgeler /calisma/bolum/, Tahta Modu simgeleriyle aynı.
   function bolumler(t, sekme, dk) {
     var kelime = t.kategoriler.reduce(function (a, k) { return a + (k.n || 0); }, 0);
@@ -287,12 +316,12 @@
       if (sekme === 'konusma') return konusmaListesi(kod, ust);
       if (sekme === 'kelime') {
         ciz(ust + '<div class="cl-izgara">' +
-          '<a class="cl-kart eh-cam" style="--renk:var(--eh-bronz)" href="#/t/' + kod + '/k/hepsi"><div class="ust"><span class="ikon">🎲</span>' + rozet(ogeEnIyi(kod, 'hepsi')) + '</div>' +
+          '<a class="cl-kart eh-cam" style="--renk:var(--eh-bronz)" href="#/t/' + kod + '/k/hepsi"><div class="ust"><span class="ikon">' + simge('karisik') + '</span>' + rozet(ogeEnIyi(kod, 'hepsi')) + '</div>' +
           '<h2>Karışık tekrar</h2><p>Temanın bütün kelimelerinden rastgele</p></a>' +
-          (veliGor() ? '' : '<a class="cl-kart eh-cam" style="--renk:var(--eh-petrol)" href="#/t/' + kod + '/bb"><div class="ust"><span class="ikon">🧠</span></div>' +
+          (veliGor() ? '' : '<a class="cl-kart eh-cam" style="--renk:var(--eh-petrol)" href="#/t/' + kod + '/bb"><div class="ust"><span class="ikon">' + simge('beyin') + '</span></div>' +
           '<h2>Beyin boşaltma</h2><p>2 dakikada bir gruptan aklına gelen bütün kelimeleri yaz</p></a>') +
           t.kategoriler.map(function (k) {
-            return '<a class="cl-kart eh-cam" style="--renk:' + esc(t.color) + '" href="#/t/' + kod + '/k/' + k.i + '"><div class="ust"><span class="ikon">' + esc(k.icon || '📘') + '</span>' + rozet(ogeEnIyi(kod, 'k' + k.i)) + '</div>' +
+            return '<a class="cl-kart eh-cam" style="--renk:' + esc(t.color) + '" href="#/t/' + kod + '/k/' + k.i + '"><div class="ust"><span class="ikon">' + grupSimge(kod, k.cat, k.icon) + '</span>' + rozet(ogeEnIyi(kod, 'k' + k.i)) + '</div>' +
               '<h2>' + esc(k.cat) + '</h2><p>' + esc(k.tr) + ' · ' + k.n + ' kelime</p></a>';
           }).join('') + '</div>');
       } else if (sekme === 'oyun') {
@@ -428,19 +457,19 @@
     return Promise.all([tema(kod), getir(kod + '/kelime.json')]).then(function (r) {
       var t = r[0], v = r[1], hepsi = [];
       v.forEach(function (c) { c.words.forEach(function (w) { hepsi.push(w); }); });
-      if (ki === 'hepsi') return { t: t, ad: 'Karışık tekrar', tr: 'Bütün kelimeler', icon: '🎲', kelimeler: hepsi, havuz: hepsi, oge: 'hepsi' };
+      if (ki === 'hepsi') return { t: t, ad: 'Karışık tekrar', tr: 'Bütün kelimeler', ik: simge('karisik'), kelimeler: hepsi, havuz: hepsi, oge: 'hepsi' };
       var c = v[+ki]; if (!c) return null;
-      return { t: t, ad: c.cat, tr: c.tr, icon: c.icon, kelimeler: c.words, havuz: hepsi, oge: 'k' + ki };
+      return { t: t, ad: c.cat, tr: c.tr, ik: grupSimge(kod, c.cat, c.icon), kelimeler: c.words, havuz: hepsi, oge: 'k' + ki };
     });
   }
 
   var ETKINLIKLER = [
-    ['kart', '🃏', 'Kelime kartları', 'Kartı çevir, anlamını gör, dinle'],
+    ['kart', simge('kart'), 'Kelime kartları', 'Kartı çevir, anlamını gör, dinle'],
     // bayraklar emoji değil SVG: Windows'taki Chrome/Edge bayrak emojisi yerine "GB" / "TR" harfleri gösteriyor
     ['en-tr', '<svg class="cl-bayrak" viewBox="0 0 60 30" width="34" height="17" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2"/><path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></svg>', 'İngilizce → Türkçe', 'Kelimenin Türkçesini seç'],
     ['tr-en', '<svg class="cl-bayrak" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="20" fill="#E30A17"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.25" cy="10" r="4" fill="#E30A17"/><polygon points="13.80,10.00 15.49,9.41 15.53,7.62 16.61,9.05 18.32,8.53 17.30,10.00 18.32,11.47 16.61,10.95 15.53,12.38 15.49,10.59" fill="#fff"/></svg>', 'Türkçe → İngilizce', 'Türkçesi verilen kelimeyi bul'],
-    ['dinle', '🎧', 'Dinle ve seç', 'Duyduğun kelimeyi seç'],
-    ['yaz', '✍️', 'Yazarak öğren', 'Türkçesini gör, İngilizcesini yaz'],
+    ['dinle', simge('dinle'), 'Dinle ve seç', 'Duyduğun kelimeyi seç'],
+    ['yaz', simge('yazarak'), 'Yazarak öğren', 'Türkçesini gör, İngilizcesini yaz'],
   ];
 
   function kategoriGoster(kod, ki) {
@@ -448,7 +477,7 @@
       if (!K) return bulunamadi();
       var t = K.t;
       ciz(yol([['Sınıflar', '#/s'], [t.sinif + '. Sınıf', '#/s/' + t.sinif], ['Tema ' + t.no, '#/t/' + kod], [K.ad]]) +
-        '<div class="cl-baslik"><h1>' + esc(K.icon) + ' ' + esc(K.ad) + '</h1><p>' + esc(K.tr) + ' · ' + K.kelimeler.length + ' kelime</p></div>' +
+        '<div class="cl-baslik"><h1>' + K.ik + ' ' + esc(K.ad) + '</h1><p>' + esc(K.tr) + ' · ' + K.kelimeler.length + ' kelime</p></div>' +
         '<div class="cl-etkinlikler">' + ETKINLIKLER.map(function (e) {
           return '<a class="cl-kart cl-etkinlik eh-cam" href="#/t/' + kod + '/k/' + ki + '/' + e[0] + '"><div class="ust"><span class="ikon">' + e[1] + '</span>' + rozet(enIyi(kod, e[0], K.oge)) + '</div>' +
             '<h2>' + e[2] + '</h2><p>' + e[3] + '</p></a>';
@@ -1688,10 +1717,10 @@
       return Promise.all([tema(kod), getir(kod + '/kelime.json')]).then(function (r) {
         var t = r[0], v = r[1]; if (!t) return bulunamadi();
         ciz(yol([['Sınıflar', '#/s'], [t.sinif + '. Sınıf', '#/s/' + t.sinif], ['Tema ' + t.no, '#/t/' + kod], ['Beyin boşaltma']]) +
-          '<div class="cl-baslik"><h1>🧠 Beyin boşaltma</h1><p>Bir kelime grubu seç. Ekranda yalnız grubun adı olacak; 2 dakikada aklına gelen bütün İngilizce kelimeleri yaz. ' +
+          '<div class="cl-baslik"><h1>' + simge('beyin') + ' Beyin boşaltma</h1><p>Bir kelime grubu seç. Ekranda yalnız grubun adı olacak; 2 dakikada aklına gelen bütün İngilizce kelimeleri yaz. ' +
           'Şık ya da Türkçe ipucu yok: kendi kendine hatırlamak en kalıcı çalışmadır. Puan kaydedilmez.</p></div><div class="cl-izgara">' +
           t.kategoriler.map(function (k) {
-            return '<a class="cl-kart eh-cam" style="--renk:' + esc(t.color) + '" href="#/t/' + kod + '/bb/' + k.i + '"><div class="ust"><span class="ikon">' + esc(k.icon || '📘') + '</span></div>' +
+            return '<a class="cl-kart eh-cam" style="--renk:' + esc(t.color) + '" href="#/t/' + kod + '/bb/' + k.i + '"><div class="ust"><span class="ikon">' + grupSimge(kod, k.cat, k.icon) + '</span></div>' +
               '<h2>' + esc(k.cat) + '</h2><p>' + esc(k.tr) + ' · ' + k.n + ' kelime</p></a>';
           }).join('') + '</div>');
       });
@@ -1700,7 +1729,7 @@
       if (!K || K.oge === 'hepsi') return bulunamadi();
       var t = K.t, liste = K.kelimeler, bulundu = {}, yazilan = [], kalan = BB_SURE, saat = null, bitti = false, bas = Date.now();
       var ust = yol([['Sınıflar', '#/s'], [t.sinif + '. Sınıf', '#/s/' + t.sinif], ['Tema ' + t.no, '#/t/' + kod], ['Beyin boşaltma', '#/t/' + kod + '/bb'], [K.ad]]);
-      ciz(ust + '<div class="cl-baslik"><h1>' + esc(K.icon) + ' ' + esc(K.ad) + '</h1><p>' + esc(K.tr) + ' · Bu gruptan aklına gelen İngilizce kelimeleri yaz, her birinden sonra Enter.</p></div>' +
+      ciz(ust + '<div class="cl-baslik"><h1>' + K.ik + ' ' + esc(K.ad) + '</h1><p>' + esc(K.tr) + ' · Bu gruptan aklına gelen İngilizce kelimeleri yaz, her birinden sonra Enter.</p></div>' +
         '<div class="cl-oyun eh-cam"><div class="bb-ust"><span id="bb-say">0 / ' + liste.length + ' kelime</span><span class="bb-saat" id="bb-saat">2:00</span></div>' +
         '<form class="bb-f" id="bb-f" autocomplete="off"><input id="bb-i" lang="en" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Kelimeyi yaz, Enter" aria-label="Kelime">' +
         '<button class="cl-dugme" type="submit">Ekle</button></form><div class="bb-liste" id="bb-l"></div>' +
@@ -2026,9 +2055,9 @@
   }
   function dkDur() { if (dkSes) try { dkSes.onplay = dkSes.onpause = null; dkSes.pause(); dkSes.onended = null; } catch (e) {} }   // onplay/onpause: çizgi roman bağlar
   var DK_ETK = { d1: 'Dinle, kutudan seç', d2: 'Dinle, eksik kelimeyi yaz', d3: 'Dinle, doğru cevabı seç' };
-  var DK_SIMGE = { kutu: '🧩', yaz: '✍️', secim: '✅' };
-  var KN_BOL = [['a', '🙋', 'Kendini anlat', 'Soruyu dinle, kendi cevabını söyle'], ['b', '🖼️', 'Resme bak, söyle', 'Resimle ilgili soruları cevapla'],
-    ['c', '🔀', 'Seç ve söyle', 'Doğru kelimeyi seç, cümleyi söyle'], ['d', '📞', 'Konuşmayı tamamla', 'Sırası gelince sen konuş']];
+  var DK_SIMGE = { kutu: 'dinle-kutu', yaz: 'dinle-yaz', secim: 'dinle-sec' };
+  var KN_BOL = [['a', simge('kendini-anlat'), 'Kendini anlat', 'Soruyu dinle, kendi cevabını söyle'], ['b', simge('resme-bak'), 'Resme bak, söyle', 'Resimle ilgili soruları cevapla'],
+    ['c', simge('sec-soyle'), 'Seç ve söyle', 'Doğru kelimeyi seç, cümleyi söyle'], ['d', simge('konusma-tamamla'), 'Konuşmayı tamamla', 'Sırası gelince sen konuş']];
   function dkVeri(kod, ad) { return Promise.all([tema(kod), getir(kod + '/' + ad + '.json')]); }
 
   function dinlemeListesi(kod, ust) {
@@ -2036,10 +2065,10 @@
       var D = r[0], cz = (r[1] || []).indexOf(kod) >= 0;
       ciz(ust + '<p class="cl-not" style="margin:14px 4px 0">Kaydı istediğin kadar dinleyebilirsin; 🐢 düğmesiyle yavaşlatabilirsin. Cevaplarını kontrol edince konuşmanın metni Türkçesiyle açılır.</p>' +
         '<div class="cl-izgara">' + D.map(function (d, i) {
-          return '<a class="cl-kart eh-cam" style="--renk:var(--eh-petrol)" href="#/t/' + kod + '/dinleme/' + d.id + '"><div class="ust"><span class="ikon">' + (DK_SIMGE[d.tur] || '🎧') + '</span>' + rozet(enIyi(kod, 'dinleme', d.id)) + '</div>' +
+          return '<a class="cl-kart eh-cam" style="--renk:var(--eh-petrol)" href="#/t/' + kod + '/dinleme/' + d.id + '"><div class="ust"><span class="ikon">' + simge(DK_SIMGE[d.tur] || 'dinle') + '</span>' + rozet(enIyi(kod, 'dinleme', d.id)) + '</div>' +
             '<h2>' + (i + 1) + '. ' + esc(d.ad) + '</h2><p>' + esc(DK_ETK[d.id] || '') + '</p></a>';
         }).join('') +
-        (cz ? '<a class="cl-kart eh-cam" style="--renk:var(--eh-bronz)" href="#/t/' + kod + '/dinleme/cizgi"><div class="ust"><span class="ikon">📖</span></div>' +
+        (cz ? '<a class="cl-kart eh-cam" style="--renk:var(--eh-bronz)" href="#/t/' + kod + '/dinleme/cizgi"><div class="ust"><span class="ikon">' + simge('cizgi-roman') + '</span></div>' +
           '<h2>Çizgi roman: ' + esc(D[0].ad) + '</h2><p>1. dinlemenin konuşmasını resimli oku, balonları dinle</p></a>' : '') + '</div>');
     });
   }

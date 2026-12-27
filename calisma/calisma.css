@@ -481,3 +481,10 @@ a.ck-devam:hover, a.ck-devam:focus-visible { transform: translateY(-2px); box-sh
   .cl-bolumler small { font-size: 12.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .cl-bolumler a { transition: none; } .cl-bolumler a:hover { transform: none; } }
+
+/* ---------- 3B simgeler (27.12.2026): kelime grubu, etkinlik, dinleme ve konuşma kartları ---------- */
+.cl-simge { display: block; width: 64px; height: 64px; object-fit: contain; }
+.cl-baslik h1 .cl-simge { display: inline-block; width: 1.5em; height: 1.5em; margin: -.2em .12em -.2em 0; vertical-align: middle; }
+.cl-etkinlik .ikon { display: flex; align-items: center; height: 64px; }
+.cl-etkinlik .cl-bayrak { width: auto; height: 40px; border-radius: 6px; box-shadow: 0 1px 4px rgba(20,38,74,.22); }
+@media (max-width: 640px) { .cl-simge { width: 52px; height: 52px; } .cl-etkinlik .ikon { height: 52px; } .cl-etkinlik .cl-bayrak { height: 32px; } }
