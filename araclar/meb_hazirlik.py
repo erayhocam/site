@@ -312,7 +312,7 @@ def sinif_govde(S, s, liste, sen):
     g = [STIL, f'<div class="ig-bas eh-cam yz-bas"><span class="gr-kucuk">{s}. Sınıf İngilizce · 1. Dönem 2. Yazılı · MEB</span><h1>{s}. Sınıf MEB Yazılıya Hazırlık Soruları ve Cevapları</h1>'
          f'<p>Millî Eğitim Bakanlığının yayımladığı <b>{len(liste)} soru</b>. Önce soruyu kendin çöz, sonra altındaki <b>“Cevabı göster”</b> satırına dokun.</p>'
          '<p class="yz-not">ℹ️ MEB bu soruları yazılı öncesi çalışma için hazırladı; sınavın örnek soruları değildir. Etiketlerde, sorunun kazanımının hangi senaryolarda olduğu yazıyor.</p>'
-         f'<div class="cl-dugmeler"><a class="cl-dugme" href="{pdf(s)}?v={SURUM}" target="_blank" rel="noopener">📄 MEB’in PDF’ini aç</a><button type="button" class="cl-dugme ikincil" id="mb-hepsi">👀 Bütün cevapları aç</button></div>'
+         f'<div class="cl-dugmeler"><a class="cl-dugme" href="{pdf(s)}" target="_blank" rel="noopener">📄 MEB’in PDF’ini aç</a><button type="button" class="cl-dugme ikincil" id="mb-hepsi">👀 Bütün cevapları aç</button></div>'
          '<nav class="mb-git" aria-label="Sorular">' + "".join(f'<a href="#soru-{i}" aria-label="{i}. soru">{i}</a>' for i in range(1, len(liste) + 1)) + "</nav></div>"]
     for i, (kz, yon, soru, cevap) in enumerate(liste, 1):
         assert kz in sen, f"{s}. sınıf {i}. soru: {kz} senaryolarda yok"
@@ -350,7 +350,7 @@ def yaz(S, senaryolar, adresler, arama):
         adresler.append((y, "0.8"))
         arama["S"].append([b, TEMA_AD[s] + " MEB yazılıya hazırlanıyorum", s, y])
         kart.append(f'<div class="cl-kart eh-cam ig-renkli mb-kart" style="{S.renk(S.SINIF_RENK[s], 0.2)}"><span class="gr-kucuk">{len(liste)} soru · cevaplı</span><h2>{s}. Sınıf</h2><p>{e(TEMA_AD[s])}</p>'
-                    f'<div class="cl-dugmeler"><a class="cl-dugme" href="{y}">Soruları çöz</a><a class="cl-dugme ikincil" href="{pdf(s)}?v={SURUM}" target="_blank" rel="noopener">📄 PDF</a></div></div>')
+                    f'<div class="cl-dugmeler"><a class="cl-dugme" href="{y}">Soruları çöz</a><a class="cl-dugme ikincil" href="{pdf(s)}" target="_blank" rel="noopener">📄 PDF</a></div></div>')
     govde = (STIL + '<div class="ig-bas eh-cam yz-bas"><span class="gr-kucuk">1. Dönem 2. Yazılı · MEB</span><h1>MEB İngilizce Yazılıya Hazırlık Soruları</h1>'
              '<p>Millî Eğitim Bakanlığı 1. dönem 2. yazılı için hazırlık sorularını yayımladı. Sınıfını seç, soruları ekranda çöz; cevaplar soruya dokununca açılır. İstersen PDF’ini aç ya da yazdır.</p>'
              '<p class="yz-not">ℹ️ Bu sorular çalışma içindir; MEB’in notuna göre sınavın örnek soruları değildir.</p></div>'

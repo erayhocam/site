@@ -674,7 +674,7 @@
     }
     function bgKelime(o, T, G, calismaAdres) {
       var yapilan = bgOku(o).tekrar || 0, b = T && T.bekleyen || 0;
-      if (yapilan) return { tamam: true, ad: 'Kelime tekrarı', not: 'Bugün ' + yapilan + ' kelime tekrar ettin.' + (b ? ' İstersen biraz daha yapabilirsin.' : ''), yazi: b ? 'Biraz daha' : 'Bak', adres: '/calisma/#/tekrar' + (b ? '/kisa' : '') };
+      if (yapilan) return { tamam: true, ad: 'Kelime tekrarı', not: 'Bugün ' + yapilan + ' kelime tekrar ettin.' + (b ? ' İstersen biraz daha yapabilirsin.' : ''), yazi: b ? 'Biraz daha' : 'Bak', adres: b ? '/calisma/#/tekrar/kisa' : '/calisma/#/tekrar' };
       if (b) return { ad: b > 10 ? '10 kelimelik kısa tekrar' : b + ' kelimeyi tekrar et', not: 'Daha önce yanlış yaptığın kelimeler. 2–3 dakika sürer.', yazi: 'Başla', adres: '/calisma/#/tekrar/kisa' };
       var n = 0; (G && G.gunler || []).forEach(function (g) { if (g.gun === G.bugun) n = g.n; });
       return n ? { tamam: true, ad: 'Kelime alıştırması', not: 'Bugün ' + n + ' etkinlik yaptın.', yazi: 'Bak', adres: '/calisma/#/ilerleme' }
