@@ -26,7 +26,8 @@
     var ses = null;
     function konus(t) {
       if (!window.speechSynthesis) return;
-      var u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u);
+      var v = speechSynthesis.getVoices().filter(function (x) { return /^en/i.test(x.lang); })[0]; if (!v) return;   // İngilizce ses yoksa susar, Türkçe okumaz (27.12.2026)
+      var u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u);
     }
     yer.querySelector('.gk-ses').onclick = function () {
       if (ses === false) return konus(k[0]);

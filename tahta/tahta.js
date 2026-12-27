@@ -42,7 +42,8 @@
   }
   function konus(en) {
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
-    var u = new SpeechSynthesisUtterance(en); u.lang = 'en-US'; u.rate = 0.9;
+    var v = speechSynthesis.getVoices().filter(function (x) { return /^en/i.test(x.lang); })[0]; if (!v) return;   // İngilizce ses yoksa susar, Türkçe okumaz (27.12.2026)
+    var u = new SpeechSynthesisUtterance(en); u.voice = v; u.lang = v.lang; u.rate = 0.9;
     speechSynthesis.cancel(); speechSynthesis.speak(u);
   }
 

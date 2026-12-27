@@ -162,13 +162,13 @@
     return '<p class="lg-eksik-geri"><a href="#/sonuc/' + r.id + '">← Sonuçlarıma dön</a></p><div class="cl-baslik"><h1>🎯 <span lang="en">' + O.esc(k.ad) + '</span></h1><p>' + turAd(k) + ' · ' + siraYaz(k.yanlis) + (k.yanlis.length > 1 ? 'larda' : 'da') + ' takıldın</p></div>';
   }
   function kelimeGoster(r, k, s) {
-    var ses = 'speechSynthesis' in window;
+    var ses = !!window.ehSoyle;
     O.ciz(ust(r, k) + '<div class="cl-panel eh-cam lg-kart"><h2>1. Kelimelere bak</h2><p>' + (s.gecen >= s.secilen.length ? 'Hepsi yapamadığın sorularda geçiyor.' : s.gecen ? 'İşaretli olanlar yapamadığın sorularda geçiyor.' : 'Bu temanın kelimelerinden seçildi.') +
       (ses ? ' Dinlemek için kelimeye dokun.' : '') + '</p><div class="lg-eksik-kel">' + s.secilen.map(function (w, i) {
         return '<button type="button" data-i="' + i + '"' + (s.gecen < s.secilen.length && i < s.gecen ? ' class="gecen"' : '') + '><b lang="en">' + (ses ? '<i aria-hidden="true">🔊</i> ' : '') + O.esc(w.en) + '</b><span>' + O.esc(w.tr) + '</span></button>';
       }).join('') + '</div><div class="cl-dugmeler"><button class="cl-dugme" id="ek-basla">Hazırım, 5 soruya geç →</button></div></div>');
     [].forEach.call(document.querySelectorAll('.lg-eksik-kel button'), function (b) {
-      b.onclick = function () { if (!ses) return; try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(yalin(s.secilen[+b.dataset.i].en)); u.lang = 'en-GB'; u.rate = 0.9; speechSynthesis.speak(u); } catch (e) {} };
+      b.onclick = function () { if (ses) ehSoyle(s.secilen[+b.dataset.i].en); };   // hazır kayıt: /ortak/ses.js
     });
     document.getElementById('ek-basla').onclick = function () { sor(r, k, kelimeSorulari(s)); };
   }

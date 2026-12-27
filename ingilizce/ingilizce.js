@@ -12,22 +12,8 @@
 })();
 (function () {
   'use strict';
-  var ses = null;
-  function sesSec() {
-    if (!window.speechSynthesis) return null;
-    var v = speechSynthesis.getVoices().filter(function (x) { return /^en[-_](GB|US)/i.test(x.lang); });
-    return v.filter(function (x) { return /google|natural|online/i.test(x.name); })[0] || v[0] || null;
-  }
-  if (window.speechSynthesis) { ses = sesSec(); speechSynthesis.onvoiceschanged = function () { ses = sesSec(); }; }
-  function soyle(metin) {
-    if (!window.speechSynthesis) return;
-    try {
-      speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(metin);
-      u.lang = ses ? ses.lang : 'en-GB'; if (ses) u.voice = ses; u.rate = 0.9;
-      speechSynthesis.speak(u);
-    } catch (e) {}
-  }
+  // 🔊 hazır İngilizce kayıtlar: /ortak/ses.js (27.12.2026); yalnız dinleme düğmesi olan sayfada yüklenir, cihazda İngilizce ses yoksa Türkçe okumaz
+  if (document.querySelector('[data-soyle]') && !window.ehSoyle) { var sj = document.createElement('script'); sj.src = '/ortak/ses.js?v=1'; document.head.appendChild(sj); }
   // 🎬 video izleme sayfası: bölüm bağlantıları (?t=saniye) oynatıcıyı o saniyeden başlatır; sayfa ?t= ile açılırsa da oradan başlar
   var yt = document.getElementById('vd-yt');
   var ytParam = yt ? (yt.src.split('?')[1] || 'rel=0') : '';   // hl=tr, cc_load_policy=0, enablejsapi=1 (seo_sayfalar.YT_PARAM)
@@ -126,13 +112,8 @@
     }
     if (e.target.closest('[data-yazdir]')) { window.print(); return; }   // 📖 kelime listesi: 🖨 Yazdır (sıkı düzen: ingilizce.css @media print)
     var b = e.target.closest('[data-soyle]');
-    if (b) {   // 🔊 data-ses: sözlükteki Kokoro kaydı (19.12.2026); çalmazsa tarayıcının sesi
-      var mp3 = b.getAttribute('data-ses'), metin = b.getAttribute('data-soyle');
-      if (!mp3) { soyle(metin); return; }
-      try { if (window.speechSynthesis) speechSynthesis.cancel(); if (window._ehSes) window._ehSes.pause(); } catch (x) {}
-      var au = window._ehSes = new Audio(mp3), dustu = false;
-      var yedek = function () { if (!dustu) { dustu = true; soyle(metin); } };
-      au.onerror = yedek; var pr = au.play(); if (pr && pr.catch) pr.catch(yedek);
+    if (b) {   // 🔊 data-ses: sözlükteki Kokoro kaydı (19.12.2026); yoksa /ses/ kaydı (ortak/ses.js)
+      if (window.ehSoyle) ehSoyle(b.getAttribute('data-soyle'), b.getAttribute('data-ses'));
       return;
     }
     var s = e.target.closest('.gr-soru .cl-secenek');

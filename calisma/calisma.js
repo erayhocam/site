@@ -55,22 +55,7 @@
   }
 
   // ---------------- ses ----------------
-  var sesler = null;
-  function sesSec() {
-    if (!window.speechSynthesis) return null;
-    var v = speechSynthesis.getVoices();
-    return v.filter(function (x) { return /en[-_]GB/i.test(x.lang); })[0] || v.filter(function (x) { return /^en/i.test(x.lang); })[0] || null;
-  }
-  if (window.speechSynthesis) { sesler = sesSec(); speechSynthesis.onvoiceschanged = function () { sesler = sesSec(); }; }
-  function soyle(metin) {
-    if (!window.speechSynthesis) return;
-    try {
-      speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(String(metin).replace(/\(.*?\)/g, ''));
-      u.lang = sesler ? sesler.lang : 'en-GB'; if (sesler) u.voice = sesler; u.rate = 0.9;
-      speechSynthesis.speak(u);
-    } catch (e) {}
-  }
+  function soyle(metin) { if (window.ehSoyle) ehSoyle(metin); }   // hazır İngilizce kayıt (/ortak/ses.js); Türkçe sese düşmez (27.12.2026)
   var actx = null;
   function bip(dogru) {
     try {
@@ -1483,7 +1468,7 @@
         }
         // 🪜 Kutu ilerledikçe soru zorlaşır (19.12.2026): 1 İngilizce → Türkçe seç · 2 yalnız dinle → Türkçe seç ·
         // 3 Türkçe → İngilizce seç · 4 Türkçe → İngilizce yaz · 5 dinle → yaz. Tarayıcıda ses yoksa 2 → 1, 5 → 4.
-        var SES_VAR = !!window.speechSynthesis;
+        var SES_VAR = !!window.ehSoyle;
         function bicim(x) { var b = x.kutu; if (!SES_VAR && (b === 2 || b === 5)) b = b === 2 ? 1 : 4; return b; }
         var YONERGE = { 1: 'Bu kelimenin Türkçesi hangisi?', 2: '🎧 Dinle: bu kelimenin Türkçesi hangisi?', 3: 'Bu kelimenin İngilizcesi hangisi?',
           4: '✍️ İngilizcesini yaz', 5: '🎧 Dinle ve İngilizcesini yaz' };
@@ -2382,7 +2367,7 @@
   function yonlendir() {
     var h = (location.hash || '#/').slice(1).split('/').filter(Boolean);
     var st = document.getElementById('ks-css'); if (st && !(h[0] === 't' && h[2] === 'ks')) st.remove();
-    if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) {}
+    if (window.ehSus) ehSus();
     dkDur(); kayitBirak();
     if (h[0] === 'cikis' || h[0] === 'giris') { oturumKapat(false); return; }   // misafirin "Giriş yap"ı da oturumu bırakıp giriş ekranına döner
     // dil bilgisi /ingilizce/'ye taşındı: eski bağlantılar giriş istemeden oraya gider
