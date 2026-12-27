@@ -12,7 +12,7 @@
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   // Türk kalbi (14.12.2026): mesaj metninde ve tepkide ':turkkalbi:' diye saklanır, resim olarak gösterilir
-  var TK = ':turkkalbi:', TK_IMG = '<img class="eh-emo" src="/ortak/emoji/turk-kalbi.png?v=1" alt="Türk kalbi" title="Türk kalbi">';
+  var TK = ':turkkalbi:', TK_IMG = '<img class="eh-emo" src="/ortak/emoji/turk-kalbi.png?v=2" alt="Türk kalbi" title="Türk kalbi">';
   function emo(s) { return esc(s).split(TK).join(TK_IMG); }
   function emoAd(t) { return t === TK ? 'Türk kalbi' : t; }
   // 👨‍🏫 Öğretmen hesabı (okul no 9000; LGS'de düzey başına 9005-9008; araclar/ogretmen_hesabi_sema.sql): öğrenci sayımlarına girmez,

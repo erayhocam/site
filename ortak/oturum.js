@@ -317,7 +317,7 @@
     '.eh-mp-c .ac{background:none;color:#5a63b0;padding:4px 2px;font-size:14px;text-decoration:underline}' +
     '.eh-mp-cv{margin-top:10px;padding:9px 12px;border-radius:12px;background:#fff;border:1px dashed rgba(90,99,176,.35);font-size:14.5px;color:#334155;white-space:pre-line;overflow-wrap:anywhere}.eh-mp-cv b{display:block;font-size:12px;color:#5a63b0}' +
     '.eh-mp-ht{display:flex;align-items:center;gap:8px;margin-top:8px;padding:7px 12px;border-radius:12px;background:#fef9c3;border:1px solid #fde68a;font-size:13.5px;font-weight:700;color:#713f12}' +
-    '.eh-emo{height:2.2em;width:auto;vertical-align:-.7em;display:inline-block;margin:-.15em .05em}.eh-mp-t button .eh-emo{height:1.7em;vertical-align:-.45em;margin:-.2em 0}.eh-mp-bas .zarf .eh-emo{height:1.6em;margin:0}.eh-mp-ht .e .eh-emo{height:1.6em}' +
+    '.eh-emo{height:3.4em;width:auto;vertical-align:-1.25em;display:inline-block;margin:-.1em .05em}.eh-mp-t button .eh-emo{height:1.9em;vertical-align:-.55em;margin:-.3em -.1em}.eh-mp-bas .zarf .eh-emo{height:1.6em;margin:0}.eh-mp-ht .e .eh-emo{height:2em;vertical-align:-.6em}.eh-mp-bas h2 .eh-emo,.eh-mp-ht .e+span .eh-emo{height:1.9em;vertical-align:-.55em;margin:-.3em 0}' +
     '.eh-mp-ht .e{font-size:26px;line-height:1}.eh-mp-ht.yeni .e{animation:ehMpZ .9s ease 2}' +
     '.eh-mp-alt{padding:4px 18px 18px;text-align:center}.eh-mp-alt button{font:inherit;font-size:16px;font-weight:800;border:0;cursor:pointer;border-radius:999px;padding:12px 28px;background:#5a63b0;color:#fff}' +
     '.eh-mp-alt button:hover,.eh-mp-alt button:focus-visible{background:#474f99;outline:none}' +
@@ -427,7 +427,7 @@
   // Okunmamış yoksa 3 dakikada bir sorulur (sessionStorage). Simülasyonda okundu kaydedilmez; aynı oturumda yeniden açılmasın diye gösterilenler saklanır.
   var MESAJ = null, KMY = 'eh-mesaj-yokla', KMG = 'eh-mesaj-gosterilen', TEPKI = ['👍', '❤️', '💪', '🙏', '😊', ':turkkalbi:'];
   // Türk kalbi (14.12.2026): metinde ve tepkide ':turkkalbi:' diye saklanır, resim olarak gösterilir
-  var TK = ':turkkalbi:', TK_IMG = '<img class="eh-emo" src="/ortak/emoji/turk-kalbi.png?v=1" alt="Türk kalbi" title="Türk kalbi">';
+  var TK = ':turkkalbi:', TK_IMG = '<img class="eh-emo" src="/ortak/emoji/turk-kalbi.png?v=2" alt="Türk kalbi" title="Türk kalbi">';
   function emo(s) { return esc(s).split(TK).join(TK_IMG); }
   function emoAd(t) { return t === TK ? 'Türk kalbi' : t; }
   function gosterilen() { try { return JSON.parse(sessionStorage.getItem(KMG) || '[]'); } catch (e) { return []; } }

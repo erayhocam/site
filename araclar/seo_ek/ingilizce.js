@@ -6,7 +6,7 @@
   try {
     var o = JSON.parse(localStorage.getItem('eh-cl-oturum') || 'null');
     if (o && o.tur === 'ogrenci' && o.token && !window.EHOturum && !document.querySelector('script[src*="/ortak/oturum.js"]')) {
-      var sc = document.createElement('script'); sc.src = '/ortak/oturum.js?v=10'; document.head.appendChild(sc);
+      var sc = document.createElement('script'); sc.src = '/ortak/oturum.js?v=11'; document.head.appendChild(sc);
     }
   } catch (e) {}
 })();
