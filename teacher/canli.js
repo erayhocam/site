@@ -6,6 +6,8 @@
   'use strict';
   if (window.TCCanli || window.top !== window.self || navigator.webdriver) return;
   window.TCCanli = true;
+  try { localStorage.setItem('eh-tc-uye', '1'); } catch (e) {}   // sayac.js: bu cihaz üye öğretmen, Online Ziyaretçiler'de sayılmasın
+  if (window.EHZiyaretci) window.EHZiyaretci();
   var yerel = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), arac = /^odev\./.test(location.hostname) || (yerel && location.port === '3000');
   var URL_ = (yerel ? 'http://' + location.hostname + ':3000' : 'https://odev.erayhocam.com') + '/api/teacher/canli';
   var tahta = location.pathname.indexOf('/tahta/') === 0, SUS = (tahta ? 45 : 15) * 60e3;
@@ -41,7 +43,7 @@
     try {
       if (ayrildi && navigator.sendBeacon && navigator.sendBeacon(URL_, g)) return;
       var x = new XMLHttpRequest(); x.open('POST', URL_, true); x.withCredentials = true; x.setRequestHeader('Content-Type', 'text/plain;charset=UTF-8');
-      x.onload = function () { if (x.status === 401) bitti = true; };   // oturum kapanmış
+      x.onload = function () { if (x.status === 401) { bitti = true; try { localStorage.removeItem('eh-tc-uye'); } catch (e) {} } };   // oturum kapanmış
       x.send(g);
     } catch (e) {}
   }

@@ -40,6 +40,55 @@
     var govde = JSON.stringify({ p_yol: yol, p_kaynak: ilk, p_cihaz: cihaz() }); ilk = 'ic';
     try { fetch(API, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: K, Authorization: 'Bearer ' + K }, body: govde }).catch(function () {}); } catch (e) {}
   }
+  var gelis = ilk;
   gonder();
   window.addEventListener('hashchange', gonder);
+
+  // 🟢 Online Ziyaretçiler (27.12.2026; araclar/online_ziyaretci_sema.sql → öğretmen panelinde #/online-ziyaretci): giriş yapmadan gezen,
+  // sayfa ekrandayken dakikada bir "buradayım", gizlenince / kapanınca "ayrıldım" der; 15 dakika hareket yoksa susar. Kimlik rastgeledir ve
+  // yalnız bu sekmede durur (sessionStorage). Öğrenci girişi (ortak/oturum.js) ve üye öğretmen (teacher/canli.js) kendi listesindedir, burada sayılmaz.
+  if (window.top !== window.self) return;
+  var API2 = '/veli/rest/v1/rpc/ziyaretci_bildir', KZ = 'eh-ziyaretci', SUS = 900e3;
+  var sayfa = Math.random().toString(36).slice(2, 14), kimlik = '', son = Date.now(), acik = false;
+  try { kimlik = sessionStorage.getItem(KZ) || ''; } catch (e) {}
+  function uye() {
+    try {
+      var o = JSON.parse(localStorage.getItem('eh-cl-oturum') || 'null');
+      return !!(o && o.tur === 'ogrenci' && o.token) || !!window.TCCanli || localStorage.getItem('eh-tc-uye') === '1';
+    } catch (e) { return !!window.TCCanli; }
+  }
+  function yeniKimlik() {
+    var b = new Uint8Array(12), s = ''; crypto.getRandomValues(b);
+    for (var i = 0; i < b.length; i++) s += (b[i] < 16 ? '0' : '') + b[i].toString(16);
+    try { sessionStorage.setItem(KZ, s); } catch (e) {}
+    return s;
+  }
+  function canli(durum) {
+    try {
+      if (uye()) {
+        if (!kimlik) return;
+        durum = 'sil'; try { sessionStorage.removeItem(KZ); } catch (e) {}
+      }
+      var ae = document.activeElement;
+      if (ae && ae.tagName === 'IFRAME' && /\/oyun\//.test(location.hash)) son = Date.now();   // oyun çerçevesinde: dokunuşlar bu sayfaya gelmez
+      var bosta = Date.now() - son;
+      if (durum === 'ayrildi' && !acik) return;
+      if (durum === 'acik') { if (document.visibilityState !== 'visible' || bosta > SUS) return; if (!kimlik) kimlik = yeniKimlik(); }
+      acik = durum === 'acik';
+      var g = JSON.stringify({ p_kimlik: kimlik, p_sayfa: sayfa, p_yol: (location.pathname + (location.hash || '').replace(/\?.*$/, '')).slice(0, 160),
+        p_kaynak: gelis, p_cihaz: cihaz(), p_bosta: Math.max(0, Math.round(bosta / 1000)), p_durum: durum });
+      if (durum === 'sil') kimlik = '';
+      fetch(API2, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: K, Authorization: 'Bearer ' + K }, body: g }).catch(function () {});
+    } catch (e) {}
+  }
+  function etkin() { son = Date.now(); }
+  ['mousedown', 'touchstart', 'keydown', 'wheel', 'scroll', 'mousemove'].forEach(function (o) { window.addEventListener(o, etkin, { capture: true, passive: true }); });
+  window.EHZiyaretci = function () { canli('acik'); };   // teacher/canli.js üyeliği öğrenince çağırır: satır hemen silinir
+  canli('acik');
+  setInterval(function () { canli('acik'); }, 60e3);
+  window.addEventListener('hashchange', function () { canli('acik'); });
+  document.addEventListener('eh-oturum', function () { canli('acik'); });   // giriş yapınca satırı silinir, çıkınca yeniden ziyaretçi olur
+  document.addEventListener('visibilitychange', function () { var g = document.visibilityState === 'hidden'; if (!g) etkin(); canli(g ? 'ayrildi' : 'acik'); });
+  window.addEventListener('pagehide', function () { canli('ayrildi'); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { etkin(); canli('acik'); } });   // Geri tuşuyla dönüş
 })();
