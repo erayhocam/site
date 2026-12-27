@@ -262,6 +262,17 @@
     });
   }
 
+  // Tema sayfasındaki bölüm kartları (27.12.2026; eski ince sekme şeridi bölüm gibi durmuyordu). Simgeler /calisma/bolum/, Tahta Modu simgeleriyle aynı.
+  function bolumler(t, sekme, dk) {
+    var kelime = t.kategoriler.reduce(function (a, k) { return a + (k.n || 0); }, 0);
+    var B = [['kelime', 'Kelimeler', kelime + ' kelime', '#1a7279'], ['kagit', 'Çalışma Kâğıtları', t.kagitlar.length + ' kâğıt', '#b04a3f'], ['oyun', 'Oyunlar', OYUNLAR.length + ' oyun', '#6b4fb3']];
+    if (dk) B.push(['dinleme', 'Dinleme', 'Dinle, cevapla', '#2461a6'], ['konusma', 'Konuşma', 'Sesli pratik', '#94601c']);
+    return '<nav class="cl-bolumler' + (dk ? ' bes' : '') + '" aria-label="Temanın bölümleri">' + B.map(function (b) {
+      return '<a href="#/t/' + t.kod + (b[0] === 'kelime' ? '' : '/' + b[0]) + '" style="' + renkStil(b[3], 0.13) + '"' + (sekme === b[0] ? ' class="on" aria-current="page"' : '') + '>' +
+        '<span class="cl-bolum-ik"><img src="/calisma/bolum/' + b[0] + '.webp" alt="" width="128" height="128"></span><b>' + b[1] + '</b><small>' + b[2] + '</small></a>';
+    }).join('') + '</nav>';
+  }
+
   function temaGoster(kod, sekme) {
     return Promise.all([tema(kod), yollar(), dkTemalar()]).then(function (r) {
       var t = r[0], Y = r[1][kod], dk = r[2].indexOf(kod) >= 0;
@@ -271,11 +282,7 @@
         '<div class="cl-baslik"><h1>' + esc(t.title) + '</h1><p>' + esc(t.titleTr) + ' · ' + t.sinif + '. Sınıf, Tema ' + t.no + '</p>' +
         (Y ? '<a class="cl-konu-bag" href="' + esc(Y.tema) + '">📘 Konu anlatımı →</a>' + (Y.k ? ' <a class="cl-konu-bag" href="' + esc(Y.k) + '">📖 Kelime listesi →</a>' : '') +
           (Y.oz ? ' <a class="cl-konu-bag" href="' + esc(Y.oz) + '">📄 Tema özeti (tek sayfa) →</a>' : '') : '') + '</div>' +
-        '<div class="cl-sekme eh-cam' + (dk ? ' bes' : '') + '"><a href="#/t/' + kod + '" class="' + (sekme === 'kelime' ? 'on' : '') + '">🔤 Kelime' + (dk ? '' : ' Alıştırmaları') + '</a>' +
-        '<a href="#/t/' + kod + '/kagit" class="' + (sekme === 'kagit' ? 'on' : '') + '">📝 ' + (dk ? 'Kâğıtlar' : 'Çalışma Kâğıtları') + '</a>' +
-        '<a href="#/t/' + kod + '/oyun" class="' + (sekme === 'oyun' ? 'on' : '') + '">🎮 Oyunlar</a>' +
-        (dk ? '<a href="#/t/' + kod + '/dinleme" class="' + (sekme === 'dinleme' ? 'on' : '') + '">🎧 Dinleme</a>' +
-          '<a href="#/t/' + kod + '/konusma" class="' + (sekme === 'konusma' ? 'on' : '') + '">🗣️ Konuşma</a>' : '') + '</div>';
+        bolumler(t, sekme, dk);
       if (sekme === 'dinleme') return dinlemeListesi(kod, ust);
       if (sekme === 'konusma') return konusmaListesi(kod, ust);
       if (sekme === 'kelime') {
