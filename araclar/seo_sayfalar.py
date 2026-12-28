@@ -9,7 +9,7 @@
   /ingilizce/<N>-sinif/<tema>/<konu>/           dil bilgisi konu anlatımı
   /kelimeler/                                   📖 Kelime Listeleri bölümü (04.12.2026'da ayrıldı; ana sayfada kendi kartı var)
   /kelimeler/<N>-sinif/                         sınıfın temaları (her biri kelime sayısı ve 📄 PDF)
-  /kelimeler/<N>-sinif/<tema>/                  temanın kelime listesi (kategori kategori) + 📄 PDF olarak kaydet / 🖨 Yazdır
+  /kelimeler/<N>-sinif/<tema>/                  temanın kelime listesi (kategori kategori) + 📄 PDF Olarak Kaydet / 🖨 Yazdır
   /kelimeler/pdf/<N>-sinif-<tema>.pdf           araclar/kelime_pdf.py üretir (Git'te; yazdırma düzeni = sayfanın @media print'i, sıkı 2 sütun)
   /videolar/                                    🎬 Video Dersler (07.12.2026): seriler; araclar/videolar.json'dan
   /videolar/<seri>/                             serinin videoları
@@ -29,7 +29,7 @@ sitemap.xml de buradan yeniden yazılır (SABIT listesi + üretilen sayfalar).
 import collections, datetime, html, json, os, re, shutil, sys, urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import site_haritasi
+import dugmeler, site_haritasi
 from qr_kod import qr_blok   # 📱 basılı kâğıtlara QR (Y13, 20.12.2026)
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -51,7 +51,7 @@ SITE = "https://erayhocam.com"
 PAYLASIM_GORSELI = "/ortak/paylasim.jpg?v=2"
 PAYLASIM_OLCU = ('<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                  '<meta property="og:image:alt" content="Eray Hocam · 5–8. sınıf İngilizce">\n')
-SURUM = "30"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
+SURUM = "31"  # araclar/seo_ek/ingilizce.css / .js değişince artır (ingilizce/ altındakiler her çalıştırmada kaynaktan kopyalanır, oraya yazma)
 ARAMA_SURUM = "6"  # /ortak/arama.js değişince artır (ana sayfadaki ?v= de)
 ARAMA_KUTUSU = '<div class="eh-arama-yer" data-arama></div>'  # 🔍 site içi arama kutusu (/ortak/arama.js doldurur; dizin /ingilizce/arama.json)
 
@@ -112,9 +112,9 @@ PAYLAS_ONEK = ("/ingilizce/", "/kelimeler/", "/hikaye-kitaplari/", "/yazili/", "
 def paylas_kutusu(yol, baslik):
     """💬 WhatsApp'ta hazır mesaj (wa.me/?text=, numara gerekmez); not kutusu isteğe bağlı (ingilizce.js mesaja ekler)"""
     metin = f"{baslik}\n{SITE}{yol}"
-    return ('<details class="eh-paylas eh-cam"><summary>💬 Sınıfına gönder</summary><div>'
+    return ('<details class="eh-paylas eh-cam"><summary><span>Sınıfına Gönder</span></summary><div>'
             '<input type="text" maxlength="80" placeholder="İsteğe bağlı not (ör. Cuma\'ya kadar çözün)" aria-label="Mesaja not">'
-            f'<a class="cl-dugme kucuk" target="_blank" rel="noopener" data-metin="{e(metin)}" href="https://wa.me/?text={urllib.parse.quote(metin)}">WhatsApp\'ta aç</a>'
+            f'<a class="cl-dugme kucuk" target="_blank" rel="noopener" data-metin="{e(metin)}" href="https://wa.me/?text={urllib.parse.quote(metin)}">WhatsApp\'ta Aç</a>'
             '<p>Sayfanın adı ve adresiyle bir mesaj hazırlanır; göndereceğin grubu WhatsApp\'ta sen seçersin.</p></div></details>')
 
 
@@ -127,6 +127,7 @@ def sayfa(yol, baslik, aciklama, kirinti, govde, govde_sinif="", ld_ek=(), resim
         if on: resim, resim_alt = TEMA_RESIM[on]
     if yol.startswith(PAYLAS_ONEK) and "eh-paylas" not in govde:
         govde += paylas_kutusu(yol, baslik.split(" — ")[0])
+    govde = dugmeler.bicimle(govde)
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": ad, **({"item": SITE + y} if y else {})}
         for i, (ad, y) in enumerate(kirinti)]}
@@ -146,7 +147,7 @@ def sayfa(yol, baslik, aciklama, kirinti, govde, govde_sinif="", ld_ek=(), resim
 <link rel="icon" href="/ortak/logo/es-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/ortak/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="/ortak/tema.css?v=2">
-<link rel="stylesheet" href="/calisma/calisma.css?v=20">
+<link rel="stylesheet" href="/calisma/calisma.css?v=25">
 <link rel="stylesheet" href="/ingilizce/ingilizce.css?v={SURUM}">
 {'<link rel="stylesheet" href="/ingilizce/anlatim.css?v=' + SURUM + '">' + chr(10) if 'class="ka"' in govde else ''}<link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
@@ -227,7 +228,7 @@ def deneme_listesi():
 
 
 def dugme(href, metin, tur=""):
-    return f'<a class="cl-dugme {tur}" href="{e(href)}">{metin}</a>'
+    return f'<a class="cl-dugme {tur}" href="{e(href)}">{metin}</a>'   # simge, renk ve ok: dugmeler.bicimle (sayfa() uygular)
 
 
 def arac_kartlari(ek=()):
@@ -370,7 +371,7 @@ def video_konu_karti(S):
                 f'<p class="vd-not">Bu konuyu {len(S["videolar"])} kısa videoda izle (toplam {round(top / 60)} dakika). '
                 f'Her videonun sonunda bir mini soru var.</p><div class="vd-liste">'
                 + "".join(video_kucuk(S, v, n + 1) for n, v in enumerate(S["videolar"]))
-                + f'</div><div class="cl-dugmeler">{dugme(video_yol(S), "🎬 Serinin sayfası", "ikincil kucuk")}</div>')
+                + f'</div><div class="cl-dugmeler">{dugme(video_yol(S), "🎬 Serinin Sayfası", "ikincil kucuk")}</div>')
 
 
 def video_ilgili(S, konular):
@@ -395,15 +396,15 @@ def video_govde(S, v, n, konular):
         p.append(kart("📄", "Önce sınavı kendin çöz",
                       '<p class="vd-not">Bu video bir hazırlık sınavını soru soru çözüyor. Önce sınavı aç, cevaplarını yaz ve puanına bak; '
                       'sonra çözümü izle, yanlış yaptığın soruya bölümlerden atla.</p><div class="cl-dugmeler">'
-                      + dugme(v["sinav"], "📄 Sınavı aç ve çöz", "petrol kucuk") + "</div>"))
+                      + dugme(v["sinav"], "📄 Sınavı Aç ve Çöz", "petrol kucuk") + "</div>"))
     p.append(f'<div class="vd-oynatici eh-cam"><div class="vd-cerceve">'
              f'<iframe id="vd-yt" src="https://www.youtube-nocookie.com/embed/{e(v["yt"])}?{e(YT_PARAM)}" title="{e(video_h1(v))}" '
              'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
              'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
              f'<p class="vd-bilgi"><span>⏱ {sure_yazi(v["sure"])}</span>'
-             f'<a href="https://www.youtube.com/watch?v={e(v["yt"])}{"&amp;list=" + e(S["liste"]) if S["liste"] else ""}" target="_blank" rel="noopener">▶ YouTube\'da izle</a>'
-             + (f'<a href="https://www.youtube.com/playlist?list={e(S["liste"])}" target="_blank" rel="noopener">📃 Oynatma listesi</a>' if S["liste"] else "")
-             + (f'<a href="{e(v["sinav"])}">📄 Sınavı aç</a>' if v.get("sinav") else "") + '</p></div>')
+             f'<a href="https://www.youtube.com/watch?v={e(v["yt"])}{"&amp;list=" + e(S["liste"]) if S["liste"] else ""}" target="_blank" rel="noopener">▶ YouTube\'da İzle</a>'
+             + (f'<a href="https://www.youtube.com/playlist?list={e(S["liste"])}" target="_blank" rel="noopener">📃 Oynatma Listesi</a>' if S["liste"] else "")
+             + (f'<a href="{e(v["sinav"])}">📄 Sınavı Aç</a>' if v.get("sinav") else "") + '</p></div>')
     p.append(kart("📑", "Bölümler", '<ol class="vd-bolumler">' + "".join(
         f'<li><a href="{e(yol)}?t={t}" data-t="{t}"><span class="vd-zaman">{sure_yazi(t)}</span>{e(ad)}</a></li>' for t, ad in v["bolumler"]) + "</ol>"))
     p.append(kart("📌", "Bu derste", '<ul class="vd-maddeler">' + "".join(f"<li>{e(x)}</li>" for x in v["maddeler"]) + "</ul>"))
@@ -420,8 +421,8 @@ def video_govde(S, v, n, konular):
     i = n - 1
     og = S.get("oge_kisa", "Ders")
     p.append('<div class="gr-gezin">'
-             + (dugme(video_yol(S, vs[i - 1]), f"← {og} {i}: {e(vs[i - 1]['kisa'])}", "ikincil") if i else dugme(video_yol(S), "← Serinin sayfası", "ikincil"))
-             + (dugme(video_yol(S, vs[i + 1]), f"{og} {i + 2}: {e(vs[i + 1]['kisa'])} →") if i + 1 < len(vs) else dugme("/videolar/", "Bütün video dersler"))
+             + (dugme(video_yol(S, vs[i - 1]), f"← {og} {i}: {e(vs[i - 1]['kisa'])}", "ikincil") if i else dugme(video_yol(S), "← Serinin Sayfası", "ikincil"))
+             + (dugme(video_yol(S, vs[i + 1]), f"{og} {i + 2}: {e(vs[i + 1]['kisa'])} →") if i + 1 < len(vs) else dugme("/videolar/", "🎬 Bütün Video Dersler"))
              + "</div></article>")
     return "\n".join(p)
 
@@ -433,8 +434,8 @@ def seri_govde(S, konular):
          f'<h1>{e(S["ad"])}{"" if S.get("seri_not") else " Video Dersleri"}</h1><p>{e(S["aciklama"])} '
          f'{e(S.get("seri_not", "Her video 1-1,5 dakika; istediğin yerde durdurup tekrar izleyebilirsin."))}</p>'
          '<div class="cl-dugmeler">'
-         + dugme(video_yol(S, S["videolar"][0]), S.get("basla", "▶ 1. dersten başla"), "petrol kucuk")
-         + (f'<a class="cl-dugme ikincil kucuk" href="https://www.youtube.com/playlist?list={e(S["liste"])}" target="_blank" rel="noopener">📃 YouTube oynatma listesi</a>' if S["liste"] else "")
+         + dugme(video_yol(S, S["videolar"][0]), S.get("basla", "▶ 1. Dersten Başla"), "petrol kucuk")
+         + (f'<a class="cl-dugme ikincil kucuk" href="https://www.youtube.com/playlist?list={e(S["liste"])}" target="_blank" rel="noopener">📃 YouTube Oynatma Listesi</a>' if S["liste"] else "")
          + "</div></div>",
          '<section class="ig-bolum"><h2>Videolar</h2><div class="vd-liste vd-buyuk">'
          + "".join(video_kucuk(S, v, n + 1) for n, v in enumerate(S["videolar"])) + "</div></section>"]
@@ -447,10 +448,10 @@ def videolar_govde(seriler):
             '<p>İngilizce dil bilgisi konuları kısa videolarla (1-1,5 dakika, sonunda bir mini soru) ve yazılı hazırlık sınavlarının '
             'soru soru çözümleri. Videolar Eray Hocam YouTube kanalında da var; sayfalarda bölümler, videonun metni ve soruların açıklamaları bulunur.</p>'
             + ARAMA_KUTUSU
-            + '<div class="cl-dugmeler"><a class="cl-dugme ikincil kucuk" href="https://www.youtube.com/@ErayHocam" target="_blank" rel="noopener">▶ YouTube kanalı</a>'
-            + dugme("/ingilizce/", "📘 Konu anlatımları", "ikincil kucuk") + "</div></div>"
+            + '<div class="cl-dugmeler"><a class="cl-dugme ikincil kucuk" href="https://www.youtube.com/@ErayHocam" target="_blank" rel="noopener">▶ YouTube Kanalı</a>'
+            + dugme("/ingilizce/", "📘 Konu Anlatımları", "ikincil kucuk") + "</div></div>"
             + "".join('<section class="ig-bolum"><h2>' + e(S["ad"]) + '</h2>'
-                      f'<p>{e(S["aciklama"])} <a href="{e(video_yol(S))}">Serinin sayfası →</a></p><div class="vd-liste vd-buyuk">'
+                      f'<p>{e(S["aciklama"])}</p><div class="cl-dugmeler vd-seri">{dugme(video_yol(S), "🎬 Serinin Sayfası →", "ikincil kucuk")}</div><div class="vd-liste vd-buyuk">'
                       + "".join(video_kucuk(S, v, n + 1) for n, v in enumerate(S["videolar"])) + "</div></section>" for S in seriler))
 
 
@@ -526,12 +527,12 @@ def sarki_govde(s, sarkilar, konular):
                       '<p class="vd-not">Kurallar, örnek cümleler ve hızlı kontrol soruları:</p><div class="ig-izgara">'
                       + "".join(f'<a class="ig-konu eh-cam" href="{e(k["yol"])}"><span class="gr-no" style="--renk:{e(k["renk"])}">{k["sinif"]}</span>'
                                 f'<span><strong>{e(k["ad"])}</strong><small>{k["sinif"]}. Sınıf · {e(k["tema"])}</small></span></a>' for k in ks)
-                      + "</div>" + (f'<div class="cl-dugmeler">{dugme(s["video"], "🎬 Bu konunun video dersleri", "ikincil kucuk")}</div>' if s.get("video") else "")))
+                      + "</div>" + (f'<div class="cl-dugmeler">{dugme(s["video"], "🎬 Bu Konunun Video Dersleri", "ikincil kucuk")}</div>' if s.get("video") else "")))
     digerleri = [x for x in sarkilar if x is not s]
     if digerleri:
         p.append(kart("🎵", "Diğer şarkılar", '<div class="sr-izgara">' + "".join(sarki_karti(x, True) for x in digerleri) + "</div>"))
     p.append(f'<p class="sr-not">Sözler Eray Hocam\'ın; müzik ve ses yapay zekâyla ({e(s["uretim"])}) üretildi.</p>')
-    p.append('<div class="gr-gezin">' + dugme("/sarkilar/", "← Bütün şarkılar", "ikincil") + "</div></article>")
+    p.append('<div class="gr-gezin">' + dugme("/sarkilar/", "← Bütün Şarkılar", "ikincil") + "</div></article>")
     veri = {"ses": s["ses"], "sure": s["sure"], "satirlar": s["satirlar"]}
     p.append('<script type="application/json" id="sr-veri">' + json.dumps(veri, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>")
     p.append(f'<script src="/sarkilar/sarki.js?v={SARKI_SURUM}" defer></script>')
@@ -566,8 +567,8 @@ def sarkilari_yaz(sarkilar, konular, adresler, arama):
     govde = (sarki_stil() + '<div class="ig-bas eh-cam"><h1>🎵 Şarkılarla Öğren</h1>'
              '<p>Dil bilgisi konularını şarkıyla öğren: şarkıyı dinle, sözler ekranda kelime kelime renklenirken sen de söyle. '
              'Her satırın Türkçesi altında; istersen gizleyebilirsin. Tahtada sınıfça söylemek için tam ekran düğmesi var.</p>'
-             '<div class="cl-dugmeler">' + dugme("/ingilizce/", "📘 Konu anlatımları", "ikincil kucuk")
-             + dugme("/videolar/", "🎬 Video dersler", "ikincil kucuk") + "</div></div>"
+             '<div class="cl-dugmeler">' + dugme("/ingilizce/", "📘 Konu Anlatımları", "ikincil kucuk")
+             + dugme("/videolar/", "🎬 Video Dersler", "ikincil kucuk") + "</div></div>"
              '<div class="sr-izgara">' + "".join(sarki_karti(s) for s in sarkilar) + "</div>"
              '<p class="sr-not">Sözler Eray Hocam\'ın; müzik ve ses yapay zekâyla üretildi. Yeni şarkılar eklendikçe burada.</p>')
     yaz("/sarkilar/", sayfa("/sarkilar/", "İngilizce Dil Bilgisi Şarkıları — Eray Hocam",
@@ -782,8 +783,8 @@ def veli_rehber_govde():
     p = ['<div class="ig-bas eh-cam"><h1>Veliler İçin Rehber: Çocuğunuza Evde Nasıl Destek Olursunuz?</h1>'
          '<p>İngilizce bilmeseniz de çocuğunuzun derslerini takip edebilir ve evde destek olabilirsiniz. Bu sayfada veli girişiyle neleri '
          'görebileceğinizi, haftada birkaç dakikayla neler yapabileceğinizi ve sınav dönemlerinde nereye bakacağınızı bulacaksınız.</p>'
-         '<div class="cl-dugmeler">' + dugme("/", "👨‍👩‍👧 Veli girişi (ana sayfa)", "petrol kucuk")
-         + dugme("/videolar/site-rehberi/siteyi-nasil-kullanirim/", "▶ Siteyi nasıl kullanırım? (7 dk video)", "ikincil kucuk") + "</div></div>"]
+         '<div class="cl-dugmeler">' + dugme("/", "👨‍👩‍👧 Veli Girişi (Ana Sayfa)", "petrol kucuk")
+         + dugme("/videolar/site-rehberi/siteyi-nasil-kullanirim/", "▶ Siteyi Nasıl Kullanırım? (7 dk Video)", "ikincil kucuk") + "</div></div>"]
     p.append(kart("🔑", "Nasıl giriş yapılır?",
         '<ol class="gr-kurallar">'
         '<li>Ana sayfada <strong>Veli girişi</strong>’ne dokunun. Çocuğunuzun <strong>okul numarasını</strong> ve size verilen '
@@ -830,7 +831,7 @@ def veli_rehber_govde():
                 "vardır. Ekranda cevaplanır, “Kontrol et” ile sonuç hemen görülür; istenirse yazdırılır.")
         + madde("🎬", "Çözüm videoları:", 'bazı hazırlık sınavlarının soru soru çözüm videoları <a href="/videolar/yazili-hazirlik/">Yazılıya Hazırlık</a> '
                 "sayfasındadır. Önce soruları çözsün, sonra videoyu izlesin.")
-        + madde("🗒️", "Tema özeti:", "her temanın sayfasındaki “📄 Tema özeti”, temanın kurallarını ve önemli kelimelerini tek sayfada toplar. "
+        + madde("🗒️", "Tema özeti:", "her temanın sayfasındaki “Tema Özeti”, temanın kurallarını ve önemli kelimelerini tek sayfada toplar. "
                 "Sınavdan önceki akşam birlikte gözden geçirmek için uygundur.")
         + "</ul>"))
     p.append(hakkinda(
@@ -994,7 +995,7 @@ def dizin_govde(D, bilgi, konu_video):
          f'{len(bilgi)} konu anlatımı. Bir konu bul; hangi sınıfta, hangi temada anlatıldığını gör ve tıkla. Aynı konu birden çok sınıfta '
          'geçiyorsa önce küçük sınıfınkini oku, sonra büyüğe geç.</p>' + ARAMA_KUTUSU
          + '<nav class="db-git" aria-label="Bölümler">'
-         + "".join(f'<a href="#{b["id"]}">{b["ikon"]} {e(b["bolum"])}</a>' for b in D) + "</nav></div>"]
+         + "".join(f'<a href="#{b["id"]}">{b["ikon"]} {e(b["bolum"] if ":" in b["bolum"] else dugmeler.buyut(b["bolum"]))}</a>' for b in D) + "</nav></div>"]
     for b in D:
         p.append(f'<section class="ig-bolum" id="{b["id"]}"><h2>{b["ikon"]} {e(b["bolum"])}</h2>')
         for c in b["kavramlar"]:
@@ -1005,7 +1006,7 @@ def dizin_govde(D, bilgi, konu_video):
                                + (" · 🎬 video" if x["yol"] in konu_video else "") + "</small></span></a>"
                                for x in (bilgi[k] for k in c["konular"]))
                      + "</div>" + (f'<p class="db-bag"><a href="{e(c["ek"][0])}">{e(c["ek"][1])} →</a></p>' if c.get("ek") else "")
-                     + (f'<p class="db-bag"><a href="{cumle[c["id"]]}">✍️ {e(c["ad"])}: 10 örnek cümle →</a></p>' if c["id"] in cumle else "")
+                     + (f'<p class="db-bag"><a href="{cumle[c["id"]]}">✍️ {e(c["ad"])}: 10 Örnek Cümle →</a></p>' if c["id"] in cumle else "")
                      + "</div>")
         p.append("</section>")
     return "\n".join(p)
@@ -1052,9 +1053,9 @@ def fiil_govde(F):
          'geçmiş hâli (V2), Türkçe anlamı ve örnek cümlesiyle. 🔊 ile okunuşunu dinle, sınıfına göre süz; ⭐ işaretli olanlar en sık kullanılan '
          f'{len(sik)} fiil, önce onları öğren.</p>'
          '<div class="cl-dugmeler">'
-         + (f'<a class="cl-dugme petrol kucuk" href="{FIIL_PDF}" download="Eray Hocam - Düzensiz Fiiller Listesi.pdf">📄 PDF olarak kaydet</a>' if pdf_var else "")
+         + (f'<a class="cl-dugme petrol kucuk" href="{FIIL_PDF}" download="Eray Hocam - Düzensiz Fiiller Listesi.pdf">📄 PDF Olarak Kaydet</a>' if pdf_var else "")
          + '<button class="cl-dugme ikincil kucuk" type="button" data-yazdir>🖨 Yazdır</button>'
-         + dugme(DIZIN_YOL + "#gecmis-zaman-ed-did-ve-duzensiz-fiiller", "📚 Geçmiş zaman konuları", "ikincil kucuk") + "</div></div>"]
+         + dugme(DIZIN_YOL + "#gecmis-zaman-ed-did-ve-duzensiz-fiiller", "📚 Geçmiş Zaman Konuları", "ikincil kucuk") + "</div></div>"]
     p.append('<section class="ig-bolum df-kural"><h2>📏 Düzenli ve düzensiz fiil</h2><div class="eh-cam hk-kart">'
              '<p><strong>Düzenli fiiller</strong> geçmiş zamanda <strong>-ed</strong> alır: <span lang="en">play → played, visit → visited, study → studied</span>. '
              '<strong>Düzensiz fiillerin</strong> kendine özgü bir geçmiş hâli vardır ve ezberlenir: <span lang="en">go → went, see → saw, eat → ate</span>.</p>'
@@ -1111,13 +1112,13 @@ def konu_govde(t, G, i, k, tyol, kyollar, ek="", son=""):
              f'<h1>{e(k["tr"])}</h1><p class="gr-alt">{e(k["en"])}</p>'
              + "".join(konu_resmi(s, k["tr"], n == 0) for n, s in enumerate(k.get("img", [])))
              + '<div class="cl-dugmeler">'
-             '<button class="cl-dugme kucuk" type="button" data-ka="ac">🖥 Tahtada aç</button>'
+             '<button class="cl-dugme kucuk" type="button" data-ka="ac">🖥 Tahtada Aç</button>'
              '<button class="cl-dugme ikincil kucuk" type="button" data-ka="yaz">🖨 Yazdır</button>'
-             + (dugme(f"/calisma/#/t/{t['kod']}/ks/{ks['id']}", "📝 Bu konunun çalışma kâğıdını çöz", "petrol kucuk") if ks else "")
+             + (dugme(f"/calisma/#/t/{t['kod']}/ks/{ks['id']}", "📝 Bu Konunun Çalışma Kâğıdını Çöz", "petrol kucuk") if ks else "")
              + "</div></div>")
     if ek:
         p.append(ek)   # 🎬 bu konunun video dersi
-    p.append(k["html"])   # adım adım anlatım + mini alıştırma (anlatim.json ← Erayhocam/konu-anlatimi-ornek/ortak.py)
+    p.append(k["html"].replace(">Cevabı göster<", ">Cevabı Göster<"))   # adım adım anlatım + mini alıştırma (anlatim.json ← Erayhocam/konu-anlatimi-ornek/ortak.py)
     if k.get("quick"):
         p.append(kart("✅", "Hızlı kontrol", "".join(
             f'<div class="gr-soru" data-t="{t["kod"]}" data-q="{e(q["q"])}"><div class="gr-sor">{md(q["q"])}</div><div class="gr-sec">'
@@ -1130,7 +1131,7 @@ def konu_govde(t, G, i, k, tyol, kyollar, ek="", son=""):
     sonraki = (G["topics"][i + 1], kyollar[i + 1]) if i + 1 < len(G["topics"]) else None
     p.append('<div class="gr-gezin">'
              + (dugme(onceki[1], "← " + e(onceki[0]["tr"]), "ikincil") if onceki else "<span></span>")
-             + (dugme(sonraki[1], e(sonraki[0]["tr"]) + " →") if sonraki else dugme(tyol, f"{no}. temaya dön"))
+             + (dugme(sonraki[1], e(sonraki[0]["tr"]) + " →") if sonraki else dugme(tyol, f"{no}. Temaya Dön"))
              + "</div></article>")
     return "\n".join(p)
 
@@ -1146,11 +1147,11 @@ def tema_govde(t, K, G, kyollar, onceki, sonraki):
              f'<p>{sinif}. sınıf İngilizce {no}. tema “{e(ad)}” için {len(G["topics"])} dil bilgisi konusunun anlatımı, '
              f'<a href="{e(kelime_yol(t))}">kelime listesi</a> ({kelime_say} kelime ve kalıp, Türkçe anlamlarıyla), çalışma kâğıtları ve oyunlar.</p>'
              '<div class="cl-dugmeler">'
-             + dugme(kelime_yol(t), "📖 Kelime listesi", "kucuk")
-             + dugme(ozet_yol(t), "📄 Tema özeti (tek sayfa)", "petrol kucuk")
-             + (dugme(ozet_yol(t)[:-len("ozet/")] + "kitap/", "📘 Kitaptaki yönergeler", "ikincil kucuk") if kod in kitap_temalari() else "")
-             + dugme(f"/calisma/#/t/{kod}/kelime", "🔤 Kelime alıştırmaları", "ikincil kucuk")
-             + dugme(f"/calisma/#/t/{kod}/kagit", "📝 Çalışma kâğıtları", "ikincil kucuk")
+             + dugme(kelime_yol(t), "📖 Kelime Listesi", "kucuk")
+             + dugme(ozet_yol(t), "📄 Tema Özeti (Tek Sayfa)", "petrol kucuk")
+             + (dugme(ozet_yol(t)[:-len("ozet/")] + "kitap/", "📘 Kitaptaki Yönergeler", "ikincil kucuk") if kod in kitap_temalari() else "")
+             + dugme(f"/calisma/#/t/{kod}/kelime", "🔤 Kelime Alıştırmaları", "ikincil kucuk")
+             + dugme(f"/calisma/#/t/{kod}/kagit", "📝 Çalışma Kâğıtları", "ikincil kucuk")
              + dugme(f"/calisma/#/t/{kod}/oyun", "🎮 Oyunlar", "ikincil kucuk")
              + "</div></div>")
     # dil bilgisi
@@ -1187,7 +1188,7 @@ def tema_govde(t, K, G, kyollar, onceki, sonraki):
                 dosya = re.sub(r'\s+', " ", re.sub(r'[\/:*?"<>|]+', " ", f'Eray Hocam - {t["sinif"]}. Sınıf {t["title"]} - {x["baslik"]}'
                                                    + (f' - {x["ad"]}' if x.get("ad") else "")))[:150].strip() + ".pdf"
                 pdf = (f'<a class="ig-ks-pdf" href="/calisma/pdf/{kod}/{e(x["id"])}.pdf" download="{e(dosya)}" '
-                       f'aria-label="{e(x.get("ad") or x["baslik"])} — PDF indir">📄 PDF</a>')
+                       f'aria-label="{e(x.get("ad") or x["baslik"])} — PDF indir"><img src="/ortak/simge/pdf.svg" alt="" width="18" height="18" decoding="async">PDF</a>')
             p.append(f'<div class="ig-konu ig-ks eh-cam"><a class="ig-ks-ana" href="/calisma/#/t/{kod}/ks/{e(x["id"])}"><span style="font-size:22px">📝</span>'
                      + (f'<span><small class="ig-etiket">{e(x.get("etiket") or x["baslik"])}</small><strong>{e(x["ad"])}</strong>'
                         + (f'<small>{e(x["aciklama"])}</small>' if x.get("aciklama") else "")
@@ -1196,8 +1197,8 @@ def tema_govde(t, K, G, kyollar, onceki, sonraki):
                      + "</span></a>" + pdf + "</div>")
         p.append("</div></section>")
     p.append('<div class="gr-gezin">'
-             + (dugme(onceki[1], f"← {onceki[0]['no']}. tema: {e(baslik_harf(onceki[0]['title']))}", "ikincil") if onceki else "<span></span>")
-             + (dugme(sonraki[1], f"{sonraki[0]['no']}. tema: {e(baslik_harf(sonraki[0]['title']))} →") if sonraki else dugme(f"/ingilizce/{sinif}-sinif/", f"{sinif}. sınıf temaları"))
+             + (dugme(onceki[1], f"← {onceki[0]['no']}. Tema: {e(baslik_harf(onceki[0]['title']))}", "ikincil") if onceki else "<span></span>")
+             + (dugme(sonraki[1], f"{sonraki[0]['no']}. Tema: {e(baslik_harf(sonraki[0]['title']))} →") if sonraki else dugme(f"/ingilizce/{sinif}-sinif/", f"{sinif}. Sınıf Temaları"))
              + "</div>")
     return "\n".join(p)
 
@@ -1218,7 +1219,7 @@ def kelime_ozet(t, K):
     return hashlib.sha1(veri.encode("utf-8")).hexdigest()[:10]
 
 
-def pdf_bag(t, metin="📄 PDF"):
+def pdf_bag(t, metin='<img src="/ortak/simge/pdf.svg" alt="" width="18" height="18" decoding="async">PDF'):
     """Kelime listesinin hazır PDF'ine indirme bağlantısı (?v= yok: PDF no-cache verilir, ek Google'da kopya sayılıyordu)."""
     ad = f'Eray Hocam - {t["sinif"]}. Sınıf {baslik_harf(t["title"])} Kelimeleri.pdf'
     return (f'<a class="ig-ks-pdf" href="/kelimeler/pdf/{kelime_pdf_ad(t)}.pdf" download="{e(ad)}" '
@@ -1241,7 +1242,7 @@ def ozet_pdf_ad(t):
     return f"{t['sinif']}-sinif-{slug(t['title'])}"
 
 
-def ozet_pdf_bag(t, metin="📄 PDF olarak kaydet", tur="petrol kucuk"):
+def ozet_pdf_bag(t, metin="📄 PDF Olarak Kaydet", tur="petrol kucuk"):
     ad = f'Eray Hocam - {t["sinif"]}. Sınıf {baslik_harf(t["title"])} Konu Özeti.pdf'
     return f'<a class="cl-dugme {tur}" href="/ozetler/{ozet_pdf_ad(t)}.pdf" download="{e(ad)}">{metin}</a>'
 
@@ -1324,8 +1325,8 @@ def ozet_govde(t, K, G, kyollar, onceki, sonraki):
          'Sınavdan önce tekrar etmek için yazdır ya da PDF olarak kaydet.</p>'
          '<div class="cl-dugmeler">' + ozet_pdf_bag(t)
          + '<button class="cl-dugme ikincil kucuk" type="button" data-yazdir>🖨 Yazdır</button>'
-         + dugme(ozet_yol(t)[:-len("ozet/")], "📘 Konu anlatımı", "ikincil kucuk")
-         + dugme(kelime_yol(t), "📖 Kelime listesi", "ikincil kucuk")
+         + dugme(ozet_yol(t)[:-len("ozet/")], "📘 Konu Anlatımı", "ikincil kucuk")
+         + dugme(kelime_yol(t), "📖 Kelime Listesi", "ikincil kucuk")
          + "</div></div>"]
     p.append('<div class="oz-kagit eh-cam"><section class="oz-gramer" aria-label="Dil bilgisi">')
     for n, (i, k) in enumerate(hedef, 1):
@@ -1364,8 +1365,8 @@ def ozet_govde(t, K, G, kyollar, onceki, sonraki):
              + qr_blok(ozet_yol(t)[:-len("ozet/")], "konu anlatımı, video ve alıştırmalar", "eh-qr oz-qr") + "</section>")
     p.append("</div></div>")
     p.append('<div class="gr-gezin">'
-             + (dugme(onceki[1], f"← {onceki[0]['no']}. tema özeti", "ikincil") if onceki else "<span></span>")
-             + (dugme(sonraki[1], f"{sonraki[0]['no']}. tema özeti →") if sonraki else dugme(f"/ingilizce/{sinif}-sinif/", f"{sinif}. sınıf temaları"))
+             + (dugme(onceki[1], f"← {onceki[0]['no']}. Tema Özeti", "ikincil") if onceki else "<span></span>")
+             + (dugme(sonraki[1], f"{sonraki[0]['no']}. Tema Özeti →") if sonraki else dugme(f"/ingilizce/{sinif}-sinif/", f"{sinif}. Sınıf Temaları"))
              + "</div>")
     return "\n".join(p)
 
@@ -1383,24 +1384,24 @@ def kelime_govde(t, K, onceki, sonraki, konu_yol):
              f'<h1>{e(ad)} Kelimeleri <small>({e(t["titleTr"])})</small></h1>'
              f'<p class="kl-ozet">{kelime_say} kelime ve kalıp, Türkçe anlamlarıyla; konularına göre {len(K)} grup. 🔊 düğmesine basarak okunuşunu dinleyebilirsin.</p>'
              '<div class="cl-dugmeler">'
-             f'<a class="cl-dugme petrol kucuk" href="/kelimeler/pdf/{kelime_pdf_ad(t)}.pdf" download="{e(pdf_ad)}">📄 PDF olarak kaydet</a>'
+             f'<a class="cl-dugme petrol kucuk" href="/kelimeler/pdf/{kelime_pdf_ad(t)}.pdf" download="{e(pdf_ad)}">📄 PDF Olarak Kaydet</a>'
              '<button class="cl-dugme ikincil kucuk" type="button" data-yazdir>🖨 Yazdır</button>'
-             + dugme(f"/calisma/#/t/{kod}/kelime", "🔤 Kelime alıştırmaları", "ikincil kucuk")
-             + dugme(konu_yol, "📘 Konu anlatımı", "ikincil kucuk")
+             + dugme(f"/calisma/#/t/{kod}/kelime", "🔤 Kelime Alıştırmaları", "ikincil kucuk")
+             + dugme(konu_yol, "📘 Konu Anlatımı", "ikincil kucuk")
              + '</div><nav class="kl-gez" aria-label="Kelime grupları">'
              + "".join(f'<a href="#kelime-{ci}">{e(c.get("icon", ""))} {e(c["cat"])}</a>' for ci, c in enumerate(K))
              + "</nav></div>")
     p.append('<div class="kl-liste">')
     for ci, c in enumerate(K):
         p.append(f'<section class="ig-kat eh-cam" id="kelime-{ci}"><h2><span class="kl-ikon">{e(c.get("icon", ""))}</span> {e(c["cat"])} <small>{e(c["tr"])} · {len(c["words"])}</small>'
-                 f'<a href="/calisma/#/t/{kod}/k/{ci}">Alıştırma yap →</a></h2><table class="ig-kelimeler"><tbody>'
+                 f'<a href="/calisma/#/t/{kod}/k/{ci}">Alıştırma Yap →</a></h2><table class="ig-kelimeler"><tbody>'
                  + "".join(f'<tr><td><button class="ig-ses" type="button" data-soyle="{e(w[0])}"{soz_ses(w[0])} aria-label="{e(w[0])} — dinle">🔊</button>{soz_bag(w[0])}</td><td>{e(w[1])}</td></tr>'
                            for w in c["words"])
                  + "</tbody></table></section>")
     p.append("</div>")
     p.append('<div class="gr-gezin">'
-             + (dugme(onceki[1], f"← {onceki[0]['no']}. tema: {e(baslik_harf(onceki[0]['title']))}", "ikincil") if onceki else "<span></span>")
-             + (dugme(sonraki[1], f"{sonraki[0]['no']}. tema: {e(baslik_harf(sonraki[0]['title']))} →") if sonraki else dugme(f"/kelimeler/{sinif}-sinif/", f"{sinif}. sınıf kelime listeleri"))
+             + (dugme(onceki[1], f"← {onceki[0]['no']}. Tema: {e(baslik_harf(onceki[0]['title']))}", "ikincil") if onceki else "<span></span>")
+             + (dugme(sonraki[1], f"{sonraki[0]['no']}. Tema: {e(baslik_harf(sonraki[0]['title']))} →") if sonraki else dugme(f"/kelimeler/{sinif}-sinif/", f"{sinif}. Sınıf Kelime Listeleri"))
              + "</div>")
     return "\n".join(p)
 
@@ -1503,9 +1504,9 @@ def soz_govde(m, temalar_kod, tyol, onceki, sonraki, kardes):
     calis = []
     for kod in m["tema"]:
         t = temalar_kod[kod]
-        calis.append(dugme(kelime_yol(t), f"📖 {t['sinif']}. sınıf {baslik_harf(t['title'])} kelimeleri", "ikincil kucuk"))
+        calis.append(dugme(kelime_yol(t), f"📖 {t['sinif']}. Sınıf {baslik_harf(t['title'])} Kelimeleri", "ikincil kucuk"))
     if m["tema"]:
-        calis.append(dugme(f"/calisma/#/t/{m['tema'][0]}/kelime", "🔤 Kelime alıştırmaları", "ikincil kucuk"))
+        calis.append(dugme(f"/calisma/#/t/{m['tema'][0]}/kelime", "🔤 Kelime Alıştırmaları", "ikincil kucuk"))
     p.append('<section class="ig-bolum"><h2>📚 Çalış</h2><div class="cl-dugmeler">' + "".join(calis) + '</div></section>')
     if kardes:
         p.append('<section class="ig-bolum"><h2>🔗 Aynı temadan kelimeler</h2><div class="sz-kardes">'
@@ -1728,8 +1729,8 @@ def tatil_govde(s, gunler):
          'Bitirdiğin işi ✓ ile işaretle; 10 günü tamamlayan tatil rozetini alır.</p>'
          '<div class="tt-ilerleme" aria-live="polite"><div class="tt-cubuk"><span style="width:0%"></span></div><b class="tt-sayi">0 / 10 gün</b></div>'
          '<p class="tt-kayit sol"></p>'
-         '<div class="cl-dugmeler"><button type="button" class="cl-dugme ikincil kucuk tt-yazdir">🖨️ Çizelgeyi yazdır / PDF</button>'
-         f'<a class="cl-dugme ikincil kucuk" href="{TATIL_YOL}">Öteki sınıflar</a></div></div>',
+         '<div class="cl-dugmeler"><button type="button" class="cl-dugme ikincil kucuk tt-yazdir">🖨️ Çizelgeyi Yazdır / PDF</button>'
+         f'<a class="cl-dugme ikincil kucuk" href="{TATIL_YOL}">Öteki Sınıflar</a></div></div>',
          '<div class="tt-rozet eh-cam" hidden>🏅 <b>Tatil şampiyonu!</b> 10 günün hepsini bitirdin. 2. döneme hazırsın.</div>',
          f'<div class="tt-plan" data-sinif="{s}">']
     for h in (0, 1):
@@ -1787,18 +1788,18 @@ def hikayeleri_yaz(sozluk, temalar, tyol, adresler):
         tablo = ('<table class="ig-kelimeler"><tbody>' + "".join(
             f'<tr><td><button class="ig-ses" type="button" data-soyle="{e(m["en"])}"{ses_att(m["yol"][len(SOZLUK_YOL):-1])} aria-label="{e(m["en"])} — dinle">🔊</button>'
             f'<a class="sz-bag" href="{m["yol"]}" lang="en">{e(m["en"])}</a></td><td>{e("; ".join(m["tr"][:2]))}</td></tr>' for m in K) + '</tbody></table>')
-        tema_d = "".join(dugme(tyol[x], f"📘 {tk[x]['sinif']}. sınıf {baslik_harf(tk[x]['title'])}", "ikincil kucuk") for x in k.get("temalar", []) if x in tyol)
+        tema_d = "".join(dugme(tyol[x], f"📘 {tk[x]['sinif']}. Sınıf {baslik_harf(tk[x]['title'])}", "ikincil kucuk") for x in k.get("temalar", []) if x in tyol)
         govde = (f'<div class="ig-bas eh-cam hk-bas"><span class="gr-kucuk">MEB {k["sinif"]}. Sınıf İngilizce Hikâye Kitabı {k["no"]}</span>'
                  f'<h1><span lang="en">{e(k["ad"])}</span> <small>({e(k["ad_tr"])})</small></h1>'
                  f'<p>{e(k["ozet"])}</p>'
-                 '<div class="cl-dugmeler">' + dugme(k["pdf"], "📕 Kitabı aç (MEB, PDF)") + (dugme(k["tymm"], "MEB sayfası", "ikincil kucuk") if k.get("tymm") else "") + '</div>'
+                 '<div class="cl-dugmeler">' + dugme(k["pdf"], "📕 Kitabı Aç (MEB, PDF)") + (dugme(k["tymm"], "MEB Sayfası", "ikincil kucuk") if k.get("tymm") else "") + '</div>'
                  '<p class="sz-not">Kitap Millî Eğitim Bakanlığının; metni, soruları ve görselleri yalnız MEB\'in sayfasındadır. Bu sayfadaki özet ve sorular Eray Hocam\'ın, kelimeler sitedeki sözlükten.</p></div>'
                  + kart("📖", f"Hikâyenin kelimeleri <small>· {len(K)}</small>", '<p class="sz-not">Kitabı okumadan önce bir göz at; 🔊 ile dinle, kelimeye dokununca sözlük sayfası açılır.</p>' + tablo)
                  + kart("✅", "Hikâyeyi anladın mı?", '<p class="sz-not">Kitabı okuduktan sonra çöz.</p>' + "".join(video_soru(q) for q in k["sorular"]))
                  + (f'<section class="ig-bolum"><h2>📚 İlgili temalar</h2><div class="cl-dugmeler">{tema_d}</div></section>' if tema_d else "")
                  + '<div class="gr-gezin">'
                  + (dugme(yolu(H[i - 1]), f"← {e(H[i - 1]['ad'])}", "ikincil") if i else "<span></span>")
-                 + dugme(HIKAYE_YOL, "📚 Bütün kitaplar", "ikincil")
+                 + dugme(HIKAYE_YOL, "📚 Bütün Kitaplar", "ikincil")
                  + (dugme(yolu(H[i + 1]), f"{e(H[i + 1]['ad'])} →") if i + 1 < len(H) else "<span></span>") + '</div>')
         yaz(y, sayfa(y, f"{k['sinif']}. Sınıf İngilizce Hikâye Kitabı {k['no']}: {k['ad']} — Kelimeler, Özet ve Sorular",
                      kisalt(f"MEB {k['sinif']}. sınıf İngilizce hikâye kitabı {k['no']} ({k['ad']}): Türkçe özet, hikâyenin kelimeleri ve okunuşları, anlama soruları."),
@@ -1941,8 +1942,8 @@ def yazili_govde(s, d, y, sinavlar, temalar, yollar, KTR):
                                 f"ℹ️ {s}. sınıfta soruların hepsini okulun İngilizce öğretmenleri hazırlar.")
          + " Hazırlık sınavları örnektir; yazılıdaki sorular bunlarla aynı olmaz.</p>"
          '<nav class="yz-git" aria-label="Senaryolar">' + "".join(f'<a href="#senaryo-{x["senaryo"]}">Senaryo {x["senaryo"]}<small>{sum(z["adet"] for z in x["kazanimlar"])} soru</small></a>' for x in sinavlar)
-         + '</nav><div class="cl-dugmeler">' + dugme("#dagilim", "📊 Bütün senaryolar tek tabloda", "ikincil kucuk")
-         + dugme(YAZILI_YOL, "Öteki sınıflar", "ikincil kucuk") + "</div></div>"]
+         + '</nav><div class="cl-dugmeler">' + dugme("#dagilim", "📊 Bütün Senaryolar Tek Tabloda", "ikincil kucuk")
+         + dugme(YAZILI_YOL, "Öteki Sınıflar", "ikincil kucuk") + "</div></div>"]
 
     def calis(c):
         _, tno, bc = kazanim_parca(c)
@@ -1961,7 +1962,7 @@ def yazili_govde(s, d, y, sinavlar, temalar, yollar, KTR):
             kagit("ws4", "📝 Okuma kâğıdı")
             kagit("ws7", "📰 Gerçek hayat metinleri")
             if f"{s}-{tno}" in kitap:
-                bag.append(("📘 Kitaptaki yönergeler", Y["tema"] + "kitap/"))
+                bag.append(("📘 Kitaptaki Yönergeler", Y["tema"] + "kitap/"))
         elif h == "V":
             bag.append(("🔤 Kelime listesi", Y["k"]))
             bag.append(("🎯 Kelime alıştırması", f"/calisma/#/t/{kod_}/k/hepsi"))
@@ -1999,8 +2000,8 @@ def yazili_govde(s, d, y, sinavlar, temalar, yollar, KTR):
                  f'<p><b>{sum(z["adet"] for z in x["kazanimlar"])} soru</b> · {len(x["kazanimlar"])} kazanım · Temalar: {e(temalar_)}</p>'
                  + senaryo_karti(s, d, y, n)
                  + "".join(kartlar)
-                 + f'<div class="cl-dugmeler">{dugme("/sinav/" + x["kod"] + "/", f"✏️ Senaryo {n} hazırlık sınavını çöz", "")}'
-                 + dugme("#", "↑ Başa dön", "ikincil kucuk") + '</div></section>')
+                 + f'<div class="cl-dugmeler">{dugme("/sinav/" + x["kod"] + "/", f"✏️ Senaryo {n} Hazırlık Sınavını Çöz", "")}'
+                 + dugme("#", "↑ Başa Dön", "ikincil kucuk") + '</div></section>')
 
     # 📊 bütün senaryolar tek tabloda
     bas = "".join(f'<th scope="col"><a href="#senaryo-{x["senaryo"]}">S{x["senaryo"]}</a></th>' for x in sinavlar)
@@ -2015,7 +2016,7 @@ def yazili_govde(s, d, y, sinavlar, temalar, yollar, KTR):
         satir.append(f'<tr><th scope="row"><code>{e(c)}</code>'
                      f'<span class="yz-bec">{BECERI_IKON.get(bc[0], "")} {BECERI.get(bc[0], bc)}</span></th>{hucre}</tr>')
     toplam = "".join(f'<td>{sum(z["adet"] for z in x["kazanimlar"])}</td>' for x in sinavlar)
-    p.append(f'<section class="ig-bolum" id="dagilim"><h2>📊 Bütün senaryolar tek tabloda</h2>'
+    p.append(f'<section class="ig-bolum" id="dagilim"><h2>📊 Bütün Senaryolar Tek Tabloda</h2>'
              '<p>Sayılar o kazanımdan kaç soru geleceğini gösterir; “–” o senaryoda o kazanım yok demek. Sayıya basınca o senaryodaki açıklamasına gidersin.</p>'
              f'<div class="eh-cam yz-tablo-sar"><table class="yz-tablo"><thead><tr><th scope="col">Kazanım</th>{bas}</tr></thead>'
              f'<tbody>{"".join(satir)}</tbody><tfoot><tr><th scope="row">Toplam soru</th>{toplam}</tr></tfoot></table></div></section>')
@@ -2218,8 +2219,8 @@ def main():
         ds = sorted((x for x in denemeler if x["sinif"] == s), key=lambda x: (-x["yazili"], x["kisa"].startswith("Seçmeli")))   # en yeni yazılı üstte; önce İngilizce, sonra Seçmeli
         govde = (f'<div class="ig-bas eh-cam"><h1>{s}. Sınıf İngilizce</h1>'
                  f'<p>{s}. sınıf İngilizce temalarının dil bilgisi konu anlatımları. Bir tema seç.</p>' + ARAMA_KUTUSU
-                 + '<div class="cl-dugmeler">' + dugme(f"/kelimeler/{s}-sinif/", "📖 Bu sınıfın kelime listeleri", "kucuk")
-                 + dugme(f"/calisma/#/s/{s}", "✏️ Bu sınıfın alıştırmaları", "ikincil kucuk") + "</div>" + arac_kartlari() + "</div>"
+                 + '<div class="cl-dugmeler">' + dugme(f"/kelimeler/{s}-sinif/", "📖 Bu Sınıfın Kelime Listeleri", "kucuk")
+                 + dugme(f"/calisma/#/s/{s}", "✏️ Bu Sınıfın Alıştırmaları", "ikincil kucuk") + "</div>" + arac_kartlari() + "</div>"
                  + '<div class="cl-izgara ig-iki">'
                  + "".join(f'<a class="cl-kart eh-cam ig-renkli" style="{renk(t["color"], 0.2)}" href="{e(tyol[t["kod"]])}">'
                            f'<span class="gr-kucuk">{t["no"]}. Tema</span><h2>{e(baslik_harf(t["title"]))}</h2>'
@@ -2231,7 +2232,7 @@ def main():
                     + "".join(f'<a class="ig-arac-k bronz yz-tanit" href="{yazili_yol(*a)}"><span class="i" aria-hidden="true">🎯</span>'
                               f'<span class="m"><b>{a[1]}. Dönem {a[2]}. Yazılıda neler çıkar?</b>'
                               '<small>Senaryonu seç: hangi kazanımdan kaç soru gelecek, kazanım ne demek, hangi konu anlatımı ve kâğıtla çalışmalısın, hepsi tek sayfada.</small></span>'
-                              '<span class="yz-tanit-git">Senaryoları incele <span aria-hidden="true">→</span></span></a>'
+                              '<span class="yz-tanit-git">Senaryoları İncele <span aria-hidden="true">→</span></span></a>'
                               for a in sorted(yazili_kume, key=lambda a: (-a[1], -a[2])) if a[0] == s)
                     + ('<h3 class="yz-sinavlar-bas">✏️ Hazırlık sınavları</h3>' if any(a[0] == s for a in yazili_kume) else "")
                     + '<div class="ig-izgara">'
@@ -2243,7 +2244,7 @@ def main():
             govde += ('<section class="ig-bolum"><h2>📚 Hikâye kitapları</h2><a class="ig-arac-k yz-tanit" href="' + HIKAYE_YOL + '"><span class="i" aria-hidden="true">📚</span>'
                       '<span class="m"><b>MEB 6. sınıf İngilizce hikâye kitapları</b><small>Teamwork, On the Stage, The School Ceremony, Saving Nature: '
                       'Türkçe özet, okumadan önce kelimeler (sesli), okuduktan sonra anlama soruları.</small></span>'
-                      '<span class="yz-tanit-git">Kitaplara git <span aria-hidden="true">→</span></span></a></section>')
+                      '<span class="yz-tanit-git">Kitaplara Git <span aria-hidden="true">→</span></span></a></section>')
         yaz(f"/ingilizce/{s}-sinif/", sayfa(
             f"/ingilizce/{s}-sinif/", f"{s}. Sınıf İngilizce Konu Anlatımları — Eray Hocam",
             kisalt(f"{s}. sınıf İngilizce konu anlatımları: {len(ts)} tema, {sum(len(t.get('gramer', [])) for t in ts)} dil bilgisi konusu. "
@@ -2257,8 +2258,8 @@ def main():
         govde = (f'<div class="ig-bas eh-cam"><h1>{s}. Sınıf İngilizce Kelime Listeleri</h1>'
                  f'<p>{s}. sınıf İngilizce temalarının kelimeleri, Türkçe anlamları ve okunuşlarıyla. Bir tema seç; '
                  'her listeyi 📄 PDF olarak kaydedip yazdırabilirsin.</p>' + ARAMA_KUTUSU
-                 + '<div class="cl-dugmeler">' + dugme(f"/ingilizce/{s}-sinif/", "📘 Bu sınıfın konu anlatımları", "ikincil kucuk")
-                 + dugme(f"/calisma/#/s/{s}", "✏️ Bu sınıfın alıştırmaları", "ikincil kucuk") + "</div></div>"
+                 + '<div class="cl-dugmeler">' + dugme(f"/ingilizce/{s}-sinif/", "📘 Bu Sınıfın Konu Anlatımları", "ikincil kucuk")
+                 + dugme(f"/calisma/#/s/{s}", "✏️ Bu Sınıfın Alıştırmaları", "ikincil kucuk") + "</div></div>"
                  + '<div class="ig-izgara kl-temalar">'
                  + "".join(f'<div class="ig-konu ig-ks eh-cam kl-tema" style="{renk(t["color"], 0.2)}"><a class="ig-ks-ana" href="{e(kelime_yol(t))}">'
                            f'<span class="gr-no" style="--renk:{e(t["color"])}">{t["no"]}</span>'
@@ -2276,7 +2277,7 @@ def main():
              '<p>5, 6, 7 ve 8. sınıf İngilizce temalarının kelime listeleri: Türkçe anlamları ve okunuşlarıyla, konularına göre gruplanmış. '
              'Her listeyi 📄 PDF olarak kaydedip yazdırabilirsin. Sınıfını seç. Kelimeleri pekiştirmek için '
              '<a href="/calisma/">Kelime Alıştırmaları</a> bölümüne geç.</p>'
-             + (f'<div class="cl-dugmeler">{dugme(SOZLUK_YOL, "📖 İngilizce–Türkçe sözlük: kelimeyi ara, kitapta hangi sayfada geçtiğini gör", "petrol kucuk")}</div>' if SOZ else "")
+             + (f'<div class="cl-dugmeler">{dugme(SOZLUK_YOL, "📖 İngilizce–Türkçe Sözlük: Kelimeyi Ara, Kitaptaki Yerini Gör", "petrol kucuk")}</div>' if SOZ else "")
              + ARAMA_KUTUSU + '</div>'
              '<div class="cl-izgara ig-dort">'
              + "".join(f'<a class="cl-kart cl-sinif eh-cam ig-renkli" style="{renk(SINIF_RENK.get(s, "#3d8aa6"), 0.24)}" href="/kelimeler/{s}-sinif/">'
@@ -2291,7 +2292,7 @@ def main():
                   "Doğrudan bir temanın kelime listesine git:"],
                  tema_listesi(temalar, kelime_yol),
                  [("Kelime listesini PDF olarak indirebilir miyim?",
-                   "Evet. Her temanın sayfasında “📄 PDF olarak kaydet” düğmesi var; liste 2-3 sayfalık, yazdırmaya uygun bir PDF'tir. "
+                   "Evet. Her temanın sayfasında “📄 PDF Olarak Kaydet” düğmesi var; liste 2-3 sayfalık, yazdırmaya uygun bir PDF'tir. "
                    "“🖨 Yazdır” ile doğrudan yazdırabilirsin de."),
                   ("Kelimeleri nasıl ezberleyebilirim?",
                    'Listeyi okuduktan sonra <a href="/calisma/">Alıştırmalar</a> bölümündeki kelime alıştırmalarını çöz: kartlarla tanı, '
@@ -2325,10 +2326,10 @@ def main():
                  [("Konu anlatımlarını kullanmak için giriş gerekiyor mu?",
                    "Hayır. Konu anlatımları, kelime listeleri ve video dersler herkese açıktır; giriş yapmadan okuyabilirsin."),
                   ("Konuyu okuduktan sonra nasıl pekiştirebilirim?",
-                   'Konu sayfasındaki “Hızlı kontrol” sorularını çöz; varsa “Bu konunun çalışma kâğıdını çöz” düğmesiyle ilgili kâğıda geç. '
+                   'Konu sayfasındaki “Hızlı kontrol” sorularını çöz; varsa “Bu Konunun Çalışma Kâğıdını Çöz” düğmesiyle ilgili kâğıda geç. '
                    'Bütün kâğıtlar, kelime alıştırmaları ve oyunlar <a href="/calisma/">Alıştırmalar</a> bölümünde.'),
                   ("Konuların özetini yazdırabilir miyim?",
-                   "Evet. Her temanın sayfasında “📄 Tema özeti” var: temanın kurallarını, önemli kelimelerini, sık yapılan hataları ve "
+                   "Evet. Her temanın sayfasında “Tema Özeti” var: temanın kurallarını, önemli kelimelerini, sık yapılan hataları ve "
                    "kısa bir testi tek sayfada toplar; PDF olarak kaydedilebilir."),
                   ("Konuların videoları var mı?",
                    'Birçok konunun 1-1,5 dakikalık videosu var; konu sayfasının başında “🎬 Video ders” bölümü olarak görünür. Hepsi <a href="/videolar/">Video Dersler</a> bölümünde.')]))

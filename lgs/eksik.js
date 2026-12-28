@@ -128,7 +128,7 @@
           var y = YAPILAN[anahtar(r.id, k)];
           return '<div class="lg-eksik-kart' + (y != null ? ' bitti' : '') + '"><span class="tur">' + turAd(k) + '</span><b lang="en">' + O.esc(k.ad) + '</b><span class="neden">' + siraYaz(k.yanlis) + (k.yanlis.length > 1 ? 'larda' : 'da') + ' takıld' + (V ? 'ı' : 'ın') + '</span>' +
             (y != null ? '<span class="durum">✓ Çalış' + (V ? 'tı' : 'tın') + ' · en iyi %' + y + '</span>' : V ? '<span class="durum yok">Henüz çalışmadı</span>' : '') +
-            (V ? '' : '<a class="cl-dugme kucuk' + (y != null ? ' ikincil' : '') + '" href="#/eksik/' + r.id + '/' + k.tur + '/' + k.tema + '">' + (y != null ? 'Yeniden çalış' : 'Çalış →') + '</a>') + '</div>';
+            (V ? '' : '<a class="cl-dugme kucuk' + (y != null ? ' ikincil' : '') + '" href="#/eksik/' + r.id + '/' + k.tur + '/' + k.tema + '">' + (y != null ? 'Yeniden Çalış' : 'Çalış →') + '</a>') + '</div>';
         }).join('') + '</div></section>';
     }
     yaz();
@@ -154,7 +154,7 @@
       else kelimeGoster(r, k, kelimeSec(v[0], k.yanlis));
     }).catch(function () {
       if (location.hash !== burasi) return;
-      O.ciz('<div class="cl-panel eh-cam lg-kart"><h2>Yüklenemedi</h2><p>İnternet bağlantını kontrol edip yeniden dene.</p><div class="cl-dugmeler"><button class="cl-dugme" id="ek-yine">Yeniden dene</button><a class="cl-dugme ikincil" href="#/sonuc/' + r.id + '">← Sonuçlarıma dön</a></div></div>');
+      O.ciz('<div class="cl-panel eh-cam lg-kart"><h2>Yüklenemedi</h2><p>İnternet bağlantını kontrol edip yeniden dene.</p><div class="cl-dugmeler"><button class="cl-dugme" id="ek-yine">Yeniden Dene</button><a class="cl-dugme ikincil" href="#/sonuc/' + r.id + '">← Sonuçlarıma Dön</a></div></div>');
       document.getElementById('ek-yine').onclick = function () { calis(r, tur, tema); };
     });
   }
@@ -166,7 +166,7 @@
     O.ciz(ust(r, k) + '<div class="cl-panel eh-cam lg-kart"><h2>1. Kelimelere bak</h2><p>' + (s.gecen >= s.secilen.length ? 'Hepsi yapamadığın sorularda geçiyor.' : s.gecen ? 'İşaretli olanlar yapamadığın sorularda geçiyor.' : 'Bu temanın kelimelerinden seçildi.') +
       (ses ? ' Dinlemek için kelimeye dokun.' : '') + '</p><div class="lg-eksik-kel">' + s.secilen.map(function (w, i) {
         return '<button type="button" data-i="' + i + '"' + (s.gecen < s.secilen.length && i < s.gecen ? ' class="gecen"' : '') + '><b lang="en">' + (ses ? '<i aria-hidden="true">🔊</i> ' : '') + O.esc(w.en) + '</b><span>' + O.esc(w.tr) + '</span></button>';
-      }).join('') + '</div><div class="cl-dugmeler"><button class="cl-dugme" id="ek-basla">Hazırım, 5 soruya geç →</button></div></div>');
+      }).join('') + '</div><div class="cl-dugmeler"><button class="cl-dugme" id="ek-basla">Hazırım, 5 Soruya Geç →</button></div></div>');
     [].forEach.call(document.querySelectorAll('.lg-eksik-kel button'), function (b) {
       b.onclick = function () { if (ses) ehSoyle(s.secilen[+b.dataset.i].en); };   // hazır kayıt: /ortak/ses.js
     });
@@ -178,7 +178,7 @@
       return '<article class="lg-eksik-konu"><h3>' + O.esc(t.tr) + '</h3><ul>' + (t.rules || []).slice(0, 4).map(function (y) { return '<li>' + md(y) + '</li>'; }).join('') + '</ul>' +
         (t.examples || []).slice(0, 2).map(function (e) { return '<p class="ornek"><span lang="en">' + md(e[0]) + '</span><small>' + O.esc(e[1]) + '</small></p>'; }).join('') +
         (yollar[x.i] ? '<a href="' + O.esc(yollar[x.i]) + '" target="_blank" rel="noopener">📘 Konu anlatımının tamamı</a>' : '') + '</article>';
-    }).join('') + '<div class="cl-dugmeler"><button class="cl-dugme" id="ek-basla">Hazırım, 5 soruya geç →</button></div></div>');
+    }).join('') + '<div class="cl-dugmeler"><button class="cl-dugme" id="ek-basla">Hazırım, 5 Soruya Geç →</button></div></div>');
     document.getElementById('ek-basla').onclick = function () { sor(r, k, dilSorulari(T)); };
   }
   function sor(r, k, S) {
@@ -195,7 +195,7 @@
           B.forEach(function (x, n) { x.disabled = true; if (q.sec[n].ok) x.classList.add('dogru'); });
           if (ok) dogru++; else { b.classList.add('yanlis'); yanlis.push(q); }
           document.getElementById('ek-alt').innerHTML = '<div class="cl-cevap ' + (ok ? 'dogru' : 'yanlis') + '">' + (ok ? '✓ Doğru! ' : '✗ Doğrusu yeşil olan. ') + (q.acik ? '<span style="font-weight:600">' + md(q.acik) + '</span>' : '') + '</div>' +
-            '<div class="cl-dugmeler" style="justify-content:center"><button class="cl-dugme petrol" id="ek-ileri">' + (i + 1 < S.length ? 'Sonraki soru →' : 'Bitir') + '</button></div>';
+            '<div class="cl-dugmeler" style="justify-content:center"><button class="cl-dugme petrol" id="ek-ileri">' + (i + 1 < S.length ? 'Sonraki Soru →' : 'Bitir') + '</button></div>';
           var il = document.getElementById('ek-ileri'); il.focus(); il.onclick = function () { i++; if (i < S.length) soru(); else bitir(); };
         };
       });
@@ -210,7 +210,7 @@
           '<p>' + (dogru === S.length ? '👏 Bu konuyu şimdi yapabiliyorsun.' : dogru >= 3 ? '👍 İyi gidiyorsun.' : '💪 Bu konu biraz daha çalışma istiyor; bir kez daha dene.') + '</p>' +
           (yanlis.length ? '<ul class="lg-eksik-yan">' + yanlis.map(function (q) { return '<li lang="' + (q.kelime ? 'en' : 'tr') + '">' + md(q.kelime ? q.acik : q.gramer.replace(/_{2,}/, '**' + q.sec.filter(function (x) { return x.ok; })[0].m + '**')) + '</li>'; }).join('') + '</ul>' : '') + not +
           '<div class="cl-dugmeler">' + (d ? '<a class="cl-dugme" href="#/eksik/' + r.id + '/' + d.tur + '/' + d.tema + '">Sıradaki konu: <span lang="en">&nbsp;' + O.esc(d.ad) + '</span>&nbsp;(' + turAd(d).toLocaleLowerCase('tr') + ') →</a>' : '') +
-          '<button class="cl-dugme ikincil" id="ek-yeniden">Yeni sorularla tekrar</button><a class="cl-dugme ikincil" href="#/sonuc/' + r.id + '">Sonuçlarıma dön</a></div></div>');
+          '<button class="cl-dugme ikincil" id="ek-yeniden">Yeni Sorularla Tekrar</button><a class="cl-dugme ikincil" href="#/sonuc/' + r.id + '">Sonuçlarıma Dön</a></div></div>');
         document.getElementById('ek-yeniden').onclick = function () { calis(r, k.tur, k.tema); };
       }
       if (o && o.tur === 'deneme') { YAPILAN[an] = Math.max(YAPILAN[an] || 0, y); return goster('<p class="cl-not">Deneme öğrencisi: kayıt tutulmaz.</p>'); }
@@ -223,7 +223,7 @@
             : yanlis.map(function (q) { return O.rpc('dilbilgisi_tekrar_ekle', { p_token: o.token, p_tema: k.tema, p_soru: q.gramer }); });
           return Promise.all(is).then(function () { goster(yanlis.length ? '<p class="cl-not">Bunlar yarın <a href="/calisma/#/tekrar">tekrar kutunda</a> yeniden sorulacak.</p>' : ''); }, function () { goster(''); });
         }).catch(function () {
-          goster('<p class="lg-uyari">Sonucun kaydedilemedi. <button class="cl-dugme kucuk" id="ek-kaydet">Yeniden kaydet</button></p>');
+          goster('<p class="lg-uyari">Sonucun kaydedilemedi. <button class="cl-dugme kucuk" id="ek-kaydet">Yeniden Kaydet</button></p>');
           var b = document.getElementById('ek-kaydet'); if (b) b.onclick = kaydet;
         });
       }

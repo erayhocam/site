@@ -262,7 +262,7 @@
         m.innerHTML = kac(s.tr);
         if (s.tr.length > 22) m.className += ' uzun';
       }
-      dugmeler('<button type="button" class="d-goster" data-is="goster">👁 Cevabı göster</button>');
+      dugmeler('<button type="button" class="d-goster" data-is="goster">👁 Cevabı Göster</button>');
     }
     $('soruP').hidden = false;
   }

@@ -158,7 +158,7 @@ def govde(B, S, surum):
          '<p>Okulu bitireli yıllar oldu ya da İngilizceye yeni başlıyorsunuz: buradan başlayın. '
          f'{video} kısa video, kolaydan zora {len(duraklar)} durağa dizildi. Üye olmanız gerekmez.</p>'
          f'<div class="sf-ilerleme" aria-live="polite"><div class="sf-cubuk"><span></span></div><b class="sf-sayi">0 / {len(duraklar)} durak</b></div>'
-         '<a class="cl-dugme sf-basla" href="#durak-1">▶ 1. duraktan başlayın</a>'
+         '<a class="cl-dugme sf-basla" href="#durak-1">▶ 1. Duraktan Başlayın</a>'
          '<ol class="sf-nasil"><li><b>İzleyin</b> Çoğu video 1-2 dakika.</li><li><b>Okuyun</b> Kuralı ve örnekleri görün.</li>'
          '<li><b>Kelime öğrenin</b> Kartlar ve kısa testlerle.</li></ol></div>']
     for bi, (ad, alt, L) in enumerate(B):
@@ -172,7 +172,7 @@ def govde(B, S, surum):
                      + '<h3>🎬 İzleyin</h3><div class="sf-videolar">' + "".join(video_satiri(S, s, v) for s, _, v in d["v"]) + '</div>'
                      + '<h3>📘 Okuyun</h3><div class="sf-bag">' + "".join(f'<a href="{e(y)}">{e(a)}</a>' for a, y in d["oku"]) + '</div>'
                      + '<h3>🧠 Kelime öğrenin</h3><div class="sf-bag">' + "".join(f'<a class="sf-kelime" href="{e(y)}">{e(a)} <small>{k} kelime</small></a>' for a, k, y in d["kel"]) + '</div>'
-                     + '<button type="button" class="cl-dugme sf-bitti" aria-pressed="false">Bu durağı bitirdim</button></div></details>')
+                     + '<button type="button" class="cl-dugme sf-bitti" aria-pressed="false">Bu Durağı Bitirdim</button></div></details>')
         p.append('</section>')
     p.append(f'<div class="sf-son eh-cam" hidden>🎉 <b>{len(duraklar)} durağın hepsini bitirdiniz!</b> <span>Şimdi <a href="/sarkilar/">şarkılarla</a> ya da <a href="/sozluk/">sözlükle</a> devam edebilirsiniz.</span></div>')
     p.append(S.hakkinda("ℹ️ Merak edilenler", [], "", [

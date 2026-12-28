@@ -95,7 +95,7 @@ def main():
         d.close()
         K = json.load(open(os.path.join(VERI, next(t["kod"] for t in temalar if SEO.kelime_pdf_ad(t) == ad), "kelime.json"), encoding="utf-8"))
         son = K[-1]["words"][-1][1].split()[0]
-        if "Alıştırma yap" in metin or "erayhocam.com" not in metin:   # yazdırma stili yetişmemiş (ekran düzeni basılmış): bir daha dene
+        if "Alıştırma Yap" in metin or "erayhocam.com" not in metin:   # yazdırma stili yetişmemiş (ekran düzeni basılmış): bir daha dene
             if deneme < 3:
                 return uret(is_, deneme + 1)
             hatalar.append(ad + " (yazdırma düzeni uygulanmadı)")

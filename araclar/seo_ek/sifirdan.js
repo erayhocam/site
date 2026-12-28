@@ -13,14 +13,14 @@
       var on = biten.indexOf(+d.getAttribute('data-no')) >= 0, b = d.querySelector('.sf-bitti'); if (on) say++;
       d.classList.toggle('bitti', on);
       d.querySelector('.sf-no').textContent = on ? '✓' : d.getAttribute('data-no');
-      b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? '✓ Bitti (geri al)' : 'Bu durağı bitirdim';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? '✓ Bitti (Geri Al)' : 'Bu Durağı Bitirdim';
     });
     document.querySelector('.sf-cubuk span').style.width = (100 * say / D.length) + '%';
     document.querySelector('.sf-sayi').textContent = say + ' / ' + D.length + ' durak';
     document.querySelector('.sf-son').hidden = say < D.length;
     var s = siradaki(), a = document.querySelector('.sf-basla');
     a.hidden = !s; a.style.display = s ? '' : 'none';
-    if (s) { var n = s.getAttribute('data-no'); a.href = '#durak-' + n; a.textContent = say ? '▶ ' + n + '. duraktan devam edin' : '▶ 1. duraktan başlayın'; }
+    if (s) { var n = s.getAttribute('data-no'); a.href = '#durak-' + n; a.lastElementChild.textContent = say ? n + '. Duraktan Devam Edin' : '1. Duraktan Başlayın'; }
   }
   function ac(d, kay) { D.forEach(function (x) { x.open = x === d; }); if (kay) d.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
   document.addEventListener('click', function (ev) {

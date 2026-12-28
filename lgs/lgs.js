@@ -80,7 +80,7 @@
       '<label class="cl-alan"><span>Okul numarası</span><input id="no" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Örn. 128"></label>' +
       '<label class="cl-alan"><span>PIN kodu</span><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="6 haneli kod"></label>' +
       '<div id="h" class="cl-hata"' + (mesaj ? '' : ' hidden') + '>' + esc(mesaj || '') + '</div>' +
-      '<div class="cl-dugmeler"><button class="cl-dugme" id="gir" type="submit">Giriş yap</button></div>' +
+      '<div class="cl-dugmeler"><button class="cl-dugme" id="gir" type="submit">Giriş Yap</button></div>' +
       '<p class="cl-not">PIN kodu, Veli Portalı\'na girerken kullanılan koddur.</p></form>' +
       '</div>');
     var h = document.getElementById('h');
@@ -94,7 +94,7 @@
         if (r && r.token) { yaz('eh-cl-oturum', { tur: 'ogrenci', token: r.token, ad: r.ad, sinif: r.sinif }); sYaz('eh-lgs-deneme', null); ortakBildir(); yonlendir(); return; }
         h.textContent = r && r.hata === 'kilit' ? 'Çok fazla hatalı deneme. Biraz bekleyip yeniden dene.' : 'Okul numarası ya da PIN yanlış.'; h.hidden = false;
       }).catch(function () { h.textContent = 'Bağlantı kurulamadı.'; h.hidden = false; })
-        .then(function () { b.disabled = false; b.textContent = 'Giriş yap'; });
+        .then(function () { b.disabled = false; b.textContent = 'Giriş Yap'; });
     };
   }
 
@@ -118,9 +118,9 @@
     if (!D || !D.deneme) return '';
     var t = new Date(D.simdi);
     return '<div class="lg-deneme"><b>🧪 Deneme öğrencisi · ' + D.sinif + '. sınıf · sistem tarihi ' + t.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }) + '</b>' +
-      [5, 6, 7, 8].filter(function (n) { return n !== D.sinif; }).map(function (n) { return '<button class="cl-dugme kucuk ikincil" data-sinif="' + n + '">' + n + '. sınıfa geç</button>'; }).join('') +
-      '<button class="cl-dugme kucuk ikincil" data-gun="7">+1 hafta</button><button class="cl-dugme kucuk ikincil" data-gun="0">Saati bugüne al</button>' +
-      '<button class="cl-dugme kucuk ikincil" data-sil="1">Deneme kayıtlarını sil</button><a class="cl-dugme kucuk ikincil" href="/ogretmen/">‹ Öğretmen sayfası</a></div>';
+      [5, 6, 7, 8].filter(function (n) { return n !== D.sinif; }).map(function (n) { return '<button class="cl-dugme kucuk ikincil" data-sinif="' + n + '">' + n + '. Sınıfa Geç</button>'; }).join('') +
+      '<button class="cl-dugme kucuk ikincil" data-gun="7">+1 Hafta</button><button class="cl-dugme kucuk ikincil" data-gun="0">Saati Bugüne Al</button>' +
+      '<button class="cl-dugme kucuk ikincil" data-sil="1">Deneme Kayıtlarını Sil</button><a class="cl-dugme kucuk ikincil" href="/ogretmen/">‹ Öğretmen Sayfası</a></div>';
   }
   function denemeBagla() {
     [].forEach.call($app.querySelectorAll('.lg-deneme button'), function (b) {
@@ -152,7 +152,7 @@
         '<li>Bitirince puanını görürsün; yanlışlarını bir kez daha dener, sonra doğru cevapları ve açıklamaları okursun.</li>' +
         '<li>Sonraki hafta soruların, yanlış yaptığın kazanımlara göre seçilir. Bir kazanımı iki hafta üst üste doğru yaparsan öğrenmiş sayılırsın.</li>' +
         '<li>Velin de aynı bilgilerle girip sonuçlarını görebilir.</li></ul>' +
-        '<div class="cl-dugmeler"><button class="cl-dugme" id="katil">' + (k ? 'Yolculuğa geri dön' : 'Yolculuğa katıl') + ' →</button></div>') + '</div>' + haritaHtml(d));
+        '<div class="cl-dugmeler"><button class="cl-dugme" id="katil">' + (k ? 'Yolculuğa Geri Dön' : 'Yolculuğa Katıl') + ' →</button></div>') + '</div>' + haritaHtml(d));
       var b = document.getElementById('katil');
       if (b) b.onclick = function () {
         b.disabled = true;
@@ -191,12 +191,12 @@
       .map(function (n) { return '<span>' + s.dagilim[n] + ' ' + (NEDEN[n] || n) + '</span>'; }).join('');
     if (s.durum === 'hazir')
       return bas + '<h2>Bu haftanın ' + d.soru_sayisi + ' sorusu hazır</h2>' + (s.ilk ? '<p>İlk haftan: açık temalardan dengeli sorular. Sonuçlarına göre gelecek hafta sana özel sorular gelecek.</p>' : '<p>Soruların, geçen haftalardaki sonuçlarına göre seçildi:</p>') +
-        '<div class="lg-dagilim">' + dag + '</div><div class="cl-dugmeler"><button class="cl-dugme" id="basla">Başla (' + d.sure_dk + ' dakika) →</button></div></div>';
+        '<div class="lg-dagilim">' + dag + '</div><div class="cl-dugmeler"><button class="cl-dugme" id="basla">Başla (' + d.sure_dk + ' Dakika) →</button></div></div>';
     if (s.durum === 'basladi')
-      return bas + '<h2>Sınavın devam ediyor</h2><p>Kalan süre: <b>' + dakika(s.kalan_sn) + '</b>. Süre işlemeye devam ediyor.</p><div class="cl-dugmeler"><button class="cl-dugme" id="devam">Devam et →</button></div></div>';
+      return bas + '<h2>Sınavın devam ediyor</h2><p>Kalan süre: <b>' + dakika(s.kalan_sn) + '</b>. Süre işlemeye devam ediyor.</p><div class="cl-dugmeler"><button class="cl-dugme" id="devam">Devam Et →</button></div></div>';
     return bas + '<h2>Bu haftayı tamamladın ✓</h2><div class="lg-puan">' + s.dogru + ' / ' + d.soru_sayisi + '<small>doğru · ' + s.yanlis + ' yanlış · ' + s.bos + ' boş · ' + sureMetni(s.sure_sn) + '</small></div>' +
-      '<div class="cl-dugmeler"><a class="cl-dugme" href="#/sonuc/' + s.id + '">' + (s.yeniden ? 'Yanlışlarını yeniden çöz →' : 'Cevapları ve açıklamaları gör →') + '</a>' +
-      (window.LGEksik && !s.yeniden && s.yanlis + s.bos > 0 ? '<a class="cl-dugme ikincil" href="#/eksik/' + s.id + '">🎯 Eksiğini çalış</a>' : '') + '</div>' +
+      '<div class="cl-dugmeler"><a class="cl-dugme" href="#/sonuc/' + s.id + '">' + (s.yeniden ? 'Yanlışlarını Yeniden Çöz →' : 'Cevapları ve Açıklamaları Gör →') + '</a>' +
+      (window.LGEksik && !s.yeniden && s.yanlis + s.bos > 0 ? '<a class="cl-dugme ikincil" href="#/eksik/' + s.id + '"><span class="i" aria-hidden="true">🎯</span>Eksiğini Çalış</a>' : '') + '</div>' +
       '<p class="cl-not">Gelecek hafta pazartesi yeni soruların hazır olacak.</p></div>';
   }
   function haritaHtml(d) {
@@ -228,7 +228,7 @@
     pencere('Sınav başlasın mı?',
       '<ul><li><b>' + D.sure_dk + ' dakika</b> süren başlayacak.</li><li><b>Tek hakkın var.</b> Sayfayı kapatsan da süre işlemeye devam eder.</li>' +
       '<li>Süre bitince sınav kendiliğinden teslim edilir.</li></ul><p><b>Şu an soruları çözecek olan öğrenci misin?</b> Velisen ve yalnız bakmak istiyorsan "Vazgeç"e bas.</p>',
-      [['Vazgeç', 'ikincil'], ['Evet, başla', '', function () { location.hash = '#/sinav'; }]]);
+      [['Vazgeç', 'ikincil'], ['Evet, Başla', '', function () { location.hash = '#/sinav'; }]]);
   }
 
   // ---------- sınav ----------
@@ -297,7 +297,7 @@
     var q = S.sorular[S.simdi], n = S.sorular.length;
     var dolu = S.sorular.filter(function (x) { return x.isaret; }).length;
     ciz('<div class="lg-sinav-ust eh-cam"><span class="lg-saat" id="saat">' + dakika((S.bitis - Date.now()) / 1000) + '</span><span class="bilgi">' + dolu + ' / ' + n + ' işaretli</span>' +
-      '<button class="cl-dugme kucuk" id="bitir">Sınavı bitir</button></div>' +
+      '<button class="cl-dugme kucuk" id="bitir">Sınavı Bitir</button></div>' +
       '<div class="lg-uyari" id="baglanti" hidden>İnternet bağlantısı yok gibi; işaretlerin bağlantı gelince kaydedilecek. Sayfayı kapatma.</div>' +
       '<div class="lg-serit">' + S.sorular.map(function (x, i) { return '<button data-i="' + i + '" class="' + (x.isaret ? 'dolu' : '') + (i === S.simdi ? ' simdi' : '') + '" aria-label="Soru ' + (i + 1) + '">' + (i + 1) + '</button>'; }).join('') + '</div>' +
       '<div class="lg-soru-kart"><div class="lg-soru-ust"><b>Soru ' + (S.simdi + 1) + ' / ' + n + '</b><span>' + esc(q.kazanim_ad) + '</span></div><div class="lgs-soru">' + q.html + '</div></div>' +
@@ -337,11 +337,11 @@
         return rpc('lgs_isaretle', { p_token: oturum().token, p_sira: +k, p_harf: h, p_sureler: null }).catch(function () {}); }); }, Promise.resolve())
         .then(function () { return rpc('lgs_bitir', { p_token: oturum().token, p_sureler: sureler() }); })
         .then(function (r) { S = null; sonucCiz(r); history.replaceState(null, '', '#/sonuc/' + r.id); })
-        .catch(function () { S.bitiyor = false; ciz('<div class="cl-panel eh-cam lg-kart"><h2>Teslim edilemedi</h2><p>İnternet bağlantını kontrol et. Süre dolduysa sınavın sunucuda kendiliğinden teslim edilir; cevapların kaybolmaz.</p><div class="cl-dugmeler"><button class="cl-dugme" onclick="location.reload()">Yeniden dene</button></div></div>'); });
+        .catch(function () { S.bitiyor = false; ciz('<div class="cl-panel eh-cam lg-kart"><h2>Teslim edilemedi</h2><p>İnternet bağlantını kontrol et. Süre dolduysa sınavın sunucuda kendiliğinden teslim edilir; cevapların kaybolmaz.</p><div class="cl-dugmeler"><button class="cl-dugme" onclick="location.reload()">Yeniden Dene</button></div></div>'); });
     };
     if (sureDoldu) return yap();
     pencere('Sınavı bitirmek istiyor musun?', bos ? '<p><b>' + bos + ' soru boş.</b> Bitirirsen bu soruları değiştiremezsin.</p>' : '<p>Bütün soruları işaretledin. Teslim edince cevaplarını değiştiremezsin.</p>',
-      [['Sorulara dön', 'ikincil'], ['Bitir ve teslim et', '', yap]]);
+      [['Sorulara Dön', 'ikincil'], ['Bitir ve Teslim Et', '', yap]]);
   }
   function bitti() { clearInterval(saatZ); clearInterval(gonderZ); var id = S && S.id; S = null; location.hash = '#/sonuc/' + id; }
 
@@ -363,8 +363,8 @@
     var ust = '<div class="cl-baslik"><h1>Sonuçların · ' + haftaAdi(r.hafta) + '</h1></div>' +
       '<div class="cl-panel eh-cam lg-hafta"><div class="lg-puan">' + r.dogru + ' / ' + n + '<small>doğru · ' + r.yanlis + ' yanlış · ' + r.bos + ' boş · ' + sureMetni(r.sure_sn) + '</small></div>' +
       '<div class="lg-serit">' + r.sorular.map(function (q) { return '<button data-s="' + q.sira + '" class="' + (q.dogru_mu ? 'dogru' : q.isaret ? 'yanlis' : 'bos') + '">' + q.sira + '</button>'; }).join('') + '</div>' +
-      '<div class="cl-dugmeler"><a class="cl-dugme ikincil" href="#/">← Yolculuğuma dön</a></div></div>' +
-      '<div class="lg-filtre"><button class="cl-dugme kucuk" data-f="hepsi">Bütün sorular</button><button class="cl-dugme kucuk ikincil" data-f="yanlis">Yalnız yanlış ve boşlar</button></div>';
+      '<div class="cl-dugmeler"><a class="cl-dugme ikincil" href="#/">← Yolculuğuma Dön</a></div></div>' +
+      '<div class="lg-filtre"><button class="cl-dugme kucuk" data-f="hepsi">Bütün Sorular</button><button class="cl-dugme kucuk ikincil" data-f="yanlis">Yalnız Yanlış ve Boşlar</button></div>';
     var liste = function () {
       return r.sorular.filter(function (q) { return filtre === 'hepsi' || !q.dogru_mu; }).map(function (q) {
         var dr = q.dogru_mu ? '<span class="lg-durum d">✓ Doğru</span>' : q.isaret ? '<span class="lg-durum y">✗ Yanlış</span>' : '<span class="lg-durum b">Boş</span>';
@@ -396,12 +396,12 @@
     var yl = r.sorular.filter(function (q) { return !q.dogru_mu; }), sec = {};
     ciz('<div class="cl-baslik"><h1>' + r.dogru + ' / ' + r.sorular.length + ' doğru</h1><p>Teslim edildi ✓ ' + r.yanlis + ' yanlış, ' + r.bos + ' boş.</p></div>' +
       '<div class="cl-panel eh-cam lg-hafta"><h2>Yanlışlarını bir kez daha dene</h2><p>Cevapları ve açıklamaları görmeden önce bu ' + yl.length + ' soruyu yeniden düşün. Puanın değişmez; ama ikinci denemede bulmak da öğrenmektir. 💪</p>' +
-      '<div class="cl-dugmeler"><button class="cl-dugme ikincil" id="atla">Atla, cevapları göster</button></div></div>' +
+      '<div class="cl-dugmeler"><button class="cl-dugme ikincil" id="atla">Atla, Cevapları Göster</button></div></div>' +
       yl.map(function (q) {
         return '<div class="lg-soru-kart lg-sonuc-soru" data-sira="' + q.sira + '"><div class="lg-soru-ust"><b>Soru ' + q.sira + '</b><span>' + esc(q.kazanim_ad) + '</span></div>' +
           (q.isaret ? '<span class="lg-durum y">İlk cevabın yanlıştı (' + esc(q.isaret) + ')</span>' : '<span class="lg-durum b">Boş bırakmıştın</span>') + '<div class="lgs-soru">' + q.html + '</div></div>';
       }).join('') +
-      '<div class="cl-dugmeler" style="justify-content:center;margin:22px 0"><button class="cl-dugme" id="kontrol">Kontrol et ve cevapları gör →</button></div>');
+      '<div class="cl-dugmeler" style="justify-content:center;margin:22px 0"><button class="cl-dugme" id="kontrol">Kontrol Et ve Cevapları Gör →</button></div>');
     [].forEach.call($app.querySelectorAll('.lg-sonuc-soru'), function (k) {
       var sira = k.dataset.sira, q = yl.filter(function (x) { return String(x.sira) === sira; })[0], sk = siklar(k.querySelector('.lgs-soru'));
       sk.forEach(function (el, j) {
@@ -419,7 +419,7 @@
     document.getElementById('kontrol').onclick = function () {
       var c = {}; Object.keys(sec).forEach(function (k) { if (sec[k]) c[k] = sec[k]; });
       var eksik = yl.length - Object.keys(c).length;
-      if (eksik) pencere('Emin misin?', '<p>' + eksik + ' soruda yeni bir şık seçmedin. Yine de cevapları görmek istiyor musun?</p>', [['Sorulara dön', 'ikincil'], ['Cevapları gör', '', function () { gonder_(c); }]]);
+      if (eksik) pencere('Emin misin?', '<p>' + eksik + ' soruda yeni bir şık seçmedin. Yine de cevapları görmek istiyor musun?</p>', [['Sorulara Dön', 'ikincil'], ['Cevapları Gör', '', function () { gonder_(c); }]]);
       else gonder_(c);
     };
   }

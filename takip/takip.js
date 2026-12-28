@@ -46,16 +46,16 @@
       });
     });
   }
-  function dolu() { E.innerHTML = '<h1>Şu an yer yok</h1><p>Takip sistemindeki yerler doldu. Daha sonra yeniden bakabilirsiniz.</p><p>Dersler, kelimeler, alıştırmalar ve sınavlar başvurmadan da açık.</p><a class="tc-dugme" href="/">Siteye git</a>'; }
+  function dolu() { E.innerHTML = '<h1>Şu an yer yok</h1><p>Takip sistemindeki yerler doldu. Daha sonra yeniden bakabilirsiniz.</p><p>Dersler, kelimeler, alıştırmalar ve sınavlar başvurmadan da açık.</p><a class="tc-dugme" href="/">Siteye Git</a>'; }
 
   var islem = new URLSearchParams(location.search).get('islem'), t = new URLSearchParams(location.hash.slice(1)).get('t');
   if (islem === 'dogrula' && t) {
     history.replaceState(null, '', location.pathname);   // bağlantıdaki anahtar adres çubuğunda kalmasın
     tekEkran('<p>Doğrulanıyor…</p>');
     istek('/dogrula', { t: t }).then(function (j) {
-      if (!j.ok) return tekEkran('<h1>Bağlantı açılamadı</h1><p>' + esc(j.msg || 'Birazdan yeniden deneyin.') + '</p><a class="tc-dugme" href="/takip/">Başvuru sayfası</a>');
-      if (j.onay) return tekEkran('<h1>✅ Başvurunuz onaylı</h1><p>Giriş bilgilerini e-postanıza gönderdik.</p><a class="tc-dugme" href="/">Ana sayfadan giriş yapın</a>');
-      tekEkran('<h1>✅ Başvurunuz Eray Hoca’ya ulaştı</h1><p><b>' + esc(j.cocuk) + '</b> için başvurunuzu Eray Hoca inceleyecek. Onaylayınca öğrenci numarası ve PIN e-postanıza gelir; sizin yapmanız gereken başka bir şey yok.</p><a class="tc-dugme" href="/">Bu arada siteyi gezin</a>');
+      if (!j.ok) return tekEkran('<h1>Bağlantı açılamadı</h1><p>' + esc(j.msg || 'Birazdan yeniden deneyin.') + '</p><a class="tc-dugme" href="/takip/">Başvuru Sayfası</a>');
+      if (j.onay) return tekEkran('<h1>✅ Başvurunuz onaylı</h1><p>Giriş bilgilerini e-postanıza gönderdik.</p><a class="tc-dugme" href="/">Ana Sayfadan Giriş Yapın</a>');
+      tekEkran('<h1>✅ Başvurunuz Eray Hoca’ya ulaştı</h1><p><b>' + esc(j.cocuk) + '</b> için başvurunuzu Eray Hoca inceleyecek. Onaylayınca öğrenci numarası ve PIN e-postanıza gelir; sizin yapmanız gereken başka bir şey yok.</p><a class="tc-dugme" href="/">Bu Arada Siteyi Gezin</a>');
     });
   } else istek('/durum').then(function (j) { if (j.ok && !j.acik) dolu(); else form(); });
 })();

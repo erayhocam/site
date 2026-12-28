@@ -16,8 +16,15 @@
 .ig-kat:target { box-shadow: 0 0 0 3px rgba(61, 138, 166, .45), var(--eh-golge, none); }   /* aramadan gelinen kelime grubu */
 .ig-kat h2, .ig-kat h3 { margin: 0 0 10px; font-size: 18px; color: var(--eh-lacivert); display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
 .ig-kat h2 small, .ig-kat h3 small { color: var(--eh-soluk); font-weight: 600; font-size: 14px; }
-.ig-kat h2 a, .ig-kat h3 a { margin-left: auto; font-size: 13.5px; font-weight: 750; color: var(--eh-petrol-koyu); text-decoration: none; }
-.ig-kat h2 a:hover, .ig-kat h3 a:hover { text-decoration: underline; }
+.ig-kat h2 a, .ig-kat h3 a { margin-left: auto; }
+/* küçük bağlantı düğmeleri: kabarık, çerçeveli (28.12.2026; büyükleri calisma.css .cl-dugme) */
+@media screen {
+.ig-kat h2 a, .ig-kat h3 a, .ig-ks-pdf, .kl-gez a, .db-git a, .yn-git a, .yz-bag a, .db-bag a, .vd-bilgi a, .sz-kardes a { display: inline-flex; align-items: center; gap: 5px; box-sizing: border-box; min-height: 34px; padding: 5px 12px 7px; border-radius: 11px; font-size: 13.5px; line-height: 1.25; font-weight: 750; text-decoration: none;
+  background: linear-gradient(180deg, #f6fbfd, #d8ecf2); color: #1d566b; box-shadow: inset 0 0 0 1.5px #97c6d5, inset 0 -3px 0 #97c6d5, 0 3px 8px -3px rgba(20,38,74,.25); transition: transform .14s ease, box-shadow .14s ease; }
+.ig-kat h2 a:hover, .ig-kat h3 a:hover, .ig-ks-pdf:hover, .kl-gez a:hover, .db-git a:hover, .yn-git a:hover, .yz-bag a:hover, .db-bag a:hover, .vd-bilgi a:hover, .sz-kardes a:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1.5px #5fa5bb, inset 0 -3px 0 #5fa5bb, 0 8px 14px -5px rgba(20,38,74,.35); }
+.ig-kat h2 a:active, .ig-ks-pdf:active, .kl-gez a:active, .db-git a:active, .yn-git a:active, .yz-bag a:active, .db-bag a:active, .vd-bilgi a:active, .sz-kardes a:active { transform: translateY(1px); }
+.ig-kat h2 a:focus-visible, .ig-ks-pdf:focus-visible, .kl-gez a:focus-visible, .db-git a:focus-visible, .yn-git a:focus-visible, .yz-bag a:focus-visible, .db-bag a:focus-visible, .vd-bilgi a:focus-visible, .sz-kardes a:focus-visible { outline: 3px solid rgba(61,138,166,.6); outline-offset: 2px; }
+}
 .ig-kelimeler { width: 100%; border-collapse: collapse; font-size: 15.5px; }
 .ig-kelimeler td { padding: 6px 8px; border-top: 1px solid var(--eh-cizgi); vertical-align: top; }
 .ig-kelimeler td:first-child { width: 46%; font-weight: 700; color: var(--eh-lacivert); }
@@ -53,18 +60,16 @@
 .ig-ks-ana::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .ig-ks-ana:focus-visible { outline: none; }
 .ig-ks:focus-within { box-shadow: var(--eh-golge-ust), 0 0 0 3px rgba(61,138,166,.45); }
-.ig-ks-pdf { position: relative; z-index: 1; flex-shrink: 0; font-size: 12.5px; font-weight: 750; color: var(--eh-petrol-koyu); text-decoration: none;
-  padding: 4px 9px; border-radius: 99px; background: rgba(61,138,166,.1); white-space: nowrap; }
-.ig-ks-pdf:hover, .ig-ks-pdf:focus-visible { background: rgba(61,138,166,.2); outline: none; }
+.ig-ks-pdf { position: relative; z-index: 1; flex-shrink: 0; white-space: nowrap; }
+.ig-ks-pdf img { width: 18px; height: 18px; }
 /* 📖 Kelime Listeleri (/kelimeler/…, 04.12.2026) */
 .kl-bas h1 small { font-weight: 600; color: var(--eh-soluk); font-size: .62em; }
 .kl-rozet { display: none; }
-.kl-gez { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.kl-gez a { font-size: 13px; font-weight: 700; color: var(--eh-lacivert); text-decoration: none; padding: 5px 10px; border-radius: 99px;
-  background: rgba(255,255,255,.7); box-shadow: inset 0 0 0 1px rgba(28,53,99,.12); }
-.kl-gez a:hover, .kl-gez a:focus-visible { background: #fff; box-shadow: inset 0 0 0 1.5px rgba(61,138,166,.5); outline: none; }
+.kl-gez { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
 .kl-tema { background: linear-gradient(135deg, var(--renk-zemin, transparent) 0%, rgba(255,255,255,.3) 65%, rgba(255,255,255,.5) 100%), var(--eh-cam); }
 .kl-tema .gr-no { flex-shrink: 0; }
+.kl-temalar { margin-top: 18px; }
+.sz-kitap a { color: var(--eh-petrol-koyu); font-weight: 700; text-underline-offset: 3px; }
 /* Yazdırma ve PDF (araclar/kelime_pdf.py bu düzenle basar): kâğıt tasarrufu için sıkı, iki sütun, yalnız liste.
    Sayfa altında erayhocam.com ve sayfa numarası (@page kutusu; içeriğe binmez). Değişince seo_sayfalar.py KELIME_PDF_SURUM'u artır. */
 @page kelime { size: A4; margin: 9mm 9mm 10mm;
@@ -179,8 +184,7 @@
 .vd-cerceve { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0f1f3d; }
 .vd-cerceve iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .vd-bilgi { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin: 10px 6px 2px; font-size: 14.5px; color: var(--eh-soluk); }
-.vd-bilgi a { color: var(--eh-petrol-koyu); font-weight: 700; text-decoration: none; }
-.vd-bilgi a:hover { text-decoration: underline; }
+.cl-dugmeler.vd-seri { margin: 10px 0 14px; }
 .vd-not { margin: 0 0 12px; font-size: 15.5px; line-height: 1.55; color: var(--eh-yazi); }
 .vd-bolumler { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .vd-bolumler a { display: flex; gap: 12px; align-items: center; padding: 8px 10px; border-radius: 10px; text-decoration: none; color: var(--eh-lacivert); font-weight: 650; }
@@ -208,8 +212,6 @@
 @media (max-width: 560px) { .vd-liste, .vd-liste.vd-buyuk { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .vd-oynatici { padding: 6px; } }
 /* 📚 Dil Bilgisi Dizini (19.12.2026): /ingilizce/dil-bilgisi/ + konu sayfalarında "Bu konu başka temalarda da var" */
 .db-git { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.db-git a { font-size: 14px; font-weight: 750; color: var(--eh-petrol-koyu); background: rgba(61,138,166,.1); padding: 6px 12px; border-radius: 999px; text-decoration: none; }
-.db-git a:hover, .db-git a:focus-visible { background: rgba(61,138,166,.22); outline: none; }
 .ig-bolum[id] { scroll-margin-top: 90px; }
 .db-kavram h3 small { font-style: italic; }
 .db-aciklama { margin: 0 0 12px; font-size: 15.5px; line-height: 1.6; color: var(--eh-yazi); }
@@ -221,13 +223,12 @@
 .db-konu strong { display: block; color: var(--eh-lacivert); font-size: 15px; line-height: 1.3; }
 .db-konu small { display: block; color: var(--eh-soluk); font-size: 13px; margin-top: 1px; }
 .db-bag { margin: 12px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--eh-soluk); }
-.db-bag a { color: var(--eh-petrol-koyu); font-weight: 700; }
 /* 📋 Düzensiz fiiller listesi (19.12.2026; seo_sayfalar.py fiil_govde, PDF: araclar/fiil_pdf.py) */
 .df-kural { margin-top: 18px; }
 .df-suzgec { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 22px 0 12px; }
 .df-sec { font: inherit; font-size: 14px; font-weight: 700; color: var(--eh-lacivert); background: var(--eh-cam); border: 0; cursor: pointer;
-  padding: 7px 13px; border-radius: 99px; box-shadow: inset 0 0 0 1.5px rgba(28,53,99,.14); }
-.df-sec[aria-pressed="true"] { background: var(--eh-lacivert); color: #fff; box-shadow: none; }
+  padding: 7px 13px; border-radius: 11px; box-shadow: inset 0 0 0 1.5px #a9bcdc, inset 0 -3px 0 #a9bcdc, 0 3px 8px -3px rgba(20,38,74,.25); }
+.df-sec[aria-pressed="true"] { background: var(--eh-lacivert); color: #fff; box-shadow: inset 0 2px 5px rgba(0,0,0,.35); }
 .df-ara { flex: 1 1 200px; min-width: 0; font: inherit; font-size: 15px; padding: 8px 13px; border-radius: 99px; border: 1.5px solid rgba(28,53,99,.18); background: #fff; }
 .df-kutu { padding: 6px 10px; overflow-x: auto; }
 .df-tablo { width: 100%; border-collapse: collapse; font-size: 15.5px; }
@@ -293,7 +294,6 @@
 .sz-ornek .ig-ses { margin-right: 8px; }
 .sz-ornek .sz-ceviri { color: var(--eh-soluk); font-size: 16px; margin-top: 4px; }
 .sz-kardes { display: flex; flex-wrap: wrap; gap: 8px; }
-.sz-kardes a { background: var(--eh-cam); border-radius: 99px; padding: 6px 13px; font-weight: 650; text-decoration: none; color: var(--eh-lacivert); box-shadow: 0 1px 3px rgba(28,53,99,.1); }
 .sz-harfler { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 12px; }
 .sz-harfler a { min-width: 32px; text-align: center; padding: 5px 6px; border-radius: 8px; background: var(--eh-cam); font-weight: 750; text-decoration: none; color: var(--eh-lacivert); }
 .sz-liste { padding: 4px 16px 12px; }
@@ -347,8 +347,6 @@ a.sz-bag { color: inherit; text-decoration: underline dotted rgba(28,53,99,.35);
 
 /* 📋 Yönergeler (/yonergeler/, 19.12.2026) */
 .yn-git { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.yn-git a { padding: 6px 12px; border-radius: 999px; background: rgba(61,138,166,.12); color: var(--eh-petrol-koyu); font-weight: 700; font-size: 14px; text-decoration: none; }
-.yn-git a:hover { background: rgba(61,138,166,.22); }
 .yn-tablo td small { color: var(--eh-soluk); font-size: 13.5px; }
 .yn-tablo td:last-child { color: var(--eh-metin, #24324a); }
 .yn-ornek { font-size: 17px; }
@@ -400,8 +398,6 @@ a.sz-bag { color: inherit; text-decoration: underline dotted rgba(28,53,99,.35);
 .yz-tip, .yz-ornek { margin: 6px 0 0; font-size: 14px; }
 .yz-ornek a { white-space: nowrap; }
 .yz-bag { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 10px; font-size: 14px; align-items: center; }
-.yz-bag a { padding: 4px 10px; border-radius: 99px; background: rgba(27,127,134,.1); color: var(--eh-petrol-koyu, #145f65); text-decoration: none; font-weight: 650; }
-.yz-bag a:hover { background: rgba(27,127,134,.2); }
 @media (max-width: 560px) { .yz-tablo { font-size: 14px; } .yz-tablo th, .yz-tablo td { padding: 6px 6px; } .yz-tablo .yz-bec { display: block; margin: 2px 0 0; } }
 @media print { .yz-sayfa .eh-ust-sar, .yz-sayfa .cl-yol, .yz-sayfa .eh-alt, .yz-sayfa .cl-dugmeler, .yz-sayfa .hk, .yz-sayfa .yz-bag, .yz-sayfa .yz-senaryolar { display: none !important; } .yz-kaz { break-inside: avoid; box-shadow: none !important; } }
 .yz-git { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
@@ -453,11 +449,18 @@ a.sz-bag { color: inherit; text-decoration: underline dotted rgba(28,53,99,.35);
 
 /* 💬 Sınıfına gönder (Y14, 20.12.2026): WhatsApp'ta hazır mesaj */
 .eh-paylas { margin: 22px 0 6px; padding: 12px 16px; border-radius: 16px; }
-.eh-paylas summary { cursor: pointer; font-weight: 800; color: #1f7a4d; list-style: none; }
+.eh-paylas summary { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; box-sizing: border-box; padding: 8px 18px 11px; border-radius: 14px; cursor: pointer; font-weight: 800; color: #fff; list-style: none; user-select: none;
+  background: linear-gradient(180deg, #16804a, #0f6337); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 -3px 0 rgba(0,0,0,.22), 0 6px 14px -4px rgba(18,112,63,.5); transition: transform .14s ease; }
+.eh-paylas summary::before { content: ""; width: 22px; height: 22px; background: url(/ortak/simge/whatsapp.svg) center / contain no-repeat; }
+.eh-paylas summary::after { content: "▾"; font-size: 14px; transition: transform .15s ease; }
+.eh-paylas[open] summary::after { transform: rotate(180deg); }
+.eh-paylas summary:hover { transform: translateY(-2px); }
+.eh-paylas summary:active { transform: translateY(1px); }
+.eh-paylas summary:focus-visible { outline: 3px solid rgba(31,157,91,.5); outline-offset: 2px; }
 .eh-paylas summary::-webkit-details-marker { display: none; }
 .eh-paylas > div { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
 .eh-paylas input { flex: 1 1 240px; font: inherit; padding: 8px 12px; border-radius: 10px; border: 1.5px solid rgba(28,53,99,.2); }
-.eh-paylas a.cl-dugme { background: #25d366; color: #0b3d1f; }
+.eh-paylas a.cl-dugme { background: linear-gradient(180deg, #16804a, #0f6337); }
 .eh-paylas p { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--eh-soluk); }
 @media print { .eh-paylas { display: none; } }
 /* 📐 yeni konu anlatımı (anlatim.css): kartlar sayfanın akışında; yazdırınca yalnız anlatım çıkar (22.12.2026) */

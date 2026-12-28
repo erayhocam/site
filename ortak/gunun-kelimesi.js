@@ -21,7 +21,7 @@
       '<a href="' + esc(yol) + '" lang="en">' + esc(k[0]) + '</a>' + (k[3] ? '<span class="gk-ipa" title="Yazılı okunuş: İngiliz İngilizcesi; 🔊 ses: Amerikan okunuşu">/' + esc(k[3]) + '/</span>' : '') + '</div>' +
       '<p class="gk-anlam">' + esc(k[1]) + (k[4] ? ' <small>(' + esc(k[4]) + ')</small>' : '') + '</p>' +
       '<p class="gk-ornek"><span lang="en">' + esc(k[5]) + '</span>' + (k[6] ? '<small>' + esc(k[6]) + '</small>' : '') + '</p>' +
-      '<p class="gk-alt">📕 Ders kitabında: ' + esc(k[7]) + ' · <a href="' + esc(yol) + '">Sözlükte aç →</a></p>';
+      '<p class="gk-alt">📕 Ders kitabında: ' + esc(k[7]) + ' <a class="gk-git" href="' + esc(yol) + '">Sözlükte Aç →</a></p>';
     yer.hidden = false;
     var ses = null;
     function konus(t) {

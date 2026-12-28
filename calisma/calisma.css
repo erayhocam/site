@@ -41,17 +41,36 @@ button.cl-kart { border: 1px solid var(--eh-cam-kenar); }
   display: flex; align-items: center; gap: 12px; margin: 26px 4px 0; }
 .cl-grup::after { content: ""; flex: 1; height: 1px; background: var(--eh-cizgi); }
 
-/* düğmeler */
-.cl-dugme { appearance: none; border: 0; font: inherit; font-weight: 750; font-size: 15px; cursor: pointer; border-radius: 999px;
-  padding: 11px 20px; background: var(--eh-lacivert); color: #fff; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-  transition: transform .15s ease, background .15s ease; }
-.cl-dugme:hover { background: var(--eh-lacivert-koyu); transform: translateY(-1px); }
-.cl-dugme:disabled { opacity: .55; cursor: default; transform: none; }
-.cl-dugme.ikincil { background: rgba(255,255,255,.85); color: var(--eh-lacivert); box-shadow: inset 0 0 0 1.5px rgba(28,53,99,.14); }
-.cl-dugme.ikincil:hover { background: #fff; }
-.cl-dugme.petrol { background: var(--eh-petrol-koyu); }
-.cl-dugme.kucuk { padding: 7px 13px; font-size: 13.5px; }
-.cl-dugmeler { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+/* düğmeler (28.12.2026: kabarık, renkli, simgeli; "yazı gibi duruyordu"). Simge/ok: araclar/dugmeler.py.
+   color-mix yok: eski tahta tarayıcılarında düğme görünmez kalırdı. --d dolgu, --k alt kenar, --a/--z açık zemin, --c çizgi, --y yazı */
+.cl-dugme { --d: #2a4a85; --k: #14264a; --a: #f4f7fd; --z: #dfe8f7; --c: #a9bcdc; --y: #1c3563;
+  appearance: none; border: 0; font: inherit; font-weight: 750; font-size: 15.5px; line-height: 1.25; cursor: pointer; border-radius: 14px;
+  padding: 11px 20px 13px; min-height: 46px; box-sizing: border-box; background: linear-gradient(180deg, var(--d), var(--k)); color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  text-align: center; text-decoration: none; box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -3px 0 rgba(0,0,0,.24), 0 6px 14px -4px rgba(20,38,74,.38);
+  transition: transform .14s ease, box-shadow .14s ease, filter .14s ease; -webkit-tap-highlight-color: transparent; }
+.cl-dugme:hover { transform: translateY(-2px); filter: brightness(1.07); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -3px 0 rgba(0,0,0,.24), 0 12px 22px -6px rgba(20,38,74,.45); }
+.cl-dugme:active { transform: translateY(1px); box-shadow: inset 0 2px 5px rgba(0,0,0,.28); }
+.cl-dugme:focus-visible { outline: 3px solid rgba(61,138,166,.6); outline-offset: 2px; }
+.cl-dugme:disabled { opacity: .55; cursor: default; transform: none; filter: none; }
+.cl-dugme.petrol { --d: #2c7590; --k: #1f5367; }
+.cl-dugme.d-mavi { --a: #f3fafc; --z: #d3eaf1; --c: #86bfd1; --y: #1d566b; }
+.cl-dugme.d-bronz { --a: #fffaf2; --z: #fbe5c6; --c: #e2b577; --y: #7a4a10; }
+.cl-dugme.d-mor { --a: #f8f8ff; --z: #dfe2fa; --c: #a9b0e4; --y: #3c4494; }
+.cl-dugme.d-yesil { --a: #f3fcf8; --z: #cfeee1; --c: #82cbb0; --y: #14604a; }
+.cl-dugme.d-mercan { --a: #fff7f5; --z: #fcdcd6; --c: #eca598; --y: #8f2d20; }
+.cl-dugme.ikincil { background: linear-gradient(180deg, var(--a), var(--z)); color: var(--y);
+  box-shadow: inset 0 0 0 1.5px var(--c), inset 0 -4px 0 var(--c), 0 6px 14px -5px rgba(20,38,74,.28); }
+.cl-dugme.ikincil:hover { filter: none; box-shadow: inset 0 0 0 2px var(--c), inset 0 -4px 0 var(--c), 0 12px 22px -7px rgba(20,38,74,.38); }
+.cl-dugme.ikincil:active { box-shadow: inset 0 0 0 2px var(--c), inset 0 2px 5px rgba(20,38,74,.2); }
+.cl-dugme.kucuk { padding: 7px 15px 10px; font-size: 14.5px; min-height: 42px; }
+.cl-dugme .i { flex: none; width: 30px; height: 30px; margin: -2px 0 -2px -7px; display: grid; place-items: center; border-radius: 9px; background: #fff; font-size: 17px; line-height: 1;
+  box-shadow: 0 1px 3px rgba(20,38,74,.2); }
+.cl-dugme .i img { width: 24px; height: 24px; object-fit: contain; display: block; }
+.cl-dugme .o { flex: none; font-weight: 900; transition: transform .14s ease; }
+.cl-dugme:hover .o:last-child { transform: translateX(3px); }
+.cl-dugmeler { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+@media (max-width: 480px) { .cl-dugme { text-align: left; } }
+@media (prefers-reduced-motion: reduce) { .cl-dugme, .cl-dugme .o { transition: none; } }
 
 /* giriş */
 .cl-giris { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; align-items: start; }

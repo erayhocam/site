@@ -77,9 +77,9 @@ def govde(S, s, G):
                  f'<div class="yp-ic"><span class="yp-ust"><b>{d["etiket"]}</b> {d["ad_gun"]}<i>{TUR[d["tur"]]} · {d["dk"]} dk</i></span>'
                  f'<span class="tt-bag">{bag}</span><span class="tt-alt">{e(d["alt"])}</span></div></li>')
     p.append('</ol><p class="yp-mesaj" role="status" aria-live="polite"></p>'
-             '<div class="cl-dugmeler"><button type="button" class="cl-dugme ikincil kucuk tt-yazdir">🖨️ Planı yazdır</button>'
-             f'<a class="cl-dugme ikincil kucuk" href="{S.yazili_yol(s, *YAZILI)}">🎯 Yazılıda neler çıkar?</a>'
-             f'<a class="cl-dugme ikincil kucuk" href="{YOL}?hepsi">Öteki sınıflar</a></div>')
+             '<div class="cl-dugmeler"><button type="button" class="cl-dugme ikincil kucuk tt-yazdir">🖨️ Planı Yazdır</button>'
+             f'<a class="cl-dugme ikincil kucuk" href="{S.yazili_yol(s, *YAZILI)}">🎯 Yazılıda Neler Çıkar?</a>'
+             f'<a class="cl-dugme ikincil kucuk" href="{YOL}?hepsi">Öteki Sınıflar</a></div>')
     p.append(S.hakkinda("ℹ️ Plan hakkında",
         ["Kelime alıştırmasını ya da hazırlık sınavını giriş yapıp bitirdiğinde o gün kendiliğinden işaretlenir. Dil bilgisi konusunu okuyunca ✓ kutusuna sen dokun.",
          "Giriş yaptıysan bitirdiğin günleri Eray Hoca da görür. Giriş yapmadan da kullanabilirsin; o zaman işaretler yalnız bu cihazda kalır."], "",

@@ -302,7 +302,7 @@ def pdf(s):
 
 STIL = f'<link rel="stylesheet" href="{DOSYA}meb.css?v={SURUM}">'
 BETIK = ("<script>(function(){var b=document.getElementById('mb-hepsi'),d=[].slice.call(document.querySelectorAll('.mb-cevap'));if(!b)return;"
-         "function y(){var a=d.every(function(x){return x.open});b.textContent=a?'🙈 Bütün cevapları kapat':'👀 Bütün cevapları aç';b.dataset.a=a?1:''}"
+         "function y(){var a=d.every(function(x){return x.open});b.lastElementChild.textContent=a?'Bütün Cevapları Kapat':'Bütün Cevapları Aç';b.dataset.a=a?1:''}"
          "b.addEventListener('click',function(){var a=!b.dataset.a;d.forEach(function(x){x.open=a})});d.forEach(function(x){x.addEventListener('toggle',y)});y()})()</script>")
 
 
@@ -310,16 +310,16 @@ def sinif_govde(S, s, liste, sen):
     """sen: kazanım → hangi senaryolarda (yazili_listesi'nden)"""
     from_ = S.yazili_yol(s, *DONEM)
     g = [STIL, f'<div class="ig-bas eh-cam yz-bas"><span class="gr-kucuk">{s}. Sınıf İngilizce · 1. Dönem 2. Yazılı · MEB</span><h1>{s}. Sınıf MEB Yazılıya Hazırlık Soruları ve Cevapları</h1>'
-         f'<p>Millî Eğitim Bakanlığının yayımladığı <b>{len(liste)} soru</b>. Önce soruyu kendin çöz, sonra altındaki <b>“Cevabı göster”</b> satırına dokun.</p>'
+         f'<p>Millî Eğitim Bakanlığının yayımladığı <b>{len(liste)} soru</b>. Önce soruyu kendin çöz, sonra altındaki <b>“Cevabı Göster”</b> satırına dokun.</p>'
          '<p class="yz-not">ℹ️ MEB bu soruları yazılı öncesi çalışma için hazırladı; sınavın örnek soruları değildir. Etiketlerde, sorunun kazanımının hangi senaryolarda olduğu yazıyor.</p>'
-         f'<div class="cl-dugmeler"><a class="cl-dugme" href="{pdf(s)}" target="_blank" rel="noopener">📄 MEB’in PDF’ini aç</a><button type="button" class="cl-dugme ikincil" id="mb-hepsi">👀 Bütün cevapları aç</button></div>'
+         f'<div class="cl-dugmeler"><a class="cl-dugme" href="{pdf(s)}" target="_blank" rel="noopener">📄 MEB’in PDF’ini Aç</a><button type="button" class="cl-dugme ikincil" id="mb-hepsi">👀 Bütün Cevapları Aç</button></div>'
          '<nav class="mb-git" aria-label="Sorular">' + "".join(f'<a href="#soru-{i}" aria-label="{i}. soru">{i}</a>' for i in range(1, len(liste) + 1)) + "</nav></div>"]
     for i, (kz, yon, soru, cevap) in enumerate(liste, 1):
         assert kz in sen, f"{s}. sınıf {i}. soru: {kz} senaryolarda yok"
         n = sen[kz]
         g.append(f'<section class="eh-cam mb-soru" id="soru-{i}"><header><b class="mb-no">{i}</b><a class="mb-etiket" href="{from_}#dagilim">{S.BECERI_IKON.get(kz.split(".")[-1][0], "")} {kz} · '
                  + ("Bütün senaryolarda" if len(n) == 5 else "Senaryo " + ", ".join(map(str, n))) + f'</a></header><h2 lang="en">{yon}</h2><div class="mb-govde" lang="en">{soru}</div>'
-                 f'<details class="mb-cevap"><summary><span class="mb-ac">Cevabı göster</span><span class="mb-kapa">Cevabı gizle</span></summary><div lang="en">{cevap.replace(chr(60) + "p class=" + chr(34) + "mb-ornek" + chr(34), chr(60) + "p lang=" + chr(34) + "tr" + chr(34) + " class=" + chr(34) + "mb-ornek" + chr(34))}</div></details></section>')
+                 f'<details class="mb-cevap"><summary><span class="mb-ac">Cevabı Göster</span><span class="mb-kapa">Cevabı Gizle</span></summary><div lang="en">{cevap.replace(chr(60) + "p class=" + chr(34) + "mb-ornek" + chr(34), chr(60) + "p lang=" + chr(34) + "tr" + chr(34) + " class=" + chr(34) + "mb-ornek" + chr(34))}</div></details></section>')
     g.append('<section class="ig-bolum"><h2>Sırada ne var?</h2><nav class="ig-arac" aria-label="Sonraki adım">'
              f'<a class="ig-arac-k bronz" href="{from_}"><span class="i" aria-hidden="true">🎯</span><span class="m"><b>{s}. sınıf yazılısında neler çıkar?</b><small>Senaryo senaryo kazanımlar ve hazırlık sınavları</small></span><span class="o" aria-hidden="true">→</span></a>'
              f'<a class="ig-arac-k petrol" href="{YOL}"><span class="i" aria-hidden="true">📘</span><span class="m"><b>Öteki sınıflar</b><small>5, 6, 7 ve 8. sınıf MEB soruları</small></span><span class="o" aria-hidden="true">→</span></a></nav>'
@@ -331,7 +331,7 @@ def tanit(s=None):
     """/yazili/ (s yok) ve sınıfın yazılı sayfasındaki bağlantı kartı"""
     y, a = (f"{YOL}{s}-sinif/", f"{s}. sınıf MEB hazırlık soruları") if s else (YOL, "MEB’in hazırlık soruları yayımlandı")
     return (f'<a class="ig-arac-k bronz yz-tanit" href="{y}"><span class="i" aria-hidden="true">📘</span><span class="m"><b>{a}</b>'
-            '<small>Soruları çöz, cevabı dokununca gör; PDF’i de burada</small></span><span class="yz-tanit-git">Soruları aç →</span></a>')
+            '<small>Soruları çöz, cevabı dokununca gör; PDF’i de burada</small></span><span class="yz-tanit-git">Soruları Aç →</span></a>')
 
 
 def yaz(S, senaryolar, adresler, arama):
@@ -350,7 +350,7 @@ def yaz(S, senaryolar, adresler, arama):
         adresler.append((y, "0.8"))
         arama["S"].append([b, TEMA_AD[s] + " MEB yazılıya hazırlanıyorum", s, y])
         kart.append(f'<div class="cl-kart eh-cam ig-renkli mb-kart" style="{S.renk(S.SINIF_RENK[s], 0.2)}"><span class="gr-kucuk">{len(liste)} soru · cevaplı</span><h2>{s}. Sınıf</h2><p>{e(TEMA_AD[s])}</p>'
-                    f'<div class="cl-dugmeler"><a class="cl-dugme" href="{y}">Soruları çöz</a><a class="cl-dugme ikincil" href="{pdf(s)}" target="_blank" rel="noopener">📄 PDF</a></div></div>')
+                    f'<div class="cl-dugmeler"><a class="cl-dugme" href="{y}">Soruları Çöz</a><a class="cl-dugme ikincil" href="{pdf(s)}" target="_blank" rel="noopener">📄 PDF</a></div></div>')
     govde = (STIL + '<div class="ig-bas eh-cam yz-bas"><span class="gr-kucuk">1. Dönem 2. Yazılı · MEB</span><h1>MEB İngilizce Yazılıya Hazırlık Soruları</h1>'
              '<p>Millî Eğitim Bakanlığı 1. dönem 2. yazılı için hazırlık sorularını yayımladı. Sınıfını seç, soruları ekranda çöz; cevaplar soruya dokununca açılır. İstersen PDF’ini aç ya da yazdır.</p>'
              '<p class="yz-not">ℹ️ Bu sorular çalışma içindir; MEB’in notuna göre sınavın örnek soruları değildir.</p></div>'
