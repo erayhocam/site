@@ -550,13 +550,34 @@
     [n, gAc(n, false), gAc(n, true)].forEach(function (x) { v[x] = 1; v[x.replace(/'/g, '')] = 1; });
     return v;
   }
-  function yzSecenekler(cevap) { return cevap.split('/').concat([cevap]); }   // "rubbish / garbage": ikisi de doğru
+  // "/" çoğu kelimede iki ayrı cevaptır ("rubbish / garbage"). Aşağıdakilerde ise yalnız {…} içi değişir, gerisi ortaktır:
+  // "We should / must / have to recycle." → "We should recycle", "We must recycle", "We have to recycle" (28.12.2026: ipucu "2 kelime"
+  // diyordu, "We should" doğru, "We should recycle" yanlış sayılıyordu). Listeye böyle bir kalıp eklenirse buraya da yaz.
+  var YZ_ORTAK = {};
+  ['read {books / a magazine}', 'get up {late / early}', 'tidying up {the house / the tent}', 'taking {photos / photographs}', '{hire / rent} a house',
+    'pay {by card / in cash}', 'the Sun {rises / sets}', 'go {snorkelling / scuba diving}', '{air / water / soil} pollution', '{light / noise} pollution',
+    '{once / twice} a week', 'TV {programme / show}', 'It was very {funny / boring}.', '{I think / I believe / I guess} I will …',
+    'Do you think …? — {I hope so. / I hope not.}', '{game/music} store', 'We {should / must / have to} recycle.', 'We {shouldn’t / mustn’t} cut down the trees.',
+    'It sounds {good / great / awesome}.', 'No, thanks. I’m {full / stuffed}.', 'What do you {like / dislike} doing?', 'I {like / love / enjoy} swimming.',
+    'I {hate / dislike} running.', 'I’m {keen on / fond of} hiking.', 'What’s the cooking {time / temperature}?', '{get / keep} in touch',
+    'Hello, this is Ali {speaking / calling}.', '{Hold on / Hang on} a minute, please.', 'The line is {bad / engaged}.', 'log {in / on}',
+    'take out the {garbage / trash}', '{wash / dry} the dishes', '{keep / break} a promise', 'I {must / have to} take out the garbage.'
+  ].forEach(function (k) {
+    var m = k.match(/^(.*)\{(.*)\}(.*)$/);
+    YZ_ORTAK[k.replace(/[{}]/g, '')] = m[2].split('/').map(function (x) { return m[1] + x.trim() + m[3]; });
+  });
+  function yzParcalar(cevap) {   // yazılabilecek cevaplar; ilki ipucunda anlatılan. Parantez içindeki "/" bölünmez: "sleeves (long / loose / tight)"
+    return YZ_ORTAK[cevap.trim()] || cevap.replace(/\(.*?\)/g, '').split('/');
+  }
+  function yzSecenekler(cevap) {   // parantezin içi de yazılabilir: "hold (on)" → "hold" ya da "hold on"
+    return yzParcalar(cevap).concat([cevap, cevap.replace(/[()]/g, '')]);
+  }
   function yzKabul(cevap, girdi) {
     var g = Object.keys(yzVaryant(girdi));
     return yzSecenekler(cevap).some(function (x) { var v = yzVaryant(x); return g.some(function (y) { return v[y]; }); });
   }
   function yzIpucu(e) {   // ilk seçeneğin harf sayısı (boşluk, işaret sayılmaz); birden çok kelimeyse kelime sayısı da
-    var k = yzNorm(e.split('/')[0]).split(' ').filter(Boolean), h = k.join('').replace(/[^a-z]/g, '').length;
+    var k = yzNorm(yzParcalar(e)[0]).split(' ').filter(Boolean), h = k.join('').replace(/[^a-z]/g, '').length;
     return (k.length > 1 ? k.length + ' kelime · ' : '') + h + ' harf';
   }
   function yzMesafe(a, b) {   // harf ekleme/silme/değiştirme ve yan yana iki harfin yer değiştirmesi (freind) birer hata
