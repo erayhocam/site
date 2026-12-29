@@ -290,6 +290,11 @@
   .bg-is:hover b { text-decoration: underline; }
   .bg-is:focus-visible { outline: 3px solid rgba(61, 138, 166, .55); outline-offset: 2px; border-radius: 10px; }
 
+  /* 🎯 Denemeye Hazırlık (29.12.2026, geçici) */
+  #deneme-yer .duyuru { max-width: none; margin: 14px 0 4px; }
+  #deneme-yer .d-baglar { grid-column: 1 / -1; }
+  #deneme-yer .duyuru p { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--eh-yazi); }
+
   /* 13.12.2026 yan menü (Öneri 1): bilgisayarda bölüm simgeleri yan menüde; giriş kutusu sağ sütunda (yalnız giriş yapılmamış, misafir değilken).
      .eh-yanli beklenmez: ana sayfa menu.js'i hep yükler, düzen ilk boyamada kurulsun (kayma olmasın) */
   @media screen and (min-width: 1100px) {
@@ -352,6 +357,7 @@
 </div>
 
 <main class="sayfa">
+  <div id="deneme-yer"></div>   <!-- 🎯 Denemeye Hazırlık (29.12.2026, geçici): yalnız öğrenci görünümünde ve sınıfı için açık test varsa (deneme_hazirlik_durum); /deneme/ -->
   <div id="bugun-yer"></div>   <!-- 📌 Bugün kartı: girişli öğrencide sayfanın en üstünde -->
   <section class="giris">
     <h1>İngilizce dersine dair her şey, <br><span class="vurgu">tek bir yerde.</span></h1>
@@ -606,7 +612,7 @@
       Array.prototype.forEach.call(document.querySelectorAll('#duyuru-y2 [data-sinif]'), function (a) {   // 📢 duyuruda kendi sınıfı vurgulu
         a.classList.toggle('secili', !!o && String(O.sinifNo()) === a.getAttribute('data-sinif'));
       });
-      $('bugun-yer').innerHTML = '';
+      $('bugun-yer').innerHTML = ''; $('deneme-yer').innerHTML = '';
       if (!o) { el.innerHTML = ''; return; }
       var n = O.sinifNo(), veli = O.gorunumu() === 'veli', ad = esc(o.ad || ''), ilgi = esc(O.ilgi(o.ad || 'Öğrenci'));
       var sinifYazi = n ? n + '. sınıf' : '', konuAdres = n ? '/ingilizce/' + n + '-sinif/' : '/ingilizce/', kelimeAdres = n ? '/kelimeler/' + n + '-sinif/' : '/kelimeler/', calismaAdres = n ? '/calisma/#/s/' + n : '/calisma/';
@@ -647,7 +653,17 @@
       if (lgsVar) lgsDurum(lgsSoz, veli);
       calismaDurum(gunSoz, veli);
       $('bugun-yer').innerHTML = (veli ? '' : '<section class="bg-kart eh-cam" id="bugun" aria-label="Bugün yapacakların" aria-busy="true"><div class="bg-ust"><h2>📌 Bugün</h2></div></section>');
-      if (!veli) bugunCiz(o, n, dis, calismaAdres, lgsSoz, gunSoz);
+      if (!veli) { bugunCiz(o, n, dis, calismaAdres, lgsSoz, gunSoz); denemeCiz(o); }
+    }
+    // ---------- 🎯 Denemeye Hazırlık (geçici): test + kelime listesi; sunucuda kapatılınca kart kendiliğinden kalkar ----------
+    function denemeCiz(o) {
+      O.rpc('deneme_hazirlik_durum', { p_token: o.token }).then(function (d) {
+        var s = O.oku(); if (!d || d.hata || !s || s.token !== o.token || O.gorunumu() === 'veli') return;   // bu arada çıkış yaptı / veli görünümüne geçti
+        $('deneme-yer').innerHTML = '<aside class="duyuru" aria-label="Denemeye Hazırlık"><span class="d-ikon" aria-hidden="true">🎯</span><div class="d-ust"><h2>Denemeye Hazırlık</h2></div>' +
+          '<p>' + (d.sonuc ? 'Testi bitirdin: <b>' + d.sonuc.dogru + ' / ' + d.soru + ' doğru</b>. Cevaplara ve açıklamalara istediğin zaman bakabilirsin.' : 'Denemede çıkacak konulardan ' + d.soru + ' soru. Teslim edince doğru cevapları ve açıklamaları görürsün.') + '</p>' +
+          '<div class="d-baglar"><a class="d-video mavi" href="/deneme/#/test"><img src="/calisma/simge/yazarak.webp" alt="" width="30" height="30">' + (d.sonuc ? 'Cevaplara ve Açıklamalara Bak' : 'Testi Çöz') + ' →</a>' +
+          '<a class="d-video" href="/deneme/#/kelime"><img src="/calisma/simge/kitap.webp" alt="" width="30" height="30">Kelime Listesi (' + d.kelime + ' Kelime) →</a></div></aside>';
+      }).catch(function () {});
     }
     // ---------- 📌 Bugün kartı: sırası gelen kelimeler · yazılıya hazırlık · LGS seti (yalnız öğrenci görünümü) ----------
     var YAZILI = { gun: '2027-01-11', ad: '11 Ocak', kod: 'y2s', adet: 5 };   // yeni yazılıda bu satırı güncelle; günü geçince iş kendiliğinden kalkar

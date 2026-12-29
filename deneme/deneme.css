@@ -1,0 +1,10 @@
+/* /deneme/ — Denemeye Hazırlık (geçici). Sınav ve sonuç görünümü /lgs/lgs.css'ten; burada yalnız giriş ve kelime listesi. */
+.dn-konu { margin: 10px 0 0; padding: 12px 16px; border-radius: 12px; background: #fff4dc; border: 1px solid #ecc98a; color: #5b3c08; font-size: 15px; line-height: 1.5; }
+.dn-konu b { display: block; color: #7a4a10; }
+.dn-kel { margin-top: 18px; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: var(--eh-golge); }
+.dn-kel h2 { margin: 0; padding: 11px 16px; background: var(--eh-petrol-koyu); color: #fff; font-size: 18px; line-height: 1.3; }
+.dn-kel h2 small { display: block; font-size: 14px; font-weight: 600; }
+.dn-kel ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.dn-kel li { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; padding: 9px 16px; border-bottom: 1px solid var(--eh-cizgi); font-size: 15.5px; line-height: 1.35; color: var(--eh-yazi); }
+.dn-kel li b { color: var(--eh-lacivert); font-size: 16.5px; }
+@media (max-width: 760px) { .dn-kel ul { grid-template-columns: 1fr; } }
