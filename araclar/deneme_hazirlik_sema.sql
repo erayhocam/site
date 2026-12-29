@@ -129,6 +129,9 @@ alter table public.deneme_hazirlik_misafir enable row level security;
 revoke all on table public.deneme_hazirlik_misafir from public, anon;
 grant all on public.deneme_hazirlik_misafir to service_role;
 
+-- Misafir girişi KAPALI (kullanıcı, 29.12.2026: "misafiri es geç"). Açmak: update public.deneme_hazirlik set misafir = true;
+alter table public.deneme_hazirlik add column if not exists misafir boolean not null default false;
+
 -- p_is: durum | test | bitir | kelime. Ad yoksa {hata: 'ad'} (durum yalnız sayıları döner); açık test yoksa {hata: 'yok'}
 create or replace function public.deneme_misafir(p_kimlik text, p_ad text, p_is text, p_cevaplar jsonb default null) returns json
 language plpgsql volatile security definer set search_path = public as $$
@@ -138,7 +141,7 @@ declare
   v_ad text := left(regexp_replace(trim(coalesce(p_ad, '')), '\s+', ' ', 'g'), 40);
   v_adli boolean;
 begin
-  select * into d from public.deneme_hazirlik x where x.aktif order by x.guncel desc limit 1;
+  select * into d from public.deneme_hazirlik x where x.aktif and x.misafir order by x.guncel desc limit 1;
   if d.kod is null then return json_build_object('hata', 'yok'); end if;
   v_adli := v_k ~ '^[0-9a-f]{24}$' and length(regexp_replace(v_ad, '[^[:alpha:]]', '', 'g')) >= 2;
   if p_is = 'durum' then
