@@ -110,4 +110,34 @@ revoke all on function public._deneme_hazirlik(text), public.deneme_hazirlik_dur
 grant execute on function public.deneme_hazirlik_durum(text), public.deneme_hazirlik_test(text),
   public.deneme_hazirlik_bitir(text, jsonb), public.deneme_hazirlik_kelime(text) to anon, service_role;
 
+-- >>> OGRETMEN
+-- Öğretmen paneli (🎯 Denemeye Hazırlık): o sınıfın bütün öğrencileri + giren başka kişi; sayfaya giriş (oturum_iz, yalnız öğrenci görünümü) ve sonuç
+create or replace function public.ogretmen_deneme(p_token text) returns json
+language plpgsql volatile security definer set search_path = public as $$
+declare d public.deneme_hazirlik;
+begin
+  if not public._ogretmen(p_token) then return null; end if;
+  select * into d from public.deneme_hazirlik x order by x.aktif desc, x.guncel desc limit 1;
+  if d.kod is null then return json_build_object('hata', 'yok'); end if;
+  return (
+    with s as (select distinct on (ltrim(x."Öğrenci No", '0')) ltrim(x."Öğrenci No", '0') as no, x."Ad Soyad" as ad, public._sinif(x."Kazanımlar") as sinif
+                 from public."Sonuçlar" x order by 1),
+         g as (select ltrim(i.ogrenci_no, '0') as no, min(i.zaman) as ilk, max(i.zaman) as son, sum(coalesce(i.sure_sn, 0)) as sure_sn,
+                      bool_or(i.yol like '/deneme/#/test%') as test, bool_or(i.yol like '/deneme/#/kelime%') as kelime
+                 from public.oturum_iz i where i.yol like '/deneme/%' and i.gorunum = 'ogrenci' and i.zaman >= d.guncel - interval '1 day' group by 1),
+         c as (select ltrim(x.ogrenci_no, '0') as no, x.cevaplar, x.dogru, x.yanlis, x.bos, x.bitti from public.deneme_hazirlik_cevap x where x.kod = d.kod),
+         kim as (select no from s where substring(sinif from '^[0-9]+') = d.sinif::text union select no from g union select no from c)
+    select json_build_object('kod', d.kod, 'baslik', d.baslik, 'sinif', d.sinif, 'aktif', d.aktif,
+      'sorular', (select json_agg(json_build_object('sira', q->'sira', 'konu', q->'konu', 'dogru', q->'dogru') order by (q->>'sira')::int) from jsonb_array_elements(d.sorular) q),
+      'kisiler', (select coalesce(json_agg(json_build_object('no', kim.no, 'ad', s.ad, 'sinif', s.sinif, 'ilk', g.ilk, 'son', g.son, 'sure_sn', coalesce(g.sure_sn, 0),
+                     'test', coalesce(g.test, false), 'kelime', coalesce(g.kelime, false), 'cevaplar', c.cevaplar, 'dogru', c.dogru, 'yanlis', c.yanlis, 'bos', c.bos, 'bitti', c.bitti)), '[]'::json)
+                    from kim left join s on s.no = kim.no left join g on g.no = kim.no left join c on c.no = kim.no where kim.no <> '9999')));
+end $$;
+revoke all on function public.ogretmen_deneme(text) from public, anon;
+grant execute on function public.ogretmen_deneme(text) to anon, service_role;
+
+-- "Gözünden gör" oturumu öğrenci adına teslim kaydı bırakamaz (gozlem_sema.sql)
+drop trigger if exists gozlem_engel on public.deneme_hazirlik_cevap;
+create trigger gozlem_engel before insert or update or delete on public.deneme_hazirlik_cevap for each row execute function public._gozlem_engel();
+
 notify pgrst, 'reload schema';

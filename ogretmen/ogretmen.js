@@ -654,7 +654,7 @@
   // sayfa adresi → sitenin bölümü
   var SA_BOLUM = [[/\/oyun(\/|$)/, '🎮 Oyunlar'], [/^\/calisma\/#\/t\/[^/]+\/(ks\/|kagit)/, '📄 Çalışma kâğıtları'], [/^\/calisma\/#\/t\/[^/]+\/dinleme/, '🎧 Dinleme'],
     [/^\/calisma\/#\/t\/[^/]+\/konusma/, '🗣️ Konuşma'], [/^\/calisma\/#\/(t\/[^/]+\/(k\/|kelime)|tekrar)|^\/(kelimeler|sozluk)/, '🔤 Kelime çalışması'],
-    [/^\/calisma\/#\/(karisik|t\/[^/]+\/g)|^\/ingilizce/, '📘 Konu anlatımı ve dil bilgisi'], [/^\/lgs/, '🧭 LGS Yolculuğu'], [/^\/sinav\/odev/, '📸 Ödev'],
+    [/^\/calisma\/#\/(karisik|t\/[^/]+\/g)|^\/ingilizce/, '📘 Konu anlatımı ve dil bilgisi'], [/^\/lgs/, '🧭 LGS Yolculuğu'], [/^\/deneme\/#\/kelime/, '🎯 Denemeye Hazırlık · kelimeler'], [/^\/deneme/, '🎯 Denemeye Hazırlık'], [/^\/sinav\/odev/, '📸 Ödev'],
     [/^\/(sinav|yazili)/, '📝 Yazılıya hazırlık'], [/^\/videolar/, '🎬 Videolar'], [/^\/veli/, '📊 Veli Portalı (sonuçlar)']];
   function saBolum(yol) { for (var i = 0; i < SA_BOLUM.length; i++) if (SA_BOLUM[i][0].test(yol)) return SA_BOLUM[i][1]; return '🏠 Ana sayfa ve menüler'; }
   function saSure(sn) { return sureYaz(sn) || '0 dk'; }
@@ -825,7 +825,7 @@
   // ---------- ziyaretler (görünmeyen sayaç) ----------
   var SAYFA_AD = [[/^\/$/, 'Ana sayfa'], [/^\/veli\/?$/, 'Veli Portalı'], [/^\/sinav\/odev/, 'Ödev Gönder'], [/^\/sinav\/?(#\/?)?$/, 'Sınava Hazırlık · giriş'],
     [/^\/sinav\/#\/sinav\//, 'Sınava Hazırlık · deneme'], [/^\/sinav\//, 'Sınava Hazırlık'], [/^\/ingilizce\/?$/, 'Konu Anlatımları · ana liste'], [/^\/ingilizce\/\d-sinif\/?$/, 'Konu Anlatımları · sınıf'], [/^\/ingilizce\/\d-sinif\/[^/]+\/?$/, 'Konu Anlatımları · tema (kelime listesi)'], [/^\/ingilizce\//, 'Konu Anlatımları · dil bilgisi konusu'], [/^\/calisma\/?(#\/?)?$/, 'Alıştırmalar · giriş'],
-    [/^\/lgs/, '🧭 LGS Yolculuğu'], [/^\/kelimeler/, 'Kelime Listeleri'], [/^\/videolar\/?$/, '🎬 Videolar · ana liste'], [/^\/videolar\/yazili-hazirlik/, '🎬 Yazılı hazırlık videosu'], [/^\/videolar\//, '🎬 Ders videosu'], [/^\/#karsilama/, 'Ana sayfa'], [/^\/calisma\/#\/ilerleme/, 'Alıştırmalar · çalışma takibi (ilerleme)'], [/^\/calisma\/#\/tekrar/, 'Alıştırmalar · kelime tekrarı'],
+    [/^\/lgs/, '🧭 LGS Yolculuğu'], [/^\/deneme\/#\/kelime/, '🎯 Denemeye Hazırlık · kelimeler'], [/^\/deneme/, '🎯 Denemeye Hazırlık'], [/^\/kelimeler/, 'Kelime Listeleri'], [/^\/videolar\/?$/, '🎬 Videolar · ana liste'], [/^\/videolar\/yazili-hazirlik/, '🎬 Yazılı hazırlık videosu'], [/^\/videolar\//, '🎬 Ders videosu'], [/^\/#karsilama/, 'Ana sayfa'], [/^\/calisma\/#\/ilerleme/, 'Alıştırmalar · çalışma takibi (ilerleme)'], [/^\/calisma\/#\/tekrar/, 'Alıştırmalar · kelime tekrarı'],
     [/^\/calisma\/#\/s/, 'Alıştırmalar · sınıf/tema seçimi'], [/^\/calisma\/#\/t\/[^/]+\/(oyun|kagit|gramer)$/, 'Alıştırmalar · tema sekmesi'],
     [/^\/calisma\/#\/t\/[^/]+\/ks\//, 'Çalışma kâğıdı'], [/^\/calisma\/#\/t\/[^/]+\/g\//, 'Dil bilgisi (eski bağlantı)'], [/^\/calisma\/#\/t\/[^/]+\/k\//, 'Kelime çalışması'],
     [/^\/calisma\/#\/t\//, 'Alıştırmalar · tema'], [/^\/calisma/, 'Alıştırmalar']];
@@ -1273,7 +1273,7 @@
   function svg(ad) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SVG[ad] + '</svg>'; }
   var MENU = [   // sol menü: başlık, sayfalar [adres, simge, ad]
     ['Şu an', [['/online', 'online', 'Online Öğrenciler'], ['/online-ogretmen', 'onlineogr', 'Online Öğretmenler'], ['/online-ziyaretci', 'onlinezyr', 'Online Ziyaretçiler'], ['/sitede', 'sitede', 'Bugün sitede']]],
-    ['Öğrenci takibi', [['/alistirma', 'alistirma', 'Alıştırmalar'], ['/lgs', 'lgs', 'LGS Yolculuğu'], ['/plan', 'plan', 'Yazılı planı'], ['/hazirlik', 'hazirlik', 'Hazırlık sınavları'], ['/analiz', 'analiz', 'Sınav analizi'], ['/tatil', 'tatil', 'Yarıyıl tatili']]],
+    ['Öğrenci takibi', [['/alistirma', 'alistirma', 'Alıştırmalar'], ['/lgs', 'lgs', 'LGS Yolculuğu'], ['/plan', 'plan', 'Yazılı planı'], ['/hazirlik', 'hazirlik', 'Hazırlık sınavları'], ['/deneme', 'hazirlik', 'Denemeye Hazırlık'], ['/analiz', 'analiz', 'Sınav analizi'], ['/tatil', 'tatil', 'Yarıyıl tatili']]],
     ['Veli ve iletişim', [['/mesaj', 'mesaj', 'Mesajlar'], ['/veli', 'veli', 'Veli girişleri'], ['/onay', 'onay', 'Onaylar']]],
     ['Diğer', [['/gozlem', 'gozlem', 'Gözünden gör'], ['/son', 'son', 'Son etkinlikler'], ['/ziyaret', 'ziyaret', 'Ziyaretler']]]
   ];
@@ -1287,6 +1287,7 @@
     if (r === '/tatil') TT_VERI = null;
     if (r === '/plan') YP_VERI = null;
     if (r === '/hazirlik') HZ_VERI = null;
+    if (r === '/deneme') DH_VERI = null;
     if (r === '/mesaj') { ST = null; MS_SABLON = null; MS_GIDEN = null; }
     if (r === '/onay' && !oyBekleyen('ogretmen').length && oyBekleyen('veli').length) r = '/onay/veli';   // yalnız veli bekliyorsa doğrudan o sekme
     git(r);
@@ -1841,6 +1842,67 @@
     $app.querySelectorAll('[data-sdd]').forEach(function (b) { b.onclick = function () { sitede({ durum: SD.durum === b.dataset.sdd ? 'hepsi' : b.dataset.sdd }); }; });
     $app.querySelectorAll('th[data-sds]').forEach(function (h) { h.onclick = function () { sitede({ sira: h.dataset.sds }); }; });
     $app.querySelectorAll('tr[data-sdno]').forEach(function (t) { t.onclick = function (e) { if (e.target.closest('a,button')) return; git('/veli/' + t.dataset.sdno); }; });
+  }
+
+  // ---------- 🎯 Denemeye Hazırlık (29.12.2026, geçici; sunucuda araclar/deneme_hazirlik_sema.sql → ogretmen_deneme) ----------
+  // Sınıfın bütün öğrencileri: girmedi / girdi, teslim etmedi / teslim etti. Satıra dokununca 20 sorunun tek tek cevabı açılır.
+  var DH = { sinif: 'hepsi', durum: 'hepsi', sira: 'durum', acik: {} }, DH_VERI = null;
+  var DH_DURUM = { bitti: ['yesil', 'Teslim etti'], girdi: ['sari', 'Girdi, teslim etmedi'], yok: ['gri', 'Girmedi'] };
+  function denemeHazirlik() {
+    if (!DH_VERI) {
+      $app.innerHTML = '<p class="cl-yukleniyor">Yükleniyor…</p>';
+      return rpc('ogretmen_deneme', { p_token: token }).then(function (d) {
+        if (d === null) return oturumBitti();
+        if (d.hata) { $app.innerHTML = '<div class="cl-baslik"><h1>🎯 Denemeye Hazırlık</h1></div><div class="cl-panel eh-cam" style="margin-top:16px">Şu anda hazırlanmış bir test yok.</div>'; return; }
+        DH_VERI = d; if (rota() === '/deneme') denemeHazirlik();
+      }).catch(function () { $app.innerHTML = '<p class="cl-yukleniyor">Yüklenemedi. Sayfayı yenile.</p>'; });
+    }
+    var V = DH_VERI, n = V.sorular.length, hepsi = V.kisiler;
+    hepsi.forEach(function (k) { k.durum = k.bitti ? 'bitti' : k.ilk ? 'girdi' : 'yok'; });
+    var siniflar = Array.from(new Set(hepsi.filter(function (k) { return !haric(k); }).map(function (k) { return k.sinif; }).filter(Boolean))).sort();
+    if (hepsi.some(disari)) siniflar.push('dis'); if (hepsi.some(benim)) siniflar.push('benim');
+    var S = sz(hepsi, DH.sinif), biten = S.filter(function (k) { return k.bitti; });
+    var say = function (d) { return S.filter(function (k) { return k.durum === d; }).length; };
+    var ORD = { bitti: 0, girdi: 1, yok: 2 }, ad = function (a, b) { return String(a.ad || a.no).localeCompare(String(b.ad || b.no), 'tr'); };
+    var zaman = function (k) { return new Date(k.bitti || k.son || 0).getTime(); };
+    var L = S.filter(function (k) { return DH.durum === 'hepsi' || k.durum === DH.durum; }).sort(function (a, b) {
+      if (DH.sira === 'ad') return ad(a, b);
+      if (DH.sira === 'sinif') return String(a.sinif || '').localeCompare(String(b.sinif || ''), 'tr') || ad(a, b);
+      if (DH.sira === 'dogru') return (b.bitti ? b.dogru : -1) - (a.bitti ? a.dogru : -1) || ad(a, b);
+      return ORD[a.durum] - ORD[b.durum] || zaman(b) - zaman(a) || ad(a, b);
+    });
+    var ort = biten.length ? (biten.reduce(function (t, k) { return t + k.dogru; }, 0) / biten.length).toLocaleString('tr-TR', { maximumFractionDigits: 1 }) : '—';
+    var ozet = function (d, x, y) { return '<div class="eh-cam"' + (d ? ' data-dhd="' + d + '" style="cursor:pointer' + (DH.durum === d ? ';outline:2px solid var(--eh-lacivert)' : '') + '"' : '') + '><b>' + x + '</b><span>' + y + '</span></div>'; };
+    var th = function (o, y) { return '<th data-dhs="' + o + '"' + (DH.sira === o ? ' style="color:var(--eh-lacivert)"' : '') + '>' + y + (DH.sira === o ? ' ▾' : '') + '</th>'; };
+    var ayrinti = function (k) {
+      return '<tr><td colspan="5"><div class="og-cipler">' + V.sorular.map(function (q) {
+        var i = (k.cevaplar || {})[q.sira], ok = i === q.dogru;
+        return '<span class="og-d ' + (!i ? 'gri' : ok ? 'yesil' : 'kirmizi') + '" title="' + esc(q.konu) + '">' + q.sira + '. ' + (!i ? 'boş · doğrusu ' + esc(q.dogru) : ok ? '✓ ' + esc(i) : '✗ ' + esc(i) + ' · doğrusu ' + esc(q.dogru)) + '</span>';
+      }).join('') + '</div></td></tr>';
+    };
+    var zor = V.sorular.map(function (q) { return { q: q, d: biten.filter(function (k) { return (k.cevaplar || {})[q.sira] === q.dogru; }).length }; })
+      .sort(function (a, b) { return a.d - b.d || a.q.sira - b.q.sira; }).filter(function (x) { return x.d < biten.length; }).slice(0, 6);
+    $app.innerHTML =
+      '<div class="cl-baslik"><h1>🎯 Denemeye Hazırlık</h1><p>' + n + ' soruluk test: kim girdi, kim çözdü, kaç doğru yaptı. Teslim eden öğrencinin satırına dokununca cevapları tek tek açılır.' + (V.aktif ? '' : ' <b>Test şu an öğrencilere kapalı.</b>') + '</p></div>' +
+      '<div class="og-filtre">' + ['hepsi'].concat(siniflar).map(function (s) { return '<button data-dhc="' + esc(s) + '" class="' + (DH.sinif === s ? 'on' : '') + '">' + esc(szAd(s)) + '</button>'; }).join('') + '<button id="dh-yenile">↻ Yenile</button></div>' +
+      '<div class="og-ozet">' + ozet('bitti', say('bitti'), 'teslim etti') + ozet('girdi', say('girdi'), 'girdi, teslim etmedi') + ozet('yok', say('yok'), 'hiç girmedi') + ozet('', ort + (biten.length ? '/' + n : ''), 'ortalama doğru') + '</div>' +
+      '<div class="og-kutu eh-cam">' + (L.length ? '<table class="og-tablo"><thead><tr>' + th('ad', 'Öğrenci') + th('sinif', 'Sınıf') + th('durum', 'Durum') + th('dogru', 'Sonuç') + '<th>Giriş</th></tr></thead><tbody>' +
+        L.map(function (k) {
+          var d = DH_DURUM[k.durum];
+          return '<tr' + (k.bitti ? ' class="tik" data-dhno="' + esc(k.no) + '" aria-expanded="' + !!DH.acik[k.no] + '"' : '') + '><td>' + kisi(k.no, k.ad, '<b>' + esc(k.ad || '—') + '</b> <span class="sol">' + esc(k.no) + '</span>' + msDugme(k.no, k.ad, k.sinif)) + '</td>' +
+            '<td>' + (esc(sinifYaz(k.sinif)) || '<span class="sol">—</span>') + '</td><td><span class="og-d ' + d[0] + '">' + d[1] + '</span></td>' +
+            '<td style="white-space:nowrap">' + (k.bitti ? '<b>' + k.dogru + '/' + n + '</b> <span class="sol">' + k.yanlis + ' yanlış · ' + k.bos + ' boş</span>' : '<span class="sol">—</span>') + '</td>' +
+            '<td>' + (k.bitti || k.ilk ? tarih(k.bitti || k.son) + (k.sure_sn ? ' <span class="sol">· ' + sureYaz(k.sure_sn) + '</span>' : '') + (k.kelime ? ' <span class="og-cip">📘 kelime listesi</span>' : '') : '<span class="sol">—</span>') + '</td></tr>' +
+            (k.bitti && DH.acik[k.no] ? ayrinti(k) : '');
+        }).join('') + '</tbody></table>' : '<p class="sol" style="padding:10px 12px">Bu durumda öğrenci yok.</p>') + '</div>' +
+      (zor.length ? '<div class="og-kutu eh-cam" style="padding:14px 16px;margin-top:14px"><h3 style="margin:0 0 4px;color:var(--eh-lacivert)">En çok zorlanılan sorular</h3><p class="sol" style="margin:0 0 6px;font-size:13px">Teslim eden ' + biten.length + ' öğrenciden kaçı doğru yaptı.</p>' +
+        zor.map(function (x) { return satirCubuk(x.q.sira + '. soru · ' + x.q.konu, x.d, biten.length, null, x.d + '/' + biten.length); }).join('') + '</div>' : '');
+    fotoDoldur();
+    document.getElementById('dh-yenile').onclick = function () { DH_VERI = null; denemeHazirlik(); };
+    $app.querySelectorAll('[data-dhc]').forEach(function (b) { b.onclick = function () { DH.sinif = b.dataset.dhc; denemeHazirlik(); }; });
+    $app.querySelectorAll('[data-dhd]').forEach(function (b) { b.onclick = function () { DH.durum = DH.durum === b.dataset.dhd ? 'hepsi' : b.dataset.dhd; denemeHazirlik(); }; });
+    $app.querySelectorAll('[data-dhs]').forEach(function (b) { b.onclick = function () { DH.sira = b.dataset.dhs; denemeHazirlik(); }; });
+    $app.querySelectorAll('[data-dhno]').forEach(function (t) { t.onclick = function (e) { if (e.target.closest('a,button')) return; var no = t.dataset.dhno; DH.acik[no] = !DH.acik[no]; denemeHazirlik(); }; });
   }
 
   // ---------- 🗓️ Yazılı planı (sunucuda araclar/yazili_plan_sema.sql → ogretmen_yazili_plan; plan: /yazili/plan/plan.json, araclar/yazili_plani.py) ----------
@@ -2863,6 +2925,7 @@
     else if (r === '/tatil') tatil();
     else if (r === '/plan') yaziliPlan();
     else if (r === '/hazirlik') hazirlik();
+    else if (r === '/deneme') denemeHazirlik();
     else if ((m = /^\/hazirlik\/(\w+)$/.exec(r))) hazirlikKisi(m[1]);
     else if (r === '/son') sonEtkinlikler();
     else if (r === '/ziyaret') ziyaretler(30);
