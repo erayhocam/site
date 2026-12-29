@@ -357,7 +357,7 @@
 </div>
 
 <main class="sayfa">
-  <div id="deneme-yer"></div>   <!-- 🎯 Denemeye Hazırlık (29.12.2026, geçici): yalnız öğrenci görünümünde ve sınıfı için açık test varsa (deneme_hazirlik_durum); /deneme/ -->
+  <div id="deneme-yer"></div>   <!-- 🎯 Denemeye Hazırlık (29.12.2026, geçici): öğrenci görünümünde, sınıfı için açık test varsa (deneme_hazirlik_durum) ve misafirde (deneme_misafir; ad /deneme/ sayfasında istenir); /deneme/ -->
   <div id="bugun-yer"></div>   <!-- 📌 Bugün kartı: girişli öğrencide sayfanın en üstünde -->
   <section class="giris">
     <h1>İngilizce dersine dair her şey, <br><span class="vurgu">tek bir yerde.</span></h1>
@@ -613,7 +613,7 @@
         a.classList.toggle('secili', !!o && String(O.sinifNo()) === a.getAttribute('data-sinif'));
       });
       $('bugun-yer').innerHTML = ''; $('deneme-yer').innerHTML = '';
-      if (!o) { el.innerHTML = ''; return; }
+      if (!o) { el.innerHTML = ''; if (O.misafirMi()) denemeCiz(null); return; }
       var n = O.sinifNo(), veli = O.gorunumu() === 'veli', ad = esc(o.ad || ''), ilgi = esc(O.ilgi(o.ad || 'Öğrenci'));
       var sinifYazi = n ? n + '. sınıf' : '', konuAdres = n ? '/ingilizce/' + n + '-sinif/' : '/ingilizce/', kelimeAdres = n ? '/kelimeler/' + n + '-sinif/' : '/kelimeler/', calismaAdres = n ? '/calisma/#/s/' + n : '/calisma/';
       var dis = O.disari(), L = [], baslik, lgsVar = n >= 5 && n <= 8;   // LGS Yolculuğu olan sınıflar
@@ -657,9 +657,10 @@
     }
     // ---------- 🎯 Denemeye Hazırlık (geçici): test + kelime listesi; sunucuda kapatılınca kart kendiliğinden kalkar ----------
     function denemeCiz(o) {
-      O.rpc('deneme_hazirlik_durum', { p_token: o.token }).then(function (d) {
-        var s = O.oku(); if (!d || d.hata || !s || s.token !== o.token || O.gorunumu() === 'veli') return;   // bu arada çıkış yaptı / veli görünümüne geçti
-        $('deneme-yer').innerHTML = '<aside class="duyuru" aria-label="Denemeye Hazırlık"><span class="d-ikon" aria-hidden="true">🎯</span><div class="d-ust"><h2>Denemeye Hazırlık</h2></div>' +
+      var m = {}; if (!o) try { m = JSON.parse(localStorage.getItem('eh-deneme-misafir') || '{}') || {}; } catch (e) {}
+      (o ? O.rpc('deneme_hazirlik_durum', { p_token: o.token }) : O.rpc('deneme_misafir', { p_kimlik: m.kimlik || '', p_ad: m.ad || '', p_is: 'durum' })).then(function (d) {
+        var s = O.oku(); if (!d || d.hata || (o ? !s || s.token !== o.token || O.gorunumu() === 'veli' : s || !O.misafirMi())) return;   // bu arada giriş / çıkış yaptı ya da veli görünümüne geçti
+        $('deneme-yer').innerHTML = '<aside class="duyuru" aria-label="Denemeye Hazırlık"><span class="d-ikon" aria-hidden="true">🎯</span><div class="d-ust"><h2>Denemeye Hazırlık' + (o ? '' : ' · 6. Sınıf') + '</h2></div>' +
           '<p>' + (d.sonuc ? 'Testi bitirdin: <b>' + d.sonuc.dogru + ' / ' + d.soru + ' doğru</b>. Cevaplara ve açıklamalara istediğin zaman bakabilirsin.' : 'Denemede çıkacak konulardan ' + d.soru + ' soru. Teslim edince doğru cevapları ve açıklamaları görürsün.') + '</p>' +
           '<div class="d-baglar"><a class="d-video mavi" href="/deneme/#/test"><img src="/calisma/simge/yazarak.webp" alt="" width="30" height="30">' + (d.sonuc ? 'Cevaplara ve Açıklamalara Bak' : 'Testi Çöz') + ' →</a>' +
           '<a class="d-video" href="/deneme/#/kelime"><img src="/calisma/simge/kitap.webp" alt="" width="30" height="30">Kelime Listesi (' + d.kelime + ' Kelime) →</a></div></aside>';

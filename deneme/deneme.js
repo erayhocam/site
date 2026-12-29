@@ -1,5 +1,5 @@
 /* erayhocam.com/deneme — Denemeye Hazırlık (29.12.2026, geçici): 20 soruluk test + kelime listesi.
-   Yalnız öğrenci girişiyle açılır; soruların, cevapların ve kelimelerin hepsi sunucudan gelir (araclar/deneme_hazirlik_sema.sql).
+   Öğrenci girişiyle ya da adını yazan misafire açılır; soruların, cevapların ve kelimelerin hepsi sunucudan gelir (araclar/deneme_hazirlik_sema.sql).
    Cevap ve çözümler teslimden önce tarayıcıya gelmez. Yarım kalan işaretler yalnız bu cihazda tutulur. */
 (function () {
   'use strict';
@@ -17,7 +17,26 @@
     ciz('<div class="cl-panel eh-cam lg-kart"><h2>' + baslik + '</h2><p>' + yazi + '</p><div class="cl-dugmeler">' + dugme + '</div></div>');
   }
   var ANA = '<a class="cl-dugme" href="/"><span class="i" aria-hidden="true">🏠</span>Ana Sayfaya Git</a>';
-  function girisIste() { kutu('🎯 Denemeye Hazırlık', 'Bu bölüm yalnız öğrenci girişiyle açılır. Ana sayfadan <b>Öğrenci Girişi</b> yap, sonra buradan devam et.', ANA); }
+  function veliKapali() { kutu('🎯 Denemeye Hazırlık', 'Bu bölüm öğrenci görünümünde açılır. Ana sayfadan <b>öğrenci görünümüne</b> geç, sonra buradan devam et.', ANA); }
+  // ---------- 🙋 misafir: giriş yok, ad yazmak zorunlu (sunucu da denetler); kimlik bu cihazda rastgele üretilir ----------
+  var MK = 'eh-deneme-misafir', MIS = { deneme_hazirlik_durum: 'durum', deneme_hazirlik_test: 'test', deneme_hazirlik_bitir: 'bitir', deneme_hazirlik_kelime: 'kelime' };
+  function misafir() { try { var m = JSON.parse(localStorage.getItem(MK) || 'null'); return m && m.kimlik && m.ad ? m : null; } catch (e) { return null; } }
+  function adSade(a) { return String(a || '').replace(/\s+/g, ' ').trim().slice(0, 40); }
+  function girisIste() {
+    ciz('<form class="cl-panel eh-cam lg-kart" id="dn-mis" novalidate><h2>🎯 Denemeye Hazırlık</h2><p>Başlamak için adını yaz.</p>' +
+      '<label class="cl-alan"><span>Adın Soyadın</span><input id="dn-ad" maxlength="40" autocomplete="name" required aria-describedby="dn-uyari"></label>' +
+      '<p id="dn-uyari" role="alert" class="dn-uyari" hidden>Devam etmek için adını yazmalısın.</p>' +
+      '<div class="cl-dugmeler"><button class="cl-dugme petrol" type="submit"><span class="i" aria-hidden="true">🙋</span>Misafir Olarak Başla <span class="o" aria-hidden="true">→</span></button></div>' +
+      '<p class="cl-not">Adını ve sonucunu öğretmen görür. Okul numaran ve PIN\'in varsa ana sayfadan <a href="/">Öğrenci Girişi</a> yap; sonucun kendi hesabına yazılır.</p></form>');
+    $('dn-mis').onsubmit = function (e) {
+      e.preventDefault(); var a = adSade($('dn-ad').value);
+      if (a.replace(/[^A-Za-zÀ-žÇĞİÖŞÜçğıöşü]/g, '').length < 2) { $('dn-uyari').hidden = false; $('dn-ad').setAttribute('aria-invalid', 'true'); $('dn-ad').focus(); return; }
+      var b = crypto.getRandomValues(new Uint8Array(12)), k = ''; for (var i = 0; i < b.length; i++) k += ('0' + b[i].toString(16)).slice(-2);
+      try { localStorage.setItem(MK, JSON.stringify({ ad: a, kimlik: k })); } catch (x) {}
+      if (!misafir()) return hata();
+      yonlendir();
+    };
+  }
   function kapali() { kutu('🎯 Denemeye Hazırlık', 'Şu anda sınıfın için açık bir hazırlık testi yok.', ANA); }
   function hata() {
     kutu('Bağlantı kurulamadı', 'İnternet bağlantını kontrol edip yeniden dene.', '<button class="cl-dugme" id="yine"><span class="i" aria-hidden="true">🔄</span>Yeniden Dene</button>');
@@ -25,12 +44,17 @@
   }
   // işlevi çağırır; oturum bitmişse ya da test kapalıysa ilgili ekranı gösterir
   function getir(fn, ek, tamam, olmadi) {
-    var o = O.oku(), g = { p_token: o.token }; if (ek) Object.keys(ek).forEach(function (k) { g[k] = ek[k]; });
-    return O.rpc(fn, g).then(function (r) { if (!r) { O.cikis(false); girisIste(); } else if (r.hata) kapali(); else tamam(r); }).catch(olmadi || hata);
+    var o = O.oku(), m = o ? null : misafir(), soz;
+    if (!o && !m) { girisIste(); return Promise.resolve(); }
+    if (m) soz = O.rpc('deneme_misafir', { p_kimlik: m.kimlik, p_ad: m.ad, p_is: MIS[fn], p_cevaplar: ek ? ek.p_cevaplar : null });
+    else { var g = { p_token: o.token }; if (ek) Object.keys(ek).forEach(function (k) { g[k] = ek[k]; }); soz = O.rpc(fn, g); }
+    return soz.then(function (r) {
+      if (!r) { if (o) O.cikis(false); girisIste(); } else if (r.hata === 'ad') girisIste(); else if (r.hata === 'yogun') (olmadi || hata)(); else if (r.hata) kapali(); else tamam(r);
+    }).catch(olmadi || hata);
   }
 
   // ---------- yarım kalan işaretler (bu cihazda, öğrenciye özel) ----------
-  function anahtar(kod) { var o = O.oku() || {}; return 'eh-deneme-' + kod + '|' + (o.ad || '') + '|' + (o.sinif || ''); }
+  function anahtar(kod) { var o = O.oku(), m = o ? null : misafir(); return 'eh-deneme-' + kod + '|' + (m ? 'misafir|' + m.kimlik : ((o || {}).ad || '') + '|' + ((o || {}).sinif || '')); }
   function secOku(kod) { try { return JSON.parse(localStorage.getItem(anahtar(kod)) || '{}') || {}; } catch (e) { return {}; } }
   function secYaz() { try { localStorage.setItem(anahtar(S.kod), JSON.stringify(S.sec)); } catch (e) {} }
 
@@ -39,7 +63,7 @@
     ciz('<p class="cl-yukleniyor">Yükleniyor…</p>');
     getir('deneme_hazirlik_durum', null, function (d) {
       var s = d.sonuc, yarim = Object.keys(secOku(d.kod)).length;
-      ciz('<div class="cl-baslik"><h1>🎯 ' + esc(d.baslik) + '</h1><p>Denemede çıkacak konulardan ' + d.soru + ' soru ve bu konuların kelimeleri.</p></div>' +
+      ciz('<div class="cl-baslik"><h1>🎯 ' + esc(d.baslik) + '</h1><p>Denemede çıkacak konulardan ' + d.soru + ' soru ve bu konuların kelimeleri.</p>' + (O.oku() ? '' : '<p class="dn-mis">🙋 Misafir: <b>' + esc((misafir() || {}).ad) + '</b> <button type="button" class="cl-dugme kucuk ikincil" id="dn-baska">Başka Biri Olarak Gir</button></p>') + '</div>' +
         '<div class="cl-panel eh-cam lg-hafta"><h2>📝 Test</h2>' +
         (s ? '<div class="lg-puan">' + s.dogru + ' / ' + d.soru + '<small>doğru · ' + s.yanlis + ' yanlış · ' + s.bos + ' boş</small></div>' +
             '<div class="cl-dugmeler"><a class="cl-dugme petrol" href="#/test"><span class="i" aria-hidden="true">🔎</span>Cevaplara ve Açıklamalara Bak <span class="o" aria-hidden="true">→</span></a></div>'
@@ -47,6 +71,7 @@
             '<div class="cl-dugmeler"><a class="cl-dugme petrol" href="#/test"><span class="i" aria-hidden="true">✏️</span>' + (yarim ? 'Teste Devam Et (' + yarim + ' / ' + d.soru + ')' : 'Testi Çöz') + ' <span class="o" aria-hidden="true">→</span></a></div>') + '</div>' +
         '<div class="cl-panel eh-cam lg-hafta"><h2>📖 Kelime Listesi</h2><p>Bu konuların ' + d.kelime + ' kelimesi, Türkçe anlamlarıyla.</p>' +
         '<div class="cl-dugmeler"><a class="cl-dugme ikincil d-bronz" href="#/kelime"><span class="i" aria-hidden="true">📖</span>Kelimelere Çalış <span class="o" aria-hidden="true">→</span></a></div></div>');
+      if ($('dn-baska')) $('dn-baska').onclick = function () { try { localStorage.removeItem(MK); } catch (e) {} girisIste(); };
     });
   }
 
@@ -161,7 +186,8 @@
   function yonlendir() {
     S = null;
     var o = O.oku(), h = location.hash || '#/';
-    if (!o || O.gorunumu() === 'veli') return girisIste();
+    if (o && O.gorunumu() === 'veli') return veliKapali();
+    if (!o && !misafir()) return girisIste();
     if (h === '#/test') return test();
     if (h === '#/kelime') return kelime();
     ana();

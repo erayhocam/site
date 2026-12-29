@@ -1861,7 +1861,10 @@
     hepsi.forEach(function (k) { k.durum = k.bitti ? 'bitti' : k.ilk ? 'girdi' : 'yok'; });
     var siniflar = Array.from(new Set(hepsi.filter(function (k) { return !haric(k); }).map(function (k) { return k.sinif; }).filter(Boolean))).sort();
     if (hepsi.some(disari)) siniflar.push('dis'); if (hepsi.some(benim)) siniflar.push('benim');
-    var S = sz(hepsi, DH.sinif), biten = S.filter(function (k) { return k.bitti; });
+    var MS_L = V.misafirler || [], mis = DH.sinif === 'misafir';   // 🙋 adını yazıp girişsiz giren; sınıf sayımlarına karışmaz
+    MS_L.forEach(function (k) { k.durum = k.bitti ? 'bitti' : 'girdi'; k.misafir = true; });
+    siniflar.push('misafir');
+    var S = mis ? MS_L : sz(hepsi, DH.sinif), biten = S.filter(function (k) { return k.bitti; });
     var say = function (d) { return S.filter(function (k) { return k.durum === d; }).length; };
     var ORD = { bitti: 0, girdi: 1, yok: 2 }, ad = function (a, b) { return String(a.ad || a.no).localeCompare(String(b.ad || b.no), 'tr'); };
     var zaman = function (k) { return new Date(k.bitti || k.son || 0).getTime(); };
@@ -1884,13 +1887,13 @@
       .sort(function (a, b) { return a.d - b.d || a.q.sira - b.q.sira; }).filter(function (x) { return x.d < biten.length; }).slice(0, 6);
     $app.innerHTML =
       '<div class="cl-baslik"><h1>🎯 Denemeye Hazırlık</h1><p>' + n + ' soruluk test: kim girdi, kim çözdü, kaç doğru yaptı. Teslim eden öğrencinin satırına dokununca cevapları tek tek açılır.' + (V.aktif ? '' : ' <b>Test şu an öğrencilere kapalı.</b>') + '</p></div>' +
-      '<div class="og-filtre">' + ['hepsi'].concat(siniflar).map(function (s) { return '<button data-dhc="' + esc(s) + '" class="' + (DH.sinif === s ? 'on' : '') + '">' + esc(szAd(s)) + '</button>'; }).join('') + '<button id="dh-yenile">↻ Yenile</button></div>' +
+      '<div class="og-filtre">' + ['hepsi'].concat(siniflar).map(function (s) { return '<button data-dhc="' + esc(s) + '" class="' + (DH.sinif === s ? 'on' : '') + '">' + (s === 'misafir' ? '🙋 Misafirler (' + MS_L.length + ')' : esc(szAd(s))) + '</button>'; }).join('') + '<button id="dh-yenile">↻ Yenile</button></div>' +
       '<div class="og-ozet">' + ozet('bitti', say('bitti'), 'teslim etti') + ozet('girdi', say('girdi'), 'girdi, teslim etmedi') + ozet('yok', say('yok'), 'hiç girmedi') + ozet('', ort + (biten.length ? '/' + n : ''), 'ortalama doğru') + '</div>' +
       '<div class="og-kutu eh-cam">' + (L.length ? '<table class="og-tablo"><thead><tr>' + th('ad', 'Öğrenci') + th('sinif', 'Sınıf') + th('durum', 'Durum') + th('dogru', 'Sonuç') + '<th>Giriş</th></tr></thead><tbody>' +
         L.map(function (k) {
           var d = DH_DURUM[k.durum];
-          return '<tr' + (k.bitti ? ' class="tik" data-dhno="' + esc(k.no) + '" aria-expanded="' + !!DH.acik[k.no] + '"' : '') + '><td>' + kisi(k.no, k.ad, '<b>' + esc(k.ad || '—') + '</b> <span class="sol">' + esc(k.no) + '</span>' + msDugme(k.no, k.ad, k.sinif)) + '</td>' +
-            '<td>' + (esc(sinifYaz(k.sinif)) || '<span class="sol">—</span>') + '</td><td><span class="og-d ' + d[0] + '">' + d[1] + '</span></td>' +
+          return '<tr' + (k.bitti ? ' class="tik" data-dhno="' + esc(k.no) + '" aria-expanded="' + !!DH.acik[k.no] + '"' : '') + '><td>' + (k.misafir ? '<b>' + esc(k.ad) + '</b>' : kisi(k.no, k.ad, '<b>' + esc(k.ad || '—') + '</b> <span class="sol">' + esc(k.no) + '</span>' + msDugme(k.no, k.ad, k.sinif))) + '</td>' +
+            '<td>' + (k.misafir ? 'Misafir' : esc(sinifYaz(k.sinif)) || '<span class="sol">—</span>') + '</td><td><span class="og-d ' + d[0] + '">' + d[1] + '</span></td>' +
             '<td style="white-space:nowrap">' + (k.bitti ? '<b>' + k.dogru + '/' + n + '</b> <span class="sol">' + k.yanlis + ' yanlış · ' + k.bos + ' boş</span>' : '<span class="sol">—</span>') + '</td>' +
             '<td>' + (k.bitti || k.ilk ? tarih(k.bitti || k.son) + (k.sure_sn ? ' <span class="sol">· ' + sureYaz(k.sure_sn) + '</span>' : '') + (k.kelime ? ' <span class="og-cip">📘 kelime listesi</span>' : '') : '<span class="sol">—</span>') + '</td></tr>' +
             (k.bitti && DH.acik[k.no] ? ayrinti(k) : '');

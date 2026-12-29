@@ -8,3 +8,6 @@
 .dn-kel li { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; padding: 9px 16px; border-bottom: 1px solid var(--eh-cizgi); font-size: 15.5px; line-height: 1.35; color: var(--eh-yazi); }
 .dn-kel li b { color: var(--eh-lacivert); font-size: 16.5px; }
 @media (max-width: 760px) { .dn-kel ul { grid-template-columns: 1fr; } }
+/* misafir: ad zorunlu */
+.dn-uyari { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: #fde8e8; color: #a31212; font-weight: 700; }
+.dn-mis { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
