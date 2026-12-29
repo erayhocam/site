@@ -174,6 +174,14 @@
 
   // ---------------- görünümler ----------------
   function ciz(html) { $app.innerHTML = html; window.scrollTo(0, 0); }
+  // Ekran sırası (29.12.2026): her sayfa geçişinde artar. Verisi ya da zamanlayıcısı geç gelen eski ekran, yeni açılanın üstüne yazmasın:
+  // ekran açan işlev verisini bekle(...) ile bekler (sayfa değiştiyse gerisi hiç çalışmaz); zamanlayıcıdan çizen ekran buEkran(g) diye bakar.
+  var EKRAN = 0;
+  function buEkran(g) { return g === EKRAN; }
+  function bekle(soz) {
+    var g = EKRAN, dur = new Promise(function () {});
+    return soz.then(function (v) { return buEkran(g) ? v : dur; }, function (e) { if (buEkran(g)) throw e; return dur; });
+  }
   function yol(parcalar) {
     if (benimSinif()) parcalar = parcalar.filter(function (p) { return p[1] !== '#/s'; });   // "Sınıflar" adımı yok
     if (parcalar.length < 2) return '';   // tek adım (ör. yalnız "6. Sınıf"): konum satırı gereksiz
@@ -231,7 +239,7 @@
   }
 
   function siniflarGoster() {
-    return temalar().then(function (T) {
+    return bekle(temalar()).then(function (T) {
       var benim = oturum && oturum.sinif ? parseInt(oturum.sinif, 10) : 0;
       ciz('<div class="cl-baslik"><h1>' + (oturum && oturum.tur === 'ogrenci' ? 'Merhaba ' + esc(oturum.ad) + '!' : 'Sınıfını seç') + '</h1>' +
         '<p>' + (oturum && oturum.tur === 'ogrenci' ? 'Hangi sınıfın temalarına çalışmak istersin?' : 'Hangi sınıfın temalarına çalışmak istersin?') + '</p></div>' +
@@ -245,7 +253,7 @@
   }
 
   function temalarGoster(s) {
-    return temalar().then(function (T) {
+    return bekle(temalar()).then(function (T) {
       var l = T.filter(function (x) { return x.sinif === s; }).sort(function (a, b) { return a.no - b.no; });
       ciz(yol([['Sınıflar', '#/s'], [s + '. Sınıf']]) +
         '<div class="cl-baslik"><h1>' + s + '. Sınıf temaları</h1><p>Çalışmak istediğin temayı seç.</p></div>' + krGiris(s) +
@@ -303,7 +311,7 @@
   }
 
   function temaGoster(kod, sekme) {
-    return Promise.all([tema(kod), yollar(), dkTemalar()]).then(function (r) {
+    return bekle(Promise.all([tema(kod), yollar(), dkTemalar()])).then(function (r) {
       var t = r[0], Y = r[1][kod], dk = r[2].indexOf(kod) >= 0;
       if (!t) return bulunamadi();
       sekme = sekme === 'kagit' || sekme === 'oyun' || (dk && (sekme === 'dinleme' || sekme === 'konusma')) ? sekme : 'kelime';
@@ -473,7 +481,7 @@
   ];
 
   function kategoriGoster(kod, ki) {
-    return kategoriVerisi(kod, ki).then(function (K) {
+    return bekle(kategoriVerisi(kod, ki)).then(function (K) {
       if (!K) return bulunamadi();
       var t = K.t;
       ciz(yol([['Sınıflar', '#/s'], [t.sinif + '. Sınıf', '#/s/' + t.sinif], ['Tema ' + t.no, '#/t/' + kod], [K.ad]]) +
@@ -487,11 +495,11 @@
 
   // ---------- test etkinlikleri (en-tr, tr-en, dinle) ----------
   function testGoster(kod, ki, etk, sadece) {
-    return kategoriVerisi(kod, ki).then(function (K) {
+    return bekle(kategoriVerisi(kod, ki)).then(function (K) {
       if (!K) return bulunamadi();
       var t = K.t, kaynak = sadece && sadece.length ? sadece : K.kelimeler;
       var sorular = karistir(kaynak).slice(0, Math.min(SORU_SAYISI, kaynak.length));
-      var i = 0, dogru = 0, yanlislar = [], bas = Date.now();
+      var i = 0, dogru = 0, yanlislar = [], bas = Date.now(), g = EKRAN;
       var ad = ETKINLIKLER.filter(function (e) { return e[0] === etk; })[0];
       var geriYol = '#/t/' + kod + '/k/' + ki;
       function secenekler(w) {
@@ -505,6 +513,7 @@
       }
       function soru() {
         if (i >= sorular.length) return bitir();
+        if (!buEkran(g)) return;
         var w = sorular[i], ops = secenekler(w), alan = etk === 'en-tr' ? 1 : 0;
         var ust = etk === 'en-tr' ? '<div class="yonerge">Bu kelimenin Türkçesi hangisi?</div><div class="metin">' + esc(ipucusuz(w[0], w[1])) + '</div><button class="cl-ses" id="dinle-k" aria-label="Dinle" style="margin:10px auto 0">🔊</button>'
           : etk === 'tr-en' ? '<div class="yonerge">Bu kelimenin İngilizcesi hangisi?</div><div class="metin">' + esc(ipucusuz(w[1], w[0])) + '</div>'
@@ -525,7 +534,7 @@
           };
         });
       }
-      function bitir() { sonucGoster(kod, ki, etk, K, dogru, sorular.length, yanlislar, (Date.now() - bas) / 1000); }
+      function bitir() { sonucGoster(kod, ki, etk, K, dogru, sorular.length, yanlislar, (Date.now() - bas) / 1000, g); }
       ciz(yol([['Tema ' + t.no, '#/t/' + kod], [K.ad, geriYol], [ad[2]]]) + '<div class="cl-oyun eh-cam"></div>');
       soru();
     });
@@ -607,15 +616,16 @@
     });
   }
   function yazGoster(kod, ki, sadece) {
-    return kategoriVerisi(kod, ki).then(function (K) {
+    return bekle(kategoriVerisi(kod, ki)).then(function (K) {
       if (!K) return bulunamadi();
       var t = K.t, kaynak = sadece && sadece.length ? sadece : K.kelimeler;
       var sorular = karistir(kaynak).slice(0, Math.min(SORU_SAYISI, kaynak.length));
-      var i = 0, dogru = 0, yanlislar = [], bas = Date.now();
+      var i = 0, dogru = 0, yanlislar = [], bas = Date.now(), g = EKRAN;
       function kabul(w, girdi) { return yzKabul(w[0], girdi) || !!yzEs(w, girdi, K.havuz); }
       var ipucu = yzIpucu;
       function soru() {
-        if (i >= sorular.length) return sonucGoster(kod, ki, 'yaz', K, dogru, sorular.length, yanlislar, (Date.now() - bas) / 1000);
+        if (i >= sorular.length) return sonucGoster(kod, ki, 'yaz', K, dogru, sorular.length, yanlislar, (Date.now() - bas) / 1000, g);
+        if (!buEkran(g)) return;
         var w = sorular[i], ilk = w[0].trim()[0] || '';
         $app.querySelector('.cl-oyun').innerHTML = ilerlemeCubugu(i, sorular.length, dogru) +
           '<div class="cl-soru"><div class="yonerge">İngilizcesini yaz</div><div class="metin">' + esc(ipucusuz(w[1], w[0])) + '</div>' +
@@ -642,11 +652,11 @@
 
   // ---------- kartlar ----------
   function kartGoster(kod, ki) {
-    return kategoriVerisi(kod, ki).then(function (K) {
+    return bekle(kategoriVerisi(kod, ki)).then(function (K) {
       if (!K) return bulunamadi();
       var t = K.t, kartlar = karistir(ki === 'hepsi' ? karistir(K.kelimeler).slice(0, 30) : K.kelimeler), i = 0, bilinen = 0, tekrar = [], bas = Date.now();
       function goster() {
-        if (i >= kartlar.length) return sonucGoster(kod, ki, 'kart', K, bilinen, kartlar.length, tekrar, (Date.now() - bas) / 1000);
+        if (i >= kartlar.length) return sonucGoster(kod, ki, 'kart', K, bilinen, kartlar.length, tekrar, (Date.now() - bas) / 1000, EKRAN);
         var w = kartlar[i];
         $app.querySelector('.cl-oyun').innerHTML = ilerlemeCubugu(i, kartlar.length, bilinen) +
           '<div class="cl-flash" id="fl"><div class="cl-flash-ic"><div class="cl-flash-yuz eh-cam"><div>' + esc(ipucusuz(w[0], w[1])) + '<small>Anlamını görmek için dokun</small></div></div>' +
@@ -669,14 +679,15 @@
 
   // ---------- sonuç ----------
   var sonYanlislar = null;
-  function sonucGoster(kod, ki, etk, K, dogru, toplam, yanlislar, sure) {
+  function sonucGoster(kod, ki, etk, K, dogru, toplam, yanlislar, sure, g) {   // g: soruların açıldığı ekran
     if (!toplam) { location.hash = '#/t/' + kod + '/k/' + ki; return; }
     var p = yuzde(dogru, toplam), yil = p >= 90 ? '⭐⭐⭐' : p >= 70 ? '⭐⭐' : p >= 40 ? '⭐' : '';
     var durum = '<p id="kayit-d">' + (oturum && oturum.tur === 'ogrenci' ? 'Kaydediliyor…' : (oturum && oturum.ogretmen ? '' : 'Bu cihaza kaydedildi.')) + '</p>';
     kaydet(kod, etk, K.oge, dogru, toplam - dogru, toplam, sure, yanlislar.length ? { yanlis: yanlislar.slice(0, 40).map(function (w) { return w[0]; }) } : null)
-      .then(function (ok) { var d = document.getElementById('kayit-d'); if (d && oturum && oturum.tur === 'ogrenci') d.textContent = ok ? 'Çalışman kaydedildi ✓' : 'Kaydedilemedi (bağlantı); sonuç yalnız ekranda.'; });
+      .then(function (ok) { var d = document.getElementById('kayit-d'); if (d && buEkran(g) && oturum && oturum.tur === 'ogrenci') d.textContent = ok ? 'Çalışman kaydedildi ✓' : 'Kaydedilemedi (bağlantı); sonuç yalnız ekranda.'; });
     sonYanlislar = { kod: kod, ki: ki, etk: etk, liste: yanlislar.slice() };
     if (yanlislar.length) tekrarEkle(kod, yanlislar);   // 🧠 yanlış yapılan kelimeler tekrar kutusuna: yarın sorulur
+    if (!buEkran(g)) return;
     $app.querySelector('.cl-oyun').innerHTML = '<div class="cl-sonuc"><div class="yuzde">%' + p + '</div><div class="yildiz">' + yil + '</div>' +
       '<p>' + (etk === 'kart' ? toplam + ' karttan ' + dogru + ' tanesini biliyorsun.' : toplam + ' sorudan ' + dogru + ' doğru.') + '</p>' + durum +
       (yanlislar.length && !(oturum && oturum.ogretmen) ? '<p style="font-size:14px">🧠 ' + (etk === 'kart' ? 'Tekrar çalışacağın' : 'Yanlış yaptığın') + ' kelimeler <a href="#/tekrar">tekrar kutuna</a> eklendi; yarın yeniden sorulacak.</p>' : '') + '</div>' +
@@ -693,7 +704,7 @@
 
   // ---------- çalışma kâğıdı ----------
   function kagitGoster(kod, id) {
-    return Promise.all([tema(kod), getir(kod + '/ks/' + id + '.json'), yollar()]).then(function (r) {
+    return bekle(Promise.all([tema(kod), getir(kod + '/ks/' + id + '.json'), yollar()])).then(function (r) {
       var t = r[0], W = r[1], Y = r[2][kod], konu = Y && Y.gr && Y.gr[id];
       if (!t || !W) return bulunamadi();
       var K = (t.kagitlar || []).filter(function (x) { return x.id === id; })[0] || {};
@@ -1390,7 +1401,7 @@
   // ---------- dil bilgisi ----------
   // Dil bilgisi anlatımı /ingilizce/ sayfalarına taşındı (öğrenme bölümü); eski bağlantılar (#/t/<kod>/g/<i>) oraya gider.
   function gramerGoster(kod, i) {
-    return yollar().then(function (Y) {
+    return bekle(yollar()).then(function (Y) {
       var y = Y[kod];
       if (y && y.g && y.g[i]) location.replace(y.g[i]); else if (y) location.replace(y.tema + '#dil-bilgisi'); else bulunamadi();
     });
@@ -1415,7 +1426,7 @@
     ['kacis', 'c', 'Kaçış Odası', 'Bulmacaları çöz, dört rakamı bul, kapıyı aç.', '#134e4a'],
   ];
   function oyunGoster(kod, g) {
-    return tema(kod).then(function (t) {
+    return bekle(tema(kod)).then(function (t) {
       var o = OYUNLAR.filter(function (x) { return x[0] === g; })[0];
       if (!t || !o) return bulunamadi();
       var ad = oturum && oturum.tur === 'ogrenci' && oturum.ad ? oturum.ad : oturum && oturum.ogretmen ? 'Sınıf' : (misafirAdi() || 'Misafir');
@@ -1505,7 +1516,7 @@
   function tekrarGoster(kisa) {   // kisa: ana sayfadaki Bugün kartından, 10 kelime
     tkStil();
     var ust = yol([['Sınıflar', '#/s'], ['Kelime tekrarı']]) + '<div class="cl-baslik"><h1>🧠 Kelime tekrarı</h1><p>Yanlış yaptığın kelimeler, unutmadan hemen önce yeniden sorulur. Bildikçe daha seyrek gelir ve sorular zorlaşır: önce tanırsın, sonra dinleyip anlarsın, en sonunda kendin yazarsın.</p></div>';
-    return tekrarListesi().then(function (r) {
+    return bekle(tekrarListesi()).then(function (r) {
       if (!r) { if (oturum && oturum.tur === 'ogrenci') { oturumKapat(true); location.hash = '#/'; } else ciz(ust + '<div class="cl-panel eh-cam">Yüklenemedi. Sayfayı yenile.</div>'); return; }
       if (!r.sira.length) {
         ciz(ust + '<div class="cl-panel eh-cam" style="margin-top:16px"><h2>🎉 Bugün tekrar edecek kelimen yok</h2>' + tekrarKutusuHtml(r) +
@@ -1514,14 +1525,14 @@
         return;
       }
       var temalarL = []; r.sira.forEach(function (x) { if (temalarL.indexOf(x.tema) < 0) temalarL.push(x.tema); });
-      return Promise.all(temalarL.map(function (k) { return getir(k + '/kelime.json').catch(function () { return []; }); })).then(function (V) {
+      return bekle(Promise.all(temalarL.map(function (k) { return getir(k + '/kelime.json').catch(function () { return []; }); }))).then(function (V) {
         var havuz = {}, hepsi = [];
         temalarL.forEach(function (k, i) { havuz[k] = []; (V[i] || []).forEach(function (c) { c.words.forEach(function (w) { havuz[k].push(w); hepsi.push(w); }); }); });
         var sorular = (kisa ? karistir(r.sira.slice(0, 10)) : karistir(r.sira).slice(0, 20)).map(function (x) {   // anlamı boşsa temadan bul
           if (!x.anlam) { var w = (havuz[x.tema] || []).filter(function (y) { return y[0] === x.kelime; })[0]; x.anlam = w ? w[1] : ''; }
           return x;
         }).filter(function (x) { return x.anlam; });
-        var i = 0, dogru = 0, sonuclar = [];
+        var i = 0, dogru = 0, sonuclar = [], g = EKRAN;
         // Seçenekler: Türkçe (yon 'tr') ya da İngilizce (yon 'en'); aynı görünen iki seçenek olmaz.
         function secenekler(x, yon) {
           var dogrusu = yon === 'en' ? x.kelime : x.anlam, gos = function (w) { return yon === 'en' ? ipucusuz(w[0], w[1]) : ipucusuz(w[1], x.kelime); };
@@ -1545,6 +1556,7 @@
         }
         function soru() {
           if (i >= sorular.length) return bitir();
+          if (!buEkran(g)) return;
           var x = sorular[i], b = bicim(x), dinlet = b === 2 || b === 5, tr = esc(ipucusuz(x.anlam, x.kelime));
           var metin = b === 1 ? esc(ipucusuz(x.kelime, x.anlam)) : b === 3 || b === 4 ? tr : '<span id="tk-gizli" style="opacity:.35">? ? ?</span>';
           var ust = ilerlemeCubugu(i, sorular.length, dogru) +
@@ -1596,11 +1608,12 @@
           document.getElementById('yaz-bil').onclick = function () { sonuc(false, false); };
         }
         function bitir() {
-          $app.querySelector('.cl-oyun').innerHTML = '<div class="cl-sonuc"><div class="yuzde">' + dogru + ' / ' + sorular.length + '</div><p id="tk-d">Kaydediliyor…</p></div>';
+          if (buEkran(g)) $app.querySelector('.cl-oyun').innerHTML = '<div class="cl-sonuc"><div class="yuzde">' + dogru + ' / ' + sorular.length + '</div><p id="tk-d">Kaydediliyor…</p></div>';
           tekrarSonuc(sonuclar).then(function (s) {
             if (s === null) { oturumKapat(true); location.hash = '#/'; return; }
             var kalan = r.bekleyen - sorular.length;
             bugunIz(sonuclar.length);
+            if (!buEkran(g)) return;
             document.getElementById('tk-d').innerHTML = (s.ilerledi ? '⬆️ <b>' + s.ilerledi + '</b> kelime bir sonraki kutuya geçti, daha seyrek sorulacak.<br>' : '') +
               (s.ogrenildi ? '🎓 <b>' + s.ogrenildi + '</b> kelimeyi artık öğrendin!<br>' : '') +
               (s.yakin ? '≈ <b>' + s.yakin + '</b> kelimeyi neredeyse doğru yazdın; kutusunda kaldı, yarın yeniden sorulacak.<br>' : '') +
@@ -1610,7 +1623,7 @@
               (kisa ? '<a class="cl-dugme" href="/"><span class="i" aria-hidden="true">📌</span>Bugün Listesine Dön</a>' : '<a class="cl-dugme ikincil" href="#/ilerleme"><span class="i" aria-hidden="true">📈</span>İlerlemem</a>') + '<a class="cl-dugme ikincil" href="#/s">Alıştırmalara Dön</a></div>' + DB_YER);
             var dv = document.getElementById('tk-devam'); if (dv) dv.onclick = function () { tekrarGoster(kisa); };
             if (kalan <= 0) dbPanel();
-          }).catch(function () { document.getElementById('tk-d').textContent = 'Kaydedilemedi (bağlantı). Biraz sonra yeniden dene.'; });
+          }).catch(function () { if (buEkran(g)) document.getElementById('tk-d').textContent = 'Kaydedilemedi (bağlantı). Biraz sonra yeniden dene.'; });
         }
         ciz(ust + '<div class="cl-oyun eh-cam"></div>');
         soru();
@@ -1668,11 +1681,11 @@
   function dbGoster() {
     tkStil();
     var ust = yol([['Sınıflar', '#/s'], ['Tekrar', '#/tekrar'], ['Dil bilgisi']]) + '<div class="cl-baslik"><h1>📝 Dil bilgisi tekrarı</h1><p>Konu anlatımlarındaki “Hızlı kontrol”de yanlış yaptığın sorular, birkaç gün sonra yeniden sorulur. Üç kez üst üste doğru bilince kutudan çıkar.</p></div>';
-    return dbListesi().then(function (r) {
+    return bekle(dbListesi()).then(function (r) {
       if (!r) { if (oturum && oturum.tur === 'ogrenci') { oturumKapat(true); location.hash = '#/'; } else ciz(ust + '<div class="cl-panel eh-cam">Yüklenemedi. Sayfayı yenile.</div>'); return; }
       if (!r.sira.length || veliGor()) { ciz(ust + DB_YER + '<div class="cl-dugmeler" style="margin-top:12px"><a class="cl-dugme ikincil" href="#/tekrar"><span class="i" aria-hidden="true">🧠</span>Kelime Tekrarı</a><a class="cl-dugme ikincil" href="#/s">Alıştırmalara Dön</a></div>'); return dbPanel(); }
       var temalarL = []; r.sira.forEach(function (x) { if (temalarL.indexOf(x.tema) < 0) temalarL.push(x.tema); });
-      return Promise.all([yollar()].concat(temalarL.map(function (k) { return getir(k + '/gramer.json').catch(function () { return null; }); }))).then(function (V) {
+      return bekle(Promise.all([yollar()].concat(temalarL.map(function (k) { return getir(k + '/gramer.json').catch(function () { return null; }); })))).then(function (V) {
         var Y = V[0] || {}, sorular = [], kayip = [];
         r.sira.forEach(function (x) {
           var G = V[1 + temalarL.indexOf(x.tema)], bul = null;
@@ -1685,7 +1698,7 @@
           if (bul) sorular.push(bul); else kayip.push({ tema: x.tema, soru: x.soru, sil: true });   // soru siteden kalktı / değişti: kutudan sessizce silinir
         });
         sorular = karistir(sorular);
-        var i = 0, dogru = 0, sonuclar = kayip.slice();
+        var i = 0, dogru = 0, sonuclar = kayip.slice(), g = EKRAN;
         function soru() {
           if (i >= sorular.length) return bitir();
           var o = sorular[i], sira = karistir(o.q.ops.map(function (_, j) { return j; }));
@@ -1711,9 +1724,10 @@
           });
         }
         function bitir() {
-          $app.querySelector('.cl-oyun').innerHTML = '<div class="cl-sonuc"><div class="yuzde">' + dogru + ' / ' + sorular.length + '</div><p id="tk-d">Kaydediliyor…</p></div>';
+          if (buEkran(g)) $app.querySelector('.cl-oyun').innerHTML = '<div class="cl-sonuc"><div class="yuzde">' + dogru + ' / ' + sorular.length + '</div><p id="tk-d">Kaydediliyor…</p></div>';
           dbSonuc(sonuclar).then(function (s) {
             if (s === null) { oturumKapat(true); location.hash = '#/'; return; }
+            if (!buEkran(g)) return;
             document.getElementById('tk-d').innerHTML = (s.ilerledi ? '⬆️ <b>' + s.ilerledi + '</b> soru bir sonraki kutuya geçti, daha seyrek sorulacak.<br>' : '') +
               (s.ogrenildi ? '🎓 <b>' + s.ogrenildi + '</b> soruyu üç kez üst üste bildin; kutudan çıktı!<br>' : '') +
               (s.geri ? '🔁 <b>' + s.geri + '</b> soru yarın yeniden sorulacak.' : '');
@@ -1722,7 +1736,7 @@
               (kalan > 0 ? '<button class="cl-dugme petrol" id="db-devam">Devam Et (' + kalan + ' Soru Daha)</button>' : '') +
               '<a class="cl-dugme ikincil" href="#/tekrar"><span class="i" aria-hidden="true">🧠</span>Kelime Tekrarı</a><a class="cl-dugme ikincil" href="#/s">Alıştırmalara Dön</a></div>');
             var dv = document.getElementById('db-devam'); if (dv) dv.onclick = function () { dbGoster(); };
-          }).catch(function () { document.getElementById('tk-d').textContent = 'Kaydedilemedi (bağlantı). Biraz sonra yeniden dene.'; });
+          }).catch(function () { if (buEkran(g)) document.getElementById('tk-d').textContent = 'Kaydedilemedi (bağlantı). Biraz sonra yeniden dene.'; });
         }
         if (!sorular.length) { dbSonuc(sonuclar); ciz(ust + DB_YER); return dbPanel(); }
         ciz(ust + '<div class="cl-oyun eh-cam"></div>');
@@ -1745,7 +1759,7 @@
   function bbGoster(kod, ki) {
     if (!document.getElementById('bb-css')) document.head.insertAdjacentHTML('beforeend', BB_STIL);
     if (ki == null || ki === '') {
-      return Promise.all([tema(kod), getir(kod + '/kelime.json')]).then(function (r) {
+      return bekle(Promise.all([tema(kod), getir(kod + '/kelime.json')])).then(function (r) {
         var t = r[0], v = r[1]; if (!t) return bulunamadi();
         ciz(yol([['Sınıflar', '#/s'], [t.sinif + '. Sınıf', '#/s/' + t.sinif], ['Tema ' + t.no, '#/t/' + kod], ['Beyin boşaltma']]) +
           '<div class="cl-baslik"><h1>' + simge('beyin') + ' Beyin boşaltma</h1><p>Bir kelime grubu seç. Ekranda yalnız grubun adı olacak; 2 dakikada aklına gelen bütün İngilizce kelimeleri yaz. ' +
@@ -1756,7 +1770,7 @@
           }).join('') + '</div>');
       });
     }
-    return kategoriVerisi(kod, ki).then(function (K) {
+    return bekle(kategoriVerisi(kod, ki)).then(function (K) {
       if (!K || K.oge === 'hepsi') return bulunamadi();
       var t = K.t, liste = K.kelimeler, bulundu = {}, yazilan = [], kalan = BB_SURE, saat = null, bitti = false, bas = Date.now();
       var ust = yol([['Sınıflar', '#/s'], [t.sinif + '. Sınıf', '#/s/' + t.sinif], ['Tema ' + t.no, '#/t/' + kod], ['Beyin boşaltma', '#/t/' + kod + '/bb'], [K.ad]]);
@@ -1856,7 +1870,7 @@
     });
   }
   function penalti3Goster() {
-    return ekIcerik().then(function (l) {
+    return bekle(ekIcerik()).then(function (l) {
       if (l.indexOf('penalti3') < 0) return bulunamadi();
       ciz(yol([['Temalar', '#/'], ['3. Sınıf Penaltı']]) + '<div class="cl-oyun-sar eh-cam"><iframe class="cl-oyun-cerceve" title="3. Sınıf Penaltı" src="/calisma/oyun/oyun.html?v=9&t=3-1&g=penalty&ad=' +
         encodeURIComponent(oturum.ad || 'Forvet') + '" allow="autoplay; fullscreen" allowfullscreen></iframe></div>');
@@ -1889,10 +1903,10 @@
     var ust = yol([['Sınıflar', '#/s'], [s + '. Sınıf', '#/s/' + s], [ad]]) + '<div class="cl-baslik"><h1>' + (zaman ? '⏳ ' : '🎲 ') + ad + '</h1><p>' +
       (zaman ? 'Bu ve önceki sınıfların zaman konularından karışık 10 soru. Her soruda önce hangi zamanın gerektiğine karar ver.'
         : s + '. sınıfta şimdiye kadar işlenen temaların dil bilgisi sorularından karışık 10 soru. Hangi konudan geldiği soruda yazmaz; yapıyı sen bulursun.') + '</p></div>';
-    return Promise.all([temalar(), yollar()]).then(function (R) {
+    return bekle(Promise.all([temalar(), yollar()])).then(function (R) {
       var T = R[0], Y = R[1] || {}, sinir = krIslenen(s);
       var secili = T.filter(function (t) { return zaman ? (t.sinif < s || t.sinif === s && t.no <= sinir) : t.sinif === s && t.no <= sinir; });
-      return Promise.all(secili.map(function (t) { return getir(t.kod + '/gramer.json').catch(function () { return null; }); })).then(function (G) {
+      return bekle(Promise.all(secili.map(function (t) { return getir(t.kod + '/gramer.json').catch(function () { return null; }); }))).then(function (G) {
         var gruplar = {};   // tema (karışık 10) ya da zaman türü → sorular
         secili.forEach(function (t, ti) {
           ((G[ti] && G[ti].topics) || []).forEach(function (tp, i) {
@@ -1983,7 +1997,7 @@
     '.il-tekrar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--eh-cizgi)}.il-tekrar:first-of-type{border-top:0}</style>';
   function ilerlemeGoster(secSinif) {
     var ogr = oturum && oturum.tur === 'ogrenci';
-    return Promise.all([temalar(), ogr ? rpc('ogrenci_gunler', { p_token: oturum.token }).catch(function () { return undefined; }) : Promise.resolve(undefined)]).then(function (r) {
+    return bekle(Promise.all([temalar(), ogr ? rpc('ogrenci_gunler', { p_token: oturum.token }).catch(function () { return undefined; }) : Promise.resolve(undefined)])).then(function (r) {
       var T = r[0], G = r[1];
       if (G === null) { oturumKapat(true); location.hash = '#/'; return; }
       // hangi sınıf: seçilen > öğrencinin sınıfı > en çok çalışılan sınıf
@@ -2094,7 +2108,7 @@
   function dkVeri(kod, ad) { return Promise.all([tema(kod), getir(kod + '/' + ad + '.json')]); }
 
   function dinlemeListesi(kod, ust) {
-    return Promise.all([getir(kod + '/dinleme.json'), getir('cizgi_temalar.json').catch(function () { return []; })]).then(function (r) {
+    return bekle(Promise.all([getir(kod + '/dinleme.json'), getir('cizgi_temalar.json').catch(function () { return []; })])).then(function (r) {
       var D = r[0], cz = (r[1] || []).indexOf(kod) >= 0;
       ciz(ust + '<p class="cl-not" style="margin:14px 4px 0">Kaydı istediğin kadar dinleyebilirsin; 🐢 düğmesiyle yavaşlatabilirsin. Cevaplarını kontrol edince konuşmanın metni Türkçesiyle açılır.</p>' +
         '<div class="cl-izgara">' + D.map(function (d, i) {
@@ -2110,7 +2124,7 @@
   // araclar/cizgi/cizgi_aktar.py üretir: calisma/veri/<kod>/cizgi.json + cizgi/<n>.webp, liste cizgi_temalar.json.
   // Her sayfanın altında o sayfadaki replikler: dokununca yalnız o replik çalar; "Hepsini dinle" baştan sona okur, sırası gelen sayfaya kaydırır.
   function cizgiGoster(kod) {
-    return Promise.all([tema(kod), getir(kod + '/cizgi.json'), getir(kod + '/dinleme.json')]).then(function (r) {
+    return bekle(Promise.all([tema(kod), getir(kod + '/cizgi.json'), getir(kod + '/dinleme.json')])).then(function (r) {
       var t = r[0], C = r[1], d = (r[2] || []).filter(function (x) { return x.id === C.kaynak; })[0];
       if (!t || !C || !d) return bulunamadi();
       var L = d.metin, Z = L.map(function (s) { return s.z || 0; }), tr = oku('eh-cz-tr', false), N = C.sayfalar.length;
@@ -2172,7 +2186,7 @@
   }
 
   function dinlemeGoster(kod, id) {
-    return dkVeri(kod, 'dinleme').then(function (r) {
+    return bekle(dkVeri(kod, 'dinleme')).then(function (r) {
       var t = r[0], d = (r[1] || []).filter(function (x) { return x.id === id; })[0];
       if (!t || !d) return bulunamadi();
       var bas = Date.now(), M = d.tur === 'secim' ? d.sorular : d.maddeler, kontrol = false;
@@ -2260,7 +2274,7 @@
   }
 
   function konusmaListesi(kod, ust) {
-    return getir(kod + '/konusma.json').then(function () {
+    return bekle(getir(kod + '/konusma.json')).then(function () {
       ciz(ust + '<p class="cl-not" style="margin:14px 4px 0">Her soruda yüksek sesle konuş, sonra örneği dinleyip kendini değerlendir. Konuşman hiçbir yere gönderilmez; ' +
         'istersen telefonunda ya da bilgisayarında 🎙 ile kendini kaydedip dinleyebilirsin.</p>' +
         '<div class="cl-izgara">' + KN_BOL.map(function (b) {
@@ -2299,7 +2313,7 @@
   function kayitBirak() { if (dkKayit && dkKayit.state === 'recording') try { dkKayit.stop(); } catch (e) {} }
 
   function konusmaGoster(kod, b) {
-    return dkVeri(kod, 'konusma').then(function (r) {
+    return bekle(dkVeri(kod, 'konusma')).then(function (r) {
       var t = r[0], K = r[1], bol = KN_BOL.filter(function (x) { return x[0] === b; })[0];
       if (!t || !K || !bol) return bulunamadi();
       var bas = Date.now(), adimlar = [], i = 0, basardi = 0, sayilan = 0;
@@ -2434,6 +2448,7 @@
 
   // ---------------- yönlendirme ----------------
   function yonlendir() {
+    EKRAN++;
     var h = (location.hash || '#/').slice(1).split('/').filter(Boolean);
     var st = document.getElementById('ks-css'); if (st && !(h[0] === 't' && h[2] === 'ks')) st.remove();
     if (window.ehSus) ehSus();
