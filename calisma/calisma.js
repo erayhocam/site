@@ -580,6 +580,14 @@
     var k = yzNorm(yzParcalar(e)[0]).split(' ').filter(Boolean), h = k.join('').replace(/[^a-z]/g, '').length;
     return (k.length > 1 ? k.length + ' kelime · ' : '') + h + ' harf';
   }
+  // Türkçesi, ilk harfi ve ipucu birebir aynı olan başka kelime ("sevmek", l…, 4 harf → like / love): öğrenci hangisinin istendiğini
+  // bilemez, ikisi de doğru sayılır (29.12.2026). Dönen: yazdığı kelime | null.
+  function yzEs(w, girdi, havuz) {
+    var tr = function (x) { return String(x[1] || '').toLocaleLowerCase('tr').trim(); }, bas = function (x) { return (x[0].trim()[0] || '').toLowerCase(); };
+    return (havuz || []).filter(function (x) {
+      return x[0] !== w[0] && tr(x) && tr(x) === tr(w) && bas(x) === bas(w) && yzIpucu(x[0]) === yzIpucu(w[0]) && yzKabul(x[0], girdi);
+    })[0] || null;
+  }
   function yzMesafe(a, b) {   // harf ekleme/silme/değiştirme ve yan yana iki harfin yer değiştirmesi (freind) birer hata
     var d = [], i, j;
     for (i = 0; i <= a.length; i++) { d[i] = [i]; }
@@ -604,7 +612,7 @@
       var t = K.t, kaynak = sadece && sadece.length ? sadece : K.kelimeler;
       var sorular = karistir(kaynak).slice(0, Math.min(SORU_SAYISI, kaynak.length));
       var i = 0, dogru = 0, yanlislar = [], bas = Date.now();
-      function kabul(w, girdi) { return yzKabul(w[0], girdi); }
+      function kabul(w, girdi) { return yzKabul(w[0], girdi) || !!yzEs(w, girdi, K.havuz); }
       var ipucu = yzIpucu;
       function soru() {
         if (i >= sorular.length) return sonucGoster(kod, ki, 'yaz', K, dogru, sorular.length, yanlislar, (Date.now() - bas) / 1000);
@@ -723,8 +731,10 @@
 
   // ✍️ boşluk cevabı karşılaştırma: büyük/küçük harf, fazla boşluk, sondaki nokta önemsiz; kısaltmalar eşit ("isn't" = "is not",
   // "can't" = "cannot", "he's got" = "he has got"); kesmesiz yazım da kabul ("isnt"). Yazım hatası yanlış sayılır.
+  // Türkçe klavyede çıkan ı / İ ve aksanlı harf de kabul ("lıbrary", "LİBRARY", "cafe"; 29.12.2026: kâğıtlarda ve dinlemede yanlış sayılıyordu).
+  function gHarf(s) { return String(s || '').replace(/[ıİ]/g, 'i').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   function gNorm(s) {
-    return String(s || '').toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').replace(/\s+([?!.,])/g, '$1').replace(/[.!?]+$/, '').trim();
+    return gHarf(s).replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').replace(/\s+([?!.,])/g, '$1').replace(/[.!?]+$/, '').trim();
   }
   function gAc(s, has) {
     return s.replace(/\bcan't\b/g, 'cannot').replace(/\bwon't\b/g, 'will not').replace(/\bshan't\b/g, 'shall not').replace(/n't\b/g, ' not')
@@ -1001,7 +1011,7 @@
         var v = inp.value.replace(/[^a-zA-ZçğıöşüÇĞİÖŞÜ]/g, ''); inp.value = '';
         if (!v || !cw) return;
         var c = cw.cells[cw.i]; if (!c || !cwBos(c)) return;
-        c.querySelector('.cf').textContent = v.slice(-1).toLocaleLowerCase('en');
+        c.querySelector('.cf').textContent = gHarf(v.slice(-1));   // ı / İ → i
         var j = cw.i + 1; while (j < cw.cells.length && !cwBos(cw.cells[j])) j++;
         cw.i = Math.min(j, cw.cells.length - 1); cwCiz(); cwKontrol();
       });
@@ -1581,7 +1591,7 @@
           }
           document.getElementById('yaz-f').onsubmit = function (e) {
             e.preventDefault(); if (!inp.value.trim()) return;
-            var ok = yzKabul(x.kelime, inp.value); sonuc(ok, !ok && yzYakin(x.kelime, inp.value));
+            var ok = yzKabul(x.kelime, inp.value) || (b === 4 && !!yzEs([x.kelime, x.anlam], inp.value, havuz[x.tema])); sonuc(ok, !ok && yzYakin(x.kelime, inp.value));
           };
           document.getElementById('yaz-bil').onclick = function () { sonuc(false, false); };
         }
@@ -1729,7 +1739,7 @@
   var BB_STIL = '<style id="bb-css">.bb-ust{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px;font-weight:800;color:var(--eh-lacivert)}' +
     '.bb-saat{font-size:26px;font-variant-numeric:tabular-nums}.bb-saat.az{color:#c0392b}.bb-f{display:flex;gap:8px}.bb-f input{flex:1;font-size:18px;padding:10px 12px;border-radius:12px;border:2px solid rgba(28,53,99,.2)}' +
     '.bb-liste{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.bb-liste span{padding:6px 10px;border-radius:10px;font-weight:700;font-size:15px}' +
-    '.bb-liste .var{background:#e1f3e9;color:#1d6b40}.bb-liste .yakin{background:#fff3d6;color:#8a5a00}.bb-liste .yok{background:rgba(28,53,99,.07);color:var(--eh-soluk)}' +
+    '.bb-liste .var{background:#e1f3e9;color:#1d6b40}.bb-liste .yakin{background:#fff3d6;color:#8a5a00}.bb-liste .baska{background:#e6eefb;color:#1c3563}.bb-liste .baska small{font-weight:600;opacity:.8}.bb-liste .yok{background:rgba(28,53,99,.07);color:var(--eh-soluk)}' +
     '.bb-sonuc h3{margin:16px 0 6px;color:var(--eh-lacivert)}.bb-kelime{display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid rgba(28,53,99,.07)}' +
     '.bb-kelime b{min-width:40%}.bb-kelime small{color:var(--eh-soluk)}.bb-kelime button{border:0;background:none;cursor:pointer;font-size:16px}</style>';
   function bbGoster(kod, ki) {
@@ -1756,23 +1766,25 @@
         '<button class="cl-dugme" type="submit">Ekle</button></form><div class="bb-liste" id="bb-l"></div>' +
         '<div class="cl-dugmeler" style="justify-content:center;margin-top:14px"><button class="cl-dugme ikincil kucuk" id="bb-bitir">Bitirdim</button></div></div>');
       var inp = document.getElementById('bb-i'); inp.focus();
-      function esle(g) {   // → {w, yakin} | null
-        var x = null;
-        liste.some(function (w) { if (yzKabul(w[0], g)) { x = { w: w }; return true; } });
-        if (!x) liste.some(function (w) { if (yzYakin(w[0], g)) { x = { w: w, yakin: true }; return true; } });
-        return x;
+      function esle(g) {   // → {w, hepsi, yakin} | null. Listede iki kez geçen kelimenin hepsi bulunmuş sayılır ("music store" ve "game/music store")
+        var L = liste.filter(function (w) { return yzKabul(w[0], g); });
+        if (L.length) return { w: L.filter(function (w) { return !bulundu[w[0]]; })[0] || L[0], hepsi: L };
+        var y = liste.filter(function (w) { return yzYakin(w[0], g); })[0];
+        return y ? { w: y, hepsi: [y], yakin: true } : null;
       }
+      function baskaGrup(g) { return K.havuz.filter(function (h) { return yzKabul(h[0], g); })[0] || null; }   // temanın başka grubundaki kelime
       function sayac() { document.getElementById('bb-say').textContent = Object.keys(bulundu).length + ' / ' + liste.length + ' kelime'; }
-      document.getElementById('bb-f').onsubmit = function (e) {
-        e.preventDefault(); if (bitti) return;
-        var g = inp.value.trim(); inp.value = ''; inp.focus(); if (!g) return;
-        var x = esle(g), l = document.getElementById('bb-l'), sinif = 'yok', metin = esc(g);
+      function ekle() {
+        var g = inp.value.trim(); inp.value = ''; if (!g) return;
+        var x = esle(g), b = x ? null : baskaGrup(g), l = document.getElementById('bb-l'), sinif = 'yok', metin = esc(g);
         if (x && bulundu[x.w[0]]) { sinif = 'var'; metin = esc(x.w[0]) + ' (zaten yazdın)'; }
-        else if (x) { bulundu[x.w[0]] = 1; sinif = x.yakin ? 'yakin' : 'var'; metin = x.yakin ? '≈ ' + esc(x.w[0]) : '✓ ' + esc(x.w[0]); bip(true); }
-        yazilan.push({ g: g, x: x });
+        else if (x) { x.hepsi.forEach(function (w) { bulundu[w[0]] = 1; }); sinif = x.yakin ? 'yakin' : 'var'; metin = x.yakin ? '≈ ' + esc(x.w[0]) : '✓ ' + esc(x.w[0]); bip(true); }
+        else if (b) { sinif = 'baska'; metin = '👍 ' + esc(g) + ' <small lang="tr">doğru kelime, başka grupta</small>'; }
+        yazilan.push({ g: g, x: x, b: b });
         l.insertAdjacentHTML('afterbegin', '<span class="' + sinif + '" lang="en">' + metin + '</span>');
         sayac();
-      };
+      }
+      document.getElementById('bb-f').onsubmit = function (e) { e.preventDefault(); if (bitti) return; ekle(); inp.focus(); };
       function tik() {
         kalan = BB_SURE - Math.floor((Date.now() - bas) / 1000);
         var e = document.getElementById('bb-saat'); if (!e) { clearInterval(saat); return; }
@@ -1782,25 +1794,25 @@
       saat = setInterval(tik, 500);
       document.getElementById('bb-bitir').onclick = bitir;
       function bitir() {
-        if (bitti) return; bitti = true; clearInterval(saat);
+        if (bitti) return;
+        if (inp.value.trim() && esle(inp.value.trim())) ekle();   // yazılıp Enter'a basılmamış son kelime de sayılır (yarım kalan sayılmaz)
+        bitti = true; clearInterval(saat);
         var bul = liste.filter(function (w) { return bulundu[w[0]]; }), yok = liste.filter(function (w) { return !bulundu[w[0]]; });
-        var digerHavuz = {}; K.havuz.forEach(function (w) { digerHavuz[w[0]] = w; });
-        var baska = yazilan.filter(function (y) { return !y.x; }).map(function (y) {   // temanın başka grubundaki bir kelime mi?
-          var w = null; K.havuz.some(function (h) { if (yzKabul(h[0], y.g)) { w = h; return true; } }); return { g: y.g, w: w };
-        });
-        var kutuya = karistir(yok).slice(0, 15);
+        var baska = yazilan.filter(function (y) { return !y.x; }).map(function (y) { return { g: y.g, w: y.b }; });
+        var kutuya = yazilan.length ? karistir(yok).slice(0, 15) : [];   // hiç yazmadan bitirdiyse bilmediği anlamına gelmez: kutuya eklenmez
         if (kutuya.length) tekrarEkle(kod, kutuya.map(function (w) { return [w[0], w[1]]; }));
         kaydet(kod, 'beyin', K.oge, 0, 0, 0, (Date.now() - bas) / 1000);
         var n = bul.length, top = liste.length;
         function satir(w) { return '<div class="bb-kelime"><button type="button" data-s="' + esc(w[0]) + '" aria-label="Dinle">🔊</button><b lang="en">' + esc(ipucusuz(w[0], w[1])) + '</b><small>' + esc(ipucusuz(w[1], w[0])) + '</small></div>'; }
         $app.querySelector('.cl-oyun').innerHTML = '<div class="cl-sonuc"><div class="yuzde">' + n + ' / ' + top + '</div><p>' +
-          (n === 0 ? 'Bu sefer aklına gelmedi; sorun değil. Aşağıdaki kelimelere bir göz at, yarın kutundan yeniden sorulacaklar.'
+          (!yazilan.length ? 'Hiç kelime yazmadın; o yüzden tekrar kutuna bir şey eklenmedi. Hazır olunca yeniden dene.'
+            : n === 0 ? 'Bu sefer aklına gelmedi; sorun değil. Aşağıdaki kelimelere bir göz at, yarın kutundan yeniden sorulacaklar.'
             : n >= top * 0.7 ? '🎉 Harika! Bu grubun kelimelerinin çoğunu ipucusuz hatırladın.'
-            : '👍 ' + n + ' kelimeyi hiçbir ipucu olmadan hatırladın. Hatırlayamadıklarını kutuna ekledim; yarın onlarla devam.') + '</p></div>' +
+            : '👍 ' + n + ' kelimeyi hiçbir ipucu olmadan hatırladın. Yazmadıklarını kutuna ekledim; yarın onlarla devam.') + '</p></div>' +
           '<div class="bb-sonuc">' +
           (n ? '<h3>✅ Hatırladıkların (' + n + ')</h3>' + bul.map(satir).join('') : '') +
-          (yok.length ? '<h3>🔁 Hatırlayamadıkların (' + yok.length + ')</h3><p class="cl-not" style="margin:0 0 6px">' +
-            (kutuya.length < yok.length ? 'Bunlardan ' + kutuya.length + ' tanesi' : 'Hepsi') + ' 🧠 kelime tekrar kutuna eklendi; yarından itibaren sorulacak.</p>' + yok.map(satir).join('') : '') +
+          (yok.length ? '<h3>🔁 Yazmadıkların (' + yok.length + ')</h3>' + (!kutuya.length ? '' : '<p class="cl-not" style="margin:0 0 6px">' +
+            (kutuya.length < yok.length ? 'Bunlardan ' + kutuya.length + ' tanesi' : 'Hepsi') + ' 🧠 kelime tekrar kutuna eklendi; yarından itibaren sorulacak.</p>') + yok.map(satir).join('') : '') +
           (baska.length ? '<h3>✍️ Listede olmayanlar</h3>' + baska.map(function (b) {
             return '<div class="bb-kelime"><b lang="en">' + esc(b.g) + '</b><small>' + (b.w ? 'Temanın başka bir grubunda var 👍 (' + esc(b.w[1]) + ')' : 'Bu grupta yok; yazımına da bir bak.') + '</small></div>';
           }).join('') : '') + '</div>' +
@@ -2211,7 +2223,7 @@
       });
       function dogruMu(m, c) {
         if (d.tur === 'secim') return c === m.d;
-        var n = function (s) { return String(s).toLowerCase().replace(/[’`]/g, "'").replace(/[.!?,]+/g, '').replace(/\s+/g, ' ').trim(); };
+        var n = function (s) { return gHarf(s).replace(/[’`]/g, "'").replace(/[.!?,]+/g, '').replace(/\s+/g, ' ').trim(); };
         return [m[1]].concat(m[2] || []).some(function (x) { return n(x) === n(c); });
       }
       K.onclick = function () {
