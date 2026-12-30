@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="tr" translate="no">
+<head>
+<meta charset="utf-8"><meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deneme Saati: Tahtada Büyük Sınav Saati — Eray Hocam</title>
+<meta name="description" content="Akıllı tahta için kocaman sınav saati. Sınıfı, denemenin başlangıç ve bitiş saatini girin; tam ekranda gösterin.">
+<meta name="theme-color" content="#c6dbec">
+<link rel="icon" href="/ortak/logo/favicon.ico" sizes="any">
+<link rel="icon" href="/ortak/logo/es-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/ortak/logo/apple-touch-icon.png">
+<link rel="canonical" href="https://erayhocam.com/tahta/deneme-saati/">
+<style>
+/* ⏰ Deneme saati (30.12.2026). Eski tahta tarayıcıları: flex-gap, clamp(), aspect-ratio, inset yok. Ölçüler betikle (rem). */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; display: flex; flex-direction: column; font-size: 1rem; color: #16304f; background: #d5e5f2; background: linear-gradient(160deg, #e6f0f8, #c6dbec); }
+button { font-family: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+button:focus-visible, input:focus-visible { outline: 4px solid #17607d; outline-offset: 2px; }
+.ust { flex: none; display: flex; align-items: center; justify-content: space-between; padding: .9rem 2rem; }
+.marka { display: flex; align-items: center; color: #16304f; text-decoration: none; font-size: 2.1rem; font-weight: 700; }
+.marka img { width: 3.2rem; height: 3.2rem; margin-right: .8rem; }
+.ust > div { flex: none; }
+.d { height: 3.4rem; padding: 0 1.4rem; margin-left: .7rem; font-size: 1.3rem; font-weight: 600; border: 1px solid #fff; border-radius: 999px; background: rgba(255,255,255,.65); }
+.d:hover { background: #fff; }
+
+/* saat ekranı */
+#saatE { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+#saat { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; line-height: 1; font-weight: 700; color: #10294a; white-space: nowrap; }
+#saat span { display: inline-block; text-align: center; }
+#saat .r { width: .64em; } #saat .n { width: .3em; position: relative; top: -.06em; }
+#saat .sn { font-size: .36em; color: #2f6496; margin-left: .22em; }
+#saatIc { display: flex; align-items: baseline; }
+#bilgi { flex: none; display: flex; padding: 0 1.4rem 1.6rem; }
+.kutu { flex: 1 1 0; min-width: 0; margin: 0 .6rem; padding: 1rem 1rem 1.2rem; text-align: center; border-radius: 1.8rem; background: rgba(255,255,255,.75); }
+.kutu small { display: block; font-size: 2.2rem; font-weight: 600; color: #3b5673; }
+.kutu b { display: block; font-size: 7.4rem; line-height: 1.08; font-weight: 700; white-space: nowrap; }
+.kutu.bitis b { color: #a3231b; }
+@media (orientation: portrait) { .ust { padding: .9rem 1rem; } .marka { font-size: 1.7rem; } .d { padding: 0 1rem; margin-left: .3rem; font-size: 1.1rem; } .kutu { padding: .8rem .2rem; margin: 0 .3rem; } .kutu small { font-size: 1.7rem; } .kutu b { font-size: 4.6rem; } }
+
+/* giriş ekranı */
+#ayarE { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 1.5rem 2rem; }
+#ayarE h1 { margin: 0 0 1.4rem; font-size: 3rem; line-height: 1.15; text-align: center; }
+.satir { width: 100%; max-width: 88rem; margin-bottom: 1.2rem; padding: 1.2rem 1.6rem; border-radius: 1.8rem; background: rgba(255,255,255,.7); }
+.satir h2 { margin: 0 0 .8rem; font-size: 1.7rem; }
+.sira { display: flex; flex-wrap: wrap; margin: -.35rem; }
+.sec { min-width: 5rem; height: 4.6rem; margin: .35rem; padding: 0 1rem; font-size: 2.1rem; font-weight: 700; border: 2px solid #b9cfe2; border-radius: 1.1rem; background: #fff; }
+.sec.acik { color: #fff; background: #1f4f9e; border-color: #1f4f9e; }
+.ayrac { width: 1.6rem; }
+.iki { display: flex; flex-wrap: wrap; width: 100%; max-width: 89.2rem; }
+.iki .satir { flex: 1 1 30rem; width: auto; margin-left: .6rem; margin-right: .6rem; }
+.zaman { display: flex; align-items: center; justify-content: center; }
+.ayar { display: flex; flex-direction: column; align-items: center; }
+.ayar button { width: 9rem; height: 4rem; font-size: 2.6rem; line-height: 1; font-weight: 700; border: 2px solid #b9cfe2; border-radius: 1.1rem; background: #fff; }
+.ayar button:active, .sec:active { background: #dbe8f3; }
+.ayar input { width: 9rem; margin: .5rem 0; padding: 0; font: inherit; font-size: 5.4rem; line-height: 1.1; font-weight: 700; text-align: center; color: #10294a; border: 0; border-radius: .8rem; background: transparent; }
+.zaman i { margin: 0 .6rem; font-style: normal; font-size: 5rem; font-weight: 700; }
+#hata { margin: 0 0 1rem; font-size: 1.6rem; font-weight: 700; color: #a3231b; }
+#dGoster { height: 5.2rem; padding: 0 3.6rem; font-size: 2.2rem; font-weight: 700; color: #fff; border: 0; border-radius: 999px; background: #1f4f9e; }
+#dGoster:hover { background: #183f80; }
+</style>
+<script>
+(function () {   // 1920×1000 = 16px; ekranla orantılı
+  function o() { document.documentElement.style.fontSize = Math.max(8.5, 16 * Math.min(window.innerWidth / 1920 * (window.innerWidth < window.innerHeight ? 2 : 1), window.innerHeight / 1000)) + 'px'; }
+  o(); window.addEventListener('resize', o);
+})();
+</script>
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="/tahta/"><img src="/ortak/logo/es-128.png" alt=""><span>erayhocam.com</span></a>
+  <div>
+    <button type="button" class="d" id="dDegis" hidden>Değiştir</button>
+    <button type="button" class="d" id="dTam">Tam ekran</button>
+  </div>
+</header>
+
+<main id="ayarE">
+  <h1>Deneme Saati</h1>
+  <section class="satir"><h2>Sınıf</h2><div class="sira" id="sSinif"></div></section>
+  <div class="iki">
+    <section class="satir"><h2>Başlangıç saati</h2><div class="zaman" id="zBas"></div></section>
+    <section class="satir"><h2>Bitiş saati</h2><div class="zaman" id="zBit"></div></section>
+  </div>
+  <p id="hata" role="alert" hidden></p>
+  <button type="button" id="dGoster">Saati göster</button>
+</main>
+
+<main id="saatE" hidden>
+  <div id="saat"><div id="saatIc" role="timer" aria-live="off"></div></div>
+  <div id="bilgi">
+    <div class="kutu"><small>Sınıf</small><b id="bSinif"></b></div>
+    <div class="kutu"><small>Başlangıç</small><b id="bBas"></b></div>
+    <div class="kutu bitis"><small>Bitiş</small><b id="bBit"></b></div>
+  </div>
+</main>
+
+<script>
+/* Saat: Türkiye saati (UTC+3), tahtanın saat dilimi yanlış olsa da doğru. Tahtanın saati bozuksa sunucunun Date başlığıyla
+   düzeltilir; internet yoksa tahtanın kendi saati kullanılır. Bilgiler yalnız bu tahtada, o gün için saklanır. ES5. */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, ANAHTAR = 'eh-deneme-saati';
+  function iki(n) { return (n < 10 ? '0' : '') + n; }
+
+  // ---------- Doğru saat ----------
+  var fark = 0;
+  function simdi() { return new Date(Date.now() + fark + 3 * 3600000); }   // UTC alanları = Türkiye saati
+  function gun() { return simdi().toISOString().slice(0, 10); }
+  function esitle() {
+    var x = new XMLHttpRequest(), t0 = Date.now();
+    x.open('HEAD', '/robots.txt?saat=' + t0, true); x.timeout = 8000;
+    x.onload = function () {
+      var t1 = Date.now(), d = Date.parse(x.getResponseHeader('Date') || '');
+      if (!d || x.status >= 400 || t1 - t0 > 3000 || +x.getResponseHeader('Age')) return;
+      var f = d + 500 - (t0 + t1) / 2;            // başlık saniyeye yuvarlı: ortası alınır
+      if (Math.abs(f - fark) > 1500) fark = Math.abs(f) > 1500 ? f : 0;   // küçük oynamada saat zıplamasın
+      ciz();
+    };
+    x.send();
+  }
+
+  // ---------- Bilgiler ----------
+  var A = null;
+  try { A = JSON.parse(localStorage.getItem(ANAHTAR) || 'null'); } catch (e) {}
+  if (!A || A.gun !== gun() || !A.bas || !A.bit) {
+    var s0 = simdi(), dk = Math.ceil((s0.getUTCHours() * 60 + s0.getUTCMinutes()) / 5) * 5;
+    A = { sinif: '', sube: '', bas: dk % 1440, bit: (dk + 80) % 1440, acik: false };
+  }
+  function sakla() { A.gun = gun(); try { localStorage.setItem(ANAHTAR, JSON.stringify(A)); } catch (e) {} }
+  function yaz(d) { return iki(Math.floor(d / 60)) + ':' + iki(d % 60); }
+
+  // sınıf ve şube düğmeleri
+  (function () {
+    var h = '', i, S = 'ABCDEFGHIJ';
+    for (i = 5; i <= 8; i++) h += '<button type="button" class="sec" data-a="sinif" data-d="' + i + '">' + i + '</button>';
+    h += '<span class="ayrac"></span>';
+    for (i = 0; i < S.length; i++) h += '<button type="button" class="sec" data-a="sube" data-d="' + S.charAt(i) + '">' + S.charAt(i) + '</button>';
+    $('sSinif').innerHTML = h;
+  })();
+  var D = $('sSinif').querySelectorAll('.sec');
+  function isaretle() { for (var i = 0; i < D.length; i++) { var a = A[D[i].getAttribute('data-a')] === D[i].getAttribute('data-d'); D[i].classList.toggle('acik', a); D[i].setAttribute('aria-pressed', a); } }
+  for (var i = 0; i < D.length; i++) D[i].addEventListener('click', function () {
+    var a = this.getAttribute('data-a'), d = this.getAttribute('data-d'); A[a] = A[a] === d ? '' : d; $('hata').hidden = true; isaretle();
+  });
+
+  // saat girişi: düğmeyle (dakika 5'er) ya da sayıya dokunup yazarak (tam dakika)
+  function zaman(kap, ad, etiket) {
+    kap.innerHTML = parca('s', 'saat') + '<i>:</i>' + parca('d', 'dakika');
+    function parca(k, y) {
+      return '<div class="ayar"><button type="button" data-k="' + k + '" data-y="1" aria-label="' + etiket + ' ' + y + ' artır">+</button><input data-k="' + k + '" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="' + etiket + ' ' + y + '"><button type="button" data-k="' + k + '" data-y="-1" aria-label="' + etiket + ' ' + y + ' azalt">−</button></div>';
+    }
+    var g = kap.querySelectorAll('input'), b = kap.querySelectorAll('button');
+    function goster() { g[0].value = iki(Math.floor(A[ad] / 60)); g[1].value = iki(A[ad] % 60); $('hata').hidden = true; }
+    function oku() {
+      var s = parseInt(g[0].value, 10), d = parseInt(g[1].value, 10);
+      if (s >= 0 && s < 24 && d >= 0 && d < 60) A[ad] = s * 60 + d;
+      goster();
+    }
+    for (var i = 0; i < 2; i++) {
+      g[i].addEventListener('focus', function () { this.select(); });
+      g[i].addEventListener('change', oku);
+      g[i].addEventListener('keydown', function (e) { if (e.keyCode === 13) this.blur(); });
+    }
+    for (i = 0; i < b.length; i++) b[i].addEventListener('click', function () {
+      var y = +this.getAttribute('data-y'), s = Math.floor(A[ad] / 60), d = A[ad] % 60;
+      if (this.getAttribute('data-k') === 's') s = (s + y + 24) % 24;
+      else d = ((y > 0 ? Math.floor(d / 5) + 1 : Math.ceil(d / 5) - 1) * 5 + 60) % 60;
+      A[ad] = s * 60 + d; goster();
+    });
+    goster();
+  }
+  zaman($('zBas'), 'bas', 'Başlangıç'); zaman($('zBit'), 'bit', 'Bitiş'); isaretle();
+
+  // ---------- Saat ekranı ----------
+  var R = null, son = '';
+  (function () {
+    var h = '<span class="r"></span><span class="r"></span><span class="n">:</span><span class="r"></span><span class="r"></span>';
+    $('saatIc').innerHTML = h + '<span class="sn"><span class="r"></span><span class="r"></span></span>';
+    R = $('saatIc').querySelectorAll('.r');
+  })();
+  function ciz() {
+    var z = simdi(), y = iki(z.getUTCHours()) + iki(z.getUTCMinutes()) + iki(z.getUTCSeconds());
+    if (y === son) return; son = y;
+    for (var i = 0; i < 6; i++) if (R[i].textContent !== y.charAt(i)) R[i].textContent = y.charAt(i);
+  }
+  function sigdir() {   // rakamlar boş alanı doldurur
+    if ($('saatE').hidden) return;
+    var k = $('saat'), ic = $('saatIc'); ic.style.fontSize = '100px';
+    ic.style.fontSize = Math.floor(100 * Math.min(k.clientWidth * .95 / ic.offsetWidth, k.clientHeight * 1.12 / 100)) + 'px';
+  }
+  function ekran(acik) {
+    A.acik = acik; sakla();
+    $('ayarE').hidden = acik; $('saatE').hidden = !acik; $('dDegis').hidden = !acik;
+    if (acik) {
+      $('bSinif').textContent = A.sinif + (A.sube ? '-' + A.sube : ''); $('bBas').textContent = yaz(A.bas); $('bBit').textContent = yaz(A.bit);
+      ciz(); sigdir(); uyanik();
+    }
+  }
+  $('dGoster').addEventListener('click', function () {
+    var h = !A.sinif ? 'Sınıfı seçin.' : A.bit <= A.bas ? 'Bitiş saati başlangıçtan sonra olmalı.' : '';
+    $('hata').textContent = h; $('hata').hidden = !h; if (h) return;
+    ekran(true); if (!tamMi()) tamAc();
+  });
+  $('dDegis').addEventListener('click', function () { ekran(false); });
+
+  // ---------- Tam ekran ve ekranın kapanmaması ----------
+  var K = document.documentElement;
+  function tamMi() { return document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement; }
+  function tamAc() { var f = K.requestFullscreen || K.webkitRequestFullscreen || K.msRequestFullscreen; if (f) { var p = f.call(K); if (p && p['catch']) p['catch'](function () {}); } }
+  function tamKapat() { var f = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen; if (f) f.call(document); }
+  if (!(K.requestFullscreen || K.webkitRequestFullscreen || K.msRequestFullscreen)) $('dTam').hidden = true;
+  $('dTam').addEventListener('click', function () { if (tamMi()) tamKapat(); else tamAc(); });
+  function tamDegisti() { $('dTam').textContent = tamMi() ? 'Tam ekrandan çık' : 'Tam ekran'; sigdir(); setTimeout(sigdir, 300); }
+  document.addEventListener('fullscreenchange', tamDegisti); document.addEventListener('webkitfullscreenchange', tamDegisti);
+  var kilit = null;
+  function uyanik() {
+    if (!navigator.wakeLock || kilit || document.hidden) return;
+    navigator.wakeLock.request('screen').then(function (k) { kilit = k; k.addEventListener('release', function () { kilit = null; }); })['catch'](function () {});
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { ciz(); esitle(); if (A.acik) uyanik(); } });
+
+  window.addEventListener('resize', sigdir); window.addEventListener('load', sigdir);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sigdir);
+  ekran(!!A.acik);   // sayfa yenilenirse aynı gün saat ekranı geri gelir
+  setInterval(ciz, 200); esitle(); setInterval(esitle, 10 * 60000);
+})();
+</script>
+</body>
+</html>
