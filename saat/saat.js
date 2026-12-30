@@ -1,11 +1,11 @@
-/* ⏱️ Sayaç, Kronometre, Saat, Sınav (30.12.2026). Dört adres (/sayac/ /kronometre/ /saat/ /sinav-saati/) aynı uygulamadır; sekme sayfa yenilemeden
+/* ⏱️ Sayaç, Kronometre, Saat, Sınav (30.12.2026). Dört adres (/sayac/ /kronometre/ /saat/ /deneme-saati/) aynı uygulamadır; sekme sayfa yenilemeden
    değişir (tam ekran ve ses izni bozulmasın). Sayfaları araclar/saat/uret.py üretir: metni orada değiştir, bu dosya değişince oradaki SURUM'u artır.
    Saat: Türkiye saati (UTC+3), tahtanın saat dilimi yanlış olsa da doğru. Tahtanın saati bozuksa sunucunun Date başlığıyla düzeltilir; internet
    yoksa tahtanın kendi saati kullanılır. Ayarlar yalnız bu cihazda saklanır, sayfa yenilenince sayaç kaldığı yerden sürer. ES5. */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); }, B = document.body, K = document.documentElement;
-  var ADRES = { sayac: '/sayac/', krono: '/kronometre/', saat: '/saat/', sinav: '/sinav-saati/' }, SAYFA = B.getAttribute('data-kip'), KIP = SAYFA, BASLIK = {};
+  var ADRES = { sayac: '/sayac/', krono: '/kronometre/', saat: '/saat/', sinav: '/deneme-saati/' }, SAYFA = B.getAttribute('data-kip'), KIP = SAYFA, BASLIK = {};
   var SEK = document.querySelectorAll('.sekme a'), i;
   function iki(n) { return (n < 10 ? '0' : '') + n; }
   function oku(ad, yoksa) { try { return JSON.parse(localStorage.getItem(ad) || 'null') || yoksa; } catch (e) { return yoksa; } }

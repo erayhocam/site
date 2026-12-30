@@ -1,9 +1,9 @@
-"""⏱️ /sayac/ /kronometre/ /saat/ /sinav-saati/ sayfalarını üretir (aynı uygulama, ayrı adres + başlık + tanıtım yazısı).
+"""⏱️ /sayac/ /kronometre/ /saat/ /deneme-saati/ sayfalarını üretir (aynı uygulama, ayrı adres + başlık + tanıtım yazısı).
 python -X utf8 araclar/saat/uret.py    Uygulama: saat/saat.js, saat/saat.css (değişince SURUM'u artır). Sayfaları elle değiştirme."""
 import html
 from pathlib import Path
 KOK = Path(__file__).resolve().parents[2]
-SURUM = 1
+SURUM = 2   # DİKKAT: adres /sinav ile BAŞLAMASIN; sunucu /sinav* isteklerini Sınava Hazırlık uygulamasına gönderir (404)
 SM = {  # çizgi simgeler (24×24)
  'zil': '<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.6 1.8M2.8 6.2l3.4-3M21.2 6.2l-3.4-3"/><path class="cizgi" d="M3 3l18 18"/>',
  'tam': '<path d="M8.5 4H4v4.5M15.5 4H20v4.5M8.5 20H4v-4.5M15.5 20H20v-4.5"/>',
@@ -14,7 +14,7 @@ SM = {  # çizgi simgeler (24×24)
 def sm(ad): return f'<svg class="sm{" dolu" if ad in ("bas", "dur") else ""}" viewBox="0 0 24 24" aria-hidden="true">{SM[ad]}</svg>'
 def d(id, yazi, simge, sinif='b', ek=''): return f'<button type="button" class="d {sinif}" id="{id}"{ek}>{sm(simge)}<span>{yazi}</span></button>'
 
-SEKME = [('sayac', 'sayac', 'Sayaç'), ('krono', 'kronometre', 'Kronometre'), ('saat', 'saat', 'Saat'), ('sinav', 'sinav-saati', 'Sınav')]
+SEKME = [('sayac', 'sayac', 'Sayaç'), ('krono', 'kronometre', 'Kronometre'), ('saat', 'saat', 'Saat'), ('sinav', 'deneme-saati', 'Sınav')]
 SAYFA = {
  'sayac': dict(baslik='Sayaç: Tam Ekran Online Geri Sayım', tanim='Ücretsiz online sayaç. Süreyi seçin, Başlat’a basın: kocaman rakamlar tam ekranda geri sayar, süre dolunca yumuşak bir alarm çalar. Akıllı tahta, bilgisayar ve telefon için.',
   yazi='''<h1>Online geri sayım sayacı</h1>
