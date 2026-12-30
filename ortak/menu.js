@@ -19,6 +19,7 @@
     if (cz && cz.tur === 'ogrenci' && cz.token && !cz.gozlem && localStorage.getItem('eh-cihaz') !== 'ogrenci') localStorage.setItem('eh-cihaz', cz.gorunum === 'veli' ? 'veli' : 'ogrenci'); } catch (e) {}
   var BOLUMLER = [
     ['/', '🏠', 'Ana sayfa'],
+    ['/veli/', '📊', 'Sınav-Deneme Sonuçları'],
     ['/ingilizce/', '📘', 'Konu Anlatımları'],
     ['/kelimeler/', '📖', 'Kelime Listeleri'],
     ['/videolar/', '🎬', 'Video Dersler'],
@@ -27,7 +28,6 @@
     ['/sinav/', '✏️', 'Sınava Hazırlık'],
     ['/lgs/', '🧭', 'LGS Yolculuğu'],
     ['/sinav/odev/', '📷', 'Ödev Gönder'],
-    ['/veli/', '👨‍👩‍👧', 'Veli Portalı'],
     ['/teacher/', '📁', 'Öğretmenler İçin Materyaller'],
     ['/teacher/konu-anlatimi/', '📘', 'Konu Anlatımı PDF’leri'],
     ['/teacher/calisma-kagitlari/', '📄', 'Çalışma Kâğıdı PDF’leri'],
@@ -87,7 +87,7 @@
     d.innerHTML = SIMGE + '<b>Menü</b>';
     var m = document.createElement('nav');
     m.className = 'eh-bolum-menu'; m.id = 'eh-bolum-' + n; m.hidden = true; m.setAttribute('aria-label', 'Bölümler');
-    m.innerHTML = BOLUMLER.map(function (b) {
+    m.innerHTML = sirala(BOLUMLER, ['/veli/', '👨‍👩‍👧', 'Veli Portalı']).map(function (b) {
       return '<a href="' + b[0] + '"' + (burada(b[0]) ? ' aria-current="page"' : '') + '><span aria-hidden="true">' + b[1] + '</span>' + b[2] + '</a>';
     }).join('');
     kap.appendChild(d); kap.appendChild(m);
@@ -145,6 +145,7 @@
   // [adres, ad, kısa ad (alt şerit), simge, renk, açık renk, grup]   (YENİ etiketleri 25.12.2026'da kaldırıldı; yeniden ekleme)
   var YAN = [
     ['/', 'Ana sayfa', 'Ana sayfa', 'ev', '#1c3563', '#e6ebf4', ''],
+    ['/veli/', 'Sınav-Deneme Sonuçları', 'Sonuçlar', 'grafik', '#2b6f88', '#e3f1f5', ''],   // 30.12.2026: "Veli Portalı" adıyla 10. sıradaydı, öğrenci sonucunu bulamıyordu
     ['/ingilizce/', 'Konu Anlatımları', 'Konular', 'kitap', '#b8574c', '#fbe9e6', 'Öğren'],
     ['/kelimeler/', 'Kelime Listeleri', 'Kelimeler', 'liste', '#1f7f86', '#ddf1f2', 'Öğren'],
     ['/videolar/', 'Video Dersler', 'Videolar', 'video', '#2b6f88', '#e3f1f5', 'Öğren'],
@@ -153,7 +154,6 @@
     ['/sinav/', 'Sınava Hazırlık', 'Sınav', 'sinav', '#a8722f', '#fbf0e2', 'Çalış'],
     ['/lgs/', 'LGS Yolculuğu', 'LGS', 'pusula', '#a8722f', '#f8efdc', 'Çalış'],
     ['/sinav/odev/', 'Ödev Gönder', 'Ödev', 'kamera', '#5a63b0', '#eceefb', 'Gönder ve takip et'],
-    ['/veli/', 'Veli Portalı', 'Veli', 'grafik', '#2b6f88', '#e3f1f5', 'Gönder ve takip et'],
     ['/teacher/hesap/?islem=giris', 'Öğretmen Girişi', 'Giriş', 'tckart', '#5a63b0', '#eceefb', 'Öğretmenler için'],   // her zaman grubun en üstünde (22.12.2026); üye öğretmen girişi; Eray Hoca'nın paneli (/ogretmen/) menüye konmaz
     ['/teacher/', 'Ders Materyalleri', 'Materyal', 'tcdosya', '#1c3563', '#e6ebf4', 'Öğretmenler için'],   // 21.12.2026 öğretmen materyalleri vitrini
     ['/teacher/konu-anlatimi/', 'Konu Anlatımı', 'Konular', 'tckonu', '#b8574c', '#fbe9e6', 'Öğretmenler için'],   // 22.12.2026 235 konu: tahtada aç + PDF
@@ -169,20 +169,32 @@
   var ALT = ['/', '/ingilizce/', '/videolar/', '/calisma/', '/sinav/', '/lgs/'];
   function renk(b) { return ' style="--r:' + b[4] + ';--ra:' + b[5] + '"'; }
   function girisli() { try { var o = JSON.parse(localStorage.getItem('eh-cl-oturum') || 'null'); return !!(o && o.token); } catch (e) { return false; } }
-  function yanKur() {
-    var h = document.documentElement;
-    h.classList.add('eh-yanli');
+  // 🌍 dışarıdan öğrencinin (şube Z) okul sınavı sonucu yok: onda /veli/ eski yerinde ve adıyla (Ödev Gönder'in altında) durur
+  function disaridan() { try { var o = JSON.parse(localStorage.getItem('eh-cl-oturum') || 'null'); return !!(o && o.token && /^[5-8]Z$/.test(String(o.sinif || ''))); } catch (e) { return false; } }
+  function sirala(L, ad) {   // ad: /veli/ satırının dışarıdan öğrencideki hâli
+    if (!disaridan()) return L;
+    var y = [];
+    L.forEach(function (b) { if (b[0] !== '/veli/') y.push(b); if (b[0] === '/sinav/odev/') y.push(ad); });
+    return y;
+  }
+  function yanSatirlar() {
     var grup = '', m = '';
-    YAN.forEach(function (b) {
+    sirala(YAN, ['/veli/', 'Veli Portalı', 'Veli', 'grafik', '#2b6f88', '#e3f1f5', 'Gönder ve takip et']).forEach(function (b) {
       if (b[6] && b[6] !== grup) m += '<div class="eh-yan-grup">' + b[6] + '</div>';
       grup = b[6];
       m += '<a class="eh-yo" href="' + b[0] + '"' + renk(b) + (burada(b[0]) ? ' aria-current="page"' : '') + '><span class="eh-yo-ik">' + ik(b[3]) +
-        '</span><span class="eh-yo-ad"' + (b[1].length > 22 ? ' style="white-space:normal;line-height:1.2"' : '') + '>' + b[1] + '</span>' + '</a>';
+        '</span><span class="eh-yo-ad"' + (b[1].length > 22 ? ' style="white-space:normal;line-height:1.2"' : b[1].length > 20 ? ' style="letter-spacing:-.025em"' : '') + '>' + b[1] + '</span>' + '</a>';
     });
+    return m;
+  }
+  function yanKur() {
+    var h = document.documentElement;
+    h.classList.add('eh-yanli');
     var yan = document.createElement('aside');
     yan.className = 'eh-yan'; yan.id = 'eh-yan'; yan.setAttribute('aria-label', 'Site menüsü');
     yan.innerHTML = '<a class="eh-yan-marka" href="/" aria-label="Eray Hocam ana sayfa"><img src="/ortak/logo/es-128.png" alt="" width="40" height="40"><span class="eh-marka-ad">Eray Hocam</span></a>' +
-      '<nav class="eh-yan-menu" aria-label="Bölümler">' + m + '</nav><a class="eh-yan-ig" href="' + IG + '" target="_blank" rel="noopener" aria-label="Instagram: @erayhocam (yeni sekmede açılır)"><span class="eh-ig-ik">' + IG_SVG + '</span><span>Instagram<b>@erayhocam</b></span></a><div class="eh-yan-alt">© ' + new Date().getFullYear() + ' Eray Hocam</div>';
+      '<nav class="eh-yan-menu" aria-label="Bölümler">' + yanSatirlar() + '</nav><a class="eh-yan-ig" href="' + IG + '" target="_blank" rel="noopener" aria-label="Instagram: @erayhocam (yeni sekmede açılır)"><span class="eh-ig-ik">' + IG_SVG + '</span><span>Instagram<b>@erayhocam</b></span></a><div class="eh-yan-alt">© ' + new Date().getFullYear() + ' Eray Hocam</div>';
+    document.addEventListener('eh-oturum', function () { yan.querySelector('.eh-yan-menu').innerHTML = yanSatirlar(); });   // giriş / çıkış
     var alt = document.createElement('nav');
     alt.className = 'eh-altbar'; alt.setAttribute('aria-label', 'Hızlı geçiş');
     var digerde = true;
