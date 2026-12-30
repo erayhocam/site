@@ -87,6 +87,7 @@ BOLUM = {
  'dinleme': ('o-dinleme', 'Dinleme Sınavları', 'Ses kayıtlı, cevap anahtarlı', '#7a4fb5', SINIF4),
  'yazili-hazirlayici': ('o-yazili', 'Açık Uçlu Yazılı Hazırlayıcı', 'PDF ve Word, cevap anahtarıyla', '#3d8aa6', SINIF4),
  'tahta': ('o-tahta', 'Tahta Modu', 'Akıllı tahtada takım yarışması', '#1b9aaa', SINIF4),
+ 'saat': ('saat', 'Sayaç ve Sınav Saati', 'Akıllı tahtada tam ekran, ücretsiz', '#1f4f9e', None),
  'sozluk': ('sozluk', 'Okul Sözlüğü', 'Anlamı, okunuşu, kitaptaki sayfası', '#3d8aa6', SINIF4),
  'tatil': ('o-yillik', 'Yarıyıl Tatili Planı', '2 hafta, hafta içi günde 20 dakika', '#2b7bd6', SINIF4),
  'sifirdan': ('kitap', 'Sıfırdan İngilizce', 'Yetişkinler için ücretsiz videolu başlangıç', '#2f7d57', [('video', '64 kısa<br>video'), ('liste', 'Kolaydan<br>zora'), ('kalem', 'Kelime<br>oyunları'), ('ev', 'Evden,<br>üyeliksiz')]),

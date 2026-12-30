@@ -3,73 +3,27 @@
 <head>
 <meta charset="utf-8"><meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deneme Saati: Tahtada Büyük Sınav Saati — Eray Hocam</title>
-<meta name="description" content="Akıllı tahta için kocaman sınav saati. Sınıfı, denemenin başlangıç ve bitiş saatini girin; tam ekranda gösterin. Süre dolunca yumuşak bir alarm çalar.">
-<meta name="theme-color" content="#c6dbec">
+<title>Saat Kaç? Tam Ekran Online Saat ve Alarm — Eray Hocam</title>
+<meta name="description" content="Türkiye saatini kocaman rakamlarla tam ekranda gösterir. İsterseniz alarm kurun, saati gelince yumuşak bir ses çalsın. Ücretsiz; akıllı tahta, bilgisayar ve telefon için.">
+<meta name="theme-color" content="#eef5fa">
 <link rel="icon" href="/ortak/logo/favicon.ico" sizes="any">
 <link rel="icon" href="/ortak/logo/es-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/ortak/logo/apple-touch-icon.png">
 <link rel="canonical" href="https://erayhocam.com/saat/">
-<style>
-/* ⏰ Deneme saati (30.12.2026). Eski tahta tarayıcıları: flex-gap, clamp(), aspect-ratio, inset yok. Ölçüler betikle (rem). */
-*, *::before, *::after { box-sizing: border-box; }
-[hidden] { display: none !important; }
-html, body { height: 100%; margin: 0; }
-body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; display: flex; flex-direction: column; font-size: 1rem; color: #16304f; background: #d5e5f2; background: linear-gradient(160deg, #e6f0f8, #c6dbec); }
-button { font-family: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
-button:focus-visible, input:focus-visible { outline: 4px solid #17607d; outline-offset: 2px; }
-.ust { flex: none; display: flex; align-items: center; justify-content: space-between; padding: .9rem 2rem; }
-.marka { display: flex; align-items: center; color: #16304f; text-decoration: none; font-size: 2.1rem; font-weight: 700; }
-.marka img { width: 3.2rem; height: 3.2rem; margin-right: .8rem; }
-.ust > div { flex: none; }
-.d { height: 3.4rem; padding: 0 1.4rem; margin-left: .7rem; font-size: 1.3rem; font-weight: 600; border: 1px solid #fff; border-radius: 999px; background: rgba(255,255,255,.65); }
-.d:hover { background: #fff; }
-.zil { display: inline-block; width: 1.25em; height: 1.25em; margin-right: .45em; vertical-align: -.24em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.al { color: #4a5b6d; background: #e3e9ef; border-color: #b4c2cf; box-shadow: 0 .2rem 0 #b4c2cf; }
-.al:hover { background: #eef2f6; }
-.al.acik { color: #fff; background: #1d7a46; border-color: #1d7a46; box-shadow: 0 .2rem 0 #12522e; }
-.al.acik:hover { background: #196b3d; }
-.al.dokun, .al.calar { color: #3d2600; background: #ffc64a; border-color: #ffc64a; box-shadow: 0 .2rem 0 #c08a12; }
-.al.dokun:hover, .al.calar:hover { background: #ffd377; }
-.al.acik .cizgi, .al.dokun .cizgi, .al.calar .cizgi { display: none; }
-#dDinle { height: 4.6rem; margin: .35rem; padding: 0 1.8rem; font-size: 1.7rem; color: #fff; background: #17607d; border-color: #17607d; box-shadow: 0 .25rem 0 #0d4055; }
-#dDinle:hover { background: #125068; }
-
-/* saat ekranı */
-#saatE { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
-#saat { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; line-height: 1; font-weight: 700; color: #10294a; white-space: nowrap; }
-#saat span { display: inline-block; text-align: center; }
-#saat .r { width: .64em; } #saat .n { width: .3em; position: relative; top: -.06em; }
-#saat .sn { font-size: .36em; color: #2f6496; margin-left: .22em; }
-#saatIc { display: flex; align-items: baseline; }
-#bilgi { flex: none; display: flex; padding: 0 1.4rem 1.6rem; }
-.kutu { flex: 1 1 0; min-width: 0; margin: 0 .6rem; padding: 1rem 1rem 1.2rem; text-align: center; border-radius: 1.8rem; background: rgba(255,255,255,.75); }
-.kutu small { display: block; font-size: 2.2rem; font-weight: 600; color: #3b5673; }
-.kutu b { display: block; font-size: 7.4rem; line-height: 1.08; font-weight: 700; white-space: nowrap; }
-.kutu.bitis b { color: #a3231b; }
-@media (orientation: portrait) { .saatte .marka span { display: none; } .ust { padding: .9rem 1rem; } .marka { font-size: 1.7rem; } .d { padding: 0 1rem; margin-left: .3rem; font-size: 1.1rem; } .kutu { padding: .8rem .2rem; margin: 0 .3rem; } .kutu small { font-size: 1.7rem; } .kutu b { font-size: 4.6rem; } }
-
-/* giriş ekranı */
-#ayarE { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 1.5rem 2rem; }
-#ayarE h1 { margin: 0 0 1.4rem; font-size: 3rem; line-height: 1.15; text-align: center; }
-.satir { width: 100%; max-width: 88rem; margin-bottom: 1.2rem; padding: 1.2rem 1.6rem; border-radius: 1.8rem; background: rgba(255,255,255,.7); }
-.satir h2 { margin: 0 0 .8rem; font-size: 1.7rem; }
-.sira { display: flex; flex-wrap: wrap; margin: -.35rem; }
-.sec { min-width: 5rem; height: 4.6rem; margin: .35rem; padding: 0 1rem; font-size: 2.1rem; font-weight: 700; border: 2px solid #b9cfe2; border-radius: 1.1rem; background: #fff; }
-.sec.acik { color: #fff; background: #1f4f9e; border-color: #1f4f9e; }
-.ayrac { width: 1.6rem; }
-.iki { display: flex; flex-wrap: wrap; width: 100%; max-width: 89.2rem; }
-.iki .satir { flex: 1 1 30rem; width: auto; margin-left: .6rem; margin-right: .6rem; }
-.zaman { display: flex; align-items: center; justify-content: center; }
-.ayar { display: flex; flex-direction: column; align-items: center; }
-.ayar button { width: 9rem; height: 4rem; font-size: 2.6rem; line-height: 1; font-weight: 700; border: 2px solid #b9cfe2; border-radius: 1.1rem; background: #fff; }
-.ayar button:active, .sec:active { background: #dbe8f3; }
-.ayar input { width: 9rem; margin: .5rem 0; padding: 0; font: inherit; font-size: 5.4rem; line-height: 1.1; font-weight: 700; text-align: center; color: #10294a; border: 0; border-radius: .8rem; background: transparent; }
-.zaman i { margin: 0 .6rem; font-style: normal; font-size: 5rem; font-weight: 700; }
-#hata { margin: 0 0 1rem; font-size: 1.6rem; font-weight: 700; color: #a3231b; }
-#dGoster { height: 5.2rem; padding: 0 3.6rem; font-size: 2.2rem; font-weight: 700; color: #fff; border: 0; border-radius: 999px; background: #1f4f9e; }
-#dGoster:hover { background: #183f80; }
-</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eray Hocam">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Saat Kaç? Tam Ekran Online Saat ve Alarm — Eray Hocam">
+<meta property="og:description" content="Türkiye saatini kocaman rakamlarla tam ekranda gösterir. İsterseniz alarm kurun, saati gelince yumuşak bir ses çalsın. Ücretsiz; akıllı tahta, bilgisayar ve telefon için.">
+<meta property="og:url" content="https://erayhocam.com/saat/">
+<meta property="og:image" content="https://erayhocam.com/ortak/paylasim/saat.jpg?v=1">
+<meta property="og:image:alt" content="Eray Hocam · Sayaç, kronometre, saat ve sınav saati">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Saat Kaç? Tam Ekran Online Saat ve Alarm","url":"https://erayhocam.com/saat/","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"tr","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"}}</script>
+<link rel="preload" href="/ortak/fonts/baloo2-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/saat/saat.css?v=1">
 <script>
 (function () {   // 1920×1000 = 16px; ekranla orantılı
   function o() { document.documentElement.style.fontSize = Math.max(8.5, 16 * Math.min(window.innerWidth / 1920 * (window.innerWidth < window.innerHeight ? 2 : 1), window.innerHeight / 1000)) + 'px'; }
@@ -77,224 +31,58 @@ button:focus-visible, input:focus-visible { outline: 4px solid #17607d; outline-
 })();
 </script>
 </head>
-<body>
-<header class="ust">
-  <a class="marka" href="/tahta/"><img src="/ortak/logo/es-128.png" alt=""><span>erayhocam.com</span></a>
-  <div>
-    <button type="button" class="d al" id="dAlarm" hidden><svg class="zil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.6 1.8M2.8 6.2l3.4-3M21.2 6.2l-3.4-3"/><path class="cizgi" d="M3 3l18 18"/></svg><span></span></button>
-    <button type="button" class="d" id="dDegis" hidden>Değiştir</button>
-    <button type="button" class="d" id="dTam">Tam Ekran</button>
-  </div>
-</header>
+<body data-kip="saat">
+<!-- Bu dosyayı araclar/saat/uret.py üretir; elle değiştirme. -->
+<main id="ana">
+<div id="ilk">
+  <div id="dolgu"></div>
+  <header class="ust">
+    <a class="marka" href="/"><img src="/ortak/logo/es-128.png" alt=""><span>erayhocam.com</span></a>
+    <nav class="sekme" aria-label="Araçlar"><a href="/sayac/" data-kip="sayac" data-baslik="Sayaç: Tam Ekran Online Geri Sayım — Eray Hocam">Sayaç</a><a href="/kronometre/" data-kip="krono" data-baslik="Kronometre: Tam Ekran Online Süre Tutma — Eray Hocam">Kronometre</a><a href="/saat/" data-kip="saat" data-baslik="Saat Kaç? Tam Ekran Online Saat ve Alarm — Eray Hocam" class=acik>Saat</a><a href="/sinav-saati/" data-kip="sinav" data-baslik="Sınav Saati: Tahtada Deneme ve Yazılı Sayacı — Eray Hocam">Sınav</a></nav>
+    <div class="sag"><button type="button" class="d yesil" id="dAlarm"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.6 1.8M2.8 6.2l3.4-3M21.2 6.2l-3.4-3"/><path class="cizgi" d="M3 3l18 18"/></svg><span>Alarm Açık</span></button><button type="button" class="d dg" id="dDegis" hidden aria-label="Değiştir"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5l3 3L8 19z"/></svg><span>Değiştir</span></button><button type="button" class="d tamd" id="dTam" aria-label="Tam Ekran"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M8.5 20H4v-4.5M15.5 20H20v-4.5"/></svg><span>Tam Ekran</span></button></div>
+  </header>
 
-<main id="ayarE">
-  <h1>Deneme Saati</h1>
-  <section class="satir"><h2>Sınıf</h2><div class="sira" id="sSinif"></div></section>
-  <div class="iki">
-    <section class="satir"><h2>Başlangıç saati</h2><div class="zaman" id="zBas"></div></section>
-    <section class="satir"><h2>Bitiş saati</h2><div class="zaman" id="zBit"></div></section>
-  </div>
-  <section class="satir"><h2>Süre dolunca alarm</h2><div class="sira" id="sAlarm">
-    <button type="button" class="sec" data-al="1">Çalsın</button><button type="button" class="sec" data-al="0">Çalmasın</button><span class="ayrac"></span>
-    <button type="button" class="d" id="dDinle"><svg class="zil" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/></svg><span>Sesi Dinle</span></button>
-  </div></section>
-  <p id="hata" role="alert" hidden></p>
-  <button type="button" id="dGoster">Saati Göster</button>
+  <section id="sahne" aria-label="Saat">
+    <div id="rakam"><div id="rakamIc" role="timer" aria-live="off"></div></div>
+    <p id="soz" role="status"></p>
+    <div class="alt" id="sayacKur" hidden><button type="button" class="hz" data-dk="1" aria-label="1 dakika">1</button><button type="button" class="hz" data-dk="3" aria-label="3 dakika">3</button><button type="button" class="hz" data-dk="5" aria-label="5 dakika">5</button><button type="button" class="hz" data-dk="10" aria-label="10 dakika">10</button><button type="button" class="hz" data-dk="15" aria-label="15 dakika">15</button><button type="button" class="hz" data-dk="20" aria-label="20 dakika">20</button><button type="button" class="hz" data-dk="30" aria-label="30 dakika">30</button><button type="button" class="hz" data-dk="40" aria-label="40 dakika">40</button><button type="button" class="hz" data-dk="60" aria-label="60 dakika">60</button><span class="dk">dakika</span><button type="button" class="hz dar" id="bBaska">Başka Süre</button><button type="button" class="d b yesil" id="bSayac"><svg class="sm dolu" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Başlat</span></button></div>
+    <div class="alt" id="sayacGit" hidden><button type="button" class="d b sari" id="bAra"><svg class="sm dolu" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><span>Duraklat</span></button><button type="button" class="d b yesil" id="bDevam"><svg class="sm dolu" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Devam Et</span></button><button type="button" class="d b yesil" id="bBastan"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v4h4"/></svg><span>Baştan Başlat</span></button><button type="button" class="d b" id="bArti"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>1 Dakika</span></button><button type="button" class="d b" id="bSifir"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Bitir</span></button></div>
+    <div class="alt" id="kronoAlt" hidden><button type="button" class="d b yesil" id="bKBas"><svg class="sm dolu" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Başlat</span></button><button type="button" class="d b sari" id="bKDur"><svg class="sm dolu" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><span>Durdur</span></button><button type="button" class="d b" id="bKSil"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v4h4"/></svg><span>Sıfırla</span></button></div>
+    <div class="alt" id="saatAlt" hidden><button type="button" class="d b" id="bAlarm"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.6 1.8M2.8 6.2l3.4-3M21.2 6.2l-3.4-3"/><path class="cizgi" d="M3 3l18 18"/></svg><span>Alarm Kur</span></button><button type="button" class="d b yesil" id="bAlarmSil"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span></span></button></div>
+    <div id="bilgi" hidden>
+      <div class="kutu" id="kSinif"><small>Sınıf</small><b id="bSinif"></b></div>
+      <div class="kutu"><small>Başlangıç</small><b id="bBas"></b></div>
+      <div class="kutu bitis"><small>Bitiş</small><b id="bBit"></b></div>
+      <div class="kutu"><small id="kKalan">Kalan</small><b id="bKalan"></b></div>
+    </div>
+  </section>
+
+  <section id="kur" aria-label="Sınav saati ayarı" hidden>
+    <section class="satir"><h2>Sınıf <small>(isteğe bağlı)</small></h2><div class="sira" id="sSinif"></div></section>
+    <div class="iki">
+      <section class="satir"><h2>Başlangıç</h2><div class="zaman" id="zBas"></div></section>
+      <section class="satir"><h2>Bitiş</h2><div class="zaman" id="zBit"></div></section>
+    </div>
+    <p id="sure" role="status"></p>
+    <button type="button" class="d b yesil" id="dGoster"><svg class="sm dolu" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Saati Göster</span></button>
+  </section>
+</div>
+
+<article id="yazi">
+<h1>Tam ekran saat ve online alarm</h1>
+<p>Türkiye saatini saniyesi ve bugünün tarihiyle gösterir. Cihazınızın saati yanlışsa internet üzerinden düzeltilir.</p>
+<h2>Online alarm nasıl kurulur?</h2>
+<p>Alarm Kur’a dokunun, saati seçin. Saati gelince alarm bir dakika boyunca çalar; Sustur ile kapatabilirsiniz. Alarmın çalması için bu sayfanın açık ve cihazın uyanık kalması gerekir.</p>
+<p class="git"><a href="/sayac/">Sayaç</a><a href="/kronometre/">Kronometre</a><a href="/sinav-saati/">Sınav Saati</a><a href="/">İngilizce Dersleri</a></p>
+</article>
 </main>
 
-<main id="saatE" hidden>
-  <div id="saat"><div id="saatIc" role="timer" aria-live="off"></div></div>
-  <div id="bilgi">
-    <div class="kutu"><small>Sınıf</small><b id="bSinif"></b></div>
-    <div class="kutu"><small>Başlangıç</small><b id="bBas"></b></div>
-    <div class="kutu bitis"><small>Bitiş</small><b id="bBit"></b></div>
-  </div>
-</main>
+<div id="ort" hidden><div id="pen" role="dialog" aria-modal="true" aria-labelledby="penBas">
+  <h2 id="penBas"></h2><div class="zaman" id="penZ"></div><p id="penNot">Alarmın çalması için bu sayfa açık kalmalı.</p>
+  <div class="orta"><button type="button" class="d b" id="penYok"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Vazgeç</span></button><button type="button" class="d b yesil" id="penOk"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tamam</span></button></div>
+</div></div>
 
-<script>
-/* Saat: Türkiye saati (UTC+3), tahtanın saat dilimi yanlış olsa da doğru. Tahtanın saati bozuksa sunucunun Date başlığıyla
-   düzeltilir; internet yoksa tahtanın kendi saati kullanılır. Bilgiler yalnız bu tahtada, o gün için saklanır. ES5. */
-(function () {
-  'use strict';
-  var $ = function (id) { return document.getElementById(id); }, ANAHTAR = 'eh-deneme-saati';
-  function iki(n) { return (n < 10 ? '0' : '') + n; }
-
-  // ---------- Doğru saat ----------
-  var fark = 0;
-  function simdi() { return new Date(Date.now() + fark + 3 * 3600000); }   // UTC alanları = Türkiye saati
-  function gun() { return simdi().toISOString().slice(0, 10); }
-  function esitle() {
-    var x = new XMLHttpRequest(), t0 = Date.now();
-    x.open('HEAD', '/robots.txt?saat=' + t0, true); x.timeout = 8000;
-    x.onload = function () {
-      var t1 = Date.now(), d = Date.parse(x.getResponseHeader('Date') || '');
-      if (!d || x.status >= 400 || t1 - t0 > 3000 || +x.getResponseHeader('Age')) return;
-      var f = d + 500 - (t0 + t1) / 2;            // başlık saniyeye yuvarlı: ortası alınır
-      if (Math.abs(f - fark) > 1500) fark = Math.abs(f) > 1500 ? f : 0;   // küçük oynamada saat zıplamasın
-      ciz();
-    };
-    x.send();
-  }
-
-  // ---------- Bilgiler ----------
-  var A = null;
-  try { A = JSON.parse(localStorage.getItem(ANAHTAR) || 'null'); } catch (e) {}
-  if (!A || A.gun !== gun() || !A.bas || !A.bit) {
-    var s0 = simdi(), dk = Math.ceil((s0.getUTCHours() * 60 + s0.getUTCMinutes()) / 5) * 5;
-    A = { sinif: '', sube: '', bas: dk % 1440, bit: (dk + 80) % 1440, acik: false, alarm: true };
-  }
-  function sakla() { A.gun = gun(); try { localStorage.setItem(ANAHTAR, JSON.stringify(A)); } catch (e) {} }
-  function yaz(d) { return iki(Math.floor(d / 60)) + ':' + iki(d % 60); }
-
-  // sınıf ve şube düğmeleri
-  (function () {
-    var h = '', i, S = 'ABCDEFGHIJ';
-    for (i = 5; i <= 8; i++) h += '<button type="button" class="sec" data-a="sinif" data-d="' + i + '">' + i + '</button>';
-    h += '<span class="ayrac"></span>';
-    for (i = 0; i < S.length; i++) h += '<button type="button" class="sec" data-a="sube" data-d="' + S.charAt(i) + '">' + S.charAt(i) + '</button>';
-    $('sSinif').innerHTML = h;
-  })();
-  var D = $('sSinif').querySelectorAll('.sec');
-  function isaretle() { for (var i = 0; i < D.length; i++) { var a = A[D[i].getAttribute('data-a')] === D[i].getAttribute('data-d'); D[i].classList.toggle('acik', a); D[i].setAttribute('aria-pressed', a); } }
-  for (var i = 0; i < D.length; i++) D[i].addEventListener('click', function () {
-    var a = this.getAttribute('data-a'), d = this.getAttribute('data-d'); A[a] = A[a] === d ? '' : d; $('hata').hidden = true; isaretle();
-  });
-
-  // saat girişi: düğmeyle (dakika 5'er) ya da sayıya dokunup yazarak (tam dakika)
-  function zaman(kap, ad, etiket) {
-    kap.innerHTML = parca('s', 'saat') + '<i>:</i>' + parca('d', 'dakika');
-    function parca(k, y) {
-      return '<div class="ayar"><button type="button" data-k="' + k + '" data-y="1" aria-label="' + etiket + ' ' + y + ' artır">+</button><input data-k="' + k + '" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="' + etiket + ' ' + y + '"><button type="button" data-k="' + k + '" data-y="-1" aria-label="' + etiket + ' ' + y + ' azalt">−</button></div>';
-    }
-    var g = kap.querySelectorAll('input'), b = kap.querySelectorAll('button');
-    function goster() { g[0].value = iki(Math.floor(A[ad] / 60)); g[1].value = iki(A[ad] % 60); $('hata').hidden = true; }
-    function oku() {
-      var s = parseInt(g[0].value, 10), d = parseInt(g[1].value, 10);
-      if (s >= 0 && s < 24 && d >= 0 && d < 60) A[ad] = s * 60 + d;
-      goster();
-    }
-    for (var i = 0; i < 2; i++) {
-      g[i].addEventListener('focus', function () { this.select(); });
-      g[i].addEventListener('change', oku);
-      g[i].addEventListener('keydown', function (e) { if (e.keyCode === 13) this.blur(); });
-    }
-    for (i = 0; i < b.length; i++) b[i].addEventListener('click', function () {
-      var y = +this.getAttribute('data-y'), s = Math.floor(A[ad] / 60), d = A[ad] % 60;
-      if (this.getAttribute('data-k') === 's') s = (s + y + 24) % 24;
-      else d = ((y > 0 ? Math.floor(d / 5) + 1 : Math.ceil(d / 5) - 1) * 5 + 60) % 60;
-      A[ad] = s * 60 + d; goster();
-    });
-    goster();
-  }
-  zaman($('zBas'), 'bas', 'Başlangıç'); zaman($('zBit'), 'bit', 'Bitiş'); isaretle();
-
-  // ---------- Alarm (30.12.2026): bitiş saatinde yumuşak bip bip bip, 4 kez (~6 sn; kullanıcı çan sesi istemedi). Ses dosyası yok, internetsiz de çalar ----------
-  var SES = null, calan = null;
-  function sesAc() {   // tarayıcı sesi ancak bir dokunuştan sonra açar
-    var C = window.AudioContext || window.webkitAudioContext; if (!C) return;
-    if (!SES) { try { SES = new C(); } catch (e) { return; } SES.onstatechange = alarmYaz; }
-    if (SES.state !== 'running' && SES.resume) { var p = SES.resume(); if (p && p['catch']) p['catch'](function () {}); }
-  }
-  function bip(c, hedef, t0) {   // t0'dan başlayarak sesi kurar, bitiş anını döndürür
-    var KAT = [[1, 1], [2, .12], [3, .06]], t, v, i, j, k, o, g;
-    for (i = 0; i < 4; i++) for (j = 0; j < 3; j++) for (k = 0; k < 3; k++) {
-      t = t0 + i * 1.7 + j * .24; v = (i ? .42 : .24) * KAT[k][1]; o = c.createOscillator(); g = c.createGain();   // ilk çalış daha hafif, irkiltmesin
-      o.type = 'sine'; o.frequency.value = 698.46 * KAT[k][0];
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .015); g.gain.setValueAtTime(v, t + .105); g.gain.linearRampToValueAtTime(0, t + .155);
-      o.connect(g); g.connect(hedef); o.start(t); o.stop(t + .18);
-    }
-    return t0 + 5.8;
-  }
-  function cal() {
-    sesAc(); if (!SES) return; sus();
-    var g = SES.createGain(), b; g.connect(SES.destination); b = bip(SES, g, SES.currentTime + .08);
-    calan = { g: g, z: setTimeout(function () { g.disconnect(); calan = null; alarmYaz(); }, (b - SES.currentTime) * 1000) }; alarmYaz();
-  }
-  function sus() {
-    if (!calan) return; var g = calan.g; clearTimeout(calan.z); calan = null;
-    g.gain.setTargetAtTime(0, SES.currentTime, .03); setTimeout(function () { g.disconnect(); }, 300); alarmYaz();
-  }
-  var AL = $('sAlarm').querySelectorAll('.sec');
-  function alarmYaz() {
-    var a = A.alarm !== false, hazir = SES && SES.state === 'running', b = $('dAlarm'), i;
-    for (i = 0; i < 2; i++) { var s = (AL[i].getAttribute('data-al') === '1') === a; AL[i].classList.toggle('acik', s); AL[i].setAttribute('aria-pressed', s); }
-    $('dDinle').lastElementChild.textContent = calan ? 'Sustur' : 'Sesi Dinle';
-    b.className = 'd al' + (calan ? ' calar' : !a ? '' : hazir ? ' acik' : ' dokun');
-    b.lastElementChild.textContent = calan ? 'Sustur' : !a ? 'Alarm Kapalı' : hazir ? 'Alarm Açık' : 'Alarm İçin Dokunun';
-  }
-  function alarmKur(a) { A.alarm = a; if (!a) sus(); sakla(); alarmYaz(); }
-  for (i = 0; i < 2; i++) AL[i].addEventListener('click', function () { alarmKur(this.getAttribute('data-al') === '1'); });
-  $('dDinle').addEventListener('click', function () { if (calan) sus(); else cal(); });
-  $('dAlarm').addEventListener('click', function (e) {
-    e.stopPropagation();
-    if (calan) sus();                                                        // yalnız bu çalışı susturur, alarm açık kalır
-    else if (A.alarm !== false && !(SES && SES.state === 'running')) sesAc();   // sayfa yenilendi: ilk dokunuş sesi açar
-    else { sesAc(); alarmKur(A.alarm === false); }
-  });
-  document.addEventListener('click', function () { if (A.acik) sesAc(); });
-  function alarmAni() { return gun() + '/' + A.bit; }
-  function gecen() { var z = simdi(); return z.getUTCHours() * 3600 + z.getUTCMinutes() * 60 + z.getUTCSeconds() - A.bit * 60; }   // bitişten bu yana, sn
-  function alarmBak() {   // bitiş başına bir kez; sayfa yenilenince yeniden çalmaz
-    var g = gecen(); if (!A.acik || g < 0 || g > 90 || A.caldi === alarmAni()) return;
-    A.caldi = alarmAni(); sakla(); if (A.alarm !== false) cal();
-  }
-
-  // ---------- Saat ekranı ----------
-  var R = null, son = '';
-  (function () {
-    var h = '<span class="r"></span><span class="r"></span><span class="n">:</span><span class="r"></span><span class="r"></span>';
-    $('saatIc').innerHTML = h + '<span class="sn"><span class="r"></span><span class="r"></span></span>';
-    R = $('saatIc').querySelectorAll('.r');
-  })();
-  function ciz() {
-    var z = simdi(), y = iki(z.getUTCHours()) + iki(z.getUTCMinutes()) + iki(z.getUTCSeconds());
-    if (y === son) return; son = y;
-    for (var i = 0; i < 6; i++) if (R[i].textContent !== y.charAt(i)) R[i].textContent = y.charAt(i);
-    alarmBak();
-  }
-  function sigdir() {   // rakamlar boş alanı doldurur
-    if ($('saatE').hidden) return;
-    var k = $('saat'), ic = $('saatIc'); ic.style.fontSize = '100px';
-    ic.style.fontSize = Math.floor(100 * Math.min(k.clientWidth * .95 / ic.offsetWidth, k.clientHeight * 1.12 / 100)) + 'px';
-  }
-  function ekran(acik) {
-    A.acik = acik; sakla();
-    $('ayarE').hidden = acik; $('saatE').hidden = !acik; $('dDegis').hidden = $('dAlarm').hidden = !acik; document.body.className = acik ? 'saatte' : ''; alarmYaz();
-    if (acik) {
-      $('bSinif').textContent = A.sinif + (A.sube ? '-' + A.sube : ''); $('bBas').textContent = yaz(A.bas); $('bBit').textContent = yaz(A.bit);
-      ciz(); sigdir(); uyanik();
-    }
-  }
-  $('dGoster').addEventListener('click', function () {
-    var h = !A.sinif ? 'Sınıfı seçin.' : A.bit <= A.bas ? 'Bitiş saati başlangıçtan sonra olmalı.' : '';
-    $('hata').textContent = h; $('hata').hidden = !h; if (h) return;
-    if (gecen() >= 0) A.caldi = alarmAni();   // bitiş zaten geçmişse çalmasın
-    sus(); sesAc(); ekran(true); if (!tamMi()) tamAc();
-  });
-  $('dDegis').addEventListener('click', function () { sus(); ekran(false); });
-
-  // ---------- Tam ekran ve ekranın kapanmaması ----------
-  var K = document.documentElement;
-  function tamMi() { return document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement; }
-  function tamAc() { var f = K.requestFullscreen || K.webkitRequestFullscreen || K.msRequestFullscreen; if (f) { var p = f.call(K); if (p && p['catch']) p['catch'](function () {}); } }
-  function tamKapat() { var f = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen; if (f) f.call(document); }
-  if (!(K.requestFullscreen || K.webkitRequestFullscreen || K.msRequestFullscreen)) $('dTam').hidden = true;
-  $('dTam').addEventListener('click', function () { if (tamMi()) tamKapat(); else tamAc(); });
-  function tamDegisti() { $('dTam').textContent = tamMi() ? 'Tam Ekrandan Çık' : 'Tam Ekran'; sigdir(); setTimeout(sigdir, 300); }
-  document.addEventListener('fullscreenchange', tamDegisti); document.addEventListener('webkitfullscreenchange', tamDegisti);
-  var kilit = null;
-  function uyanik() {
-    if (!navigator.wakeLock || kilit || document.hidden) return;
-    navigator.wakeLock.request('screen').then(function (k) { kilit = k; k.addEventListener('release', function () { kilit = null; }); })['catch'](function () {});
-  }
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) { ciz(); esitle(); if (A.acik) uyanik(); } });
-
-  window.addEventListener('resize', sigdir); window.addEventListener('load', sigdir);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sigdir);
-  ekran(!!A.acik);   // sayfa yenilenirse aynı gün saat ekranı geri gelir
-  try { new Worker(URL.createObjectURL(new Blob(['setInterval(function(){postMessage(0)},500)']))).onmessage = ciz; } catch (e) {}   // başka sekmeye geçilince de alarm gecikmesin
-  setInterval(ciz, 200); esitle(); setInterval(esitle, 10 * 60000);
-})();
-</script>
+<script src="/saat/saat.js?v=1"></script>
+<script src="/ortak/sayac.js?v=1" defer></script>
 </body>
 </html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="tr" translate="no">
+<head>
+<meta charset="utf-8"><meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sınav Saati: Tahtada Deneme ve Yazılı Sayacı — Eray Hocam</title>
+<meta name="description" content="Akıllı tahta için sınav saati. Sınavın başlangıç ve bitiş saatini girin; saat, kalan süre ve bitiş tam ekranda kocaman görünsün. Deneme, LGS provası ve yazılılar için ücretsiz.">
+<meta name="theme-color" content="#eef5fa">
+<link rel="icon" href="/ortak/logo/favicon.ico" sizes="any">
+<link rel="icon" href="/ortak/logo/es-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/ortak/logo/apple-touch-icon.png">
+<link rel="canonical" href="https://erayhocam.com/sinav-saati/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eray Hocam">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Sınav Saati: Tahtada Deneme ve Yazılı Sayacı — Eray Hocam">
+<meta property="og:description" content="Akıllı tahta için sınav saati. Sınavın başlangıç ve bitiş saatini girin; saat, kalan süre ve bitiş tam ekranda kocaman görünsün. Deneme, LGS provası ve yazılılar için ücretsiz.">
+<meta property="og:url" content="https://erayhocam.com/sinav-saati/">
+<meta property="og:image" content="https://erayhocam.com/ortak/paylasim/saat.jpg?v=1">
+<meta property="og:image:alt" content="Eray Hocam · Sayaç, kronometre, saat ve sınav saati">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sınav Saati: Tahtada Deneme ve Yazılı Sayacı","url":"https://erayhocam.com/sinav-saati/","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"tr","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"}}</script>
+<link rel="preload" href="/ortak/fonts/baloo2-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/saat/saat.css?v=1">
+<script>
+(function () {   // 1920×1000 = 16px; ekranla orantılı
+  function o() { document.documentElement.style.fontSize = Math.max(8.5, 16 * Math.min(window.innerWidth / 1920 * (window.innerWidth < window.innerHeight ? 2 : 1), window.innerHeight / 1000)) + 'px'; }
+  o(); window.addEventListener('resize', o);
+})();
+</script>
+</head>
+<body data-kip="sinav">
+<!-- Bu dosyayı araclar/saat/uret.py üretir; elle değiştirme. -->
+<main id="ana">
+<div id="ilk">
+  <div id="dolgu"></div>
+  <header class="ust">
+    <a class="marka" href="/"><img src="/ortak/logo/es-128.png" alt=""><span>erayhocam.com</span></a>
+    <nav class="sekme" aria-label="Araçlar"><a href="/sayac/" data-kip="sayac" data-baslik="Sayaç: Tam Ekran Online Geri Sayım — Eray Hocam">Sayaç</a><a href="/kronometre/" data-kip="krono" data-baslik="Kronometre: Tam Ekran Online Süre Tutma — Eray Hocam">Kronometre</a><a href="/saat/" data-kip="saat" data-baslik="Saat Kaç? Tam Ekran Online Saat ve Alarm — Eray Hocam">Saat</a><a href="/sinav-saati/" data-kip="sinav" data-baslik="Sınav Saati: Tahtada Deneme ve Yazılı Sayacı — Eray Hocam" class=acik>Sınav</a></nav>
+    <div class="sag"><button type="button" class="d yesil" id="dAlarm"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.6 1.8M2.8 6.2l3.4-3M21.2 6.2l-3.4-3"/><path class="cizgi" d="M3 3l18 18"/></svg><span>Alarm Açık</span></button><button type="button" class="d dg" id="dDegis" hidden aria-label="Değiştir"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5l3 3L8 19z"/></svg><span>Değiştir</span></button><button type="button" class="d tamd" id="dTam" aria-label="Tam Ekran"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M8.5 20H4v-4.5M15.5 20H20v-4.5"/></svg><span>Tam Ekran</span></button></div>
+  </header>
+
+  <section id="sahne" aria-label="Saat">
+    <div id="rakam"><div id="rakamIc" role="timer" aria-live="off"></div></div>
+    <p id="soz" role="status"></p>
+    <div class="alt" id="sayacKur" hidden><button type="button" class="hz" data-dk="1" aria-label="1 dakika">1</button><button type="button" class="hz" data-dk="3" aria-label="3 dakika">3</button><button type="button" class="hz" data-dk="5" aria-label="5 dakika">5</button><button type="button" class="hz" data-dk="10" aria-label="10 dakika">10</button><button type="button" class="hz" data-dk="15" aria-label="15 dakika">15</button><button type="button" class="hz" data-dk="20" aria-label="20 dakika">20</button><button type="button" class="hz" data-dk="30" aria-label="30 dakika">30</button><button type="button" class="hz" data-dk="40" aria-label="40 dakika">40</button><button type="button" class="hz" data-dk="60" aria-label="60 dakika">60</button><span class="dk">dakika</span><button type="button" class="hz dar" id="bBaska">Başka Süre</button><button type="button" class="d b yesil" id="bSayac"><svg class="sm dolu" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Başlat</span></button></div>
+    <div class="alt" id="sayacGit" hidden><button type="button" class="d b sari" id="bAra"><svg class="sm dolu" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><span>Duraklat</span></button><button type="button" class="d b yesil" id="bDevam"><svg class="sm dolu" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Devam Et</span></button><button type="button" class="d b yesil" id="bBastan"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v4h4"/></svg><span>Baştan Başlat</span></button><button type="button" class="d b" id="bArti"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>1 Dakika</span></button><button type="button" class="d b" id="bSifir"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Bitir</span></button></div>
+    <div class="alt" id="kronoAlt" hidden><button type="button" class="d b yesil" id="bKBas"><svg class="sm dolu" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Başlat</span></button><button type="button" class="d b sari" id="bKDur"><svg class="sm dolu" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><span>Durdur</span></button><button type="button" class="d b" id="bKSil"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v4h4"/></svg><span>Sıfırla</span></button></div>
+    <div class="alt" id="saatAlt" hidden><button type="button" class="d b" id="bAlarm"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.6 1.8M2.8 6.2l3.4-3M21.2 6.2l-3.4-3"/><path class="cizgi" d="M3 3l18 18"/></svg><span>Alarm Kur</span></button><button type="button" class="d b yesil" id="bAlarmSil"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span></span></button></div>
+    <div id="bilgi" hidden>
+      <div class="kutu" id="kSinif"><small>Sınıf</small><b id="bSinif"></b></div>
+      <div class="kutu"><small>Başlangıç</small><b id="bBas"></b></div>
+      <div class="kutu bitis"><small>Bitiş</small><b id="bBit"></b></div>
+      <div class="kutu"><small id="kKalan">Kalan</small><b id="bKalan"></b></div>
+    </div>
+  </section>
+
+  <section id="kur" aria-label="Sınav saati ayarı" hidden>
+    <section class="satir"><h2>Sınıf <small>(isteğe bağlı)</small></h2><div class="sira" id="sSinif"></div></section>
+    <div class="iki">
+      <section class="satir"><h2>Başlangıç</h2><div class="zaman" id="zBas"></div></section>
+      <section class="satir"><h2>Bitiş</h2><div class="zaman" id="zBit"></div></section>
+    </div>
+    <p id="sure" role="status"></p>
+    <button type="button" class="d b yesil" id="dGoster"><svg class="sm dolu" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Saati Göster</span></button>
+  </section>
+</div>
+
+<article id="yazi">
+<h1>Akıllı tahta için sınav saati</h1>
+<p>Başlangıç ve bitiş saatini girin, Saati Göster’e dokunun. Tahtada saat, kalan süre, başlangıç ve bitiş birlikte görünür. Sınıf yazmak isteğe bağlıdır.</p>
+<h2>Süre dolunca ne olur?</h2>
+<p>Ekranın rengi değişir ve yaklaşık altı saniyelik yumuşak bir alarm çalar. Yan sınıfta sınav sürüyorsa alarmı üstteki düğmeyle kapatabilirsiniz.</p>
+<h2>Denemede ve yazılıda</h2>
+<p>LGS provası, deneme sınavı ve yazılılar için uygundur. Tahtanın saati yanlış olsa bile sayfa doğru Türkiye saatini gösterir.</p>
+<p class="git"><a href="/sayac/">Sayaç</a><a href="/kronometre/">Kronometre</a><a href="/saat/">Saat ve Alarm</a><a href="/">İngilizce Dersleri</a></p>
+</article>
+</main>
+
+<div id="ort" hidden><div id="pen" role="dialog" aria-modal="true" aria-labelledby="penBas">
+  <h2 id="penBas"></h2><div class="zaman" id="penZ"></div><p id="penNot">Alarmın çalması için bu sayfa açık kalmalı.</p>
+  <div class="orta"><button type="button" class="d b" id="penYok"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Vazgeç</span></button><button type="button" class="d b yesil" id="penOk"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tamam</span></button></div>
+</div></div>
+
+<script src="/saat/saat.js?v=1"></script>
+<script src="/ortak/sayac.js?v=1" defer></script>
+</body>
+</html>
