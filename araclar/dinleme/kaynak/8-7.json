@@ -108,7 +108,7 @@
    {"s": "I'd rather visit historic sites (than / to) the seaside.", "a": "than", "tr": "Deniz kenarı yerine tarihi yerleri gezmeyi tercih ederim.", "say": "ayd radır vizit historik sayts den dı sisayd"},
    {"s": "Have you ever (went / been) to London?", "a": "been", "tr": "Hiç Londra'ya gittin mi?", "say": "hev yu evır bin tu landın"},
    {"s": "I (go / went) to Japan last year.", "a": "went", "tr": "Geçen yıl Japonya'ya gittim.", "say": "ay vent tu cıpen last yiır"},
-   {"s": "Rome is truly an (ancient / modern) city.", "a": "ancient", "tr": "Roma gerçekten antik bir şehir.", "say": "roum iz truli ın eynşınt siti"},
+   {"s": "Rome is truly a(n) (ancient / modern) city.", "a": "ancient", "tr": "Roma gerçekten antik bir şehir.", "say": "roum iz truli ın eynşınt siti"},
    {"s": "What do you think (about / for) Paris?", "a": "about", "tr": "Paris hakkında ne düşünüyorsun?", "say": "vat du yu tink ıbaut peris"},
    {"s": "Historic sites are (most / more) interesting than shopping malls.", "a": "more", "tr": "Tarihi yerler alışveriş merkezlerinden daha ilginç.", "say": "historik sayts ar mor intrestiŋ den şapiŋ molz"},
    {"s": "We (stay / stayed) at a bed and breakfast last summer.", "a": "stayed", "tr": "Geçen yaz bir pansiyonda kaldık.", "say": "vi steyd et ı bed end brekfıst last samır"}

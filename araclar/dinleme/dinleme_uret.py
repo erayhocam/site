@@ -108,6 +108,7 @@ def secenekleri_diz(kod, K):
         ikili = [diger, x['a']] if i else [x['a'], diger]
         x['secenek'] = ikili; x['d'] = i
         x['cumle'] = x['s'][:m.start()] + x['a'] + x['s'][m.end():]
+        x['cumle'] = re.sub(r'\ba\(n\) (?=(\w))', lambda y: 'an ' if y.group(1).lower() in 'aeiou' else 'a ', x['cumle'])   # a(n): "an" cevabı ele vermesin (8-7)
         x['s'] = x['s'][:m.start()] + '(' + ' / '.join(ikili) + ')' + x['s'][m.end():]
     return True
 
