@@ -186,7 +186,7 @@
   .s-rehber:focus-visible, .duyuru .d-video:focus-visible { outline: 3px solid rgba(61,138,166,.6); outline-offset: 2px; }
   .s-rehber img, .duyuru .d-video img { flex: none; width: 24px; height: 24px; padding: 3px; margin-left: -8px; border-radius: 9px; background: #fff; box-shadow: 0 1px 3px rgba(20,38,74,.2); object-fit: contain; }
   .duyuru .d-video.mavi { background: linear-gradient(180deg, #f3fafc, #d3eaf1); color: #1d566b; box-shadow: inset 0 0 0 1.5px #86bfd1, inset 0 -4px 0 #86bfd1, 0 6px 14px -5px rgba(20,38,74,.28); }
-  .duyuru .d-baglar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .duyuru .d-baglar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
   /* 👨‍👩‍👧 yeni veliler: Eray Hoca'nın öğrencisi olmayan çocuklar için takip başvurusu (/takip/). Giriş kutusundan ayrı, belirgin kart (22.12.2026) */
   .yeni-veli { display: grid; grid-template-columns: 64px 1fr; gap: 4px 14px; align-items: center; max-width: 760px; margin: 0 auto 18px; padding: 16px 18px; border-radius: 18px; text-align: left; text-decoration: none; color: #fff;
                background: linear-gradient(150deg, #17607a 0%, #12806f 100%); box-shadow: 0 12px 28px rgba(18, 96, 110, .32); transition: transform .15s ease, box-shadow .15s ease; }
@@ -486,9 +486,9 @@
 
   <h2 class="grup-baslik">Son eklenenler</h2>
   <div class="kartlar son">
+    <a class="kart eh-cam petrol" href="/unite-tekrar/"><span class="tarih">31 Aralık</span><h3>Ünite tekrar kâğıtları</h3><p>5–8. sınıfların ilk üniteleri 4 sayfada, bol resimli: PDF indirip kâğıtta çöz ya da ekranda dokunarak çöz.</p><span class="git">Kâğıtlara bak <span aria-hidden="true">→</span></span></a>
     <a class="kart eh-cam bronz" href="/yazili/meb-hazirlik-1-donem-2/"><span class="tarih">23 Aralık</span><h3>MEB hazırlık soruları</h3><p>MEB’in 1. dönem 2. yazılı için yayımladığı 5–8. sınıf soruları: cevaplar dokununca açılır, PDF’i de var.</p><span class="git">Soruları çöz <span aria-hidden="true">→</span></span></a>
     <a class="kart eh-cam mor" href="/sarkilar/"><span class="tarih">18 Aralık</span><h3>Şarkılarla Öğren</h3><p>Dil bilgisi şarkıları: sözler kelime kelime renklenir, Türkçesi altında. Birlikte söyle!</p><span class="git">Şarkıları dinle <span aria-hidden="true">→</span></span></a>
-    <a class="kart eh-cam petrol" href="/videolar/site-rehberi/siteyi-nasil-kullanirim/"><span class="tarih">14 Aralık</span><h3>Siteyi nasıl kullanırım?</h3><p>Öğrenci ve veliler için 7 dakikalık rehber video: giriş, bölümler, LGS Yolculuğu.</p><span class="git">Videoyu izle <span aria-hidden="true">→</span></span></a>
   </div>
   </div><!-- /genel -->
 

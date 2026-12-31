@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="tr" translate="no">
+<head>
+<meta charset="utf-8"><meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ünite Tekrar Kâğıdı: Ekranda Çöz — Eray Hocam</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://erayhocam.com/unite-tekrar/">
+<meta name="theme-color" content="#eef1f7">
+<link rel="icon" href="/ortak/logo/favicon.ico" sizes="any">
+<link rel="icon" href="/ortak/logo/es-64.png" type="image/png">
+<link rel="stylesheet" href="/calisma/fonts/fonts.css">
+<link rel="stylesheet" href="/unite-tekrar/kagit.css?v=1">
+<style>html,body{margin:0;background:#eef1f7}.yok{padding:40px 20px;text-align:center;font:600 18px/1.5 Nunito,sans-serif}</style>
+</head>
+<body>
+<div id="kagit"><p class="yok">Yükleniyor…</p></div>
+<noscript><p class="yok">Bu sayfanın çalışması için tarayıcıda JavaScript açık olmalıdır.</p></noscript>
+<script>
+(function () {   // yalnız açılan kâğıdın verisi yüklenir; geçersiz adreste seçim sayfasına dönülür
+  var m = /[?&]k=([5-8]_1-[34])(?:&|$)/.exec(location.search);
+  if (!m) { location.replace('/unite-tekrar/'); return; }
+  window.KAGIT_AYAR = { dil: 'tr', kok: '/unite-tekrar/veri/', ev: '/unite-tekrar/', cevap: false };
+  function yukle(src, son) { var s = document.createElement('script'); s.src = src; s.onload = son; s.onerror = function () { document.querySelector('.yok').textContent = 'Kâğıt yüklenemedi. Sayfayı yenileyip yeniden dene.'; }; document.body.appendChild(s); }
+  yukle('/unite-tekrar/veri/' + m[1] + '/veri.js?v=1', function () { yukle('/unite-tekrar/kagit.js?v=1'); });
+})();
+</script>
+<script src="/ortak/sayac.js?v=1" defer></script>
+</body>
+</html>
