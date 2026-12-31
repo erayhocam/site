@@ -182,9 +182,9 @@
 
   // ---------- 📊 Sınav Analizi (31.12.2026 yeni düzen; sunucuda araclar/analiz_sema.sql) ----------
   // #/analiz: şube kartları · #/analiz/sube/<şube>[/genel|/kazanim]: öğrenciler, genel analiz, kazanımlar · #/analiz/ogrenci/<no>[/deneme|/okul|/konu]: öğretmene özel öğrenci sayfası.
-  // Her denemenin sabit rengi ve numarası var (veli portalıyla aynı, sıra numarasına göre). Netin yeşili/kırmızısı: okul ortalamasının üstü/altı.
+  // Görünüm sade cam, tek vurgu mavi; her denemenin sabit rengi (veli portalıyla aynı, sıraya göre) yalnız küçük noktada. Netin yeşili/kırmızısı: okul ortalamasının üstü/altı.
   var SN = null, SN_DET = {}, SN_SIRA = 'ad', SN_DEN = null;
-  var SN_RENK = ['#1d5fc4', '#b04a12', '#7a35c4', '#007a9c', '#8a6400', '#a3237f'], SN_DUZEY = { 5: '#1d5fc4', 6: '#7a35c4', 7: '#007a9c', 8: '#b04a12' };
+  var SN_RENK = ['#1d5fc4', '#b04a12', '#7a35c4', '#007a9c', '#8a6400', '#a3237f'], SN_MAVI = '#2b7de9', SN_ACIK = '#9cc3f5', SN_GRI = '#94a3b8';
   function sayi(n) { if (n == null || n === '') return '—'; var v = Math.round(Number(n) * 100) / 100; return String(v).replace('.', ','); }
   function snSay(x) { return x == null || x === '' || isNaN(Number(x)) ? null : Number(x); }
   function snOrt(l) { l = l.filter(function (x) { return x != null; }); return l.length ? l.reduce(function (a, b) { return a + b; }, 0) / l.length : null; }
@@ -214,7 +214,7 @@
     var y = function (v) { return Math.max(0, Math.min(100, 100 * v / enCok)); };
     return '<span class="sn-cubuk"><i style="width:' + y(deger || 0) + '%;background:' + renk + '"></i>' + (isaret == null ? '' : '<b style="left:' + y(isaret) + '%"></b>') + '</span>';
   }
-  function snBantRenk(y) { return { b4: '#15803d', b3: '#0f766e', b2: '#c27803', b1: '#dc2626', yok: '#94a3b8' }[snBant(y)]; }
+  function snBantRenk(y) { return { b4: '#34a566', b3: '#34a566', b2: '#e0a33a', b1: '#e36a6a', yok: '#94a3b8' }[snBant(y)]; }
   function snBagla() {   // tıklanan her şey: data-sn = adres; data-snsek = aynı ekranda sekme (Geri tuşunu doldurmaz)
     $app.querySelectorAll('[data-sn]').forEach(function (b) { b.onclick = function (e) { if (e.target.closest('[data-mesajkisi]')) return; git(b.dataset.sn); }; });
     $app.querySelectorAll('[data-snsek]').forEach(function (b) {
@@ -257,13 +257,13 @@
       $app.innerHTML = '<div class="sn">' +
         '<div class="sn-bas"><div><h1>Sınav Analizi</h1><p>Bir şube seç; öğrencilerinin bütün sınav ve deneme sonuçları açılır.</p></div>' +
         '<button type="button" class="sn-dugme acik" data-snyenile>' + snIk('yenile') + '<span>Yenile</span></button></div>' +
-        '<div class="sn-uclu">' + snDugme('/analiz/sube/hepsi', 'ogrenci', 'Bütün Öğrenciler', 'buyuk') + snDugme('/analiz/sube/hepsi/genel', 'genel', 'Şubeleri Karşılaştır', 'buyuk mor') + snDugme('/analiz/sube/hepsi/kazanim', 'hedef', 'Bütün Kazanımlar', 'buyuk petrol') + '</div>' +
+        '<div class="sn-uclu">' + snDugme('/analiz/sube/hepsi', 'ogrenci', 'Bütün Öğrenciler', 'buyuk') + snDugme('/analiz/sube/hepsi/genel', 'genel', 'Şubeleri Karşılaştır', 'buyuk') + snDugme('/analiz/sube/hepsi/kazanim', 'hedef', 'Bütün Kazanımlar', 'buyuk') + '</div>' +
         Object.keys(duzey).sort().map(function (d) {
-          return '<h2 class="sn-serit" style="--r:' + (SN_DUZEY[d] || '#1c3563') + '">' + d + '. Sınıflar</h2><div class="sn-subeler">' + duzey[d].map(function (s) {
+          return '<h2 class="sn-serit">' + d + '. Sınıflar</h2><div class="sn-subeler">' + duzey[d].map(function (s) {
             var L = snSube(s), D = snDenemeler(L), son = D[D.length - 1], dk = L.filter(function (o) { return snDikkat(o.no).length; }).length;
             var g = son ? son.l.filter(function (x) { return x.e.katildi; }) : [], ort = snOrt(g.map(function (x) { return snSay(x.e.net); })), ok = son ? snSay(son.l[0].e.okul_ort) : null;
             var don = snOrt(L.map(function (o) { return snSay(o.donem); }));
-            return '<button type="button" class="sn-sube" style="--r:' + (SN_DUZEY[d] || '#1c3563') + '" data-sn="/analiz/sube/' + encodeURIComponent(s) + '"><span class="ad">' + esc(s) + '</span><span class="bilgi"><b class="kisi">' + L.length + ' öğrenci</b>' +
+            return '<button type="button" class="sn-sube" data-sn="/analiz/sube/' + encodeURIComponent(s) + '"><span class="ad">' + esc(s) + '</span><span class="bilgi"><b class="kisi">' + L.length + ' öğrenci</b>' +
               '<span class="olcu"><span><small>Son deneme</small><b class="' + (ort == null || ok == null ? '' : ort >= ok ? 'ust' : 'alt') + '">' + sayi(ort) + '</b><i>/ ' + (son ? son.soru : 10) + ' net</i></span>' +
               '<span><small>Dönem puanı</small><b>' + (don == null ? '—' : Math.round(don)) + '</b>' + (don == null ? '' : '<i>/ 100</i>') + '</span></span>' +
               (dk ? '<span class="sn-uyari">⚠ ' + dk + ' öğrenciye dikkat</span>' : '') + '</span><span class="git">Öğrencileri Aç ' + snIk('ileri') + '</span></button>';
@@ -281,7 +281,7 @@
       var sek = function (k, ikon, b, alt) { var on = (sekme || '') === k; return '<button type="button" role="tab" aria-selected="' + on + '" class="' + (on ? 'on' : '') + '" data-snsek="' + kok + (k ? '/' + k : '') + '">' + snIk(ikon) + '<span><b>' + b + '</b><small>' + alt + '</small></span></button>'; };
       $app.innerHTML = '<div class="sn">' +
         '<div class="sn-gez">' + snDugme('/analiz', 'geri', 'Şubeler', 'acik') + ['hepsi'].concat(SN.sube).map(function (x) {
-          return '<button type="button" class="sn-hap' + (x === s ? ' on' : '') + '" style="--r:' + (SN_DUZEY[x.charAt(0)] || '#1c3563') + '" data-snsek="/analiz/sube/' + encodeURIComponent(x) + ek + '"' + (x === s ? ' aria-current="true"' : '') + '>' + (x === 'hepsi' ? 'Hepsi' : esc(x)) + '</button>'; }).join('') + '</div>' +
+          return '<button type="button" class="sn-hap' + (x === s ? ' on' : '') + '" data-snsek="/analiz/sube/' + encodeURIComponent(x) + ek + '"' + (x === s ? ' aria-current="true"' : '') + '>' + (x === 'hepsi' ? 'Hepsi' : esc(x)) + '</button>'; }).join('') + '</div>' +
         '<div class="sn-bas"><div><h1>' + esc(ad) + '</h1><p>' + L.length + ' öğrenci</p></div></div>' +
         '<div class="sn-sekme" role="tablist">' + sek('', 'ogrenci', 'Öğrenciler', 'Tek tek sonuçlar') + sek('genel', 'genel', 'Genel Analiz', hep ? 'Şube karşılaştırması' : 'Ortalamalar, dikkat') + sek('kazanim', 'hedef', 'Kazanımlar', 'Zorlanılan konular') + '</div>' +
         (sekme === 'genel' ? snGenel(s, L) : sekme === 'kazanim' ? snKazanim(s) : snListe(s, L)) + '</div>';
@@ -304,7 +304,7 @@
     L.forEach(function (o) { o.okul.forEach(function (x) { if (okul.indexOf(x.ad) < 0) okul.push(x.ad); }); });
     var sirali = snSirala(L, D);
     var kutuD = function (e, g) {
-      return '<span class="sn-kare" title="' + esc((e || g).ad) + (e && e.katildi ? ': ' + sayi(e.dogru) + ' doğru, ' + sayi(e.yanlis) + ' yanlış, ' + sayi(e.bos) + ' boş' : '') + '"><small style="background:' + snRenk(e || g) + '">' + esc(snKisa(e || g)) + '</small>' +
+      return '<span class="sn-kare" title="' + esc((e || g).ad) + (e && e.katildi ? ': ' + sayi(e.dogru) + ' doğru, ' + sayi(e.yanlis) + ' yanlış, ' + sayi(e.bos) + ' boş' : '') + '"><small class="den" style="--r:' + snRenk(e || g) + '">' + esc(snKisa(e || g)) + '</small>' +
         (e && e.katildi ? '<b class="' + snNet(e) + '">' + sayi(e.net) + '</b>' : '<b class="yok">' + (e ? 'Girmedi' : '—') + '</b>') + '</span>';
     };
     return '<div class="sn-anahtar">' + D.map(function (g) { return '<span style="--r:' + snRenk(g) + '"><b>' + esc(snKisa(g)) + '</b>' + esc(g.ad) + (g.tarih ? ' <i>' + esc(g.tarih) + '</i>' : '') + '</span>'; }).join('') + '</div>' +
@@ -327,21 +327,21 @@
       var sb = {}; g.l.forEach(function (x) { (sb[x.o.sube] = sb[x.o.sube] || []).push(x.e); });
       var satir = Object.keys(sb).sort().map(function (k) {
         var gir = sb[k].filter(function (e) { return e.katildi; }), ort = snOrt(gir.map(function (e) { return snSay(e.net); })), ok = snSay(sb[k][0].okul_ort), r = ort == null || ok == null ? '' : ort >= ok ? 'ust' : 'alt';
-        var ic = '<span class="sb" style="background:' + (SN_DUZEY[k.charAt(0)] || '#1c3563') + '">' + esc(k) + '</span><span class="gr"><b>' + gir.length + '</b> / ' + sb[k].length + ' girdi</span>' + snCubuk(ort, g.soru, snRenk(g), ok) + '<b class="net ' + r + '">' + sayi(ort) + '</b><span class="ok">okul ' + sayi(ok) + '</span>';
+        var ic = '<span class="sb">' + esc(k) + '</span><span class="gr"><b>' + gir.length + '</b> / ' + sb[k].length + ' girdi</span>' + snCubuk(ort, g.soru, SN_MAVI, ok) + '<b class="net ' + r + '">' + sayi(ort) + '</b><span class="ok">okul ' + sayi(ok) + '</span>';
         return hep ? '<button type="button" class="sn-kar" data-sn="/analiz/sube/' + encodeURIComponent(k) + '/genel">' + ic + snIk('ileri') + '</button>' : '<div class="sn-kar">' + ic + '</div>';
       }).join('');
       var dag = '';
       if (!hep) {
-        var N = g.l.filter(function (x) { return x.e.katildi; }).map(function (x) { return snSay(x.e.net); }), ar = [['0–2 net', -99, 0.2, '#dc2626'], ['2–5 net', 0.2, 0.5, '#c27803'], ['5–8 net', 0.5, 0.8, '#0f766e'], ['8–10 net', 0.8, 99, '#15803d']];
-        dag = N.length ? '<div class="sn-dagilim">' + ar.map(function (a) { var n = N.filter(function (v) { return v >= a[1] * g.soru && v < a[2] * g.soru; }).length; return '<span style="--r:' + a[3] + '"><b>' + n + '</b> öğrenci<small>' + a[0] + '</small></span>'; }).join('') + '</div>' : '';
+        var N = g.l.filter(function (x) { return x.e.katildi; }).map(function (x) { return snSay(x.e.net); }), ar = [['0–2 net', -99, 0.2], ['2–5 net', 0.2, 0.5], ['5–8 net', 0.5, 0.8], ['8–10 net', 0.8, 99]];
+        dag = N.length ? '<div class="sn-dagilim">' + ar.map(function (a) { var n = N.filter(function (v) { return v >= a[1] * g.soru && v < a[2] * g.soru; }).length; return '<span><b>' + n + '</b> öğrenci<small>' + a[0] + '</small></span>'; }).join('') + '</div>' : '';
       }
-      return snKutu('deneme', esc(g.ad) + (g.tarih ? '<i>' + esc(g.tarih) + '</i>' : ''), '', satir + dag, snRenk(g));
+      return snKutu('deneme', esc(g.ad) + (g.tarih ? '<i>' + esc(g.tarih) + '</i>' : ''), '', satir + dag);
     }).join('');
     var okul = []; L.forEach(function (o) { o.okul.forEach(function (x) { if (okul.indexOf(x.ad) < 0) okul.push(x.ad); }); });
     var okulSube = hep ? SN.sube.filter(function (k) { return snSube(k).some(function (o) { return o.okul.length; }); }) : [s];
     var okulHtml = okul.length ? snKutu('okul', 'Okul Sınavları', 'Şube ortalamaları (100 üzerinden).', okulSube.map(function (k) {
-      return '<div class="sn-okulsatir">' + (hep ? '<span class="sb" style="background:' + (SN_DUZEY[k.charAt(0)] || '#1c3563') + '">' + esc(k) + '</span>' : '') + '<span class="kareler okul">' + okul.map(function (a) {
-        var p = snOkulOrt(snSube(k), a); return p == null ? '' : '<span class="sn-kare genis"><small>' + snOkulKisa(a) + '</small><b class="' + snBant(p) + '">' + sayi(Math.round(p * 10) / 10) + '</b></span>'; }).join('') + '</span></div>'; }).join(''), '#2f7d57') : '';
+      return '<div class="sn-okulsatir">' + (hep ? '<span class="sb">' + esc(k) + '</span>' : '') + '<span class="kareler okul">' + okul.map(function (a) {
+        var p = snOkulOrt(snSube(k), a); return p == null ? '' : '<span class="sn-kare genis"><small>' + snOkulKisa(a) + '</small><b class="' + snBant(p) + '">' + sayi(Math.round(p * 10) / 10) + '</b></span>'; }).join('') + '</span></div>'; }).join('')) : '';
     var dk = L.map(function (o) { return [o, snDikkat(o.no)]; }).filter(function (x) { return x[1].length; });
     if (hep) dk.sort(function (a, b) { return a[0].sube.localeCompare(b[0].sube, 'tr') || a[0].ad.localeCompare(b[0].ad, 'tr'); });
     var dikkat = snKutu('hedef', 'Dikkat Edilmesi Gereken Öğrenciler <i>' + dk.length + '</i>', 'Son denemeye girmeyen, İngilizceyi boş bırakan ya da neti 2 ve daha çok düşenler. Dokununca sonuçları açılır.', dk.length ? '<div class="sn-dikkat">' + dk.map(function (x) {
@@ -357,10 +357,10 @@
     SN.A.rapor.filter(secili).forEach(function (x) { var a = x.kod + '|' + x.ad, r = R[a] || (R[a] = { ad: x.ad, kod: x.kod, t: 0, n: 0 }); r.t += Number(x.ort) * x.n; r.n += x.n; });
     var KL = Object.keys(K).map(function (a) { return K[a]; }).filter(function (k) { return k.n >= 3; }).sort(function (a, b) { return b.h / b.n - a.h / a.n || b.h - a.h; }).slice(0, 20);
     var RL = Object.keys(R).map(function (a) { var r = R[a]; r.y = Math.round(r.t / r.n); return r; }).sort(function (a, b) { return a.y - b.y; });
-    var satir = function (i, ad, alt, y, renk, sag) { return '<div class="sn-konu"><span class="no" style="background:' + renk + '">' + (i + 1) + '</span><span class="ad"><b>' + esc(ad) + '</b><small>' + alt + '</small>' + snCubuk(y, 100, renk) + '</span><span class="yuz" style="color:' + renk + '">%' + y + '<small>' + sag + '</small></span></div>'; };
+    var satir = function (i, ad, alt, y, basari, sag) { return '<div class="sn-konu"><span class="no">' + (i + 1) + '</span><span class="ad"><b>' + esc(ad) + '</b><small>' + alt + '</small>' + snCubuk(y, 100, snBantRenk(basari)) + '</span><span class="yuz ' + snBant(basari) + '">%' + y + '<small>' + sag + '</small></span></div>'; };
     return '<div class="sn-ikili">' +
-      snKutu('hedef', 'En Çok Zorlanılan Konular', 'Denemelerde ve kazanım takip sınavında, o konunun sorusunu yanlış ya da boş bırakan öğrencilerin oranı.', KL.length ? KL.map(function (k, i) { var y = Math.round(100 * k.h / k.n); return satir(i, k.konu, esc(k.sinav) + (s === 'hepsi' ? ' · ' + esc(k.sb.join(', ')) : ''), y, snBantRenk(100 - y), k.h + ' / ' + k.n + ' öğrenci'); }).join('') : '<p class="sn-bos">Bu şube için konu bilgisi yok.</p>', '#b91c1c') +
-      snKutu('okul', 'Yazılı Kazanımları', 'Yazılıdaki başarı ortalaması, en zayıftan başlayarak.', RL.length ? RL.map(function (r, i) { return satir(i, r.ad, esc(r.kod || ''), r.y, snBantRenk(r.y), r.n + ' öğrenci'); }).join('') : '<p class="sn-bos">Bu şubenin yazılı kazanımları sistemde yok.</p>', '#2f7d57') + '</div>';
+      snKutu('hedef', 'En Çok Zorlanılan Konular', 'Denemelerde ve kazanım takip sınavında, o konunun sorusunu yanlış ya da boş bırakan öğrencilerin oranı.', KL.length ? KL.map(function (k, i) { var y = Math.round(100 * k.h / k.n); return satir(i, k.konu, esc(k.sinav) + (s === 'hepsi' ? ' · ' + esc(k.sb.join(', ')) : ''), y, 100 - y, k.h + ' / ' + k.n + ' öğrenci'); }).join('') : '<p class="sn-bos">Bu şube için konu bilgisi yok.</p>', '#b91c1c') +
+      snKutu('okul', 'Yazılı Kazanımları', 'Yazılıdaki başarı ortalaması, en zayıftan başlayarak.', RL.length ? RL.map(function (r, i) { return satir(i, r.ad, esc(r.kod || ''), r.y, r.y, r.n + ' öğrenci'); }).join('') : '<p class="sn-bos">Bu şubenin yazılı kazanımları sistemde yok.</p>') + '</div>';
   }
 
   // ---------- öğrenci: öğretmene özel sonuç ve analiz sayfası ----------
@@ -389,7 +389,7 @@
     var sek = function (a, ikon, b, alt) { var on = (sekme || '') === a; return '<button type="button" role="tab" aria-selected="' + on + '" class="' + (on ? 'on' : '') + '" data-snsek="' + kok + (a ? '/' + a : '') + '">' + snIk(ikon) + '<span><b>' + b + '</b><small>' + alt + '</small></span></button>'; };
     $app.innerHTML = '<div class="sn">' +
       '<div class="sn-gez">' + snDugme('/analiz/sube/' + encodeURIComponent(o.sube), 'geri', esc(o.sube) + ' Öğrencileri', 'acik') + '<span class="bosluk"></span>' + komsu(once, -1) + komsu(sonra, 1) + '</div>' +
-      '<div class="sn-kimlik" style="--r:' + (SN_DUZEY[String(o.sube).charAt(0)] || '#1c3563') + '">' + foto(no, o.ad, true) + '<div class="kim"><h1>' + esc(o.ad) + '</h1><p><b>' + esc(o.sube) + '</b><b>No ' + esc(no) + '</b></p></div>' +
+      '<div class="sn-kimlik">' + foto(no, o.ad, true) + '<div class="kim"><h1>' + esc(o.ad) + '</h1><p><b>' + esc(o.sube) + '</b><b>No ' + esc(no) + '</b></p></div>' +
       '<div class="dugmeler">' + snDugme('/ogrenci/' + no, 'genel', 'Sitedeki Çalışması', 'acik') + '<button type="button" class="sn-dugme acik" data-mesajkisi="' + esc(no) + '"><span>💌 Mesaj Gönder</span></button></div></div>' +
       '<div class="sn-sekme dort" role="tablist">' + sek('', 'ozet', 'Özet', 'Durum ve gidişat') + sek('deneme', 'deneme', 'Denemeler', snGirdi(o).length + ' denemeye girdi') + sek('okul', 'okul', 'Okul Sınavları', 'Yazılı, dinleme, konuşma') + sek('konu', 'hedef', 'Konular', 'Eksik ve güçlü') + '</div>' +
       (sekme === 'deneme' ? snOgrDeneme(o, D, sinif) : sekme === 'okul' ? snOgrOkul(R, T) : sekme === 'konu' ? snOgrKonu(D, R, T) : snOgrOzet(o, D, R, sinif)) + '</div>';
@@ -406,14 +406,14 @@
     return '<svg class="sn-grafik" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Deneme netleri: ' + esc(D.map(function (e) { return snKisa(e) + ' ' + (e.katildi ? sayi(e.net) : 'girmedi'); }).join(', ')) + '">' +
       [0, .25, .5, .75, 1].map(function (o) { var v = o * enCok; return '<line x1="' + sol + '" x2="' + (W - sag) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#dfe5ee"/>' + '<text x="' + (sol - 7) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="11.5" fill="#5f6b7d">' + sayi(v) + '</text>'; }).join('') +
       '<polyline points="' + yol(function (e) { return snSay(e.okul_ort); }) + '" fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="7 5"/>' +
-      '<polyline points="' + yol(function (e) { return snSay(e.sube_ort); }) + '" fill="none" stroke="#c98a2b" stroke-width="2.2" stroke-dasharray="2 5" stroke-linecap="round"/>' +
-      '<polyline points="' + yol(net) + '" fill="none" stroke="#1c3563" stroke-width="3.4" stroke-linejoin="round"/>' +
+      '<polyline points="' + yol(function (e) { return snSay(e.sube_ort); }) + '" fill="none" stroke="#d99a3c" stroke-width="2.2" stroke-dasharray="2 5" stroke-linecap="round"/>' +
+      '<polyline points="' + yol(net) + '" fill="none" stroke="' + SN_MAVI + '" stroke-width="3.2" stroke-linejoin="round"/>' +
       D.map(function (e, i) {
-        var v = net(e), r = snRenk(e);
+        var v = net(e);
         return (v == null ? '<text x="' + x(i) + '" y="' + (y(0) - 8) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">girmedi</text>'
-          : '<circle cx="' + x(i) + '" cy="' + y(v) + '" r="7" fill="' + r + '" stroke="#fff" stroke-width="2.5"/><text x="' + x(i) + '" y="' + (y(v) - 13) + '" text-anchor="middle" font-size="15.5" font-weight="800" fill="#14264a" stroke="#fff" stroke-width="4" paint-order="stroke">' + sayi(v) + '</text>') +
-          '<text x="' + x(i) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="13.5" font-weight="800" fill="' + r + '">' + esc(snKisa(e)) + '</text>';
-      }).join('') + '</svg><div class="sn-aciklama"><span><i style="border-top:4px solid #1c3563"></i>Öğrencinin neti</span><span><i style="border-top:3px dotted #c98a2b"></i>Şube ortalaması</span><span><i style="border-top:3px dashed #64748b"></i>Okul ortalaması</span></div>';
+          : '<circle cx="' + x(i) + '" cy="' + y(v) + '" r="6.5" fill="' + SN_MAVI + '" stroke="#fff" stroke-width="2.5"/><text x="' + x(i) + '" y="' + (y(v) - 13) + '" text-anchor="middle" font-size="15.5" font-weight="800" fill="#14264a" stroke="#fff" stroke-width="4" paint-order="stroke">' + sayi(v) + '</text>') +
+          '<text x="' + x(i) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="13.5" font-weight="700" fill="#42506a">' + esc(snKisa(e)) + '</text>';
+      }).join('') + '</svg><div class="sn-aciklama"><span><i style="border-top:4px solid ' + SN_MAVI + '"></i>Öğrencinin neti</span><span><i style="border-top:3px dotted #d99a3c"></i>Şube ortalaması</span><span><i style="border-top:3px dashed #64748b"></i>Okul ortalaması</span></div>';
   }
   function snYorumlar(o, D, R) {   // öğretmen için durum cümleleri: [iyi/kotu/bilgi, metin]; yalnız sayılardan çıkan sonuçlar
     var c = [], G = D.filter(function (e) { return e.katildi; }), n = G.length, f = snFark(o), top = 0, bos = 0, yan = 0;
@@ -446,9 +446,9 @@
       o.okul.map(function (s) { return kart(/Seçmeli/.test(s.ad) ? 'Seçmeli Yazılı' : esc(s.ad), sayi(s.puan), '', snBant(snSay(s.puan)), sy(function (x) { var e = x.okul.filter(function (y) { return y.ad === s.ad; })[0]; return e ? snSay(e.puan) : null; })); }).join('');
     var Y = snYorumlar(o, D, R), im = { iyi: '✓', kotu: '!', bilgi: 'i' };
     return '<div class="sn-olcumler">' + ks + '</div><div class="sn-ikili">' +
-      (D.length ? snKutu('genel', 'Denemelerdeki Gidişat', '', snGrafik(D), '#1c3563') : '') +
-      (Y.length ? snKutu('ozet', 'Durum Özeti', '', '<ul class="sn-yorum">' + Y.map(function (y) { return '<li class="' + y[0] + '"><i>' + im[y[0]] + '</i><span>' + y[1] + '</span></li>'; }).join('') + '</ul>', '#5a63b0') : '') +
-      '</div>' + (R && (R.beceriler || []).length ? snKutu('okul', 'Beceriler', 'Okul sınavlarına göre; dik çizgi şube ortalaması.', '<div class="sn-ikili">' + R.beceriler.map(snYuzde).join('') + '</div>', '#2f7d57') : '');
+      (D.length ? snKutu('genel', 'Denemelerdeki Gidişat', '', snGrafik(D)) : '') +
+      (Y.length ? snKutu('ozet', 'Durum Özeti', '', '<ul class="sn-yorum">' + Y.map(function (y) { return '<li class="' + y[0] + '"><i>' + im[y[0]] + '</i><span>' + y[1] + '</span></li>'; }).join('') + '</ul>') : '') +
+      '</div>' + (R && (R.beceriler || []).length ? snKutu('okul', 'Beceriler', 'Okul sınavlarına göre; dik çizgi şube ortalaması.', '<div class="sn-ikili">' + R.beceriler.map(snYuzde).join('') + '</div>') : '');
   }
   function snYuzde(x) {   // {ad, yuzde, sinif, kod?, puan?, tam?}
     var y = snSay(x.yuzde), s = snSay(x.sinif);
@@ -456,33 +456,33 @@
   }
   function snOgrDeneme(o, D, sinif) {
     if (!D.length) return '<p class="sn-bos">Bu öğrencinin deneme sonucu yok.</p>';
-    var e = D.filter(function (x) { return x.id === SN_DEN; })[0] || D.filter(function (x) { return x.katildi; }).slice(-1)[0] || D[D.length - 1], r = snRenk(e), soru = snSay(e.soru) || 10;
+    var e = D.filter(function (x) { return x.id === SN_DEN; })[0] || D.filter(function (x) { return x.katildi; }).slice(-1)[0] || D[D.length - 1], soru = snSay(e.soru) || 10;
     var sec = '<div class="sn-denler">' + D.map(function (x) {
       return '<button type="button" class="' + (x === e ? 'on' : '') + '" aria-pressed="' + (x === e) + '" style="--r:' + snRenk(x) + '" data-snden="' + esc(x.id) + '"><span class="ust-serit">' + esc(snKisa(x)) + '</span><b>' + (x.katildi ? sayi(x.net) + '<i>net</i>' : 'Girmedi') + '</b><small>' + esc(x.ad) + '</small><small class="t">' + esc(x.tarih || '') + '</small></button>'; }).join('') + '</div>';
-    if (!e.katildi) return sec + snKutu('deneme', esc(e.ad), '', '<p class="sn-bos">Bu denemeye girmedi. Şube ortalaması ' + sayi(e.sube_ort) + ', okul ortalaması ' + sayi(e.okul_ort) + ' net.</p>', r);
-    var karsi = [['Öğrenci', e.net, r], ['Şube', e.sube_ort, '#c98a2b'], ['Okul', e.okul_ort, '#64748b'], ['Türkiye geneli', e.genel_ort, '#94a3b8']].filter(function (x) { return snSay(x[1]) != null; });
+    if (!e.katildi) return sec + snKutu('deneme', esc(e.ad), '', '<p class="sn-bos">Bu denemeye girmedi. Şube ortalaması ' + sayi(e.sube_ort) + ', okul ortalaması ' + sayi(e.okul_ort) + ' net.</p>');
+    var karsi = [['Öğrenci', e.net, SN_MAVI], ['Şube', e.sube_ort, SN_ACIK], ['Okul', e.okul_ort, SN_GRI], ['Türkiye geneli', e.genel_ort, SN_GRI]].filter(function (x) { return snSay(x[1]) != null; });
     var yer = snSiraYeri(sinif, function (x) { var y = x.d.filter(function (z) { return z.id === e.id && z.katildi; })[0]; return y ? snSay(y.net) : null; }, o);
     var S = e.sorular || [], cv = S.some(function (q) { return q.dogru_cevap; }), sn = { dogru: ['✓', 'Doğru'], yanlis: ['✗', 'Yanlış'], bos: ['–', 'Boş'] };
     var dersler = e.dersler || [];
     return sec +
-      '<div class="sn-ikili">' + snKutu('deneme', esc(e.ad) + (e.tarih ? '<i>' + esc(e.tarih) + '</i>' : ''), '', '<div class="sn-dyb"><span class="dogru"><b>' + sayi(e.dogru) + '</b>Doğru</span><span class="yanlis"><b>' + sayi(e.yanlis) + '</b>Yanlış</span><span class="bos"><b>' + sayi(e.bos) + '</b>Boş</span><span class="net" style="--r:' + r + '"><b>' + sayi(e.net) + '</b>Net</span></div>' +
-        (yer ? '<p class="sn-yer">Şubedeki sırası <b>' + yer + '</b></p>' : '') + (e.puan != null ? '<p class="sn-yer">Denemenin genel puanı <b>' + sayi(e.puan) + '</b>' + (e.puan_ort ? '<small>şube ' + sayi(e.puan_ort.sube) + ' · okul ' + sayi(e.puan_ort.okul) + (e.puan_ort.il != null ? ' · il ' + sayi(e.puan_ort.il) : '') + '</small>' : '') + '</p>' : ''), r) +
-      snKutu('genel', 'İngilizce Neti Karşılaştırması', '', karsi.map(function (x) { return '<div class="sn-kars"><b>' + x[0] + '</b>' + snCubuk(snSay(x[1]), soru, x[2]) + '<span>' + sayi(x[1]) + '</span></div>'; }).join(''), r) + '</div>' +
+      '<div class="sn-ikili">' + snKutu('deneme', esc(e.ad) + (e.tarih ? '<i>' + esc(e.tarih) + '</i>' : ''), '', '<div class="sn-dyb"><span class="dogru"><b>' + sayi(e.dogru) + '</b>Doğru</span><span class="yanlis"><b>' + sayi(e.yanlis) + '</b>Yanlış</span><span class="bos"><b>' + sayi(e.bos) + '</b>Boş</span><span class="net"><b>' + sayi(e.net) + '</b>Net</span></div>' +
+        (yer ? '<p class="sn-yer">Şubedeki sırası <b>' + yer + '</b></p>' : '') + (e.puan != null ? '<p class="sn-yer">Denemenin genel puanı <b>' + sayi(e.puan) + '</b>' + (e.puan_ort ? '<small>şube ' + sayi(e.puan_ort.sube) + ' · okul ' + sayi(e.puan_ort.okul) + (e.puan_ort.il != null ? ' · il ' + sayi(e.puan_ort.il) : '') + '</small>' : '') + '</p>' : '')) +
+      snKutu('genel', 'İngilizce Neti Karşılaştırması', '', karsi.map(function (x) { return '<div class="sn-kars"><b>' + x[0] + '</b>' + snCubuk(snSay(x[1]), soru, x[2]) + '<span>' + sayi(x[1]) + '</span></div>'; }).join('')) + '</div>' +
       (S.length ? snKutu('hedef', 'Soru Soru İngilizce' + (e.kitapcik ? '<i>' + esc(e.kitapcik) + ' kitapçığı</i>' : ''), '', '<div class="sn-sorular">' + S.map(function (q) {
         var z = sn[q.sonuc] || ['?', ''];
-        return '<div class="' + esc(q.sonuc) + '"><span class="no">' + esc(q.no) + '</span><span class="ad"><b>' + esc(q.kazanim || 'Konusu belirtilmemiş') + '</b>' + (cv ? '<small>' + (q.sonuc === 'dogru' ? 'Cevabı: <b>' + esc(q.dogru_cevap || q.cevap) + '</b>' : (q.cevap ? 'İşaretlediği: <b>' + esc(String(q.cevap).toUpperCase()) + '</b> · ' : '') + 'Doğrusu: <b>' + esc(q.dogru_cevap || '—') + '</b>') + '</small>' : '') + '</span><span class="so">' + z[0] + ' ' + z[1] + '</span></div>'; }).join('') + '</div>', r) : '<p class="sn-bos">Bu denemenin soru soru dökümü yok (kurum yalnız net listesi verdi).</p>') +
+        return '<div class="' + esc(q.sonuc) + '"><span class="no">' + esc(q.no) + '</span><span class="ad"><b>' + esc(q.kazanim || 'Konusu belirtilmemiş') + '</b>' + (cv ? '<small>' + (q.sonuc === 'dogru' ? 'Cevabı: <b>' + esc(q.dogru_cevap || q.cevap) + '</b>' : (q.cevap ? 'İşaretlediği: <b>' + esc(String(q.cevap).toUpperCase()) + '</b> · ' : '') + 'Doğrusu: <b>' + esc(q.dogru_cevap || '—') + '</b>') + '</small>' : '') + '</span><span class="so">' + z[0] + ' ' + z[1] + '</span></div>'; }).join('') + '</div>') : '<p class="sn-bos">Bu denemenin soru soru dökümü yok (kurum yalnız net listesi verdi).</p>') +
       (dersler.length ? snKutu('ozet', 'Bütün Dersler', 'Aynı denemede öteki derslerin netleri.', '<div class="sn-dersler">' + dersler.map(function (x) {
-        var n = snSay(x.net), ok = snSay(x.okul_ort); return '<div class="' + (/İngilizce/i.test(x.ad) ? 'ing' : '') + '"><small>' + esc(x.ad) + '</small><b class="' + (ok == null ? '' : n >= ok ? 'ust' : 'alt') + '">' + sayi(n) + '<i>/ ' + sayi(x.soru) + '</i></b>' + snCubuk(n, snSay(x.soru) || 1, r, ok) + '<span>' + sayi(x.dogru) + ' D · ' + sayi(x.yanlis) + ' Y · ' + sayi(x.bos) + ' B</span><span>şube ' + sayi(x.sube_ort) + ' · okul ' + sayi(ok) + '</span></div>'; }).join('') + '</div>', r) : '');
+        var n = snSay(x.net), ok = snSay(x.okul_ort); return '<div class="' + (/İngilizce/i.test(x.ad) ? 'ing' : '') + '"><small>' + esc(x.ad) + '</small><b class="' + (ok == null ? '' : n >= ok ? 'ust' : 'alt') + '">' + sayi(n) + '<i>/ ' + sayi(x.soru) + '</i></b>' + snCubuk(n, snSay(x.soru) || 1, SN_MAVI, ok) + '<span>' + sayi(x.dogru) + ' D · ' + sayi(x.yanlis) + ' Y · ' + sayi(x.bos) + ' B</span><span>şube ' + sayi(x.sube_ort) + ' · okul ' + sayi(ok) + '</span></div>'; }).join('') + '</div>') : '');
   }
   function snOgrOkul(R, T) {
     if (!R && !T.length) return '<p class="sn-bos">Bu öğrencinin yazılı, dinleme ya da konuşma sonucu sistemde yok.</p>';
-    var bolum = function (ikon, ad, l, renk) { return (l || []).length ? snKutu(ikon, ad, 'Dik çizgi şube ortalaması.', l.map(snYuzde).join(''), renk) : ''; };
+    var bolum = function (ikon, ad, l) { return (l || []).length ? snKutu(ikon, ad, 'Dik çizgi şube ortalaması.', l.map(snYuzde).join('')) : ''; };
     return (R ? '<div class="sn-olcumler">' + (R.sinav_puani && R.sinav_puani.puan != null ? '<div class="sn-olcum ' + snBant(R.sinav_puani.puan) + '"><small>Dönem Puanı</small><b>' + sayi(R.sinav_puani.puan) + '</b><span>' + esc(R.sinav_puani.aciklama || '') + '</span></div>' : '') +
         (R.sinavlar || []).map(function (s) { var p = snSay(s.puan), a = snSay(s.sinif_ort), f = p != null && a != null ? p - a : null; return '<div class="sn-olcum ' + snBant(p) + '"><small>' + esc(s.ad) + '</small><b>' + sayi(p) + '</b><span>Şube ' + sayi(a) + (f == null ? '' : ' · ' + (f >= 0 ? '+' : '−') + sayi(Math.abs(f))) + '</span></div>'; }).join('') + '</div><div class="sn-ikili">' +
-        bolum('okul', 'Yazılı: Kazanım Kazanım', R.kazanimlar, '#2f7d57') + bolum('okul', 'Dinleme Sınavı', R.dinleme, '#1d5fc4') + bolum('okul', 'Konuşma Sınavı', R.konusma, '#7a35c4') + bolum('okul', 'Seçmeli İngilizce Yazılı', R.secmeli, '#007a9c') + '</div>' : '') +
+        bolum('okul', 'Yazılı: Kazanım Kazanım', R.kazanimlar) + bolum('okul', 'Dinleme Sınavı', R.dinleme) + bolum('okul', 'Konuşma Sınavı', R.konusma) + bolum('okul', 'Seçmeli İngilizce Yazılı', R.secmeli) + '</div>' : '') +
       T.map(function (t) {
         return snKutu('deneme', 'Kazanım Takip: ' + esc(t.sinav || '') + (t.tarih ? '<i>' + esc(String(t.tarih).split(' ')[0]) + '</i>' : ''), sayi(t.soru_sayisi) + ' soruda <b>' + sayi(t.net_tam) + ' net</b> · şube ortalaması ' + sayi(t.sinif_ort_net) + ' · şubenin en yükseği ' + sayi(t.sinif_en_yuksek_net),
-          (t.kazanimlar || []).slice().sort(function (a, b) { return a.yuzde - b.yuzde; }).map(function (x) { return snYuzde({ ad: x.kazanim || x.unite, yuzde: x.yuzde, sinif: x.sinif_yuzde }); }).join(''), '#8a6400');
+          (t.kazanimlar || []).slice().sort(function (a, b) { return a.yuzde - b.yuzde; }).map(function (x) { return snYuzde({ ad: x.kazanim || x.unite, yuzde: x.yuzde, sinif: x.sinif_yuzde }); }).join(''));
       }).join('');
   }
   function snOgrKonu(D, R, T) {   // bütün sınavlardaki kanıt konu konu birleşir: deneme soruları + kazanım takip; yazılı kazanımları yüzdeyle
