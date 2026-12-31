@@ -87,4 +87,45 @@ end $$;
 revoke all on function public._dizi(jsonb), public._sayi(text), public._sinav_analizi() from public, anon;
 revoke all on function public.ogretmen_sinav_analizi(text) from public;
 grant execute on function public.ogretmen_sinav_analizi(text) to anon;
+
+-- ---------- 31.12.2026: öğrenci öğrenci sonuçlar (öğretmene özel; #/analiz/sube/<şube>, #/analiz/ogrenci/<no>) ----------
+-- ogretmen_sonuclar(p_token): bütün öğrencilerin deneme netleri + okul sınavı puanları (liste için özet; soru ayrıntısı yok).
+-- ogretmen_sonuc(p_token, p_no): tek öğrencinin bütün sonuçları (denemelerin soruları, dönem raporu, kazanım takip sınavı). PIN hiçbirinde yok.
+create or replace function public._sonuc_liste() returns json
+language sql stable security definer set search_path = public as $$
+  with og as (
+    select ltrim(s."Öğrenci No", '0') as no, s."Ad Soyad" as ad,
+           case when jsonb_typeof(s."Kazanımlar") = 'object' then s."Kazanımlar" else '{}'::jsonb end as k
+      from public."Sonuçlar" s where coalesce(s."Öğrenci No", '') <> '')
+  select coalesce(json_agg(json_build_object(
+      'no', no, 'ad', ad, 'sube', public._sinif(k),
+      'd', (select coalesce(jsonb_agg(e - 'sorular' - 'yorum' - 'tekrar' - 'dersler' - 'kitapcik' - 'genel_ort' order by public._sayi(e->>'sira')), '[]'::jsonb)
+              from jsonb_array_elements(public._dizi(k->'denemeler')) e where coalesce(e->>'id', '') <> ''),
+      'okul', public._dizi(k->'donem_raporu'->'sinavlar'),
+      'donem', k->'donem_raporu'->'sinav_puani'->'puan',
+      'takip', case when jsonb_typeof(k->'kazanimlar') = 'array' then
+                 jsonb_build_object('ad', k->'sinav', 'net', k->'net_tam', 'soru', k->'soru_sayisi', 'ort', k->'sinif_ort_net') end
+    ) order by ad), '[]'::json)
+    from og where jsonb_array_length(public._dizi(k->'denemeler')) > 0 or jsonb_typeof(k->'donem_raporu') = 'object' or jsonb_typeof(k->'kazanimlar') = 'array'
+$$;
+
+create or replace function public.ogretmen_sonuclar(p_token text) returns json
+language plpgsql volatile security definer set search_path = public as $$
+begin
+  if not public._ogretmen(p_token) then return null; end if;
+  return public._sonuc_liste();
+end $$;
+
+create or replace function public.ogretmen_sonuc(p_token text, p_no text) returns json
+language plpgsql volatile security definer set search_path = public as $$
+begin
+  if not public._ogretmen(p_token) then return null; end if;
+  return coalesce((select json_build_object('no', ltrim(s."Öğrenci No", '0'), 'ad', s."Ad Soyad", 'sube', public._sinif(s."Kazanımlar"),
+           'k', case when jsonb_typeof(s."Kazanımlar") = 'object' then s."Kazanımlar" else '{}'::jsonb end)
+      from public."Sonuçlar" s where ltrim(s."Öğrenci No", '0') = ltrim(p_no, '0') limit 1), '{}'::json);
+end $$;
+
+revoke all on function public._sonuc_liste() from public, anon;
+revoke all on function public.ogretmen_sonuclar(text), public.ogretmen_sonuc(text, text) from public;
+grant execute on function public.ogretmen_sonuclar(text), public.ogretmen_sonuc(text, text) to anon;
 notify pgrst, 'reload schema';
