@@ -890,7 +890,7 @@
   // sayfa adresi → sitenin bölümü
   var SA_BOLUM = [[/\/oyun(\/|$)/, '🎮 Oyunlar'], [/^\/calisma\/#\/t\/[^/]+\/(ks\/|kagit)/, '📄 Çalışma kâğıtları'], [/^\/calisma\/#\/t\/[^/]+\/dinleme/, '🎧 Dinleme'],
     [/^\/calisma\/#\/t\/[^/]+\/konusma/, '🗣️ Konuşma'], [/^\/calisma\/#\/(t\/[^/]+\/(k\/|kelime)|tekrar)|^\/(kelimeler|sozluk)/, '🔤 Kelime çalışması'],
-    [/^\/calisma\/#\/(karisik|t\/[^/]+\/g)|^\/ingilizce/, '📘 Konu anlatımı ve dil bilgisi'], [/^\/lgs/, '🧭 LGS Yolculuğu'], [/^\/deneme\/#\/kelime/, '🎯 Denemeye Hazırlık · kelimeler'], [/^\/deneme/, '🎯 Denemeye Hazırlık'], [/^\/sinav\/odev/, '📸 Ödev'],
+    [/^\/calisma\/#\/(karisik|t\/[^/]+\/g)|^\/ingilizce/, '📘 Konu anlatımı ve dil bilgisi'], [/^\/lgs/, '🧭 LGS Yolculuğu'], [/^\/gorev/, '🚀 Kişisel görev'], [/^\/deneme\/#\/kelime/, '🎯 Denemeye Hazırlık · kelimeler'], [/^\/deneme/, '🎯 Denemeye Hazırlık'], [/^\/sinav\/odev/, '📸 Ödev'],
     [/^\/(sinav|yazili)/, '📝 Yazılıya hazırlık'], [/^\/videolar/, '🎬 Videolar'], [/^\/veli/, '📊 Veli Portalı (sonuçlar)']];
   function saBolum(yol) { for (var i = 0; i < SA_BOLUM.length; i++) if (SA_BOLUM[i][0].test(yol)) return SA_BOLUM[i][1]; return '🏠 Ana sayfa ve menüler'; }
   function saSure(sn) { return sureYaz(sn) || '0 dk'; }
@@ -1061,7 +1061,7 @@
   // ---------- ziyaretler (görünmeyen sayaç) ----------
   var SAYFA_AD = [[/^\/$/, 'Ana sayfa'], [/^\/veli\/?$/, 'Veli Portalı'], [/^\/sinav\/odev/, 'Ödev Gönder'], [/^\/sinav\/?(#\/?)?$/, 'Sınava Hazırlık · giriş'],
     [/^\/sinav\/#\/sinav\//, 'Sınava Hazırlık · deneme'], [/^\/sinav\//, 'Sınava Hazırlık'], [/^\/ingilizce\/?$/, 'Konu Anlatımları · ana liste'], [/^\/ingilizce\/\d-sinif\/?$/, 'Konu Anlatımları · sınıf'], [/^\/ingilizce\/\d-sinif\/[^/]+\/?$/, 'Konu Anlatımları · tema (kelime listesi)'], [/^\/ingilizce\//, 'Konu Anlatımları · dil bilgisi konusu'], [/^\/calisma\/?(#\/?)?$/, 'Alıştırmalar · giriş'],
-    [/^\/lgs/, '🧭 LGS Yolculuğu'], [/^\/deneme\/#\/kelime/, '🎯 Denemeye Hazırlık · kelimeler'], [/^\/deneme/, '🎯 Denemeye Hazırlık'], [/^\/kelimeler/, 'Kelime Listeleri'], [/^\/videolar\/?$/, '🎬 Videolar · ana liste'], [/^\/videolar\/yazili-hazirlik/, '🎬 Yazılı hazırlık videosu'], [/^\/videolar\//, '🎬 Ders videosu'], [/^\/#karsilama/, 'Ana sayfa'], [/^\/calisma\/#\/ilerleme/, 'Alıştırmalar · çalışma takibi (ilerleme)'], [/^\/calisma\/#\/tekrar/, 'Alıştırmalar · kelime tekrarı'],
+    [/^\/lgs/, '🧭 LGS Yolculuğu'], [/^\/gorev/, '🚀 Kişisel görev'], [/^\/deneme\/#\/kelime/, '🎯 Denemeye Hazırlık · kelimeler'], [/^\/deneme/, '🎯 Denemeye Hazırlık'], [/^\/kelimeler/, 'Kelime Listeleri'], [/^\/videolar\/?$/, '🎬 Videolar · ana liste'], [/^\/videolar\/yazili-hazirlik/, '🎬 Yazılı hazırlık videosu'], [/^\/videolar\//, '🎬 Ders videosu'], [/^\/#karsilama/, 'Ana sayfa'], [/^\/calisma\/#\/ilerleme/, 'Alıştırmalar · çalışma takibi (ilerleme)'], [/^\/calisma\/#\/tekrar/, 'Alıştırmalar · kelime tekrarı'],
     [/^\/calisma\/#\/s/, 'Alıştırmalar · sınıf/tema seçimi'], [/^\/calisma\/#\/t\/[^/]+\/(oyun|kagit|gramer)$/, 'Alıştırmalar · tema sekmesi'],
     [/^\/calisma\/#\/t\/[^/]+\/ks\//, 'Çalışma kâğıdı'], [/^\/calisma\/#\/t\/[^/]+\/g\//, 'Dil bilgisi (eski bağlantı)'], [/^\/calisma\/#\/t\/[^/]+\/k\//, 'Kelime çalışması'],
     [/^\/calisma\/#\/t\//, 'Alıştırmalar · tema'], [/^\/calisma/, 'Alıştırmalar']];
@@ -1502,6 +1502,7 @@
     gozlem: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
     mesaj: '<path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/>',
     plan: '<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8.5 15l2.5 2.5 4.5-4.5"/>',
+    gorev: '<path d="M12 2.5c3.4 2.2 5 5.4 5 9.2l-2 3.8H9l-2-3.8c0-3.8 1.6-7 5-9.2z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M9.5 18.5L12 21.5l2.5-3M7 12l-3 3.5 3.5 1M17 12l3 3.5-3.5 1"/>',
     ev: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
     onay: '<path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M16 11l2.5 2.5L23 9"/>',
     tatil: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
@@ -1509,7 +1510,7 @@
   function svg(ad) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SVG[ad] + '</svg>'; }
   var MENU = [   // sol menü: başlık, sayfalar [adres, simge, ad]
     ['Şu an', [['/online', 'online', 'Online Öğrenciler'], ['/online-ogretmen', 'onlineogr', 'Online Öğretmenler'], ['/online-ziyaretci', 'onlinezyr', 'Online Ziyaretçiler'], ['/sitede', 'sitede', 'Bugün sitede']]],
-    ['Öğrenci takibi', [['/alistirma', 'alistirma', 'Alıştırmalar'], ['/lgs', 'lgs', 'LGS Yolculuğu'], ['/plan', 'plan', 'Yazılı planı'], ['/hazirlik', 'hazirlik', 'Hazırlık sınavları'], ['/deneme', 'hazirlik', 'Denemeye Hazırlık'], ['/analiz', 'analiz', 'Sınav analizi'], ['/tatil', 'tatil', 'Yarıyıl tatili']]],
+    ['Öğrenci takibi', [['/alistirma', 'alistirma', 'Alıştırmalar'], ['/lgs', 'lgs', 'LGS Yolculuğu'], ['/plan', 'plan', 'Yazılı planı'], ['/hazirlik', 'hazirlik', 'Hazırlık sınavları'], ['/gorev', 'gorev', 'Kişisel görev'], ['/deneme', 'hazirlik', 'Denemeye Hazırlık'], ['/analiz', 'analiz', 'Sınav analizi'], ['/tatil', 'tatil', 'Yarıyıl tatili']]],
     ['Veli ve iletişim', [['/mesaj', 'mesaj', 'Mesajlar'], ['/veli', 'veli', 'Veli girişleri'], ['/onay', 'onay', 'Onaylar']]],
     ['Diğer', [['/gozlem', 'gozlem', 'Gözünden gör'], ['/son', 'son', 'Son etkinlikler'], ['/ziyaret', 'ziyaret', 'Ziyaretler']]]
   ];
@@ -1525,6 +1526,7 @@
     if (r === '/plan') YP_VERI = null;
     if (r === '/hazirlik') HZ_VERI = null;
     if (r === '/deneme') DH_VERI = null;
+    if (r === '/gorev') GV_VERI = null;
     if (r === '/mesaj') { ST = null; MS_SABLON = null; MS_GIDEN = null; }
     if (r === '/onay' && !oyBekleyen('ogretmen').length && oyBekleyen('veli').length) r = '/onay/veli';   // yalnız veli bekliyorsa doğrudan o sekme
     git(r);
@@ -2143,6 +2145,67 @@
     $app.querySelectorAll('[data-dhd]').forEach(function (b) { b.onclick = function () { DH.durum = DH.durum === b.dataset.dhd ? 'hepsi' : b.dataset.dhd; denemeHazirlik(); }; });
     $app.querySelectorAll('[data-dhs]').forEach(function (b) { b.onclick = function () { DH.sira = b.dataset.dhs; denemeHazirlik(); }; });
     $app.querySelectorAll('[data-dhno]').forEach(function (t) { t.onclick = function (e) { if (e.target.closest('a,button')) return; var no = t.dataset.dhno; DH.acik[no] = !DH.acik[no]; denemeHazirlik(); }; });
+  }
+
+  // ---------- 🚀 Kişisel görev (sunucuda araclar/gorev_sema.sql → ogretmen_gorev; öğrenci sayfası /gorev/). Sade cam görünüm: sonuc.css ----------
+  // eksik: denemede takıldığı durakların kimlikleri (null: denemeye girmedi). duraklar: {durak: {y yıldız, ilk, son, hata}}
+  var GV = { sube: 'hepsi', durum: 'hepsi', acik: {} }, GV_VERI = null;
+  var GV_DURUM = { yok: 'Açmadı', gordu: 'Gördü, başlamadı', suruyor: 'Devam ediyor', bitti: 'Bitirdi' };
+  function kisiselGorev() {
+    if (!GV_VERI) {
+      $app.innerHTML = '<p class="cl-yukleniyor">Yükleniyor…</p>';
+      return rpc('ogretmen_gorev', { p_token: token }).then(function (d) {
+        if (d === null) return oturumBitti();
+        GV_VERI = d; if (rota() === '/gorev') kisiselGorev();
+      }).catch(function () { $app.innerHTML = '<p class="cl-yukleniyor">Yüklenemedi. Sayfayı yenile.</p>'; });
+    }
+    var V = GV_VERI, hepsi = V.kisiler.filter(function (k) { return !haric(k); });
+    if (!V.gorevler.length) { $app.innerHTML = '<div class="sn"><div class="sn-bas"><div><h1>Kişisel Görev</h1></div></div><p class="sn-bos">Şu anda hazırlanmış bir görev yok.</p></div>'; return; }
+    var gorev = {}; V.gorevler.forEach(function (g) { gorev[g.sinif] = g; });
+    hepsi.forEach(function (k) {
+      k.g = gorev[String(k.sinif).charAt(0)]; k.biten = Object.keys(k.duraklar).length; k.adet = k.g.duraklar.length;
+      k.durum = k.bitti ? 'bitti' : k.biten || k.basladi ? 'suruyor' : k.gordu ? 'gordu' : 'yok';
+      k.kapanan = (k.eksik || []).filter(function (id) { return k.duraklar[id] && k.duraklar[id].son; }).length;
+      k.yildiz = Object.keys(k.duraklar).reduce(function (t, id) { return t + k.duraklar[id].y; }, 0);
+    });
+    var subeler = Array.from(new Set(hepsi.map(function (k) { return k.sinif; }))).sort(function (a, b) { return a.localeCompare(b, 'tr'); });
+    if (GV.sube !== 'hepsi' && subeler.indexOf(GV.sube) < 0) GV.sube = 'hepsi';
+    var S = hepsi.filter(function (k) { return GV.sube === 'hepsi' || k.sinif === GV.sube; });
+    var say = function (d) { return S.filter(function (k) { return d === 'hepsi' || k.durum === d; }).length; };
+    var ORD = { bitti: 0, suruyor: 1, gordu: 2, yok: 3 };
+    var L = S.filter(function (k) { return GV.durum === 'hepsi' || k.durum === GV.durum; }).sort(function (a, b) {
+      return ORD[a.durum] - ORD[b.durum] || b.biten - a.biten || a.sinif.localeCompare(b.sinif, 'tr') || String(a.ad).localeCompare(String(b.ad), 'tr'); });
+    var kare = function (b, d, ek, sinif) { return '<span class="sn-kare gv-kare"><small>' + b + '</small><b class="' + (sinif || '') + '">' + d + (ek ? '<i>' + ek + '</i>' : '') + '</b></span>'; };
+    var ayrinti = function (k) {
+      return '<div class="gv-ayr">' + k.g.duraklar.map(function (d) {
+        var b = k.duraklar[d.id], e = k.eksik && k.eksik.indexOf(d.id) >= 0;
+        return '<div class="gv-d"><i aria-hidden="true">' + esc(d.simge) + '</i><span><b>' + esc(d.ad) + '</b><small>' + (k.eksik ? (e ? 'Denemede eksikti' : 'Denemede doğruydu') : 'Denemeye girmedi') + '</small></span>' +
+          '<em class="' + (!b ? 'yok' : b.son ? 'ust' : 'b2') + '">' + (!b ? 'Yapmadı' : (b.ilk ? 'İlk seferde bildi' : b.son ? 'Tekrarda bildi' : 'Yardımla buldu') + '<small>' + b.y + ' / 3 yıldız</small>') + '</em></div>';
+      }).join('') + '</div>';
+    };
+    $app.innerHTML = '<div class="sn">' +
+      '<div class="sn-bas"><div><h1>Kişisel Görev</h1><p>Son denemeye göre her öğrenciye özel çalışma: kim başladı, kim bitirdi, hangi eksiğini kapattı.</p></div><button type="button" class="sn-dugme acik" id="gv-yenile">' + snIk('yenile') + '<span>Yenile</span></button></div>' +
+      '<div class="sn-gez">' + ['hepsi'].concat(subeler).map(function (s) { return '<button type="button" class="sn-hap' + (GV.sube === s ? ' on' : '') + '" data-gvs="' + esc(s) + '"' + (GV.sube === s ? ' aria-current="true"' : '') + '>' + (s === 'hepsi' ? 'Hepsi' : esc(s)) + '</button>'; }).join('') + '</div>' +
+      '<div class="sn-sirala" style="margin-top:16px">' + ['hepsi', 'bitti', 'suruyor', 'gordu', 'yok'].map(function (d) { return '<button type="button" class="' + (GV.durum === d ? 'on' : '') + '" data-gvd="' + d + '" aria-pressed="' + (GV.durum === d) + '">' + (d === 'hepsi' ? 'Bütün Öğrenciler' : GV_DURUM[d]) + ' · ' + say(d) + '</button>'; }).join('') + '</div>' +
+      (L.length ? '<div class="sn-liste">' + L.map(function (k) {
+        var a = !!GV.acik[k.no];
+        return '<div><button type="button" class="sn-ogr" data-gvno="' + esc(k.no) + '" aria-expanded="' + a + '">' + foto(k.no, k.ad) + '<span class="kim"><b>' + esc(k.ad || '—') + '</b><small>' + esc(sinifYaz(k.sinif)) + ' · ' + GV_DURUM[k.durum] + (k.son ? ' · ' + tarih(k.son) : '') + '</small></span>' +
+          '<span class="kareler">' + kare('Biten durak', k.biten, '/ ' + k.adet, k.biten ? '' : 'yok') + kare('Kapanan eksik', k.eksik ? (k.eksik.length ? k.kapanan : '—') : '—', k.eksik && k.eksik.length ? '/ ' + k.eksik.length : '', k.kapanan ? 'ust' : 'yok') + kare('Yıldız', k.yildiz, '/ ' + 3 * k.adet, k.yildiz ? '' : 'yok') + '</span>' +
+          '<span class="git">' + (a ? 'Kapat' : 'Durakları Gör') + '</span></button>' + (a ? ayrinti(k) : '') + '</div>';
+      }).join('') + '</div>' : '<p class="sn-bos">Bu durumda öğrenci yok.</p>') +
+      '<p class="sn-not"><b>Kapanan eksik:</b> denemede yanlış ya da boş bıraktığı konunun son sorusunu yardımsız bildi. Çizgi: denemeye girmedi ya da hepsini doğru yapmıştı.</p>' +
+      snKutu('hedef', 'Görevi Aç ya da Kapat', 'Kapatınca öğrenciler görevi görmez, yönlendirme de durur. Yapılanlar silinmez.', V.gorevler.map(function (g) {
+        return '<div class="sn-kar"><span class="sb">' + g.sinif + '</span><span style="flex:1"><b>' + g.sinif + '. Sınıflar</b><br><small>' + (g.aktif ? 'Öğrencilere açık' : 'Şu an kapalı') + '</small></span><button type="button" class="sn-dugme" data-gvkod="' + esc(g.kod) + '" data-gva="' + (g.aktif ? '' : '1') + '"><span>' + (g.aktif ? 'Görevi Kapat' : 'Görevi Aç') + '</span></button></div>'; }).join('')) + '</div>';
+    fotoDoldur();
+    var bag = function (s, f) { $app.querySelectorAll(s).forEach(function (b) { b.onclick = function () { f(b); }; }); };
+    document.getElementById('gv-yenile').onclick = function () { GV_VERI = null; kisiselGorev(); };
+    bag('[data-gvs]', function (b) { GV.sube = b.dataset.gvs; kisiselGorev(); });
+    bag('[data-gvd]', function (b) { GV.durum = b.dataset.gvd; kisiselGorev(); });
+    bag('[data-gvno]', function (b) { var n = b.dataset.gvno, y = window.scrollY; GV.acik[n] = !GV.acik[n]; kisiselGorev(); window.scrollTo(0, y); });
+    bag('[data-gvkod]', function (b) {
+      var ac = !!b.dataset.gva; if (!confirm(ac ? 'Bu sınıfın görevi öğrencilere açılsın mı?' : 'Bu sınıfın görevi öğrencilere kapatılsın mı?')) return;
+      b.disabled = true; rpc('ogretmen_gorev_aktif', { p_token: token, p_kod: b.dataset.gvkod, p_aktif: ac }).then(function (r) { if (r === null) return oturumBitti(); GV_VERI = null; kisiselGorev(); }).catch(function () { b.disabled = false; alert('Değiştirilemedi. Yeniden dene.'); });
+    });
   }
 
   // ---------- 🗓️ Yazılı planı (sunucuda araclar/yazili_plan_sema.sql → ogretmen_yazili_plan; plan: /yazili/plan/plan.json, araclar/yazili_plani.py) ----------
@@ -3168,6 +3231,7 @@
     else if (r === '/plan') yaziliPlan();
     else if (r === '/hazirlik') hazirlik();
     else if (r === '/deneme') denemeHazirlik();
+    else if (r === '/gorev') kisiselGorev();
     else if ((m = /^\/hazirlik\/(\w+)$/.exec(r))) hazirlikKisi(m[1]);
     else if (r === '/son') sonEtkinlikler();
     else if (r === '/ziyaret') ziyaretler(30);

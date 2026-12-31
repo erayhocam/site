@@ -145,3 +145,9 @@
   .sn-kars > b { width: 84px; font-size: 14px; } .sn-konu .yuz { width: 74px; font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .sn button { transition: none !important; } }
+
+/* 🚀 kişisel görev (#/gorev) */
+.sn-kare.gv-kare { width: 92px; } .gv-kare b i { font-style: normal; font-size: 12.5px; font-weight: 600; color: var(--gri); margin-left: 3px; } .gv-kare b { display: flex; align-items: center; justify-content: center; } .gv-kare b.yok { font-size: 17px; font-weight: 700; }
+.gv-ayr { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 370px), 1fr)); gap: 8px; margin: 8px 6px 6px; }
+.gv-d { display: flex; align-items: center; gap: 11px; padding: 10px 13px; border-radius: 15px; background: rgba(233,239,247,.6); } .gv-d i { font-style: normal; font-size: 22px; } .gv-d span { flex: 1; } .gv-d b { display: block; font-size: 15px; font-weight: 700; color: var(--koyu); line-height: 1.25; } .gv-d small { display: block; font-size: 12.5px; font-weight: 500; color: var(--gri); } .gv-d em { flex: none; font-style: normal; font-size: 14px; font-weight: 700; text-align: right; }
+@media (max-width: 700px) { .sn-ogr[data-gvno] { flex-wrap: wrap; } .sn-ogr[data-gvno] .kareler { width: 100%; } .sn-ogr[data-gvno] .gv-kare { flex: 1; width: auto; } .sn-ogr[data-gvno] > .git { width: 100%; box-sizing: border-box; order: 9; padding: 10px; } }

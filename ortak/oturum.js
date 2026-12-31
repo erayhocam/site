@@ -227,10 +227,25 @@
     if (o) h.classList.add('eh-girisli', 'eh-g-' + gorunumu(o));
     else h.classList.add(misafirMi() ? 'eh-misafir' : 'eh-yeni');
   }
+  // 🚀 Öğretmenin görevi (/gorev/, araclar/gorev_sema.sql): son denemeye göre kişiye özel çalışma. Öğrenci görünümünde, yeni girişten sonra
+  // (hangi sayfadan girilirse girilsin) ya da ana sayfa açılınca, görevi hiç görmediyse BİR KEZ oraya götürülür; sonra ana sayfadaki "Bugün" kartında kalır.
+  var gorevSoruldu = '', sonToken = (oku() || {}).token || '';
+  function gorevBak() {
+    var o = oku();
+    if (!o || gorunumu(o) !== 'ogrenci' || o.gozlem || denemeKipi() || disari(o) || /^\/gorev(\/|$)/.test(location.pathname) || gorevSoruldu === o.token) return;
+    gorevSoruldu = o.token;
+    rpc('gorev_durum', { p_token: o.token }).then(function (d) {
+      var s = oku();
+      if (d && d.kod && !d.gordu && s && s.token === o.token && gorunumu(s) === 'ogrenci') { sureGonder(); location.href = '/gorev/'; }
+    }).catch(function () {});
+  }
+  function anaSayfada() { return /^\/(index\.html)?$/.test(location.pathname); }
   function duyur() {
     siniflar(); ciz();
     var o = oku();
     try { document.dispatchEvent(new CustomEvent('eh-oturum', { detail: o })); } catch (e) {}
+    var t = o ? o.token : '', yeniGiris = t && t !== sonToken; sonToken = t;
+    if (yeniGiris || anaSayfada()) gorevBak();
   }
   // Dönen: oturum nesnesi | null (numara/PIN hatalı); kilitte Error('kilit')
   function giris(no, pin, g) {
@@ -592,7 +607,7 @@
                       misafirAd: misafirAd, misafirAdYaz: misafirAdYaz, misafirKaydet: misafirKaydet, gozlemde: function () { return gozlemde(); },
                       etkin: sureEtkin, videoKaydet: videoKaydet };   // etkin(): video oynarken süre sayımı durmasın
   siniflar();
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { hazirla(); ciz(); iz('sayfa'); sureBasla(); canliGonder(); mesajYokla(); });
-  else { hazirla(); ciz(); iz('sayfa'); sureBasla(); canliGonder(); mesajYokla(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { hazirla(); ciz(); iz('sayfa'); sureBasla(); canliGonder(); mesajYokla(); if (anaSayfada()) gorevBak(); });
+  else { hazirla(); ciz(); iz('sayfa'); sureBasla(); canliGonder(); mesajYokla(); if (anaSayfada()) gorevBak(); }
   window.addEventListener('hashchange', function () { sureGonder(); iz('sayfa'); sureBasla(); canliGonder(); });
 })();
