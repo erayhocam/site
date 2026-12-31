@@ -1492,9 +1492,9 @@ def soz_govde(m, temalar_kod, tyol, onceki, sonraki, kardes):
     if m.get("ornek"):
         o = m["ornek"]
         p.append('<section class="ig-bolum"><h2>💬 Örnek cümle</h2><div class="eh-cam sz-kart sz-ornek">'
-                 f'<p lang="en"><button class="ig-ses" type="button" data-soyle="{e(o["en"])}"{ses_att("o" + str(o["id"]))} aria-label="Cümleyi dinle">🔊</button>{e(o["en"])}</p>'
+                 f'<p lang="en"><button class="ig-ses" type="button" data-soyle="{e(o["en"])}"{ses_att("o" + str(o["id"]) + ("b" if o.get("duz") else ""))} aria-label="Cümleyi dinle">🔊</button>{e(o["en"])}</p>'
                  f'<p class="sz-ceviri">{e(o["tr"])}</p>'
-                 f'<p class="sz-kaynak">Kaynak: <a href="https://tatoeba.org/tr/sentences/show/{o["id"]}" rel="nofollow noopener" target="_blank">Tatoeba #{o["id"]}</a> (CC BY 2.0 FR)</p></div></section>')
+                 f'<p class="sz-kaynak">Kaynak: <a href="https://tatoeba.org/tr/sentences/show/{o["id"]}" rel="nofollow noopener" target="_blank">Tatoeba #{o["id"]}</a> (CC BY 2.0 FR){" · cümle düzeltildi" if o.get("duz") else ""}</p></div></section>')
     def cipler(L):
         return '<div class="sz-kardes sz-aile">' + "".join(f'<a href="{x["yol"]}"><span lang="en">{e(x["en"])}</span> <small style="font-weight:500;opacity:.7">{e(x["tr"][0] if x["tr"] else "")}</small></a>' for x in L) + '</div>'
     if m.get("aile"):

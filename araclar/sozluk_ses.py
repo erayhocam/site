@@ -22,7 +22,7 @@ def isler():
     for m in M:
         if not m["sayfa_var"]: continue
         L.append((m["yol"].strip("/").split("/")[-1], m["en"], 0.9, "af_bella", "en-us"))
-        if m.get("ornek"): L.append((f"o{m['ornek']['id']}", m["ornek"]["en"], 0.88, "bf_emma", "en-gb"))
+        if m.get("ornek"): L.append((f"o{m['ornek']['id']}" + ("b" if m["ornek"].get("duz") else ""), m["ornek"]["en"], 0.88, "bf_emma", "en-gb"))
     goruldu, T = set(), []
     for x in L:
         if x[0] in goruldu: continue

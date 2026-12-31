@@ -69256,9 +69256,10 @@
 ],
 "ipa": "eɡˈzɪst",
 "ornek": {
-"en": "Men can not exist without air.",
+"en": "Men cannot exist without air.",
 "tr": "İnsanlar havasız var olamaz.",
-"id": 270060
+"id": 270060,
+"duz": 1
 }
 },
 {
@@ -73747,9 +73748,10 @@
 ],
 "ipa": "ˈfɑːm",
 "ornek": {
-"en": "There were animals in the farm.",
+"en": "There were animals on the farm.",
 "tr": "Çiftlikte hayvanlar vardı.",
-"id": 1177176
+"id": 1177176,
+"duz": 1
 }
 },
 {
@@ -114714,9 +114716,10 @@
 ],
 "ipa": "ˈaɪtəm",
 "ornek": {
-"en": "This is a real popular item.",
-"tr": "Bu gerçek popüler bir madde.",
-"id": 42294
+"en": "This is a really popular item.",
+"tr": "Bu gerçekten popüler bir ürün.",
+"id": 42294,
+"duz": 1
 }
 },
 {
@@ -115023,9 +115026,10 @@
 ],
 "ipa": "ˈdʒænjuːəri",
 "ornek": {
-"en": "I was born on January 2 in 1968.",
+"en": "I was born on January 2, 1968.",
 "tr": "Ben 2 Ocak 1968'de doğdum.",
-"id": 252431
+"id": 252431,
+"duz": 1
 }
 },
 {
@@ -129884,9 +129888,10 @@
 ],
 "ipa": "ˈlʌntʃ ˈbreɪk",
 "ornek": {
-"en": "We have lunch break between 12.30 and 1.30.",
+"en": "We have a lunch break between 12.30 and 1.30.",
 "tr": "Bizim 12.30 ile 1.30 arasında öğle yemeği aramız var.",
-"id": 464392
+"id": 464392,
+"duz": 1
 }
 },
 {
@@ -142775,9 +142780,10 @@
 ],
 "ipa": "ˈnærəʊ",
 "ornek": {
-"en": "There's narrow road to the village.",
+"en": "There's a narrow road to the village.",
 "tr": "Köye giden dar bir yol var.",
-"id": 45550
+"id": 45550,
+"duz": 1
 }
 },
 {
@@ -155831,9 +155837,10 @@
 ],
 "ipa": "ˈpænts",
 "ornek": {
-"en": "I can not find my pants.",
+"en": "I cannot find my pants.",
 "tr": "Pantolonumu bulamıyorum.",
-"id": 5018457
+"id": 5018457,
+"duz": 1
 }
 },
 {
@@ -169855,9 +169862,10 @@
 ],
 "ipa": "ˈprɒbəbəl",
 "ornek": {
-"en": "How probable is that to happen?",
-"tr": "Onun olması ne kadar muhtemel?",
-"id": 5848883
+"en": "How probable is that?",
+"tr": "Bu ne kadar muhtemel?",
+"id": 5848883,
+"duz": 1
 }
 },
 {
@@ -186769,9 +186777,10 @@
 ],
 "ipa": "ˈsæfrən",
 "ornek": {
-"en": "Will you buy for me some saffron?",
+"en": "Will you buy me some saffron?",
 "tr": "Benim için biraz safran alır mısın?",
-"id": 754081
+"id": 754081,
+"duz": 1
 }
 },
 {
@@ -187596,9 +187605,10 @@
 ],
 "ipa": "ˈsætəˌdeɪ",
 "ornek": {
-"en": "I don't go to school Saturday.",
+"en": "I don't go to school on Saturday.",
 "tr": "Cumartesi günü okula gitmem.",
-"id": 1223900
+"id": 1223900,
+"duz": 1
 }
 },
 {
@@ -211345,9 +211355,10 @@
 ],
 "ipa": "ˈsʌbstəns",
 "ornek": {
-"en": "This substance is in liquid state.",
+"en": "This substance is in a liquid state.",
 "tr": "Bu madde, sıvı haldedir.",
-"id": 1256896
+"id": 1256896,
+"duz": 1
 }
 },
 {
@@ -214052,9 +214063,10 @@
 ],
 "ipa": "səˈvaɪv",
 "ornek": {
-"en": "Without water, we can not survive.",
+"en": "Without water, we cannot survive.",
 "tr": "Su olmazsa hayatta kalamayız.",
-"id": 1477156
+"id": 1477156,
+"duz": 1
 }
 },
 {
@@ -226696,9 +226708,10 @@
 ],
 "ipa": "ˈθaʊzənd",
 "ornek": {
-"en": "This was in year two thousand.",
+"en": "This was in the year two thousand.",
 "tr": "Bu iki bin yılındaydı.",
-"id": 622081
+"id": 622081,
+"duz": 1
 }
 },
 {
@@ -231880,9 +231893,10 @@
 ],
 "ipa": "ˈtreɪnɪŋ",
 "ornek": {
-"en": "It was a very hard training.",
+"en": "It was very hard training.",
 "tr": "Çok zor bir eğitimdi.",
-"id": 1804370
+"id": 1804370,
+"duz": 1
 }
 },
 {

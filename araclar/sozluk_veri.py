@@ -191,6 +191,7 @@ def main():
                 for w in set(sz): dizin[w].append((c, sz))
         kullanilan = collections.Counter()
         ret = set(json.load(open(RET, encoding="utf-8"))) if os.path.exists(RET) else set()
+        duzelt = json.load(open(os.path.join(KOK, "araclar", "sozluk_ornek_duzelt.json"), encoding="utf-8"))
         DUR = {"bir", "ve", "ile", "için", "gibi", "çok", "daha", "en", "bu", "şu", "o", "ne", "mi", "da", "de"}
         def kokler(m):
             K = set()
@@ -223,6 +224,7 @@ def main():
                 aday.sort(key=lambda x: (x[0], x[1], x[2][0]))
                 c = aday[0][2]; kullanilan[c[0]] += 1
                 m["ornek"] = {"en": c[1], "tr": c[3], "id": c[0]}
+                if str(c[0]) in duzelt: m["ornek"].update(duzelt[str(c[0])], duz=1)   # dili düzeltilmiş cümle (sayfada belirtilir)
     cikti = []
     for k, m in sorted(M.items(), key=lambda x: x[0]):
         m["sinif"] = sorted(m["sinif"]); m["kat"] = sorted(m["kat"]); m["tr"] = m["tr"][:4]
