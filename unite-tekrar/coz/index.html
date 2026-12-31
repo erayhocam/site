@@ -11,7 +11,7 @@
 <link rel="icon" href="/ortak/logo/es-64.png" type="image/png">
 <link rel="stylesheet" href="/calisma/fonts/fonts.css">
 <link rel="stylesheet" href="/unite-tekrar/kagit.css?v=1">
-<style>html,body{margin:0;background:#eef1f7}.yok{padding:40px 20px;text-align:center;font:600 18px/1.5 Nunito,sans-serif}</style>
+<style>#eh-serit,.eh-serit{display:none!important}html,body{margin:0;background:#eef1f7}.yok{padding:40px 20px;text-align:center;font:600 18px/1.5 Nunito,sans-serif}</style>
 </head>
 <body>
 <div id="kagit"><p class="yok">Yükleniyor…</p></div>
@@ -24,6 +24,9 @@
   function yukle(src, son) { var s = document.createElement('script'); s.src = src; s.onload = son; s.onerror = function () { document.querySelector('.yok').textContent = 'Kâğıt yüklenemedi. Sayfayı yenileyip yeniden dene.'; }; document.body.appendChild(s); }
   yukle('/unite-tekrar/veri/' + m[1] + '/veri.js?v=1', function () { yukle('/unite-tekrar/kagit.js?v=1'); });
 })();
+</script>
+<script>/* girişli öğrencinin sayfa ve süre kaydı: ortak giriş yalnız giriş yapmışta yüklenir (ingilizce.js ile aynı) */
+(function () { try { var o = JSON.parse(localStorage.getItem('eh-cl-oturum') || 'null'); if (o && o.tur === 'ogrenci' && o.token) { var s = document.createElement('script'); s.src = '/ortak/oturum.js?v=11'; document.head.appendChild(s); } } catch (e) {} })();
 </script>
 <script src="/ortak/sayac.js?v=1" defer></script>
 </body>
