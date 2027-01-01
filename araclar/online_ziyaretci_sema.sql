@@ -69,9 +69,12 @@ begin
   on conflict (kimlik) do nothing;
 end $$;
 
--- Öğretmen: şu an gezenler + son 30 dakikada ayrılanlar (en çok 300 satır). Süreler sunucuda hesaplanır.
-create or replace function public.ogretmen_online_ziyaretci(p_token text)
+-- Öğretmen: şu an gezenler + son 30 dakikada ayrılanlar; p_bugun = bugün (İstanbul günü) gelen herkes. En çok 300 satır, süreler sunucuda hesaplanır.
+drop function if exists public.ogretmen_online_ziyaretci(text);   -- 01.01.2027: p_bugun eklendi; iki imza birlikte kalırsa PostgREST hangisi diye şaşırır
+create or replace function public.ogretmen_online_ziyaretci(p_token text, p_bugun boolean default false)
 returns json language plpgsql volatile security definer set search_path = public as $$
+declare
+  v_bas timestamptz := case when p_bugun then date_trunc('day', now() at time zone 'Europe/Istanbul') at time zone 'Europe/Istanbul' else now() - interval '30 minutes' end;
 begin
   if not public._ogretmen(p_token) then return null; end if;
   return (select coalesce(json_agg(k order by k.online desc, case when k.online then k.sure_sn else k.son_sn end), '[]'::json) from (
@@ -80,14 +83,14 @@ begin
            extract(epoch from now() - x.etkin)::int as bosta_sn,
            extract(epoch from (case when x.online then now() else x.son end) - x.basladi)::int as sure_sn
       from (select z.*, (not z.ayrildi and z.son > now() - interval '130 seconds') as online
-              from public.ziyaretci_canli z where z.son > now() - interval '30 minutes') x
+              from public.ziyaretci_canli z where z.son > v_bas) x
      order by x.online desc, x.son desc limit 300) k);
 end $$;
 
 revoke all on function public.ziyaretci_bildir(text, text, text, text, text, int, text) from public;
-revoke all on function public.ogretmen_online_ziyaretci(text) from public;
+revoke all on function public.ogretmen_online_ziyaretci(text, boolean) from public;
 grant execute on function public.ziyaretci_bildir(text, text, text, text, text, int, text) to anon, service_role;
-grant execute on function public.ogretmen_online_ziyaretci(text) to anon, service_role;
+grant execute on function public.ogretmen_online_ziyaretci(text, boolean) to anon, service_role;
 revoke all on public.ziyaretci_canli from anon;
 grant all on public.ziyaretci_canli to service_role;
 notify pgrst, 'reload schema';
