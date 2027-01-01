@@ -2163,10 +2163,10 @@
       (L.length ? '<div class="sn-liste">' + L.map(function (k) {
         var a = !!GV.acik[k.no];
         return '<div><button type="button" class="sn-ogr" data-gvno="' + esc(k.no) + '" aria-expanded="' + a + '">' + foto(k.no, k.ad) + '<span class="kim"><b>' + esc(k.ad || '—') + '</b><small>' + esc(sinifYaz(k.sinif)) + ' · ' + GV_DURUM[k.durum] + (k.son ? ' · ' + tarih(k.son) : '') + '</small></span>' +
-          '<span class="kareler">' + kare('Biten durak', k.biten, '/ ' + k.adet, k.biten ? '' : 'yok') + kare('Kapanan eksik', k.eksik ? (k.eksik.length ? k.kapanan : '—') : '—', k.eksik && k.eksik.length ? '/ ' + k.eksik.length : '', k.kapanan ? 'ust' : 'yok') + kare('Yıldız', k.yildiz, '/ ' + 3 * k.adet, k.yildiz ? '' : 'yok') + '</span>' +
+          '<span class="kareler">' + kare('Biten durak', k.biten, '/ ' + k.adet, k.biten ? '' : 'yok') + (k.eksik && k.eksik.length ? kare('Kapanan eksik', k.kapanan, '/ ' + k.eksik.length, k.kapanan ? 'ust' : 'yok') : kare('Kapanan eksik', k.eksik ? 'Eksiği yoktu' : 'Denemeye girmedi', '', 'yazi')) + kare('Yıldız', k.yildiz, '/ ' + 3 * k.adet, k.yildiz ? '' : 'yok') + '</span>' +
           '<span class="git">' + (a ? 'Kapat' : 'Durakları Gör') + '</span></button>' + (a ? ayrinti(k) : '') + '</div>';
       }).join('') + '</div>' : '<p class="sn-bos">Bu durumda öğrenci yok.</p>') +
-      '<p class="sn-not"><b>Kapanan eksik:</b> denemede yanlış ya da boş bıraktığı konunun son sorusunu yardımsız bildi. Çizgi: denemeye girmedi ya da hepsini doğru yapmıştı.</p>' +
+      '<p class="sn-not"><b>Kapanan eksik:</b> denemede yanlış ya da boş bıraktığı konunun son sorusunu yardımsız bildi.</p>' +
       snKutu('hedef', 'Görevi Aç ya da Kapat', 'Kapatınca öğrenciler görevi görmez, yönlendirme de durur. Yapılanlar silinmez.', V.gorevler.map(function (g) {
         return '<div class="sn-kar"><span class="sb">' + g.sinif + '</span><span style="flex:1"><b>' + g.sinif + '. Sınıflar</b><br><small>' + (g.aktif ? 'Öğrencilere açık' : 'Şu an kapalı') + '</small></span><button type="button" class="sn-dugme" data-gvkod="' + esc(g.kod) + '" data-gva="' + (g.aktif ? '' : '1') + '"><span>' + (g.aktif ? 'Görevi Kapat' : 'Görevi Aç') + '</span></button></div>'; }).join('')) + '</div>';
     fotoDoldur();
