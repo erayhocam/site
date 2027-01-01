@@ -1059,7 +1059,8 @@
   }
 
   // ---------- ziyaretler (görünmeyen sayaç) ----------
-  var SAYFA_AD = [[/^\/$/, 'Ana sayfa'], [/^\/veli\/?$/, 'Veli Portalı'], [/^\/sinav\/odev/, 'Ödev Gönder'], [/^\/sinav\/?(#\/?)?$/, 'Sınava Hazırlık · giriş'],
+  var SAYFA_AD = [[/^\/$/, 'Ana sayfa'], [/^\/sayac(\/|$)/, '⏳ Sayaç'], [/^\/kronometre/, '⏱️ Kronometre'], [/^\/saat(\/|$)/, '🕒 Saat ve alarm'], [/^\/deneme-saati/, '⏰ Sınav saati'],
+    [/^\/yazili\/meb-hazirlik/, '📝 MEB yazılı hazırlık soruları'], [/^\/yazili\/plan/, '📝 Yazılıya çalışma planı'], [/^\/veli\/?$/, 'Veli Portalı'], [/^\/sinav\/odev/, 'Ödev Gönder'], [/^\/sinav\/?(#\/?)?$/, 'Sınava Hazırlık · giriş'],
     [/^\/sinav\/#\/sinav\//, 'Sınava Hazırlık · deneme'], [/^\/sinav\//, 'Sınava Hazırlık'], [/^\/ingilizce\/?$/, 'Konu Anlatımları · ana liste'], [/^\/ingilizce\/\d-sinif\/?$/, 'Konu Anlatımları · sınıf'], [/^\/ingilizce\/\d-sinif\/[^/]+\/?$/, 'Konu Anlatımları · tema (kelime listesi)'], [/^\/ingilizce\//, 'Konu Anlatımları · dil bilgisi konusu'], [/^\/calisma\/?(#\/?)?$/, 'Alıştırmalar · giriş'],
     [/^\/lgs/, '🧭 LGS Yolculuğu'], [/^\/gorev/, '🚀 Kişisel görev'], [/^\/deneme\/#\/kelime/, '🎯 Denemeye Hazırlık · kelimeler'], [/^\/deneme/, '🎯 Denemeye Hazırlık'], [/^\/kelimeler/, 'Kelime Listeleri'], [/^\/videolar\/?$/, '🎬 Videolar · ana liste'], [/^\/videolar\/yazili-hazirlik/, '🎬 Yazılı hazırlık videosu'], [/^\/videolar\//, '🎬 Ders videosu'], [/^\/#karsilama/, 'Ana sayfa'], [/^\/calisma\/#\/ilerleme/, 'Alıştırmalar · çalışma takibi (ilerleme)'], [/^\/calisma\/#\/tekrar/, 'Alıştırmalar · kelime tekrarı'],
     [/^\/calisma\/#\/s/, 'Alıştırmalar · sınıf/tema seçimi'], [/^\/calisma\/#\/t\/[^/]+\/(oyun|kagit|gramer)$/, 'Alıştırmalar · tema sekmesi'],
@@ -1074,6 +1075,14 @@
     for (var i = 0; i < SAYFA_AD.length; i++) if (SAYFA_AD[i][0].test(yol)) return SAYFA_AD[i][1];
     return yol;
   }
+  function zySayfa(yol) {   // Ziyaretler: bölüm adı; sayfaAdi'nda yoksa OZ_AD'dan (bütün sözlük sayfaları tek satır)
+    var m = /^\/([^/#]+)/.exec(yol) || [], ad = sayfaAdi(yol);
+    return ad !== yol ? ad : m[1] === 'sozluk' ? '📖 Sözlük' : OZ_AD[m[1]] || yol;
+  }
+  function zyGrup(l, alan) {   // [[ad, sayı], …] çoktan aza
+    var g = {}; (l || []).forEach(function (s) { var a = zySayfa(s.yol); g[a] = (g[a] || 0) + s[alan]; });
+    return Object.keys(g).map(function (a) { return [a, g[a]]; }).sort(function (a, b) { return b[1] - a[1]; });
+  }
   function cubuk(deger, enCok, renk) {
     return '<div style="height:8px;border-radius:99px;background:rgba(28,53,99,.08);overflow:hidden;margin-top:4px"><i style="display:block;height:100%;width:' +
       (enCok ? Math.max(2, Math.round(100 * deger / enCok)) : 0) + '%;background:' + (renk || 'var(--eh-petrol)') + '"></i></div>';
@@ -1086,9 +1095,7 @@
     $app.innerHTML = '<p class="cl-yukleniyor">Yükleniyor…</p>';
     rpc('ogretmen_ziyaret', { p_token: token, p_gun: gun }).then(function (z) {
       if (z === null) return oturumBitti();
-      var grup = {};
-      (z.sayfalar || []).forEach(function (s) { var a = sayfaAdi(s.yol); grup[a] = (grup[a] || 0) + s.goruntuleme; });
-      var sayfalar = Object.keys(grup).map(function (a) { return [a, grup[a]]; }).sort(function (a, b) { return b[1] - a[1]; });
+      var sayfalar = zyGrup(z.sayfalar, 'goruntuleme'), google = zyGrup(z.google, 'ziyaretci');
       var gunler = z.gunler || [], enGun = Math.max.apply(null, [1].concat(gunler.map(function (g) { return g.ziyaretci; })));
       var kay = z.kaynaklar || [], enKay = Math.max.apply(null, [1].concat(kay.map(function (k) { return k.ziyaretci; })));
       var cih = z.cihazlar || [], topCih = cih.reduce(function (s, c) { return s + c.ziyaretci; }, 0) || 1;
@@ -1107,10 +1114,12 @@
               'px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--eh-petrol),var(--eh-petrol-koyu))"></div>';
           }).join('') + '</div><div class="sol" style="display:flex;justify-content:space-between;font-size:12px;margin-top:6px"><span>' + esc(gunler[0].gun) + '</span><span>' + esc(gunler[gunler.length - 1].gun) + '</span></div>' : bos)) +
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">' +
-        kutu('Nereden geldiler?', kay.length ? kay.map(function (k) {
+        '<div>' + kutu('Nereden geldiler?', kay.length ? kay.map(function (k) {
           var ad = KAYNAK_AD[k.kaynak] || (k.kaynak.indexOf('diger:') === 0 ? '🌐 ' + k.kaynak.slice(6) : k.kaynak);
           return satirCubuk(ad, k.ziyaretci, enKay, 'var(--eh-bronz)');
         }).join('') : bos) +
+        (z.google ? kutu('Google\'dan hangi sayfaya geldiler?', '<p class="sol" style="margin:0;font-size:13px">Google aramasından gelenlerin ilk açtığı sayfa, kişi sayısıyla.</p>' +
+          (google.length ? google.slice(0, 12).map(function (s) { return satirCubuk(s[0], s[1], google[0][1], 'var(--eh-bronz)'); }).join('') : '<p class="sol">Bu dönemde Google\'dan gelen yok.</p>')) : '') + '</div>' +
         kutu('En çok açılan bölümler', sayfalar.length ? sayfalar.slice(0, 15).map(function (s) { return satirCubuk(s[0], s[1], sayfalar[0][1]); }).join('') : bos) +
         kutu('Cihaz', (cih.length ? cih.map(function (c) {
           var ad = { telefon: '📱 Telefon', tablet: '📟 Tablet', bilgisayar: '💻 Bilgisayar' }[c.cihaz] || c.cihaz || '—';

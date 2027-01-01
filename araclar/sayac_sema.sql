@@ -55,6 +55,9 @@ begin
     'kaynaklar', (select coalesce(json_agg(x), '[]') from (
         select kaynak, count(distinct ziyaretci) as ziyaretci
           from public.ziyaret where zaman >= v_bas and kaynak <> 'ic' group by kaynak order by 2 desc limit 30) x),
+    'google', (select coalesce(json_agg(x), '[]') from (                 -- Google'dan gelenlerin ilk açtığı sayfa (01.01.2027)
+        select yol, count(distinct ziyaretci) as ziyaretci
+          from public.ziyaret where zaman >= v_bas and kaynak = 'google' group by yol order by 2 desc limit 200) x),
     'cihazlar', (select coalesce(json_agg(x), '[]') from (
         select cihaz, count(distinct ziyaretci) as ziyaretci from public.ziyaret where zaman >= v_bas group by cihaz order by 2 desc) x),
     'saatler', (select coalesce(json_agg(x order by x.saat), '[]') from (
