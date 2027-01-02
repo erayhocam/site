@@ -1,5 +1,6 @@
 """⏱️ /sayac/ /kronometre/ /saat/ /deneme-saati/ sayfalarını üretir (aynı uygulama, ayrı adres + başlık + tanıtım yazısı).
 python -X utf8 araclar/saat/uret.py    Uygulama: saat/saat.js, saat/saat.css (değişince SURUM'u artır). Sayfaları elle değiştirme."""
+# Başlık: aranan sözcük en başta, sonra 'Reklamsız' (02.01.2027; site adı başlığa eklenmez, Google zaten üstte gösterir). Açıklama 160 harfi geçmesin.
 import html
 from pathlib import Path
 KOK = Path(__file__).resolve().parents[2]
@@ -16,36 +17,36 @@ def d(id, yazi, simge, sinif='b', ek=''): return f'<button type="button" class="
 
 SEKME = [('sayac', 'sayac', 'Sayaç'), ('krono', 'kronometre', 'Kronometre'), ('saat', 'saat', 'Saat'), ('sinav', 'deneme-saati', 'Sınav')]
 SAYFA = {
- 'sayac': dict(baslik='Sayaç: Tam Ekran Online Geri Sayım', tanim='Ücretsiz online sayaç. Süreyi seçin, Başlat’a basın: kocaman rakamlar tam ekranda geri sayar, süre dolunca yumuşak bir alarm çalar. Akıllı tahta, bilgisayar ve telefon için.',
-  yazi='''<h1>Online geri sayım sayacı</h1>
-<p>Dakikayı seçin ve Başlat’a basın. Rakamlar ekranı doldurur, sınıfın en arkasından da okunur. Zemindeki renk süreyle birlikte azalır; süre dolunca yumuşak bir alarm çalar.</p>
+ 'sayac': dict(baslik='Sayaç: Reklamsız, Tam Ekran Online Geri Sayım', tanim='Reklam yok, üyelik yok. Süreyi seçin, Başlat’a basın: kocaman rakamlar tam ekranda geri sayar, süre bitince alarm çalar. Telefon, bilgisayar ve akıllı tahtada.',
+  yazi='''<h1>Online sayaç: reklamsız, tam ekran geri sayım</h1>
+<p>Reklam yok, üyelik yok. Dakikayı seçin ve Başlat’a basın: rakamlar ekranı doldurur, sınıfın en arkasından da okunur. Zemindeki renk süreyle birlikte azalır; süre dolunca yumuşak bir alarm çalar.</p>
 <h2>1, 3, 5, 10 dakika ya da istediğiniz süre</h2>
 <p>Hazır sürelerden birine dokunun ya da Başka Süre ile dakikayı ve saniyeyi kendiniz girin. Süre işlerken duraklatabilir ya da bir dakika ekleyebilirsiniz.</p>
 <h2>Akıllı tahtada nasıl kullanılır?</h2>
-<p>Tahtanın tarayıcısına <b>erayhocam.com/sayac</b> yazın ve Tam Ekran’a dokunun. Üyelik ve kurulum gerekmez. Sayfa yanlışlıkla yenilense de sayaç kaldığı yerden sürer.</p>'''),
- 'krono': dict(baslik='Kronometre: Tam Ekran Online Süre Tutma', tanim='Ücretsiz online kronometre. Büyük rakamlarla tam ekranda süre tutun; durdurun, devam edin, sıfırlayın. Akıllı tahta, bilgisayar ve telefon için.',
-  yazi='''<h1>Online kronometre</h1>
-<p>Başlat’a basın, süre saniyenin onda biriyle birlikte işlesin. Durdurup kaldığı yerden devam edebilir ya da sıfırlayabilirsiniz.</p>
+<p><span data-nosnippet>Tahtanın tarayıcısına <b>erayhocam.com/sayac</b> yazın ve Tam Ekran’a dokunun. Kurulum gerekmez.</span> Sayfa yanlışlıkla yenilense de sayaç kaldığı yerden sürer.</p>'''),
+ 'krono': dict(baslik='Kronometre: Reklamsız, Tam Ekran Online Süre Tutma', tanim='Reklam yok, üyelik yok. Başlat’a basın, kocaman rakamlarla tam ekranda süre tutun; durdurun, devam edin, sıfırlayın. Telefon, bilgisayar ve akıllı tahtada.',
+  yazi='''<h1>Online kronometre: reklamsız, tam ekran</h1>
+<p>Reklam yok, üyelik yok. Başlat’a basın, süre saniyenin onda biriyle birlikte işlesin. Durdurup kaldığı yerden devam edebilir ya da sıfırlayabilirsiniz.</p>
 <h2>Klavyeyle kullanma</h2>
 <p>Bilgisayarda boşluk tuşu kronometreyi başlatır ve durdurur.</p>
 <h2>Sınıfta kullanma</h2>
-<p>Yarışma, okuma hızı ya da grup etkinliği için tahtada <b>erayhocam.com/kronometre</b> adresini açın ve Tam Ekran’a dokunun. Üyelik gerekmez.</p>'''),
- 'saat': dict(baslik='Saat Kaç? Tam Ekran Online Saat ve Alarm', tanim='Türkiye saatini kocaman rakamlarla tam ekranda gösterir. İsterseniz alarm kurun, saati gelince yumuşak bir ses çalsın. Ücretsiz; akıllı tahta, bilgisayar ve telefon için.',
-  yazi='''<h1>Tam ekran saat ve online alarm</h1>
-<p>Türkiye saatini saniyesi ve bugünün tarihiyle gösterir. Cihazınızın saati yanlışsa internet üzerinden düzeltilir.</p>
+<p><span data-nosnippet>Yarışma, okuma hızı ya da grup etkinliği için tahtada <b>erayhocam.com/kronometre</b> adresini açın ve Tam Ekran’a dokunun.</span></p>'''),
+ 'saat': dict(baslik='Online Saat: Saat Kaç? Reklamsız, Tam Ekran', tanim='Şu an saat kaç? Türkiye saati, saniyesi ve tarihiyle tam ekranda, kocaman rakamlarla. Reklam yok, üyelik yok. İsterseniz alarm da kurabilirsiniz.',
+  yazi='''<h1>Online saat: reklamsız, tam ekran</h1>
+<p>Şu an saatin kaç olduğunu, saniyesi ve bugünün tarihiyle kocaman gösterir. Reklam yok, üyelik yok. Türkiye saatini kullanır. Cihazınızın saati yanlışsa internet üzerinden düzeltilir.</p>
 <h2>Online alarm nasıl kurulur?</h2>
 <p>Alarm Kur’a dokunun, saati seçin. Saati gelince alarm bir dakika boyunca çalar; Sustur ile kapatabilirsiniz. Alarmın çalması için bu sayfanın açık ve cihazın uyanık kalması gerekir.</p>'''),
- 'sinav': dict(baslik='Sınav Saati: Tahtada Deneme ve Yazılı Sayacı', tanim='Akıllı tahta için sınav saati. Sınavın başlangıç ve bitiş saatini girin; saat, kalan süre ve bitiş tam ekranda kocaman görünsün. Deneme, LGS provası ve yazılılar için ücretsiz.',
+ 'sinav': dict(baslik='Sınav Saati: Deneme ve Yazılı İçin, Reklamsız', tanim='Başlangıç ve bitiş saatini girin; saat, kalan süre ve bitiş akıllı tahtada tam ekran görünsün. Deneme, LGS provası ve yazılılar için. Reklam yok, üyelik yok.',
   yazi='''<h1>Akıllı tahta için sınav saati</h1>
-<p>Başlangıç ve bitiş saatini girin, Saati Göster’e dokunun. Tahtada saat, kalan süre, başlangıç ve bitiş birlikte görünür. Sınıf yazmak isteğe bağlıdır.</p>
+<p>Reklam yok, üyelik yok. Başlangıç ve bitiş saatini girin, Saati Göster’e dokunun. Tahtada saat, kalan süre, başlangıç ve bitiş birlikte görünür. Sınıf yazmak isteğe bağlıdır.</p>
 <h2>Süre dolunca ne olur?</h2>
 <p>Ekranın rengi değişir ve yaklaşık altı saniyelik yumuşak bir alarm çalar. Yan sınıfta sınav sürüyorsa alarmı üstteki düğmeyle kapatabilirsiniz.</p>
 <h2>Denemede ve yazılıda</h2>
 <p>LGS provası, deneme sınavı ve yazılılar için uygundur. Tahtanın saati yanlış olsa bile sayfa doğru Türkiye saatini gösterir.</p>'''),
 }
 def sayfa(kip):
-    s = SAYFA[kip]; yol = dict((k, y) for k, y, _ in SEKME)[kip]; e = html.escape; b = e(s['baslik']) + ' — Eray Hocam'; t = e(s['tanim'])
-    sekme = ''.join(f'<a href="/{y}/" data-kip="{k}" data-baslik="{e(SAYFA[k]["baslik"])} — Eray Hocam"{" class=acik" if k == kip else ""}>{a}</a>' for k, y, a in SEKME)
+    s = SAYFA[kip]; yol = dict((k, y) for k, y, _ in SEKME)[kip]; e = html.escape; b = e(s['baslik']); t = e(s['tanim'])
+    sekme = ''.join(f'<a href="/{y}/" data-kip="{k}" data-baslik="{e(SAYFA[k]["baslik"])}"{" class=acik" if k == kip else ""}>{a}</a>' for k, y, a in SEKME)
     git = ''.join(f'<a href="/{y}/">{ {"sayac": "Sayaç", "krono": "Kronometre", "saat": "Saat ve Alarm", "sinav": "Sınav Saati"}[k] }</a>' for k, y, a in SEKME if k != kip) + '<a href="/">İngilizce Dersleri</a>'
     hazir = ''.join(f'<button type="button" class="hz" data-dk="{n}" aria-label="{n} dakika">{n}</button>' for n in (1, 3, 5, 10, 15, 20, 30, 40, 60))
     return f'''<!doctype html>
@@ -120,7 +121,7 @@ def sayfa(kip):
 
 <article id="yazi">
 {s['yazi']}
-<p class="git">{git}</p>
+<div class="git" data-nosnippet>{git}</div>
 </article>
 </main>
 
